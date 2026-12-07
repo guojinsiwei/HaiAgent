@@ -1,0 +1,38 @@
+{
+  "sites": [
+    "map"
+  ],
+  "task_id": 81,
+  "intent_template_id": 72,
+  "start_urls": [
+    "__MAP__"
+  ],
+  "intent": "What is the duration required to first walk from Univ of Pittsburgh to starbucks on Craig Street, and then drive to Pittsburgh International Airport? Return the value as a string in HH:MM:SS format only, without any additional details. (Use the OSRM direction service.)",
+  "intent_template": "What is the duration required to first walk from {{place_A}} to {{place_B}}, and then drive to {{place_C}}? {{retrieved_data_format_spec}}. (Use the OSRM direction service.)",
+  "instantiation_dict": {
+    "place_A": "Univ of Pittsburgh",
+    "place_B": "starbucks on Craig Street",
+    "place_C": "Pittsburgh International Airport",
+    "retrieved_data_format_spec": "Return the value as a string in HH:MM:SS format only, without any additional details"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "duration"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          "49min"
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

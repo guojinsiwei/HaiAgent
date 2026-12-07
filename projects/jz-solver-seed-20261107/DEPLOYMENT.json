@@ -1,0 +1,192 @@
+{
+  "status": "engineering_v2_deployed_all12_coordinators_running",
+  "design": "solver_seed_v1",
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "cpu_only": true,
+  "source_sha256": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+  "osworld": {
+    "host": "lizh639@172.16.156.27",
+    "root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107",
+    "environment": "Lite.OSWorld (CUA-Lite VM-free container variant)",
+    "cua_commit": "2af69268c0573f4c12aac391cc03125e6d5c7974",
+    "image_digest": "sha256:2d51f12e1bff4a8621c3a810cd5399c2c678aafae0db310f757c8c240cf954b1",
+    "python": "/data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/env/bin/python",
+    "manager_pid_at_start": 210691,
+    "episode_concurrency": 8,
+    "per_arm_concurrency": 2,
+    "budget_limit_cny": 1000,
+    "ledger": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-glm-20261107/budget.sqlite",
+    "preserves_prior_glm_charges_and_reservations": true,
+    "maintenance": "User requested8-12 desktop concurrency; dynamic global cap8 with three cold-start slots. Existing launch-low2.py name retained; runtime reads infrastructure-admission.json dynamically. No host or Agent code change, no restart or score/ledger reset. Receipt maintenance/eight-desktop-concurrency.json.",
+    "verified_asset_cache": {
+      "files": 132,
+      "revision": "1e112283c4ecb08d6fed8069bca7de74fa2f12aa",
+      "validation": "SHA256/length checked on every hit; native expected-file getter passed with external network disabled",
+      "scope": "new processes, setup assets <=32MiB and evaluator cloud files; native metrics unchanged",
+      "receipt": "maintenance/verified-cache-repair.json"
+    },
+    "startup_capacity_gate": "capacity-admission.json paused=false after native and queue preflights",
+    "live_desktop_concurrency": 8,
+    "episode_submission_slots": 12,
+    "current_manager_pid_at_handover": 532034,
+    "entrypoint": "launch-low2.py",
+    "host_sysctl_changed": false,
+    "cold_start_slots": 3
+  },
+  "webarena_lite": {
+    "school_service_root": "/data/share/lizh639/jz-live-validation-20261104/webarena-lite-solver-glm-20261107",
+    "service_endpoints": {
+      "existing_sessions": 21980,
+      "future_factories": 21982
+    },
+    "new_backend_admission": "backend-admission.json paused=false after new private backend HTTP200 preflight; old21980 sessions retained, future factories21981; real new screenshots and model responses observed. Receipt maintenance/low2-web-release.json.",
+    "cube_root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed",
+    "hosts": {
+      "cubestudio_container": [
+        "baseline",
+        "exploration_local",
+        "task_memory"
+      ],
+      "cubestudio_container2": [
+        "exploration",
+        "local_memory",
+        "full"
+      ]
+    },
+    "launch_files": [
+      "launch-cube1.json",
+      "launch-cube2.json"
+    ],
+    "python": "/mnt/lizh639/gui-web-formal-20261101/venv311/bin/python",
+    "environment_file": "/mnt/lizh639/jz-webarena-lite-20261107/environment.json",
+    "episode_concurrency": 12,
+    "per_arm_concurrency": 2,
+    "backend_slots": 12,
+    "sites": [
+      "shopping",
+      "shopping_admin",
+      "reddit"
+    ],
+    "budget_limit_cny": 1000,
+    "ledger": "/data/share/lizh639/jz-live-validation-20261104/webarena-lite-solver-glm-20261107/budget.sqlite",
+    "scorer": "Pinned official VAB browser/scorer; Verified-derived backend images, GLM fuzzy-judge transport. Report this subset separately from the canonical leaderboard.",
+    "credentials": "Dedicated RPC token transfer to both CubeStudio containers explicitly authorized by user; vendor API key remains on school server. Never print either token.",
+    "candidate_backend_service": {
+      "port": 21982,
+      "launch": "service-v4-launch.json",
+      "preflight": "maintenance/backend-v4-preflight.json",
+      "status": "preflight_passed_future_factories_activated",
+      "changes": "two concurrent cold initializers and bounded HTTP readiness retry; old services preserved"
+    },
+    "dependency_backend_candidate": {
+      "port": 21983,
+      "launch": "service-v5-launch.json",
+      "status": "actual_dependency_probe_and_unit_checks_passed_fresh_preflight_pending",
+      "preflight": "maintenance/backend-v5-preflight.json",
+      "previous_zero_start_failure": "maintenance/backend-v5-preflight-before-service-ready.json",
+      "existing_service_preserved": 21982
+    }
+  },
+  "shared_model_admission": {
+    "path": "/data/share/lizh639/jz-live-validation-20261104/glm-solver-shared-transport-20261107",
+    "slots": 32,
+    "start_interval_seconds": 2,
+    "rate_limit_cooldown": "Existing bounded provider-rate-limit recovery; never replay unknown failures."
+  },
+  "frozen_splits_per_benchmark": {
+    "train": 48,
+    "development": 8,
+    "validation": 8,
+    "heldout": 32
+  },
+  "learning_every_valid_training_trajectories": 8,
+  "old_glm_root_stopped": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-glm-20261107",
+  "automation": {
+    "id": "jz-qwen",
+    "interval_minutes": 20
+  },
+  "latest_inspection": {
+    "at": "2026-11-07T12:40:37Z",
+    "all_coordinators_alive": 12,
+    "os": {
+      "valid": 48,
+      "successes": 17
+    },
+    "web": {
+      "valid": 46,
+      "successes": 15
+    },
+    "graph_updates": 0,
+    "learning": "OS task_memory first8 valid trajectories reached; first task-experience candidate in registry, active version still initial, no completed validation/publication. update-0020 exists; summary count0 does not mean learning not started."
+  },
+  "engineering_v2": {
+    "receipt": "OS maintenance/engineering-v2/deployment.json; asset-transfer-validation.json; native-offline-critical.log; post-deployment-inspection.json",
+    "native_reset_seconds": 900,
+    "native_step_seconds": 180,
+    "cold_reset_slots": 3,
+    "live_desktops": 8,
+    "queue_outside_native_and_coordinator_deadlines": true,
+    "assets_declared": 123,
+    "assets_hash_verified": 123,
+    "web_admin_mapping": "shared lite_worker.py sha256 2c903eeab92c648b0ce684dedac77c154c7fcb930f674395b461dd0e03f03054",
+    "web_login_navigation_ms": 120000,
+    "web_login_operation_ms": 90000,
+    "scope": "Future imports; cache can also be hit by existing readers. Old scores retained, no unknown request/action replay. Formal recovery not yet proven for every failure."
+  },
+  "latest_heartbeat": {
+    "at": "2026-11-07T13:44:11Z",
+    "receipt": "maintenance-20261107-1343.json",
+    "all_coordinators_alive": 12,
+    "new_intervention": true,
+    "note": "Found private site dependencies not ready before official init. Side-by-side21983 added and probes passed; one fresh zero-model preflight pending, formal factories stay21982."
+  },
+  "protocol_v3": {
+    "status": "school5of6_new_protocol_cube_drivers_running",
+    "source_sha256": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+    "school_driver_initial_pid": 1153241,
+    "school_state": "maintenance/protocol-v3/migration-school.json",
+    "local_checks": 107,
+    "paid_regression": {
+      "failure_old": 3,
+      "failure_new": 4,
+      "normal_both": 2,
+      "model_calls": 13,
+      "gui_actions": 0,
+      "cost_cny": 0.0405768
+    },
+    "rerun_scope": "protocol-failure and invalidated derived-version attempts; retain hash-verified good G0 results, preserve unknown engineering attempts without replay",
+    "cube_upload": "explicit_user_authorization_received_uploaded_and_verified",
+    "cube_driver_initial_pids": {
+      "cubestudio_container": 1452430,
+      "cubestudio_container2": 1213648
+    },
+    "cube_state_files": [
+      "maintenance/protocol-v3/migration-cube1.json",
+      "maintenance/protocol-v3/migration-cube2.json"
+    ],
+    "school_activated_arms": [
+      "full",
+      "task_memory",
+      "exploration_local",
+      "exploration",
+      "local_memory"
+    ],
+    "school_pending_arm": "baseline",
+    "old_protocol_attempts_archived_so_far": 19,
+    "cube1_activated_arms": [
+      "task_memory"
+    ]
+  },
+  "zh_v3": {
+    "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+    "learning_every": 4,
+    "old_ZH_scores_invalidated": true,
+    "old_six_groups_unchanged": true,
+    "deployment_record": "projects/zh-v3-20261108/DEPLOYMENT.json",
+    "roots": [
+      "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3",
+      "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "arms": [
+    {
+      "arm": "full",
+      "model": "glm-5.3-flash",
+      "status": "candidate_recorded",
+      "error": null,
+      "actual_requests": 1,
+      "charged_or_reserved_cny": 0.064492,
+      "scored_training_sources": 75,
+      "direct_source_indices": [
+        27,
+        54,
+        57,
+        25,
+        37,
+        14,
+        73,
+        55
+      ],
+      "history_searched": 67,
+      "history_matches": 2,
+      "decisions": [
+        {
+          "action": "no_change",
+          "reason": "Observed coordination (monitor stalled/regression verdict feeding a planner-supplied repair, then solver) already follows the existing monitor->plan_needed->review_pending->solver path; no information gap, stale handoff or redundant call during executable steps is evidenced. Halts were environment/time boundaries, not coordination failures, and unvalidated hypotheses do not justify graph edits."
+        }
+      ],
+      "candidate_id": "cecb042a7012abce11490bc41a82a4c1aee5ccbdebf8b340e4eb9ec83f90bb86",
+      "graph_diff": {
+        "added": [],
+        "changed": false,
+        "modified": [],
+        "removed": [],
+        "top_level_changed": []
+      },
+      "candidate_experiences": 4,
+      "published": false,
+      "gui_actions": 0
+    },
+    {
+      "arm": "without_local",
+      "model": "glm-5.3-flash",
+      "status": "candidate_recorded",
+      "error": null,
+      "actual_requests": 1,
+      "charged_or_reserved_cny": 0.074566,
+      "scored_training_sources": 121,
+      "direct_source_indices": [
+        85,
+        114,
+        117,
+        35,
+        89,
+        76,
+        25,
+        75
+      ],
+      "history_searched": 113,
+      "history_matches": 1,
+      "decisions": [
+        {
+          "action": "no_change",
+          "reason": "Observed coordination (monitor stall feedback → converter/planner replanning → solver dispatch) functioned without stale handoffs, redundant role calls, or missing evidence routing; failures were coordinate-precision and surface-verification errors addressed by task-level lessons, not graph-level defects. Counterexample: after accepted stalled verdicts, converter and planner were invoked and the prescribed re-aim was dispatched, showing the existing recovery path already closes the loop. A source-grounded collaboration hypothesis (monitor re-aim handoff) is retained for validation rather than adopted into the graph."
+        }
+      ],
+      "candidate_id": "cfee24c11182b9052eddbdcba1aa774d0df6f27e1551827dc20ff828bd36cf1a",
+      "graph_diff": {
+        "added": [],
+        "changed": false,
+        "modified": [],
+        "removed": [],
+        "top_level_changed": []
+      },
+      "candidate_experiences": 5,
+      "published": false,
+      "gui_actions": 0
+    },
+    {
+      "arm": "without_task",
+      "model": "glm-5.3-flash",
+      "status": "candidate_recorded",
+      "error": null,
+      "actual_requests": 2,
+      "charged_or_reserved_cny": 0.1421888,
+      "scored_training_sources": 126,
+      "direct_source_indices": [
+        33,
+        92,
+        124,
+        27,
+        75,
+        107,
+        77,
+        54
+      ],
+      "history_searched": 118,
+      "history_matches": 2,
+      "decisions": [
+        {
+          "action": "change",
+          "reason": "Observed coordination gap: accepted Monitor feedback reporting consecutive ineffective pixel-identical clicks (send-arrow and result-link repeats) did not alter routing; the graph path monitor->plan_needed->solver proceeded with the same route and the same near-identical action repeated. Mechanism: gate the post-monitor transition on monitor_latest_ineffective and route to replanning (plan_semantics) when accepted ineffectiveness feedback is bound to the current observation and pending recovery. Counterexamples: cases where activation is visually unobservable (identical frames after a possibly successful first click) would trigger one extra planner call; a legitimate focus action with no pixel change would also replan once, which is bounded and safe. Existing success paths (effective monitor feedback, first-attempt actions) are unchanged because the condition requires accepted ineffectiveness feedback with still-pending recovery."
+        },
+        {
+          "action": "change",
+          "reason": "Observed coordination gap: accepted Monitor feedback reporting consecutive ineffective pixel-identical clicks (send-arrow and result-link repeats) did not alter routing; the graph path monitor->plan_needed->solver proceeded with the same route and the same near-identical action repeated. Mechanism: gate the post-monitor transition on monitor_latest_ineffective and route to replanning (plan_semantics) when accepted ineffectiveness feedback is bound to the current observation and pending recovery. Counterexamples: cases where activation is visually unobservable (identical frames after a possibly successful first click) would trigger one extra planner call; a legitimate focus action with no pixel change would also replan once, which is bounded and safe. Existing success paths (effective monitor feedback, first-attempt actions) are unchanged because the condition requires accepted ineffectiveness feedback with still-pending recovery."
+        }
+      ],
+      "candidate_id": "557cba69215cb32063e298be552e3f817c353eb6378d9a188f7dc7d7b4050c2f",
+      "graph_diff": {
+        "added": [
+          "monitor_stall_gate"
+        ],
+        "changed": true,
+        "modified": [
+          "monitor"
+        ],
+        "removed": [],
+        "top_level_changed": []
+      },
+      "candidate_experiences": 4,
+      "published": false,
+      "gui_actions": 0
+    },
+    {
+      "arm": "without_collaboration",
+      "model": "glm-5.3-flash",
+      "status": "failed",
+      "error": "collaboration: executable action or coordinates in reusable experience\n",
+      "actual_requests": 2,
+      "charged_or_reserved_cny": 0.1082756,
+      "scored_training_sources": 140,
+      "direct_source_indices": [
+        104,
+        138,
+        85,
+        99,
+        87,
+        114,
+        75,
+        74
+      ],
+      "history_searched": 0,
+      "history_matches": 0,
+      "decisions": [],
+      "candidate_id": null,
+      "graph_diff": null,
+      "candidate_experiences": 0,
+      "published": false,
+      "gui_actions": 0
+    }
+  ],
+  "actual_requests": 6,
+  "charged_or_reserved_cny": 0.3895224,
+  "recorded_graph_changes": 1,
+  "published": false,
+  "gui_actions": 0,
+  "method": "Targeted diagnostic review of original per-arm training trajectories; no held-out benefit claim"
+}

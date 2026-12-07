@@ -1,0 +1,135 @@
+{
+  "task": "782",
+  "variant": "new",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento admin catalog: blue running t-shirt products in XS and S sizes (MS11-XS-Blue, MS11-S-Blue, MS12-XS-Blue, MS12-S-Blue)",
+      "requested_effect": "Increase prices of all blue running tshirts in XS and S sizes by 23%, other products/sizes unchanged",
+      "observed_effect": "F45 (6 records, filters Keyword:running + SKU:S-Blue) shows MS12-XS-Blue $35.67 and MS12-S-Blue $35.67 (29.00×1.23) with Oct 29 2026 update timestamps; T44_0 shows MS11-XS-Blue $34.44 and MS11-S-Blue $34.44 (28.00×1.23). Non-matching rows unchanged: Olivia 1/4 Zip Light Jacket WJ12-XS-Blue/WJ12-S-Blue still $77.00 (T44_0, F45); MS11-M-Blue still $28.00 (F29). All 6 filtered records accounted for (479, 482, 496, 499, 1382, 1385).",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F45",
+        "T44_0",
+        "F29",
+        "F28",
+        "F37"
+      ],
+      "reason": "All four matching XS/S blue running tees show exactly original×1.23 prices persisted in the grid; non-matching jacket rows and the M-size variant retain original prices; saved confirmations visible in F28/F37.",
+      "next_step": "None"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F45",
+          "T44_0",
+          "F29",
+          "F28",
+          "F37"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K2_1",
+          "K2_2"
+        ],
+        "evidence_ids": [
+          "E44",
+          "E45",
+          "E29",
+          "E33",
+          "E38"
+        ],
+        "reason": "All sub-conditions (blue running tees, XS/S scope, 23% increase, persistence, no collateral changes) are supported by raw evidence; G0 covered.",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F45",
+          "T44_0",
+          "F29"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K2_1"
+        ],
+        "evidence_ids": [
+          "E44",
+          "E45",
+          "E29"
+        ],
+        "reason": "F45 and T44_0 show all four blue running tee XS/S products at increased prices ($35.67/$34.44 = ×1.23) while Olivia jackets remain $77.00; F29 shows MS11-M-Blue unchanged at $28.00. All 6 filtered records visible across frames.",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F45",
+          "T44_0",
+          "F29"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K2_1"
+        ],
+        "evidence_ids": [
+          "E44",
+          "E45",
+          "E29"
+        ],
+        "reason": "Only XS-Blue and S-Blue SKUs show increased prices; the M-size variant (MS11-M-Blue, F29) retains $28.00, confirming size-scoped application.",
+        "next_step": "None"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F28",
+          "F37",
+          "F45",
+          "T44_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K2_2"
+        ],
+        "evidence_ids": [
+          "E29",
+          "E38",
+          "E44",
+          "E45"
+        ],
+        "reason": "'You saved the product.' banners visible in F28 and F37; fresh grid F45/T44_0 shows persisted new prices with Oct 29, 2026 Last Updated timestamps.",
+        "next_step": "None"
+      }
+    ]
+  },
+  "seconds": 19.672275887976866,
+  "frames": [
+    "F45",
+    "F0",
+    "T44_0",
+    "T44_1",
+    "T44_2",
+    "F44",
+    "F29",
+    "F33",
+    "F38",
+    "F17",
+    "F42",
+    "F43",
+    "F16",
+    "F28",
+    "F32",
+    "F37"
+  ],
+  "payload_sha256": "5750e7eca40fecd39ad2fa4345491783658e2d70d9999751ab631f39b2739f18"
+}

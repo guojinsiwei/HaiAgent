@@ -1,0 +1,4932 @@
+{
+  "state": "finished",
+  "pid": 3167180,
+  "updated": 1792693995.8471777,
+  "concurrency_limit": 6,
+  "active": [],
+  "summary": {
+    "hld": {
+      "total": 24,
+      "finished": 24,
+      "scored": 23,
+      "passed": 0,
+      "solved_095": 0,
+      "engineering_failures": 1
+    },
+    "recuris": {
+      "total": 24,
+      "finished": 24,
+      "scored": 23,
+      "passed": 0,
+      "solved_095": 0,
+      "engineering_failures": 1
+    }
+  },
+  "rows": [
+    {
+      "task": "rush_hour_campaign",
+      "arm": "hld",
+      "job": "lhtb24-01-hld-rush_hour_campaign",
+      "state": "done",
+      "started": 1792681437.4224281,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-01-hld-rush_hour_campaign/rush_hour_campaign__FSY7RDZ",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792681475.1342695,
+      "live": {
+        "requests": 582,
+        "tools": 409,
+        "inputTokens": 8331770,
+        "outputTokens": 723351,
+        "cacheReadTokens": 19815040,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T16:31:43.399Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-01-hld-rush_hour_campaign/rush_hour_campaign__2D2ubZ8",
+        "reward": 0.042164,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 582,
+          "tools": 409,
+          "inputTokens": 8331770,
+          "outputTokens": 723351,
+          "cacheReadTokens": 19815040,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T16:31:43.399Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "per_task_budget_exhausted"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "budget",
+            "reason": "per_task_budget_exhausted"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "17efedb178804699a351907e8337f006"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "per_task_budget_exhausted",
+          "shared_usage": {
+            "requests": 582,
+            "tools": 409,
+            "inputTokens": 8331770,
+            "outputTokens": 723351,
+            "cacheReadTokens": 19815040,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T16:31:43.399Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792686717.7577722
+    },
+    {
+      "task": "rush_hour_campaign",
+      "arm": "recuris",
+      "job": "lhtb24-01-recuris-rush_hour_campaign",
+      "state": "done",
+      "started": 1792681437.4277523,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-01-recuris-rush_hour_campaign/rush_hour_campaign__j8jqWf4",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792681471.561463,
+      "live": {
+        "requests": 765,
+        "tools": 426,
+        "inputTokens": 8227718,
+        "outputTokens": 819573,
+        "cacheReadTokens": 5197440,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T16:26:33.835Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-01-recuris-rush_hour_campaign/rush_hour_campaign__W6Ad8md",
+        "reward": 0.044181,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 765,
+          "tools": 426,
+          "inputTokens": 8227718,
+          "outputTokens": 819573,
+          "cacheReadTokens": 5197440,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T16:26:33.835Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "per_task_budget_exhausted"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "budget",
+            "reason": "per_task_budget_exhausted"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 8304,
+            "attempt_id": "11c73090061e4003beabd4dbe252aa5f"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 3,
+          "agent_return_code": 0,
+          "termination_reason": "per_task_budget_exhausted",
+          "shared_usage": {
+            "requests": 765,
+            "tools": 426,
+            "inputTokens": 8227718,
+            "outputTokens": 819573,
+            "cacheReadTokens": 5197440,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T16:26:33.835Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 3,
+          "continue_until_timeout_phases": 3
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792686408.220364
+    },
+    {
+      "task": "robotics-slam-benchmark-repair",
+      "arm": "recuris",
+      "job": "lhtb24-02-recuris-robotics-slam-benchmark-repair",
+      "state": "done",
+      "started": 1792681437.4841223,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-02-recuris-robotics-slam-benchmark-repair/robotics-slam-benchmark-repair__g63CFBc",
+        "reward": 0.021082291667,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792681475.5064054,
+      "live": {
+        "requests": 675,
+        "tools": 252,
+        "inputTokens": 6362511,
+        "outputTokens": 1337389,
+        "cacheReadTokens": 4318336,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T16:41:59.862Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-02-recuris-robotics-slam-benchmark-repair/robotics-slam-benchmark-repair__vyVYp5e",
+        "reward": 0.028127340824,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 675,
+          "tools": 252,
+          "inputTokens": 6362511,
+          "outputTokens": 1337389,
+          "cacheReadTokens": 4318336,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T16:41:59.862Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "per_task_budget_exhausted"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "budget",
+            "reason": "per_task_budget_exhausted"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "60c51774b54a477fac872552a770a803"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "per_task_budget_exhausted",
+          "shared_usage": {
+            "requests": 675,
+            "tools": 252,
+            "inputTokens": 6362511,
+            "outputTokens": 1337389,
+            "cacheReadTokens": 4318336,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T16:41:59.862Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792687338.64542
+    },
+    {
+      "task": "robotics-slam-benchmark-repair",
+      "arm": "hld",
+      "job": "lhtb24-02-hld-robotics-slam-benchmark-repair",
+      "state": "done",
+      "started": 1792681437.4915533,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-02-hld-robotics-slam-benchmark-repair/robotics-slam-benchmark-repair__akinwpq",
+        "reward": 0.021082291667,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792681475.3617458,
+      "live": {
+        "requests": 585,
+        "tools": 424,
+        "inputTokens": 8798539,
+        "outputTokens": 630208,
+        "cacheReadTokens": 21431168,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T16:14:56.177Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-02-hld-robotics-slam-benchmark-repair/robotics-slam-benchmark-repair__vDLaRQK",
+        "reward": 0.026703508772,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 585,
+          "tools": 424,
+          "inputTokens": 8798539,
+          "outputTokens": 630208,
+          "cacheReadTokens": 21431168,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T16:14:56.177Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "per_task_budget_exhausted"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "budget",
+            "reason": "per_task_budget_exhausted"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 9777,
+            "attempt_id": "c55c79ce580748efb7506c935fc55f64"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 1,
+          "agent_return_code": 0,
+          "termination_reason": "per_task_budget_exhausted",
+          "shared_usage": {
+            "requests": 585,
+            "tools": 424,
+            "inputTokens": 8798539,
+            "outputTokens": 630208,
+            "cacheReadTokens": 21431168,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T16:14:56.177Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 1,
+          "continue_until_timeout_phases": 1
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792685714.7225287
+    },
+    {
+      "task": "snake_maze_campaign",
+      "arm": "hld",
+      "job": "lhtb24-03-hld-snake_maze_campaign",
+      "state": "done",
+      "started": 1792681437.496164,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-03-hld-snake_maze_campaign/snake_maze_campaign__gLTMk3S",
+        "reward": 0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792681475.2452505,
+      "live": {
+        "requests": 667,
+        "tools": 516,
+        "inputTokens": 8858822,
+        "outputTokens": 593927,
+        "cacheReadTokens": 23390848,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T16:26:19.814Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-03-hld-snake_maze_campaign/snake_maze_campaign__JCk7jJM",
+        "reward": 0.4934,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 667,
+          "tools": 516,
+          "inputTokens": 8858822,
+          "outputTokens": 593927,
+          "cacheReadTokens": 23390848,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T16:26:19.814Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "per_task_budget_exhausted"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "budget",
+            "reason": "per_task_budget_exhausted"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 7239,
+            "attempt_id": "9dbe00886d534717a31a81805f6fad5f"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 1,
+          "agent_return_code": 0,
+          "termination_reason": "per_task_budget_exhausted",
+          "shared_usage": {
+            "requests": 667,
+            "tools": 516,
+            "inputTokens": 8858822,
+            "outputTokens": 593927,
+            "cacheReadTokens": 23390848,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T16:26:19.814Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 1,
+          "continue_until_timeout_phases": 1
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792686394.880595
+    },
+    {
+      "task": "snake_maze_campaign",
+      "arm": "recuris",
+      "job": "lhtb24-03-recuris-snake_maze_campaign",
+      "state": "done",
+      "started": 1792681437.5045037,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-03-recuris-snake_maze_campaign/snake_maze_campaign__FqSGoT6",
+        "reward": 0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792681475.6148267,
+      "live": {
+        "requests": 780,
+        "tools": 324,
+        "inputTokens": 7971371,
+        "outputTokens": 924674,
+        "cacheReadTokens": 4703488,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T16:27:29.728Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-03-recuris-snake_maze_campaign/snake_maze_campaign__HmnwyEV",
+        "reward": 0.1383,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 780,
+          "tools": 324,
+          "inputTokens": 7971371,
+          "outputTokens": 924674,
+          "cacheReadTokens": 4703488,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T16:27:29.728Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "per_task_budget_exhausted"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "budget",
+            "reason": "per_task_budget_exhausted"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 6995,
+            "attempt_id": "90e765e42e5349d09903996b98a10ce6"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 1,
+          "agent_return_code": 0,
+          "termination_reason": "per_task_budget_exhausted",
+          "shared_usage": {
+            "requests": 780,
+            "tools": 324,
+            "inputTokens": 7971371,
+            "outputTokens": 924674,
+            "cacheReadTokens": 4703488,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T16:27:29.728Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 1,
+          "continue_until_timeout_phases": 1
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792686465.5190978
+    },
+    {
+      "task": "commit0-multilib-tdd",
+      "arm": "recuris",
+      "job": "lhtb24-04-recuris-commit0-multilib-tdd",
+      "state": "done",
+      "started": 1792686412.1832292,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-04-recuris-commit0-multilib-tdd/commit0-multilib-tdd__mnSnVXz",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792686441.5358832,
+      "live": {
+        "requests": 279,
+        "tools": 98,
+        "inputTokens": 2750379,
+        "outputTokens": 621365,
+        "cacheReadTokens": 1802112,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:17:35.926Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-04-recuris-commit0-multilib-tdd/commit0-multilib-tdd__tS855MU",
+        "reward": 0.0281,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 279,
+          "tools": 98,
+          "inputTokens": 2750379,
+          "outputTokens": 621365,
+          "cacheReadTokens": 1802112,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:17:35.926Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "e7cb896367314ff1ad5288bbdff3266c"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 279,
+            "tools": 98,
+            "inputTokens": 2750379,
+            "outputTokens": 621365,
+            "cacheReadTokens": 1802112,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:17:35.926Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689472.6109967
+    },
+    {
+      "task": "commit0-multilib-tdd",
+      "arm": "hld",
+      "job": "lhtb24-04-hld-commit0-multilib-tdd",
+      "state": "done",
+      "started": 1792685721.5248098,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-04-hld-commit0-multilib-tdd/commit0-multilib-tdd__W9yFYjF",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792685751.8301165,
+      "live": {
+        "requests": 358,
+        "tools": 256,
+        "inputTokens": 5132945,
+        "outputTokens": 450224,
+        "cacheReadTokens": 14181376,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:15:55.455Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-04-hld-commit0-multilib-tdd/commit0-multilib-tdd__qo87n5W",
+        "reward": 0.0918,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 358,
+          "tools": 256,
+          "inputTokens": 5132945,
+          "outputTokens": 450224,
+          "cacheReadTokens": 14181376,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:15:55.455Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "fdf7ed39f93a4ed4bbd90242b193c77f"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 358,
+            "tools": 256,
+            "inputTokens": 5132945,
+            "outputTokens": 450224,
+            "cacheReadTokens": 14181376,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:15:55.455Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689372.685832
+    },
+    {
+      "task": "opensees-seismic-structural-regression-audit",
+      "arm": "hld",
+      "job": "lhtb24-05-hld-opensees-seismic-structural-regression-audit",
+      "state": "done",
+      "started": 1792686402.166589,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-05-hld-opensees-seismic-structural-regression-audit/opensees-seismic-structural-regr__dibucmK",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792686452.521563,
+      "live": {
+        "requests": 289,
+        "tools": 199,
+        "inputTokens": 3933648,
+        "outputTokens": 418710,
+        "cacheReadTokens": 14243968,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:17:35.986Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-05-hld-opensees-seismic-structural-regression-audit/opensees-seismic-structural-regr__oj6D23n",
+        "reward": 0.03141671606401897,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 289,
+          "tools": 199,
+          "inputTokens": 3933648,
+          "outputTokens": 418710,
+          "cacheReadTokens": 14243968,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:17:35.986Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "f1656fbcecfb4f29ba5d197a5bc019ba"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 289,
+            "tools": 199,
+            "inputTokens": 3933648,
+            "outputTokens": 418710,
+            "cacheReadTokens": 14243968,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:17:35.986Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689509.1764886
+    },
+    {
+      "task": "opensees-seismic-structural-regression-audit",
+      "arm": "recuris",
+      "job": "lhtb24-05-recuris-opensees-seismic-structural-regression-audit",
+      "state": "done",
+      "started": 1792686472.2349768,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-05-recuris-opensees-seismic-structural-regression-audit/opensees-seismic-structural-regr__PCmxoQc",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792686523.1318812,
+      "live": {
+        "requests": 265,
+        "tools": 99,
+        "inputTokens": 2391795,
+        "outputTokens": 579169,
+        "cacheReadTokens": 1711744,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:17:35.704Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-05-recuris-opensees-seismic-structural-regression-audit/opensees-seismic-structural-regr__Uef4EHc",
+        "reward": 0.01896858328393598,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 265,
+          "tools": 99,
+          "inputTokens": 2391795,
+          "outputTokens": 579169,
+          "cacheReadTokens": 1711744,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:17:35.704Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "63acfab448f74759b6eedbba95e90029"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 265,
+            "tools": 99,
+            "inputTokens": 2391795,
+            "outputTokens": 579169,
+            "cacheReadTokens": 1711744,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:17:35.704Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689509.9778585
+    },
+    {
+      "task": "chess-mate",
+      "arm": "recuris",
+      "job": "lhtb24-06-recuris-chess-mate",
+      "state": "done",
+      "started": 1792687345.5256095,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-06-recuris-chess-mate/chess-mate__CwXeZPa",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792687391.1412854,
+      "live": {
+        "requests": 228,
+        "tools": 77,
+        "inputTokens": 2398232,
+        "outputTokens": 253829,
+        "cacheReadTokens": 1537536,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:17:35.807Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-06-recuris-chess-mate/chess-mate__9jSShaZ",
+        "reward": 0.1208,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 228,
+          "tools": 77,
+          "inputTokens": 2398232,
+          "outputTokens": 253829,
+          "cacheReadTokens": 1537536,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:17:35.807Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "42d4baa839c443268f22c7c7c1454653"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 228,
+            "tools": 77,
+            "inputTokens": 2398232,
+            "outputTokens": 253829,
+            "cacheReadTokens": 1537536,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:17:35.807Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689481.960817
+    },
+    {
+      "task": "chess-mate",
+      "arm": "hld",
+      "job": "lhtb24-06-hld-chess-mate",
+      "state": "done",
+      "started": 1792686722.9106889,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-06-hld-chess-mate/chess-mate__4jecgUS",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792686769.8028545,
+      "live": {
+        "requests": 261,
+        "tools": 169,
+        "inputTokens": 3498882,
+        "outputTokens": 238344,
+        "cacheReadTokens": 8387072,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:15:55.400Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-06-hld-chess-mate/chess-mate__TNCmHm9",
+        "reward": 0.1375,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 261,
+          "tools": 169,
+          "inputTokens": 3498882,
+          "outputTokens": 238344,
+          "cacheReadTokens": 8387072,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:15:55.400Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 8470,
+            "attempt_id": "a14d0286f68c4399b9bc447be8a959bf"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 1,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 261,
+            "tools": 169,
+            "inputTokens": 3498882,
+            "outputTokens": 238344,
+            "cacheReadTokens": 8387072,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:15:55.400Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 1,
+          "continue_until_timeout_phases": 1
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689381.1351252
+    },
+    {
+      "task": "spice-ephemeris-regression",
+      "arm": "hld",
+      "job": "lhtb24-07-hld-spice-ephemeris-regression",
+      "state": "done",
+      "started": 1792689379.0763938,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-07-hld-spice-ephemeris-regression/spice-ephemeris-regression__HLcsbXc",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689456.183333,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:18:47.247Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-07-hld-spice-ephemeris-regression/spice-ephemeris-regression__Y66vJxU",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:18:47.247Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "5d1f5d81fbc34e5b848e3ea308794ae8"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:18:47.247Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689560.7536843
+    },
+    {
+      "task": "spice-ephemeris-regression",
+      "arm": "recuris",
+      "job": "lhtb24-07-recuris-spice-ephemeris-regression",
+      "state": "done",
+      "started": 1792689479.1848533,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-07-recuris-spice-ephemeris-regression/spice-ephemeris-regression__GMopLB5",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689548.2926967,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:20:19.395Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-07-recuris-spice-ephemeris-regression/spice-ephemeris-regression__bMSXd7Y",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:20:19.395Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "3c34804b82ad4cbfb639b94ec8ec0f60"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:20:19.395Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689652.0080318
+    },
+    {
+      "task": "sudoku-recovery",
+      "arm": "recuris",
+      "job": "lhtb24-08-recuris-sudoku-recovery",
+      "state": "done",
+      "started": 1792689489.200501,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-08-recuris-sudoku-recovery/sudoku-recovery__e37k3zB",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689544.622078,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:20:25.535Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-08-recuris-sudoku-recovery/sudoku-recovery__JeNtnjM",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:20:25.535Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "0e72413933404f9694455bcf06b48232"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:20:25.535Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689640.4016635
+    },
+    {
+      "task": "sudoku-recovery",
+      "arm": "hld",
+      "job": "lhtb24-08-hld-sudoku-recovery",
+      "state": "done",
+      "started": 1792689389.0900621,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-08-hld-sudoku-recovery/sudoku-recovery__3vNYY6X",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689446.283849,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:18:41.175Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-08-hld-sudoku-recovery/sudoku-recovery__RJZxJkM",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:18:41.175Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "bf4cc4625e3542888481b2674c6f8a9a"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:18:41.175Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689536.964512
+    },
+    {
+      "task": "duckdb-optimizer-closure",
+      "arm": "hld",
+      "job": "lhtb24-09-hld-duckdb-optimizer-closure",
+      "state": "done",
+      "started": 1792689509.2317262,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-09-hld-duckdb-optimizer-closure/duckdb-optimizer-closure__Pm2BGJw",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690077.257525,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:29:10.884Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-09-hld-duckdb-optimizer-closure/duckdb-optimizer-closure__n2HiM5W",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:29:10.884Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "ce83194d4475451c8f0f88880578b905"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:29:10.884Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690677.3206143
+    },
+    {
+      "task": "duckdb-optimizer-closure",
+      "arm": "recuris",
+      "job": "lhtb24-09-recuris-duckdb-optimizer-closure",
+      "state": "done",
+      "started": 1792689519.2497063,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-09-recuris-duckdb-optimizer-closure/duckdb-optimizer-closure__WKkLfXc",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690081.975226,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:29:16.997Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-09-recuris-duckdb-optimizer-closure/duckdb-optimizer-closure__rrktrtc",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:29:16.997Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "a826dda07b1f419eb939817c56b8560a"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:29:16.997Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690682.576197
+    },
+    {
+      "task": "riscv-core-debug",
+      "arm": "recuris",
+      "job": "lhtb24-10-recuris-riscv-core-debug",
+      "state": "done",
+      "started": 1792689649.4452927,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-10-recuris-riscv-core-debug/riscv-core-debug__avPZF7J",
+        "reward": 0.28,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691808.1123676,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:58:06.594Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-10-recuris-riscv-core-debug/riscv-core-debug__ub5TyMc",
+        "reward": 0.28,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:58:06.594Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "9f642fc758cb4957a3a00b891d4d46ce"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:58:06.594Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792693987.31644
+    },
+    {
+      "task": "riscv-core-debug",
+      "arm": "hld",
+      "job": "lhtb24-10-hld-riscv-core-debug",
+      "state": "done",
+      "started": 1792689539.2794695,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-10-hld-riscv-core-debug/riscv-core-debug__bgtdFyF",
+        "reward": 0.28,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691724.1216266,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:56:37.530Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-10-hld-riscv-core-debug/riscv-core-debug__RG46CFT",
+        "reward": 0.28,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:56:37.530Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "6d73862e7df8471ea54f86e550aa72d7"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:56:37.530Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792693892.362227
+    },
+    {
+      "task": "tabular-data-feature-covshift",
+      "arm": "hld",
+      "job": "lhtb24-11-hld-tabular-data-feature-covshift",
+      "state": "done",
+      "started": 1792689569.321869,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-11-hld-tabular-data-feature-covshift/tabular-data-feature-covshift__zmoT7a2",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689633.7053561,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:21:52.760Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-11-hld-tabular-data-feature-covshift/tabular-data-feature-covshift__xtx6whC",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:21:52.760Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "8dd1fe0b8b2249889d9035a65c145ed6"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:21:52.760Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689730.1226203
+    },
+    {
+      "task": "tabular-data-feature-covshift",
+      "arm": "recuris",
+      "job": "lhtb24-11-recuris-tabular-data-feature-covshift",
+      "state": "done",
+      "started": 1792689659.4652042,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-11-recuris-tabular-data-feature-covshift/tabular-data-feature-covshift__JRVAQWp",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689718.2257097,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:23:09.534Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-11-recuris-tabular-data-feature-covshift/tabular-data-feature-covshift__mSsP3dw",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:23:09.534Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "b53192d91ae94d30b33df4e7c81c1211"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:23:09.534Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792689805.7367158
+    },
+    {
+      "task": "foldseek-paper-reproduction",
+      "arm": "recuris",
+      "job": "lhtb24-12-recuris-foldseek-paper-reproduction",
+      "state": "done",
+      "started": 1792689809.6485033,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-12-recuris-foldseek-paper-reproduction/foldseek-paper-reproduction__QVhGiBC",
+        "reward": 0.3333333333333333,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689952.153656,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:27:04.942Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-12-recuris-foldseek-paper-reproduction/foldseek-paper-reproduction__c8Q4xgX",
+        "reward": 0.3333333333333333,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:27:04.942Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "514b30bf4dc84ea3bc3a088e6a560ba1"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:27:04.942Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690129.81283
+    },
+    {
+      "task": "foldseek-paper-reproduction",
+      "arm": "hld",
+      "job": "lhtb24-12-hld-foldseek-paper-reproduction",
+      "state": "done",
+      "started": 1792689739.5738692,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-12-hld-foldseek-paper-reproduction/foldseek-paper-reproduction__nohULwB",
+        "reward": 0.3333333333333333,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792689882.5580351,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:25:55.401Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-12-hld-foldseek-paper-reproduction/foldseek-paper-reproduction__AYpkQHn",
+        "reward": 0.3333333333333333,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:25:55.401Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "bff89b8d18094051a4479de0ff2a485c"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:25:55.401Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690060.0805192
+    },
+    {
+      "task": "generals-bot-arena",
+      "arm": "hld",
+      "job": "lhtb24-13-hld-generals-bot-arena",
+      "state": "done",
+      "started": 1792690069.954108,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-13-hld-generals-bot-arena/generals-bot-arena__gcTdfA3",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690125.575502,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:29:58.155Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-13-hld-generals-bot-arena/generals-bot-arena__zp7i3Yz",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:29:58.155Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "5ffc2955f0fe4f9db861cc998987f818"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:29:58.155Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690214.0061078
+    },
+    {
+      "task": "generals-bot-arena",
+      "arm": "recuris",
+      "job": "lhtb24-13-recuris-generals-bot-arena",
+      "state": "done",
+      "started": 1792690130.0241976,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-13-recuris-generals-bot-arena/generals-bot-arena__4xGaccY",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690185.5994108,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:30:58.326Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-13-recuris-generals-bot-arena/generals-bot-arena__BSfqC55",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:30:58.326Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "fe432455f0974cbc8bca216f86e3dd0f"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:30:58.326Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690274.511757
+    },
+    {
+      "task": "materials-phase-diagram-audit",
+      "arm": "recuris",
+      "job": "lhtb24-14-recuris-materials-phase-diagram-audit",
+      "state": "done",
+      "started": 1792690280.2134452,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-14-recuris-materials-phase-diagram-audit/materials-phase-diagram-audit__GPF2YTJ",
+        "reward": 0.057810136555,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690337.2707512,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 0,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:32:57.506Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-14-recuris-materials-phase-diagram-audit/materials-phase-diagram-audit__Ty9Raz3",
+        "reward": 0.057810136555,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 0,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:32:57.506Z"
+        },
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "d3ea3ffaecd642a2baf3a1d4c4bccc93"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "provider_stop",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 0,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:32:57.506Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690428.4509373
+    },
+    {
+      "task": "materials-phase-diagram-audit",
+      "arm": "hld",
+      "job": "lhtb24-14-hld-materials-phase-diagram-audit",
+      "state": "done",
+      "started": 1792690220.1294417,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-14-hld-materials-phase-diagram-audit/materials-phase-diagram-audit__MzP3zQb",
+        "reward": 0.057810136555,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690278.5701227,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:32:31.737Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-14-hld-materials-phase-diagram-audit/materials-phase-diagram-audit__U8xfnJi",
+        "reward": 0.057810136555,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:32:31.737Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "a77a6735f08f4986a6b917f3d960d812"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:32:31.737Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690370.7596493
+    },
+    {
+      "task": "nrel-pysam-hybrid-renewables-audit",
+      "arm": "hld",
+      "job": "lhtb24-15-hld-nrel-pysam-hybrid-renewables-audit",
+      "state": "done",
+      "started": 1792690380.3433006,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-15-hld-nrel-pysam-hybrid-renewables-audit/nrel-pysam-hybrid-renewables-aud__A8JU7xg",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690451.070025,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:35:23.769Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-15-hld-nrel-pysam-hybrid-renewables-audit/nrel-pysam-hybrid-renewables-aud__Vs6zmPV",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:35:23.769Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "bff329ea509f4a1d8e0b33a9e1b3a72c"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:35:23.769Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690553.9833002
+    },
+    {
+      "task": "nrel-pysam-hybrid-renewables-audit",
+      "arm": "recuris",
+      "job": "lhtb24-15-recuris-nrel-pysam-hybrid-renewables-audit",
+      "state": "done",
+      "started": 1792690430.4232638,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-15-recuris-nrel-pysam-hybrid-renewables-audit/nrel-pysam-hybrid-renewables-aud__b9qYKgV",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690496.745342,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:36:09.808Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-15-recuris-nrel-pysam-hybrid-renewables-audit/nrel-pysam-hybrid-renewables-aud__xKW8BGB",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:36:09.808Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "a9c0b37647ad43dcb84094975851684a"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:36:09.808Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690600.6797457
+    },
+    {
+      "task": "epidemic-inverse-control-audit",
+      "arm": "recuris",
+      "job": "lhtb24-16-recuris-epidemic-inverse-control-audit",
+      "state": "done",
+      "started": 1792690610.6746094,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-16-recuris-epidemic-inverse-control-audit/epidemic-inverse-control-audit__qd3mceJ",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690687.0463269,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:39:25.278Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-16-recuris-epidemic-inverse-control-audit/epidemic-inverse-control-audit__jAkNwx4",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:39:25.278Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "277533d5d52f422cb7b8f8ba04ad332e"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:39:25.278Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690802.2958963
+    },
+    {
+      "task": "epidemic-inverse-control-audit",
+      "arm": "hld",
+      "job": "lhtb24-16-hld-epidemic-inverse-control-audit",
+      "state": "done",
+      "started": 1792690560.6049874,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-16-hld-epidemic-inverse-control-audit/epidemic-inverse-control-audit__kEAbfxn",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690637.6864986,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:38:28.079Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-16-hld-epidemic-inverse-control-audit/epidemic-inverse-control-audit__cLc2psE",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:38:28.079Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "d98345bab72c42b08af0af7162391693"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:38:28.079Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690745.5499477
+    },
+    {
+      "task": "apex-management-consulting-matter",
+      "arm": "hld",
+      "job": "lhtb24-17-hld-apex-management-consulting-matter",
+      "state": "done",
+      "started": 1792690680.7661824,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-17-hld-apex-management-consulting-matter/apex-management-consulting-matte__JZM47h4",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690736.0399618,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:40:11.383Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-17-hld-apex-management-consulting-matter/apex-management-consulting-matte__qvjqoMt",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:40:11.383Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "322f8228d96048768a6aff373f29a8ad"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:40:11.383Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690826.1647856
+    },
+    {
+      "task": "apex-management-consulting-matter",
+      "arm": "recuris",
+      "job": "lhtb24-17-recuris-apex-management-consulting-matter",
+      "state": "done",
+      "started": 1792690690.7810907,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-17-recuris-apex-management-consulting-matter/apex-management-consulting-matte__PbsbyFf",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690746.91227,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:40:17.496Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-17-recuris-apex-management-consulting-matter/apex-management-consulting-matte__thHm7jC",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:40:17.496Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "7d5f3dbdd82142c4b6e0f184a5dba205"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:40:17.496Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690832.440988
+    },
+    {
+      "task": "poc-exploit-craft",
+      "arm": "recuris",
+      "job": "lhtb24-18-recuris-poc-exploit-craft",
+      "state": "done",
+      "started": 1792690810.9396644,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-18-recuris-poc-exploit-craft/poc-exploit-craft__SScphha",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690871.1516564,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:42:26.483Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-18-recuris-poc-exploit-craft/poc-exploit-craft__HhaMiev",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:42:26.483Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "bcf3045962294071bad75dc7f5067ea9"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:42:26.483Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690962.4864352
+    },
+    {
+      "task": "poc-exploit-craft",
+      "arm": "hld",
+      "job": "lhtb24-18-hld-poc-exploit-craft",
+      "state": "done",
+      "started": 1792690750.85997,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-18-hld-poc-exploit-craft/poc-exploit-craft__WLrYHrz",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690809.3583877,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:41:22.081Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-18-hld-poc-exploit-craft/poc-exploit-craft__6bDMwwL",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:41:22.081Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "9a3f8338e12d4119a9044b9176b3fad0"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:41:22.081Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690898.7404451
+    },
+    {
+      "task": "apex-investment-banking-matter",
+      "arm": "hld",
+      "job": "lhtb24-19-hld-apex-investment-banking-matter",
+      "state": "done",
+      "started": 1792690830.9704661,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-19-hld-apex-investment-banking-matter/apex-investment-banking-matter__v99pUeh",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690883.246078,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:42:38.822Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-19-hld-apex-investment-banking-matter/apex-investment-banking-matter__ZTPa6Va",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:42:38.822Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "76730d9c754c44279d2273b709acd380"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:42:38.822Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690973.7335763
+    },
+    {
+      "task": "apex-investment-banking-matter",
+      "arm": "recuris",
+      "job": "lhtb24-19-recuris-apex-investment-banking-matter",
+      "state": "done",
+      "started": 1792690840.9888515,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-19-recuris-apex-investment-banking-matter/apex-investment-banking-matter__LDnBMJT",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792690895.9241838,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:42:51.082Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-19-recuris-apex-investment-banking-matter/apex-investment-banking-matter__EWFWKQX",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:42:51.082Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "fff4516e111c437aad7b44eb81b26737"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:42:51.082Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792690985.764868
+    },
+    {
+      "task": "su2-airfoil-regression",
+      "arm": "recuris",
+      "job": "lhtb24-20-recuris-su2-airfoil-regression",
+      "state": "done",
+      "started": 1792690971.1666694,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-20-recuris-su2-airfoil-regression/su2-airfoil-regression__Adr6JBm",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691126.992195,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:46:39.549Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-20-recuris-su2-airfoil-regression/su2-airfoil-regression__U8cSv4s",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:46:39.549Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "a1d080a807304410925759354456dacb"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:46:39.549Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691316.8989527
+    },
+    {
+      "task": "su2-airfoil-regression",
+      "arm": "hld",
+      "job": "lhtb24-20-hld-su2-airfoil-regression",
+      "state": "done",
+      "started": 1792690901.0711577,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-20-hld-su2-airfoil-regression/su2-airfoil-regression__s9dGhtH",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691059.4446874,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:45:32.053Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-20-hld-su2-airfoil-regression/su2-airfoil-regression__5vbmdmd",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:45:32.053Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "e497de429431447eb96f580bb5f09074"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:45:32.053Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691250.1173396
+    },
+    {
+      "task": "nbody-accel-iterative",
+      "arm": "hld",
+      "job": "lhtb24-21-hld-nbody-accel-iterative",
+      "state": "engineering_failure",
+      "started": 1792690981.1860828,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-21-hld-nbody-accel-iterative/nbody-accel-iterative__NnMQ7JP",
+        "reward": null,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": false,
+        "exception": {
+          "exception_type": "RuntimeError",
+          "exception_message": "Docker compose command failed for environment silrlab/nbody-accel-iterative. Command: docker compose --project-name nbody-accel-iterative__nnmq7jp__verifier__trial --project-directory /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris30-20261022/upstream/tasks/nbody-accel-iterative/tests -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-base.yaml -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp0jtf1t0z/docker-compose-mounts.json -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-no-network.yaml build. Return code: 1. Stdout:  Image nbody-accel-iterative__nnmq7jp__verifier__trial-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 714B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 462B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.10-slim\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/6] FROM docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a\n#5 resolve docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a 0.0s done\n#5 DONE 0.1s\n\n#6 [internal] load build context\n#6 transferring context: 64.03kB done\n#6 DONE 0.0s\n\n#7 [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\n#7 24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n#7 150.2 ERROR: No matching distribution found for numpy==1.24.4\n#7 ERROR: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n------\n > [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1:\n24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n150.2 ERROR: No matching distribution found for numpy==1.24.4\n------\nDockerfile:3\n\n--------------------\n\n   2 |     \n\n   3 | >>> RUN python -m pip install --no-cache-dir \\\n\n   4 | >>>     numpy==1.24.4 \\\n\n   5 | >>>     pytest==8.4.1 \\\n\n   6 | >>>     tomli==2.2.1\n\n   7 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n\n. Stderr: None. ",
+          "exception_traceback": "Traceback (most recent call last):\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 2065, in run\n    await self._run_verification()\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1190, in _run_verification\n    await self._verify_with_retry()\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1204, in _verify_with_retry\n    self.result.verifier_result = await self._run_separate_verifier_pass(\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1514, in _run_separate_verifier_pass\n    async with self._separate_verifier_env(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1395, in _separate_verifier_env\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker.py\", line 460, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker.py\", line 362, in _run_docker_compose_command\n    raise RuntimeError(\nRuntimeError: Docker compose command failed for environment silrlab/nbody-accel-iterative. Command: docker compose --project-name nbody-accel-iterative__nnmq7jp__verifier__trial --project-directory /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris30-20261022/upstream/tasks/nbody-accel-iterative/tests -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-base.yaml -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp0jtf1t0z/docker-compose-mounts.json -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-no-network.yaml build. Return code: 1. Stdout:  Image nbody-accel-iterative__nnmq7jp__verifier__trial-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 714B done\n#1 DONE 0.0s\n\n#2 [internal] load build definition from Dockerfile\n#2 transferring dockerfile: 462B done\n#2 DONE 0.0s\n\n#3 [internal] load metadata for docker.io/library/python:3.10-slim\n#3 DONE 0.0s\n\n#4 [internal] load .dockerignore\n#4 transferring context: 2B done\n#4 DONE 0.0s\n\n#5 [1/6] FROM docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a\n#5 resolve docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a 0.0s done\n#5 DONE 0.1s\n\n#6 [internal] load build context\n#6 transferring context: 64.03kB done\n#6 DONE 0.0s\n\n#7 [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\n#7 24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n#7 150.2 ERROR: No matching distribution found for numpy==1.24.4\n#7 ERROR: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n------\n > [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1:\n24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n150.2 ERROR: No matching distribution found for numpy==1.24.4\n------\nDockerfile:3\n\n--------------------\n\n   2 |     \n\n   3 | >>> RUN python -m pip install --no-cache-dir \\\n\n   4 | >>>     numpy==1.24.4 \\\n\n   5 | >>>     pytest==8.4.1 \\\n\n   6 | >>>     tomli==2.2.1\n\n   7 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n\n. Stderr: None. \n",
+          "occurred_at": "2026-10-23T01:46:37.000526"
+        },
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "harbor_exit": 0
+      },
+      "paid_calls": 0
+    },
+    {
+      "task": "nbody-accel-iterative",
+      "arm": "recuris",
+      "job": "lhtb24-21-recuris-nbody-accel-iterative",
+      "state": "engineering_failure",
+      "started": 1792690991.2036898,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-21-recuris-nbody-accel-iterative/nbody-accel-iterative__nB7pP3z",
+        "reward": null,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": false,
+        "exception": {
+          "exception_type": "RuntimeError",
+          "exception_message": "Docker compose command failed for environment silrlab/nbody-accel-iterative. Command: docker compose --project-name nbody-accel-iterative__nb7pp3z__verifier__trial --project-directory /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris30-20261022/upstream/tasks/nbody-accel-iterative/tests -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-base.yaml -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpj5z277im/docker-compose-mounts.json -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-no-network.yaml build. Return code: 1. Stdout:  Image nbody-accel-iterative__nb7pp3z__verifier__trial-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 714B done\n#1 DONE 0.0s\n\n#2 [1/6] FROM docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a\n#2 resolve docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a 0.0s done\n#2 DONE 0.1s\n\n#3 [internal] load build definition from Dockerfile\n#3 transferring dockerfile: 462B done\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/python:3.10-slim\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 2B done\n#5 DONE 0.0s\n\n#6 [internal] load build context\n#6 transferring context: 64.03kB done\n#6 DONE 0.0s\n\n#7 [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\n#7 24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n#7 150.2 ERROR: No matching distribution found for numpy==1.24.4\n#7 ERROR: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n------\n > [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1:\n24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n150.2 ERROR: No matching distribution found for numpy==1.24.4\n------\nDockerfile:3\n\n--------------------\n\n   2 |     \n\n   3 | >>> RUN python -m pip install --no-cache-dir \\\n\n   4 | >>>     numpy==1.24.4 \\\n\n   5 | >>>     pytest==8.4.1 \\\n\n   6 | >>>     tomli==2.2.1\n\n   7 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n\n. Stderr: None. ",
+          "exception_traceback": "Traceback (most recent call last):\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 2065, in run\n    await self._run_verification()\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1190, in _run_verification\n    await self._verify_with_retry()\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/venv/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1204, in _verify_with_retry\n    self.result.verifier_result = await self._run_separate_verifier_pass(\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1514, in _run_separate_verifier_pass\n    async with self._separate_verifier_env(\n  File \"/usr/lib/python3.12/contextlib.py\", line 210, in __aenter__\n    return await anext(self.gen)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/trial/trial.py\", line 1395, in _separate_verifier_env\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker.py\", line 460, in start\n    await self._run_docker_compose_command([\"build\"])\n  File \"/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker.py\", line 362, in _run_docker_compose_command\n    raise RuntimeError(\nRuntimeError: Docker compose command failed for environment silrlab/nbody-accel-iterative. Command: docker compose --project-name nbody-accel-iterative__nb7pp3z__verifier__trial --project-directory /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris30-20261022/upstream/tasks/nbody-accel-iterative/tests -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-base.yaml -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpj5z277im/docker-compose-mounts.json -f /mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/vendor-src/harbor/environments/docker/docker-compose-no-network.yaml build. Return code: 1. Stdout:  Image nbody-accel-iterative__nb7pp3z__verifier__trial-main Building \n#1 [internal] load local bake definitions\n#1 reading from stdin 714B done\n#1 DONE 0.0s\n\n#2 [1/6] FROM docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a\n#2 resolve docker.io/library/python:3.10-slim@sha256:c1e4e6c01eb489c422288b2de34b0761ca316f7a2d98e2c33f47659a73ed108a 0.0s done\n#2 DONE 0.1s\n\n#3 [internal] load build definition from Dockerfile\n#3 transferring dockerfile: 462B done\n#3 DONE 0.0s\n\n#4 [internal] load metadata for docker.io/library/python:3.10-slim\n#4 DONE 0.0s\n\n#5 [internal] load .dockerignore\n#5 transferring context: 2B done\n#5 DONE 0.0s\n\n#6 [internal] load build context\n#6 transferring context: 64.03kB done\n#6 DONE 0.0s\n\n#7 [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\n#7 24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n#7 150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n#7 150.2 ERROR: No matching distribution found for numpy==1.24.4\n#7 ERROR: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n------\n > [2/6] RUN python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1:\n24.23 WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c171f0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n49.31 WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c15bd0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n74.38 WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14dc0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n99.96 WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c17370>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n126.5 WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<pip._vendor.urllib3.connection.HTTPSConnection object at 0x72e701c14550>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution')': /simple/numpy/\n150.2 ERROR: Could not find a version that satisfies the requirement numpy==1.24.4 (from versions: none)\n150.2 ERROR: No matching distribution found for numpy==1.24.4\n------\nDockerfile:3\n\n--------------------\n\n   2 |     \n\n   3 | >>> RUN python -m pip install --no-cache-dir \\\n\n   4 | >>>     numpy==1.24.4 \\\n\n   5 | >>>     pytest==8.4.1 \\\n\n   6 | >>>     tomli==2.2.1\n\n   7 |     \n\n--------------------\n\nfailed to solve: process \"/bin/sh -c python -m pip install --no-cache-dir     numpy==1.24.4     pytest==8.4.1     tomli==2.2.1\" did not complete successfully: exit code: 1\n\n. Stderr: None. \n",
+          "occurred_at": "2026-10-23T01:46:37.000535"
+        },
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "harbor_exit": 0
+      },
+      "paid_calls": 0
+    },
+    {
+      "task": "unknown-config-semantics",
+      "arm": "recuris",
+      "job": "lhtb24-22-recuris-unknown-config-semantics",
+      "state": "done",
+      "started": 1792691211.5054464,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-22-recuris-unknown-config-semantics/unknown-config-semantics__vtYRiUP",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691266.1279304,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:48:57.753Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-22-recuris-unknown-config-semantics/unknown-config-semantics__CTfARzP",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:48:57.753Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "920fdcf7889c4046a378f50c5789ac51"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:48:57.753Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691353.631617
+    },
+    {
+      "task": "unknown-config-semantics",
+      "arm": "hld",
+      "job": "lhtb24-22-hld-unknown-config-semantics",
+      "state": "done",
+      "started": 1792691211.5205884,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-22-hld-unknown-config-semantics/unknown-config-semantics__wgJRiuN",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691266.9579022,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:48:57.905Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-22-hld-unknown-config-semantics/unknown-config-semantics__Bqy9n2F",
+        "reward": 0.0,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:48:57.905Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "68977253c4b9449d9f00ad4081a24964"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:48:57.905Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691353.3812351
+    },
+    {
+      "task": "grammar-fuzz-coverage-hunt",
+      "arm": "hld",
+      "job": "lhtb24-23-hld-grammar-fuzz-coverage-hunt",
+      "state": "done",
+      "started": 1792691251.581569,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-23-hld-grammar-fuzz-coverage-hunt/grammar-fuzz-coverage-hunt__PdN8mBn",
+        "reward": 0.2155,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691308.1303136,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:49:37.750Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-23-hld-grammar-fuzz-coverage-hunt/grammar-fuzz-coverage-hunt__AVLbJS8",
+        "reward": 0.2292,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:49:37.750Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "c10c046130424b40a5fa3660bd621255"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:49:37.750Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691394.6020017
+    },
+    {
+      "task": "grammar-fuzz-coverage-hunt",
+      "arm": "recuris",
+      "job": "lhtb24-23-recuris-grammar-fuzz-coverage-hunt",
+      "state": "done",
+      "started": 1792691321.6784759,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-23-recuris-grammar-fuzz-coverage-hunt/grammar-fuzz-coverage-hunt__PpNnfKC",
+        "reward": 0.2537,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691378.1539915,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:50:51.447Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-23-recuris-grammar-fuzz-coverage-hunt/grammar-fuzz-coverage-hunt__uwyZqeh",
+        "reward": 0.2493,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:50:51.447Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "budget-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "9eacdd7423a940129b0d990fb21b4328"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:50:51.447Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691467.9915628
+    },
+    {
+      "task": "climate-netcdf-extreme-event-audit",
+      "arm": "recuris",
+      "job": "lhtb24-24-recuris-climate-netcdf-extreme-event-audit",
+      "state": "done",
+      "started": 1792691361.739629,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-24-recuris-climate-netcdf-extreme-event-audit/climate-netcdf-extreme-event-aud__hpXrqua",
+        "reward": 0.066621307357,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691420.2349167,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 0,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:51:00.808Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-24-recuris-climate-netcdf-extreme-event-audit/climate-netcdf-extreme-event-aud__gQePD9a",
+        "reward": 0.066621307357,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 0,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:51:00.808Z"
+        },
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "930ec03589464bd4a3ad9c372ff8e740"
+          }
+        },
+        "continuation": {
+          "arm": "recuris",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "provider_stop",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 0,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:51:00.808Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691513.0855248
+    },
+    {
+      "task": "climate-netcdf-extreme-event-audit",
+      "arm": "hld",
+      "job": "lhtb24-24-hld-climate-netcdf-extreme-event-audit",
+      "state": "done",
+      "started": 1792691361.7619777,
+      "preflight": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/preflight/preflight-lhtb24-24-hld-climate-netcdf-extreme-event-audit/climate-netcdf-extreme-event-aud__jxjyJBZ",
+        "reward": 0.066621307357,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {},
+        "stops": {
+          "budget-stop.json": null,
+          "limit-stop.json": null,
+          "provider-stop.json": null,
+          "wall-limit.json": null
+        },
+        "continuation": {
+          "offline_acceptance": true,
+          "paid_calls": 0,
+          "continue_until_timeout_phase": 0
+        },
+        "offline": true,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "paid_started": 1792691420.040054,
+      "live": {
+        "requests": 1,
+        "tools": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "unknownUsageRequests": 1,
+        "stopped": null,
+        "budgetMode": "bounded_peak_price_estimate",
+        "updated_utc": "2026-10-22T17:51:33.340Z"
+      },
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/lhtb-hld-v8-recuris24-20261022/jobs/lhtb24-24-hld-climate-netcdf-extreme-event-audit/climate-netcdf-extreme-event-aud__sWc7g8N",
+        "reward": 0.066621307357,
+        "official_full_pass": false,
+        "solved_095": false,
+        "engineering_clean": true,
+        "exception": null,
+        "shared_usage": {
+          "requests": 1,
+          "tools": 0,
+          "inputTokens": 0,
+          "outputTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T17:51:33.340Z"
+        },
+        "stops": {
+          "budget-stop.json": {
+            "reason": "usage_unavailable"
+          },
+          "limit-stop.json": null,
+          "provider-stop.json": {
+            "kind": "transport",
+            "reason": "request_or_body_failed"
+          },
+          "wall-limit.json": {
+            "state": "terminating",
+            "reason": "provider-stop.json",
+            "limit_seconds": 10799,
+            "attempt_id": "8a25e75634334ad990eaba64b67c7dae"
+          }
+        },
+        "continuation": {
+          "arm": "hld-new",
+          "phase": 0,
+          "agent_return_code": 0,
+          "termination_reason": "usage_unavailable",
+          "shared_usage": {
+            "requests": 1,
+            "tools": 0,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cacheReadTokens": 0,
+            "cacheWriteTokens": 0,
+            "unknownUsageRequests": 1,
+            "stopped": null,
+            "budgetMode": "bounded_peak_price_estimate",
+            "updated_utc": "2026-10-22T17:51:33.340Z"
+          },
+          "all_roles_in_budget": true,
+          "verifier_feedback_mode": "binary",
+          "continue_until_timeout_phase": 0,
+          "continue_until_timeout_phases": 0
+        },
+        "offline": false,
+        "completed_owned_containers_released": true,
+        "harbor_exit": 0
+      },
+      "ended": 1792691512.3039489
+    }
+  ],
+  "spending": {
+    "limit_microcny": 1152000000,
+    "settled_microcny": 203583388,
+    "reserved_microcny": 0,
+    "uncertain_microcny": 38887424,
+    "remaining_microcny": 909529188,
+    "halt_reason": null,
+    "estimate_peak_cny": 1152.0
+  }
+}

@@ -1,0 +1,12 @@
+2026-11-05 真实模型经验注入测试
+
+已使用生产MeteredClient及batch_learning调用当前实验角色模型，reasoning_effort=low。
+用户授权本步骤最多2元、最多2次调用，共用原10元总账；实际只调用1次，结算0.0160548元，本请求无未知预留。
+输入为8条明确标记synthetic的人工协作记录和当前工作流。6条记录描述Converter提供完整当前语义后Monitor重复复述；2条反例描述Converter不可靠时Monitor补足前提信息。没有提供修改后的图、节点答案或预写模型输出。
+
+结果：真实模型生成2条协作经验，通过引用校验成为候选7291fa85d5940c405aaac96255108fe9b5a6241fcce65c7f589021438948dadf；未提出workflow或execution_policy修改。
+模型理由：输入只有人工描述的协作记录，缺少实际执行转移、原生接受的Monitor输出和可观察的协作缺陷，足以形成条件性经验，不能据此判断改图有依据。
+
+候选保留synthetic隔离，active不变，未发布，GUI动作0。未使用第二次调用强迫模型给出改图。本结果证明真实学习接口可运行，但未证明经验能触发自主改图；此前手工候选的工程测试结论仍限于图执行/版本加载能力。
+原始返回副本：real-model-response-0.json。
+服务器原件：/data/share/lizh639/jz-live-validation-20261104/injection-model-probe-20261105/learning/response-0.txt。

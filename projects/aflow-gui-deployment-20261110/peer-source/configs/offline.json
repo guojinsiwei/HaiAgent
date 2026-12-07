@@ -1,0 +1,14 @@
+{
+  "seed": 7,
+  "environment": {"kind": "practice"},
+  "model": {"provider": "mock", "model": "deterministic-practice-fixture", "max_output_tokens": 4096, "image_token_bound": 20000},
+  "search": {"new_candidates": 2, "sample": 3, "validation_repeats": 2, "proposal_attempts": 3, "check_convergence": false, "selection_top_k": 3, "selection_repeats": 2},
+  "episode": {"actions": 20, "calls": 30, "seconds": 45, "observations": 40, "observation_interval": 0.02, "history": 12},
+  "optimization_budget": {"calls": 1000, "tokens": 1000000, "episodes": 50, "seconds": 900},
+  "test_budget": {"calls": 100, "tokens": 1000000, "episodes": 10, "seconds": 180},
+  "manifests": {"opt": "configs/practice-opt.json", "select": "configs/practice-select.json", "test": "configs/practice-test.json"},
+  "isolation": {"wsl_distribution": "Ubuntu-24.04", "backend": "landlock"},
+  "paid_run_authorized": false,
+  "protocol_frozen": false,
+  "independent_data_review": false
+}

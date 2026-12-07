@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "kind": "schedule_cut",
+  "synthetic": true,
+  "config": {
+    "taskId": "synthetic-wiring-no_info",
+    "instruction": "Inspect the document",
+    "adaptiveRecovery": true,
+    "routeWindow": 2,
+    "benchmark": "osworld"
+  },
+  "state": {
+    "version": 2,
+    "taskId": "synthetic-wiring-no_info",
+    "instruction": "Inspect the document",
+    "step": 2,
+    "current": "F2",
+    "frames": [
+      {
+        "id": "F0",
+        "step": 0,
+        "phase": "observation",
+        "sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237",
+        "mime": "image/png",
+        "pixel_sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237"
+      },
+      {
+        "id": "F1",
+        "step": 1,
+        "phase": "observation",
+        "sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237",
+        "mime": "image/png",
+        "pixel_sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237"
+      },
+      {
+        "id": "F2",
+        "step": 2,
+        "phase": "observation",
+        "sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237",
+        "mime": "image/png",
+        "pixel_sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "E1",
+        "before": "F0",
+        "after": "F1",
+        "action": {
+          "name": "gui",
+          "arguments": {
+            "command": "pyautogui.click(1,1)",
+            "description": "Inspect item"
+          },
+          "description": "Inspect item",
+          "points": []
+        },
+        "receipt": {
+          "status": "unknown",
+          "publicMessage": "Synthetic test receipt"
+        },
+        "taskProgress": "unassessed",
+        "taskComplete": "unassessed"
+      },
+      {
+        "id": "E2",
+        "before": "F1",
+        "after": "F2",
+        "action": {
+          "name": "gui",
+          "arguments": {
+            "command": "pyautogui.click(2,1)",
+            "description": "Inspect item"
+          },
+          "description": "Inspect item",
+          "points": []
+        },
+        "receipt": {
+          "status": "unknown",
+          "publicMessage": "Synthetic test receipt"
+        },
+        "taskProgress": "unassessed",
+        "taskComplete": "unassessed"
+      }
+    ],
+    "evidence": {
+      "E1": {
+        "id": "E1",
+        "complete": true,
+        "executed": true,
+        "tool": "gui",
+        "callId": "A0",
+        "key": "11efdfd2f047a0796fec2f138be64064276b26b450a3a466612c3f878335aecb",
+        "before": "unknown:visual",
+        "after": "unknown:visual",
+        "stdout": "Synthetic test receipt",
+        "stderr": "",
+        "semanticRoute": "D1",
+        "frame_ids": [
+          "F0",
+          "F1"
+        ],
+        "action": {
+          "name": "gui",
+          "arguments": {
+            "command": "pyautogui.click(1,1)",
+            "description": "Inspect item"
+          },
+          "description": "Inspect item",
+          "points": []
+        },
+        "receipt_status": "unknown",
+        "route_attempt_id": null,
+        "image_identity_equal": true,
+        "visual_metrics": null,
+        "task_progress": "unassessed"
+      },
+      "E2": {
+        "id": "E2",
+        "complete": true,
+        "executed": true,
+        "tool": "gui",
+        "callId": "A1",
+        "key": "9a47945815ecbd652d5384b7334c4b52710fe83ccd0f701309d5d7d13d70d613",
+        "before": "unknown:visual",
+        "after": "unknown:visual",
+        "stdout": "Synthetic test receipt",
+        "stderr": "",
+        "semanticRoute": "D1",
+        "frame_ids": [
+          "F1",
+          "F2"
+        ],
+        "action": {
+          "name": "gui",
+          "arguments": {
+            "command": "pyautogui.click(2,1)",
+            "description": "Inspect item"
+          },
+          "description": "Inspect item",
+          "points": []
+        },
+        "receipt_status": "unknown",
+        "route_attempt_id": null,
+        "image_identity_equal": true,
+        "visual_metrics": null,
+        "task_progress": "unassessed"
+      }
+    },
+    "pendingAction": null,
+    "recent": [
+      "E1",
+      "E2"
+    ],
+    "obligations": [
+      {
+        "id": "G0",
+        "quote": "Inspect the document",
+        "predicate": "Inspect the document"
+      }
+    ],
+    "contractReady": true,
+    "review": null,
+    "diagnosis": null,
+    "lastMonitor": 2,
+    "lastPlan": 0,
+    "lastConverterAttemptFrame": null,
+    "roleErrors": [],
+    "events": [
+      {
+        "type": "observation",
+        "step": 0,
+        "frame_id": "F0",
+        "sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237",
+        "keyframes": 0
+      },
+      {
+        "type": "planner_semantic_readiness",
+        "step": 0,
+        "current_frame": "F0",
+        "converted_frame": null,
+        "pending_count": 0,
+        "missing_trigger_evidence_ids": [],
+        "complete": false,
+        "fallback": "If incomplete, inspect supplied original screenshots and native actions; do not treat missing text as observed facts."
+      },
+      {
+        "type": "role_applied",
+        "step": 0,
+        "role": "planner",
+        "stage": null
+      },
+      {
+        "type": "semantic_replan_queued",
+        "step": 0,
+        "event": "semantic_replan_queued",
+        "trigger": {
+          "kind": "initial",
+          "evidence_ids": []
+        },
+        "active": null
+      },
+      {
+        "type": "semantic_planner_started",
+        "step": 0,
+        "event": "semantic_planner_started",
+        "trigger": {
+          "kind": "initial",
+          "evidence_ids": []
+        },
+        "call": 1
+      },
+      {
+        "type": "semantic_route_selected",
+        "step": 0,
+        "event": "semantic_route_selected",
+        "revision": 1,
+        "from": null,
+        "to": "D1",
+        "trigger": {
+          "kind": "initial",
+          "evidence_ids": []
+        },
+        "reason": "Use viewer",
+        "evidence_ids": [],
+        "contrast": null,
+        "source": "planner",
+        "semantic_validity": "model_judgment",
+        "proposed_ids": [
+          "D1"
+        ],
+        "evaluations": [
+          {
+            "route_id": "D1",
+            "suitability": 0.8,
+            "disposition": "retain",
+            "reason": "viewer available",
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "type": "semantic_window_updated",
+        "step": 0,
+        "event": "semantic_window_updated",
+        "revision": 1,
+        "retained": [
+          "D1"
+        ],
+        "evicted": [],
+        "capacity": 6
+      },
+      {
+        "type": "action_dispatched",
+        "step": 0,
+        "callId": "A0",
+        "key": "11efdfd2f047a0796fec2f138be64064276b26b450a3a466612c3f878335aecb",
+        "route": "D1",
+        "memory_use": [],
+        "causal_benefit_proven": false
+      },
+      {
+        "type": "semantic_route_action",
+        "step": 0,
+        "event": "semantic_route_action",
+        "route_id": "D1",
+        "callId": "A0",
+        "tool": "gui"
+      },
+      {
+        "type": "transition",
+        "step": 1,
+        "evidence_id": "E1",
+        "receipt": {
+          "status": "unknown",
+          "publicMessage": "Synthetic test receipt"
+        },
+        "route": "D1"
+      },
+      {
+        "type": "observation",
+        "step": 1,
+        "frame_id": "F1",
+        "sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237",
+        "keyframes": 0
+      },
+      {
+        "type": "action_dispatched",
+        "step": 1,
+        "callId": "A1",
+        "key": "9a47945815ecbd652d5384b7334c4b52710fe83ccd0f701309d5d7d13d70d613",
+        "route": "D1",
+        "memory_use": [],
+        "causal_benefit_proven": false
+      },
+      {
+        "type": "semantic_route_observation",
+        "step": 1,
+        "event": "semantic_route_observation",
+        "route_id": "D1",
+        "evidence_id": "E1",
+        "complete": true,
+        "task_success": null
+      },
+      {
+        "type": "semantic_route_action",
+        "step": 1,
+        "event": "semantic_route_action",
+        "route_id": "D1",
+        "callId": "A1",
+        "tool": "gui"
+      },
+      {
+        "type": "transition",
+        "step": 2,
+        "evidence_id": "E2",
+        "receipt": {
+          "status": "unknown",
+          "publicMessage": "Synthetic test receipt"
+        },
+        "route": "D1"
+      },
+      {
+        "type": "observation",
+        "step": 2,
+        "frame_id": "F2",
+        "sha256": "9a1928099167ba9f89dd15c1f6dee8b00bea6d8c546cd80fa330be4567f57237",
+        "keyframes": 0
+      },
+      {
+        "type": "role_applied",
+        "step": 2,
+        "role": "monitor",
+        "stage": null
+      },
+      {
+        "type": "semantic_route_observation",
+        "step": 2,
+        "event": "semantic_route_observation",
+        "route_id": "D1",
+        "evidence_id": "E2",
+        "complete": true,
+        "task_success": null
+      },
+      {
+        "type": "semantic_replan_queued",
+        "step": 2,
+        "event": "semantic_replan_queued",
+        "trigger": {
+          "kind": "route_window",
+          "evidence_ids": [
+            "E1",
+            "E2"
+          ]
+        },
+        "active": "D1"
+      }
+    ],
+    "supplied": {
+      "planner": {
+        "frame_id": "F0",
+        "frame_ids": [
+          "F0"
+        ],
+        "evidence_ids": [],
+        "memory_ids": [],
+        "answer_revision": 0,
+        "diagnosis_required": false,
+        "route_attempt_id": null,
+        "control_ids": [],
+        "control_revision": 0,
+        "route_review_required": false
+      },
+      "monitor": {
+        "frame_id": "F2",
+        "frame_ids": [
+          "F2",
+          "F0",
+          "F1"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ],
+        "memory_ids": [],
+        "answer_revision": 0,
+        "diagnosis_required": false,
+        "route_attempt_id": null,
+        "control_ids": [],
+        "control_revision": 0,
+        "route_review_required": false
+      }
+    },
+    "feedback": [
+      {
+        "role": "monitor",
+        "step": 2,
+        "verdict": "progress",
+        "reason": "Synthetic progress",
+        "evidence_ids": [
+          "E2"
+        ],
+        "latest_action": {
+          "evidence_id": "E2",
+          "outcome": "effective",
+          "reason": "Synthetic expected item"
+        }
+      }
+    ],
+    "memoryEffects": [],
+    "activeRoleErrors": {},
+    "halted": null,
+    "reliableEvidence": false,
+    "goalEvidence": {},
+    "requestedEvidence": [],
+    "lastPotentialWriteStep": 0,
+    "transientFrames": [],
+    "routeFeedback": [],
+    "goalIssues": {},
+    "recoveryItems": [],
+    "memoryOutcomes": [],
+    "memory": {
+      "next": 1,
+      "items": [],
+      "evicted": []
+    },
+    "planner": {
+      "version": 2,
+      "phase": "solving",
+      "reconnaissance": [],
+      "routes": [
+        {
+          "id": "D1",
+          "hypothesis": "Use viewer",
+          "mechanism": "Navigate items",
+          "target": "document",
+          "progress_signal": "item visible",
+          "abandon_when": "viewer fails",
+          "steps": [
+            "open item",
+            "read item"
+          ],
+          "evidence_ids": [],
+          "signature": "dd2796de886bffe1da700e4055ef16ff426718802430c6da9bf858388df5140e",
+          "created_revision": 1,
+          "status": "active",
+          "executions": 2,
+          "reviewed_at": 0,
+          "complete_observations": 2,
+          "public_checks": 0,
+          "evidence_ids_observed": [
+            "E1",
+            "E2"
+          ],
+          "evaluation": {
+            "route_id": "D1",
+            "suitability": 0.8,
+            "disposition": "retain",
+            "reason": "viewer available",
+            "evidence_ids": [],
+            "revision": 1
+          },
+          "started_clock": 0,
+          "visited": true
+        }
+      ],
+      "archive": [],
+      "nextRouteId": 2,
+      "totalGenerated": 1,
+      "totalVisited": 1,
+      "evicted": 0,
+      "active": "D1",
+      "pending": {
+        "kind": "route_window",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      "calls": 1,
+      "lastAttemptClock": 0,
+      "revision": 1,
+      "switches": 0,
+      "history": [
+        {
+          "revision": 1,
+          "from": null,
+          "to": "D1",
+          "trigger": {
+            "kind": "initial",
+            "evidence_ids": []
+          },
+          "reason": "Use viewer",
+          "evidence_ids": [],
+          "contrast": null,
+          "source": "planner",
+          "semantic_validity": "model_judgment",
+          "proposed_ids": [
+            "D1"
+          ],
+          "evaluations": [
+            {
+              "route_id": "D1",
+              "suitability": 0.8,
+              "disposition": "retain",
+              "reason": "viewer available",
+              "evidence_ids": []
+            }
+          ]
+        }
+      ],
+      "bindings": {},
+      "lastPolicyEpisode": 0,
+      "lastMonitor": null,
+      "lastRejection": null,
+      "lastError": null,
+      "taskModel": {
+        "problem": "Inspect document",
+        "environment": "viewer",
+        "unknowns": []
+      },
+      "protocolFailures": 0
+    },
+    "semanticTrace": {
+      "version": 1,
+      "taskId": "synthetic-wiring-no_info",
+      "current": null,
+      "records": [],
+      "segments": [],
+      "lastEvidenceNumber": 0,
+      "nextSegmentId": 1
+    },
+    "verification": {
+      "round": 0,
+      "phase": "solving",
+      "checks": [],
+      "frame": null,
+      "step": -1
+    }
+  },
+  "baseline_schedule": {
+    "step": 2,
+    "contract": false,
+    "monitor": false,
+    "plan": true,
+    "trigger": "route_window",
+    "halted": null,
+    "converter": true
+  }
+}

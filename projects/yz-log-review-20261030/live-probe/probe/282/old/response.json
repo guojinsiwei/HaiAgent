@@ -1,0 +1,156 @@
+{
+  "raw": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market search results for 'Nike slide slipper'\",\"requested_effect\":\"Return object with keys names (full Nike slide slipper product names), min and max prices as numbers only\",\"observed_effect\":\"Raw frames F12/F13/T18_0 show all 9 Nike slide products with names and prices; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01) correctly excluded; proposed answer lists exactly those 9 names with min=36.86 and max=90.65 matching observed prices\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F18\",\"T18_0\",\"F12\",\"F13\"],\"reason\":\"All obligations verified against raw screenshots; answer format matches requested object with only names/min/max\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F18\",\"T18_0\",\"F12\",\"F13\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\",\"K1_3\"],\"evidence_ids\":[\"E4\",\"E6\",\"E10\",\"E13\",\"E16\",\"E17\",\"E18\"],\"reason\":\"Names, price range and exact object format all supported by raw evidence\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"All 9 Nike slide product names visible and match proposed list exactly, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"Prices 36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99 visible; min=36.86 and max=90.65 correct; non-Nike prices excluded\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F18\"],\"basis\":\"answer\",\"check_ids\":[\"K1_3\"],\"evidence_ids\":[\"E18\"],\"reason\":\"Proposed answer contains only keys names/min/max with numeric min/max and no extra details; values traceable to F12/F13/T18_0\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market search results for 'Nike slide slipper'",
+      "requested_effect": "Return object with keys names (full Nike slide slipper product names), min and max prices as numbers only",
+      "observed_effect": "Raw frames F12/F13/T18_0 show all 9 Nike slide products with names and prices; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01) correctly excluded; proposed answer lists exactly those 9 names with min=36.86 and max=90.65 matching observed prices",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F18",
+        "T18_0",
+        "F12",
+        "F13"
+      ],
+      "reason": "All obligations verified against raw screenshots; answer format matches requested object with only names/min/max"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F18",
+          "T18_0",
+          "F12",
+          "F13"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2",
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E6",
+          "E10",
+          "E13",
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Names, price range and exact object format all supported by raw evidence",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F12",
+          "F13",
+          "T18_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E18"
+        ],
+        "reason": "All 9 Nike slide product names visible and match proposed list exactly, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F12",
+          "F13",
+          "T18_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E18"
+        ],
+        "reason": "Prices 36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99 visible; min=36.86 and max=90.65 correct; non-Nike prices excluded",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F18"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E18"
+        ],
+        "reason": "Proposed answer contains only keys names/min/max with numeric min/max and no extra details; values traceable to F12/F13/T18_0",
+        "next_step": "none"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F9",
+        "F10",
+        "F12",
+        "F13",
+        "F15",
+        "F16",
+        "F17",
+        "T18_0",
+        "T18_1",
+        "T18_2",
+        "F18"
+      ],
+      "evidence_ids": [
+        "E4",
+        "E6",
+        "E10",
+        "E13",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market search results for 'Nike slide slipper'\",\"requested_effect\":\"Return object with keys names (full Nike slide slipper product names), min and max prices as numbers only\",\"observed_effect\":\"Raw frames F12/F13/T18_0 show all 9 Nike slide products with names and prices; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01) correctly excluded; proposed answer lists exactly those 9 names with min=36.86 and max=90.65 matching observed prices\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F18\",\"T18_0\",\"F12\",\"F13\"],\"reason\":\"All obligations verified against raw screenshots; answer format matches requested object with only names/min/max\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F18\",\"T18_0\",\"F12\",\"F13\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\",\"K1_3\"],\"evidence_ids\":[\"E4\",\"E6\",\"E10\",\"E13\",\"E16\",\"E17\",\"E18\"],\"reason\":\"Names, price range and exact object format all supported by raw evidence\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"All 9 Nike slide product names visible and match proposed list exactly, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"Prices 36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99 visible; min=36.86 and max=90.65 correct; non-Nike prices excluded\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F18\"],\"basis\":\"answer\",\"check_ids\":[\"K1_3\"],\"evidence_ids\":[\"E18\"],\"reason\":\"Proposed answer contains only keys names/min/max with numeric min/max and no extra details; values traceable to F12/F13/T18_0\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

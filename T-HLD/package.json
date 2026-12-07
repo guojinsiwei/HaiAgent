@@ -1,0 +1,74 @@
+{
+  "name": "t-hld",
+  "version": "0.5.3",
+  "private": true,
+  "files": [
+    "src",
+    "tests",
+    "examples",
+    "scripts/replay.mjs",
+    "scripts/verify.mjs",
+    "README.md",
+    "AGENTS.md",
+    "BASELINE.json",
+    "verification/offline.json",
+    "verification/tests.tap",
+    "package-lock.json",
+    "maintenance/20261130-stop-audit/agents-repaired.py",
+    "maintenance/20261130-stop-audit/entry-repaired.py",
+    "maintenance/20261130-stop-audit/worker-repaired.py",
+    "maintenance/20261130-stop-audit/preflight_guard.py",
+    "maintenance/20261130-stop-audit/verifier_prerequisite.py",
+    "maintenance/20261130-stop-audit/runtime-entry.mjs",
+    "maintenance/20261201-v05-root-cause/REPORT.md",
+    "maintenance/20261201-v05-root-cause/comparison.json",
+    "maintenance/20261201-v05-root-cause/REPLAY-REPORT.md"
+  ],
+  "type": "module",
+  "description": "Terminal evidence filtering and evolving role policies for DeepSeek Harness",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./src/dsh.mjs",
+    "./policy": "./src/policy.mjs",
+    "./evolution": "./src/evolution.mjs",
+    "./filter": "./src/filter.mjs",
+    "./core": "./src/core.mjs",
+    "./campaign": "./src/campaign.mjs"
+  },
+  "bin": {
+    "t-hld": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check": "node src/cli.mjs check",
+    "verify": "node scripts/verify.mjs",
+    "replay": "node scripts/replay.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.0.5",
+    "@deepseek-ai/dsh-agent": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-agent-loop": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-attachment-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-bash-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-compaction-tool-result-pruner": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-fs-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-fs-observation-policy": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm-pi-ai": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-pwsh-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-session": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-session-persistence-jsonl": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-session-projection": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-shell-env": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-subprocess-local": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-system-prompt": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-token-meter": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tool-bash": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tool-fs": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tool-pwsh": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.2.0-rc.2"
+  }
+}

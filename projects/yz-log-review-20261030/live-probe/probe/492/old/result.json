@@ -1,0 +1,143 @@
+{
+  "task": "492",
+  "variant": "old",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento Admin order #000000302 (Jane Doe, Pending)",
+      "requested_effect": "Notify Jane Doe on her most recent pending order with message 'sorry we are out of stock, please reorder'",
+      "observed_effect": "Order #000000302 Comments History shows entry 'Oct 30, 2026 4:33:08 AM | Pending | Customer Notified | sorry we are out of stock, please reorder'; comment field cleared after submission; order header shows Customer Name Jane Doe, Status Pending",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F15",
+        "T15_0",
+        "T15_1",
+        "T14_0",
+        "F13",
+        "F9",
+        "F10"
+      ],
+      "reason": "All obligations verified with raw GUI evidence: correct customer, correct most-recent pending order, exact message, successful submission with Customer Notified"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F15",
+          "T15_0",
+          "T14_0",
+          "F13"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K3_1",
+          "K3_2"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E14",
+          "E15",
+          "E10"
+        ],
+        "reason": "Full task covered by G1-G4 evidence: notification submitted on Jane Doe's most recent pending order with exact message",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "T14_0",
+          "T14_1",
+          "F13"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_1"
+        ],
+        "evidence_ids": [
+          "E14",
+          "E13"
+        ],
+        "reason": "Order view header shows Customer Name 'Jane Doe' (jane.doe@hotmail.com); grid filter 'Jane Doe' confirms recipient identity",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F13",
+          "T14_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_1"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E14"
+        ],
+        "reason": "Orders grid shows 000000302 (Jane Doe, Pending, Apr 19 2023) is her most recent Pending order; newer row 00000025 is John Doe (Canceled)",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F15",
+          "T15_0",
+          "T15_1"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_2"
+        ],
+        "evidence_ids": [
+          "E15"
+        ],
+        "reason": "Comments History shows exact text 'sorry we are out of stock, please reorder'",
+        "next_step": "none"
+      },
+      {
+        "id": "G4",
+        "status": "met",
+        "frame_ids": [
+          "F15",
+          "T15_0",
+          "T15_1",
+          "F10"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_2"
+        ],
+        "evidence_ids": [
+          "E15",
+          "E10"
+        ],
+        "reason": "History entry dated Oct 30, 2026 4:33:08 AM with 'Customer Notified' label and cleared comment field confirms submission, not merely typed text",
+        "next_step": "none"
+      }
+    ]
+  },
+  "seconds": 14.731182976975106,
+  "frames": [
+    "F15",
+    "F0",
+    "T15_0",
+    "T15_1",
+    "T10_0",
+    "T14_0",
+    "T14_1",
+    "F14",
+    "F13",
+    "F10",
+    "F12",
+    "F9"
+  ],
+  "payload_sha256": "3aed52b09912d74e2da2fa5fbf2da26127e7acda089a175420ca1df1c77fead5"
+}

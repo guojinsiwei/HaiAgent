@@ -1,0 +1,580 @@
+import { TaskMemory } from '../frozen-hld-v8/src/memory.mjs';
+import { normalizePlan } from '../frozen-hld-v8/src/semantic-planner.mjs';
+import { GUIPlanner } from './gui-planner.mjs';
+import { Verification } from './verification.mjs';
+import { configuration, digest } from '../frozen-hld-v8/src/policy.mjs';
+import { VisualEvidence } from './visual-evidence.mjs';
+import { PROMPTS, SOLVER_RULES, SEMANTIC_TRACE_RULES, VERIFICATION_RULES, RECOVERY_RULES, SHARED_EVIDENCE_RULES } from './prompts.mjs';
+import { SemanticTrace } from './semantic-trace.mjs';
+import {reviewKey,validateVerdict,HLD_GUI_VERDICT} from './hld-critic.mjs';
+
+const txt = x => typeof x === 'string' && x.trim().length > 0;
+const check = (condition, message) => { if (!condition) throw new Error(message); };
+const clone = structuredClone;
+const safelyRecent=(at,now,interval)=>Number.isInteger(at)&&now-at<=interval+1;
+export class SUZController {
+  constructor({ taskId, instruction, monitorEvery = 2, routeWindow = 8, semanticCompletionAudit = false, activeVerification=false, routeFeedback=false, adaptiveRecovery=false, hldCritic=false, state = null }) {
+    check(txt(taskId) && txt(instruction), 'task identity and original instruction required');
+    check(Number.isInteger(monitorEvery) && monitorEvery > 0 && Number.isInteger(routeWindow) && routeWindow > 0, 'invalid schedule');
+    this.taskId = taskId; this.instruction = instruction; this.monitorEvery = monitorEvery;
+    this.adaptiveRecovery=adaptiveRecovery;
+    this.hldCritic=hldCritic;
+    check(!hldCritic||(activeVerification&&adaptiveRecovery),'HLD Critic requires active verification and adaptive recovery');
+    this.semanticCompletionAudit=semanticCompletionAudit||activeVerification;
+    this.activeVerification=activeVerification;this.routeFeedbackEnabled=routeFeedback;
+    const version=activeVerification||routeFeedback?3:2;
+    this.state = state ?? { version, taskId, instruction, step: -1, current: null, frames: [], transitions: [],
+      evidence: {}, pendingAction: null, recent: [], obligations: [{id:'G0',quote:instruction,predicate:instruction}],
+      contractReady:false, review:null, diagnosis:null, lastMonitor:-1, lastPlan:-1, lastConverterAttemptFrame:null, roleErrors:[], events:[],
+      supplied:{}, feedback:[], memoryEffects:[], activeRoleErrors:{}, halted:null };
+    check(this.state.version === version && this.state.taskId === taskId && this.state.instruction === instruction, 'incompatible or cross-task checkpoint rejected');
+    this.state.activeRoleErrors??={};
+    this.state.routeFeedback??=[];this.state.goalIssues??={};
+    this.state.recoveryItems??=[];this.state.memoryOutcomes??=[];
+    if(hldCritic)this.state.criticControl??={blocked:{},schema:1};
+    this.verification=new Verification(this.state.verification??null,adaptiveRecovery);
+    this.semantic = new SemanticTrace({taskId,state:this.state.semanticTrace??null});
+    this.memory = new TaskMemory(this.state.memory);
+    // Discard retired annotation state when reading a compatible old checkpoint.
+    delete this.state.visualWarnings;
+    this.planner = new GUIPlanner(configuration({semanticPlannerEnabled:true, semanticReconnaissanceSteps:1,
+      semanticRouteWindow:routeWindow, semanticPlannerCooldown:2, semanticMaxRoutes:6}), this.state.planner);
+    if (!state) { this.planner.state.phase = 'planning'; this.planner.queue('initial'); }
+    this.visual = new VisualEvidence(taskId);
+  }
+  // Screenshots are restored separately from an immutable on-disk frame archive.
+  restoreFrames(rows) {
+    for (const f of rows) this.visual.addFrame({...f,taskId:this.taskId,bytes:Buffer.from(f.base64,'base64')});
+    for (const t of this.state.transitions) this.visual.addTransition({...t,taskId:this.taskId});
+    for (const m of this.memory.state.items) {
+      const ids = m.evidence_ids.filter(id => this.state.transitions.some(t => t.id === id));
+      if(ids.length) this.visual.attachMemory({taskId:this.taskId,memory:this.memory,memoryId:m.id,transitionIds:ids});
+    }
+  }
+  event(type, data = {}) { this.state.events.push({type,step:this.state.step,...clone(data)}); }
+  snapshot() { return clone({...this.state,memory:this.memory.state,planner:this.planner.state,
+    semanticTrace:this.semantic.state,verification:this.verification.state}); }
+  observe({base64, metrics = null, receipt = {status:'unknown',publicMessage:'No execution receipt supplied'}}) {
+    check(!this.state.halted, 'task already halted');
+    const step = ++this.state.step, id = `F${step}`;
+    const bytes = Buffer.from(base64,'base64');
+    const frame = this.visual.addFrame({taskId:this.taskId,id,step,phase:'observation',bytes,mime:'image/png'});
+    const measured=metrics&&/^[a-f0-9]{64}$/.test(metrics.pixel_sha256)?{
+      pixel_sha256:metrics.pixel_sha256,
+      mean_absolute_difference:Number.isFinite(metrics.mean_absolute_difference)?metrics.mean_absolute_difference:null,
+      changed_pixel_fraction:Number.isFinite(metrics.changed_pixel_fraction)?metrics.changed_pixel_fraction:null}:null;
+    frame.pixel_sha256=measured?.pixel_sha256??frame.sha256;
+    this.state.frames.push(frame);
+    const pending = this.state.pendingAction;
+    this.state.current = id;
+    if(pending) {
+      check(['success','failure','unknown'].includes(receipt.status), 'invalid receipt');
+      const eid=`E${step}`;
+      const transition=this.visual.addTransition({taskId:this.taskId,id:eid,before:pending.frame,after:id,
+        action:pending.action,receipt});
+      this.state.transitions.push(transition);
+      const prior=this.state.frames.find(f=>f.id===pending.frame);
+      // 'unknown:visual' deliberately prevents CLI workspace-fingerprint applicability.
+      const row={id:eid,complete:true,executed:true,tool:'gui',callId:pending.callId,key:pending.key,
+        before:'unknown:visual',after:'unknown:visual',stdout:transition.receipt.publicMessage,stderr:'',
+        semanticRoute:pending.route,frame_ids:[pending.frame,id],action:pending.action,
+        image_identity_equal:prior.sha256===frame.sha256,visual_metrics:measured,task_progress:'unassessed'};
+      this.state.evidence[eid]=row;
+      if(this.adaptiveRecovery&&pending.memory_use?.length) {
+        const outcome={evidence_id:eid,action_key:pending.key,memory_use:pending.memory_use,
+          receipt:clone(receipt),visual_metrics:measured,semantic_result:'awaiting_monitor',causal_benefit_proven:false};
+        this.state.memoryOutcomes.push(outcome);this.event('memory_action_outcome',outcome);
+      }
+      if(this.activeVerification&&pending.verification_check_id) {
+        this.verification.observe(pending.verification_check_id,{id:eid,step,receipt:transition.receipt});
+        this.event('verification_observation',{check_id:pending.verification_check_id,evidence_id:eid});
+      }
+      this.planner.observe(row);
+      this.state.recent.push(eid); this.state.recent=this.state.recent.slice(-16);
+      this.state.pendingAction=null;
+      this.state.review=null; // Every executed action invalidates visual completion claims.
+      this.event('transition',{evidence_id:eid,receipt:transition.receipt,route:pending.route});
+      const tail=this.state.recent.slice(-3).map(id=>this.state.evidence[id]);
+      if(tail.length===3 && tail.every(r=>r.semanticRoute===pending.route && r.image_identity_equal && r.key===tail[0].key)) {
+        this.planner.queue('repeated_visual_action',tail.map(r=>r.id));
+        this.event('loop_candidate',{kind:'same_action_same_pixels',evidence_ids:tail.map(r=>r.id),semantic_proof:false});
+      }
+      const cycle=this.state.recent.slice(-4).map(id=>this.state.evidence[id]);
+      const hashes=cycle.length===4?[cycle[0].frame_ids[0],...cycle.map(r=>r.frame_ids[1])]
+        .map(id=>this.state.frames.find(f=>f.id===id).pixel_sha256):[];
+      if(hashes.length===5&&cycle.every(r=>r.semanticRoute===pending.route)&&hashes[0]!==hashes[1]&&
+          hashes[0]===hashes[2]&&hashes[2]===hashes[4]&&hashes[1]===hashes[3]) {
+        this.state.loopCandidate={kind:'page_oscillation_ABABA',evidence_ids:cycle.map(r=>r.id),step};
+        this.event('loop_candidate',{...this.state.loopCandidate,semantic_proof:false});
+      } else if(tail.length===3&&tail.every(r=>r.semanticRoute===pending.route&&r.visual_metrics?.mean_absolute_difference!==null&&
+          r.visual_metrics?.mean_absolute_difference<0.004&&r.visual_metrics?.changed_pixel_fraction<0.02)) {
+        this.state.loopCandidate={kind:'low_visual_change',evidence_ids:tail.map(r=>r.id),step};
+        this.event('loop_candidate',{...this.state.loopCandidate,semantic_proof:false});
+      }
+      const active=this.planner.active();
+      if(active && active.executions-active.reviewed_at>=this.planner.config.semanticRouteWindow) {
+        const last=this.state.feedback.at(-1);
+        if(this.adaptiveRecovery&&last?.role==='monitor'&&last.verdict==='progress'&&
+            last.latest_action?.outcome==='effective'&&safelyRecent(last.step,step,this.monitorEvery)&&
+            !this.state.recoveryItems.some(r=>r.status==='pending')) {
+          active.reviewed_at=active.executions;
+          this.event('productive_route_continued',{route:active.id,evidence_ids:last.evidence_ids,source:'recent_monitor'});
+        } else this.planner.queue('route_window',this.state.recent.slice(-4));
+      }
+    }
+    this.event('observation',{frame_id:id,sha256:frame.sha256});
+    return this.schedule();
+  }
+  schedule() {
+    const s=this.state;
+    const result={step:s.step,contract:!s.contractReady,monitor:s.recent.length>0 && (s.step-s.lastMonitor>=this.monitorEvery||
+      s.loopCandidate?.step===s.step&&s.lastMonitor!==s.step),
+      plan:!!this.planner.state.pending && (s.lastPlan<0 || s.step-s.lastPlan>=2),
+      trigger:this.planner.state.pending?.kind??null,halted:s.halted};
+    if(this.activeVerification&&['verifying','review_ready'].includes(this.verification.state.phase))result.plan=false;
+    if(this.hldCritic&&['review_unavailable','needs_revision'].includes(this.verification.state.phase)&&this.planner.state.pending)result.plan=true;
+    // Flush a full batch even with sparse Monitor/Planner schedules. This bounds
+    // unconverted history to three actions while conversion is available.
+    result.converter=!!s.current&&!s.halted&&s.lastConverterAttemptFrame!==s.current&&
+      (result.contract||result.plan||(!this.adaptiveRecovery&&result.monitor)||this.semantic.pending(s.transitions).length>=4);
+    return result;
+  }
+  semanticView(evidenceIds=[],retrievedSegments=[]) {
+    const pending=this.semantic.pending(this.state.transitions);
+    return {...this.semantic.view(this.state.current,evidenceIds),pending_count:pending.length,
+      pending_evidence_ids:pending.slice(0,8).map(t=>t.id),
+      history_complete:pending.length===0,retrieved_segments:clone(retrievedSegments),
+      retrieval_method:'bounded_lexical_overlap; historical interpretations require rechecking'};
+  }
+  converterContext() {
+    // Keep every unconverted transition in the archive. Process oldest first without
+    // silently dropping a backlog after a failed conversion; at most four per request.
+    const pending=this.semantic.pending(this.state.transitions), batch=pending.slice(0,4);
+    const visual=this.visual.forRole({taskId:this.taskId,role:'converter',currentFrameId:this.state.current,
+      transitionIds:batch.map(t=>t.id)});
+    const evidence=Object.fromEntries(batch.map(t=>[t.id,this.state.evidence[t.id]]));
+    this.state.supplied.converter={frame_id:this.state.current,frame_ids:visual.frames.map(f=>f.id),
+      evidence_ids:batch.map(t=>t.id),memory_ids:[]};
+    return {system:PROMPTS.converter,images:visual.frames,payload:{task_id:this.taskId,
+      original_task:this.instruction,frame_id:this.state.current,evidence,
+      semantic_trace:this.semanticView(),batch:{size:batch.length,remaining:pending.length-batch.length},
+      previous_error:this.state.activeRoleErrors.converter??null,
+      visual:{...visual,frames:visual.frames.map(({dataUrl,...f})=>f)}}};
+  }
+  context(role, stage = null) {
+    check(['converter','planner','solver','monitor','critic'].includes(role),'unknown role');
+    check(this.state.current,'observation required');
+    if(role==='converter')return this.converterContext();
+    const route=this.planner.view();
+    const currentSemantic=this.semantic.state.current;
+    const semanticQuery=currentSemantic?.frame_id===this.state.current?
+      [currentSemantic.app,currentSemantic.surface,...currentSemantic.visible_facts].join(' '):'';
+    const query=[this.instruction,route.active_route?.hypothesis,route.active_route?.mechanism,
+      semanticQuery,
+      ...this.state.recent.slice(-2).map(id=>this.state.evidence[id].action.description??'')].join(' ');
+    const memory=this.memory.recall(query,'unknown:visual',{},4);
+    // Text retrieval brings old interface episodes back even when Monitor did not
+    // admit them into TaskMemory. Supply one raw transition per retrieved segment
+    // to keep image recall bounded; other segment references remain archival.
+    const semanticRecall=role!=='critic'&&semanticQuery?this.semantic.recall(semanticQuery,2):{segments:[]};
+    const recalledTransitions=semanticRecall.segments.map(s=>s.evidence_ids.at(-1));
+    const verificationRefs=this.activeVerification&&role==='critic'&&['check','review','verdict'].includes(stage)?
+      this.verification.state.checks.flatMap(c=>c.evidence_ids.slice(-1)):[];
+    const transitions=[...new Set([...this.state.recent.slice(this.state.loopCandidate?.step===this.state.step?-4:-3),
+      ...recalledTransitions,...verificationRefs])];
+    // Limit original image recall to two memory records, retaining textual recall of four.
+    const visual=this.visual.forRole({taskId:this.taskId,role,currentFrameId:this.state.current,
+      memory:this.memory,recalledMemoryIds:role==='critic'&&(stage==='audit'||this.activeVerification)?[]:memory.slice(0,2).map(m=>m.id),transitionIds:transitions,
+      extraFrameIds:role==='critic'&&['audit','verdict'].includes(stage)?['F0']:[]});
+    const evidenceIds=visual.transitions.map(t=>t.id);
+    const evidence=Object.fromEntries(evidenceIds.map(id=>[id,this.state.evidence[id]]));
+    const payload={task_id:this.taskId,original_task:this.instruction,stage,frame_id:this.state.current,
+      evidence,memory,planner:route,retained_routes:clone(this.planner.state.routes),
+      next_route_id:`D${this.planner.state.nextRouteId}`,diagnosis:this.state.diagnosis,
+      obligations:this.state.obligations,review:this.state.review,feedback:this.state.feedback.slice(-4),
+      completion_audit:this.state.completionAudit??null,
+      loop_candidate:this.state.loopCandidate?.step===this.state.step?this.state.loopCandidate:null,
+      previous_error:this.state.activeRoleErrors[role]??null,
+      visual:{...visual,frames:visual.frames.map(({dataUrl,...f})=>f)}};
+    if(this.adaptiveRecovery) {
+      payload.recovery_items=clone(this.state.recoveryItems.filter(r=>r.status==='pending').slice(-3));
+      payload.adaptive_recovery=true;
+      payload.latest_transition_id=this.state.recent.at(-1)??null;
+    }
+    if(this.activeVerification&&!(role==='critic'&&stage==='audit'))payload.verification=this.verification.view();
+    if(this.routeFeedbackEnabled&&!(role==='critic'&&stage==='audit')) {
+      payload.route_feedback_required=role==='planner'&&!!this.planner.active()&&evidenceIds.length>0;
+      payload.goal_issues=clone(this.state.goalIssues);
+      payload.recent_route_feedback=clone(this.state.routeFeedback.slice(-3));
+    }
+    if(role==='critic'&&stage==='verify')payload.candidate_observation_risks={
+      attribution:'Converter interpretations requiring raw-image checking',
+      frame_id:currentSemantic?.frame_id,unknowns:currentSemantic?.unknowns??[]};
+    if(role==='critic'&&['verify','check','review'].includes(stage))payload.proposed_completion=this.state.completionCandidate??null;
+    if(this.hldCritic)payload.critic_control={blocked:!!this.state.criticControl.blocked[reviewKey(this.state)],
+      reason:this.state.criticControl.blocked[reviewKey(this.state)]??null,
+      rule:'Unchanged evidence cannot restart a failed review. Preserve completed work; choose a useful task observation or report the blocker.'};
+    if(this.activeVerification&&role==='critic')for(const key of ['planner','retained_routes','diagnosis','memory'])delete payload[key];
+    if(role!=='critic')payload.semantic_trace=this.semanticView(evidenceIds,semanticRecall.segments);
+    if(role==='planner')payload.diagnosis_required=!!this.planner.state.pending&&
+      !['initial','route_window'].includes(this.planner.state.pending.kind);
+    this.state.supplied[role]={frame_id:this.state.current,frame_ids:visual.frames.map(f=>f.id),
+      evidence_ids:evidenceIds,memory_ids:memory.map(m=>m.id),diagnosis_required:payload.diagnosis_required??false};
+    if(role==='critic'&&stage==='audit') {
+      for(const key of ['obligations','review','planner','retained_routes','diagnosis','memory','previous_error','completion_audit','feedback','loop_candidate'])delete payload[key];
+      payload.evidence=Object.fromEntries(visual.transitions.map(t=>[t.id,{id:t.id,before:t.before,after:t.after,action:t.action,receipt:t.receipt}]));
+    }
+    let system=role==='solver'?SOLVER_RULES+'\n'+SEMANTIC_TRACE_RULES+
+      (this.activeVerification&&this.verification.active()&&(!this.hldCritic||this.verification.state.phase==='verifying')?'\n'+VERIFICATION_RULES:''):role==='critic'&&stage==='audit'?PROMPTS.critic_audit:
+      role==='critic'&&stage==='check'?PROMPTS.critic_check:
+      role==='critic'&&stage==='verify'?PROMPTS.critic_verify:PROMPTS[role];
+    if(this.adaptiveRecovery)system+='\n'+RECOVERY_RULES[role]+(role==='critic'?'\n'+SHARED_EVIDENCE_RULES:'');
+    if(this.hldCritic&&role==='critic'&&stage==='verdict') {
+      system=HLD_GUI_VERDICT;
+      // No prior model audit, memory, or optimistic progress labels prime acceptance.
+      for(const key of ['review','completion_audit','feedback','loop_candidate','candidate_observation_risks'])delete payload[key];
+    }
+    return {system,payload,images:visual.frames};
+  }
+  refs(role, ids, minimum=1) {
+    check(Array.isArray(ids)&&ids.length>=minimum&&new Set(ids).size===ids.length&&
+      ids.every(id=>this.state.supplied[role]?.evidence_ids.includes(id)), 'unknown or missing evidence IDs');
+  }
+  apply(role, answer, stage=null) {
+    check(this.state.supplied[role], 'role must see context before answering');
+    check(this.state.supplied[role].frame_id===this.state.current,'role context is stale');
+    if(role==='converter') {
+      check(this.state.lastConverterAttemptFrame!==this.state.current,'converter already attempted for current frame');
+      const supplied=this.state.supplied.converter;
+      this.semantic.apply(answer,{currentFrameId:this.state.current,frame_ids:supplied.frame_ids,
+        evidence:Object.fromEntries(supplied.evidence_ids.map(id=>[id,this.state.evidence[id]]))});
+      this.state.lastConverterAttemptFrame=this.state.current;
+      this.event('semantic_trace_updated',{frame_id:this.state.current,evidence_ids:supplied.evidence_ids,
+        pending_count:this.semantic.pending(this.state.transitions).length});
+    } else if(role==='planner') {
+      const routeFeedback=this.routeFeedbackEnabled&&this.planner.active()&&this.state.supplied.planner.evidence_ids.length?
+        this.validateRouteFeedback(answer.route_feedback):null;
+      const diagnosisRequired=this.state.supplied.planner.diagnosis_required||
+        ['stalled','contradicted'].includes(routeFeedback?.outcome);
+      if(diagnosisRequired) {
+        check(Array.isArray(answer.diagnosis?.alternatives)&&answer.diagnosis.alternatives.length>0&&
+          answer.diagnosis.alternatives.length<=2,'anomaly planning requires 1-2 diagnosis alternatives');
+        for(const a of answer.diagnosis.alternatives) {
+          check(txt(a.hypothesis)&&txt(a.check)&&txt(a.difference),'incomplete planner diagnosis');
+          this.refs(role,a.evidence_ids);
+        }
+      }
+      const visible=this.state.supplied.planner.memory_ids;
+      const sourceRoute=this.planner.state.active;
+      // A merged diagnosis/plan is one transaction: rejected route output must not
+      // leave a partially reviewed memory or a half-updated route pool behind.
+      const draftMemory=new TaskMemory(clone(this.memory.state));
+      const draftPlanner=new GUIPlanner(this.planner.config,clone(this.planner.state));
+      draftPlanner.events=clone(this.planner.events);
+      if(['stalled','contradicted'].includes(routeFeedback?.outcome))
+        draftPlanner.queue('goal_'+routeFeedback.outcome,routeFeedback.evidence_ids);
+      const reviews=Array.isArray(answer.memory_review)?answer.memory_review:[answer.memory_review];
+      if(visible.length) {
+        check(reviews.length>0,'memory_review must contain a review');
+        const reviewed=new Set();
+        for(const review of reviews) {
+          draftMemory.review(review,visible);
+          for(const id of review.ids) {
+            check(!reviewed.has(id),'memory_review has duplicate or conflicting memory decisions');
+            reviewed.add(id);
+          }
+        }
+      }
+      draftPlanner.started(this.state.step);
+      const supplied=Object.fromEntries(this.state.supplied.planner.evidence_ids.map(id=>[id,this.state.evidence[id]]));
+      for(const id of this.state.supplied.planner.frame_ids) {
+        const frame=this.state.frames.find(f=>f.id===id);
+        supplied[id]={id,kind:'visual_observation',frame_ids:[id],sha256:frame.sha256,
+          complete:false,executed:false,task_progress:'unassessed'};
+      }
+      const normalized=normalizePlan(answer,draftPlanner.state);
+      draftPlanner.accept(normalized,supplied,this.state.step);
+      this.memory=draftMemory;this.planner=draftPlanner;this.state.lastPlan=this.state.step;
+      if(routeFeedback) {
+        this.state.routeFeedback.push({...clone(routeFeedback),step:this.state.step});
+        this.state.routeFeedback=this.state.routeFeedback.slice(-128);
+        for(const item of routeFeedback.checks) {
+          const old=this.state.goalIssues[item.goal_id];
+          const latest=Math.max(...routeFeedback.evidence_ids.map(id=>Number(id.slice(1))));
+          if(item.status==='contradicted')this.state.goalIssues[item.goal_id]={...clone(item),step:this.state.step,latest_evidence:latest};
+          else if(item.status==='supported'&&old&&latest>old.latest_evidence)delete this.state.goalIssues[item.goal_id];
+        }
+        this.event('route_goal_feedback',routeFeedback);
+      }
+      if(diagnosisRequired) {
+        this.state.diagnosis={...clone(answer.diagnosis),frame_id:this.state.current,
+          source_route:sourceRoute,selected_route:this.planner.state.active};
+        this.event('planner_diagnosis',this.state.diagnosis);
+      }
+      if(visible.length) {
+        const effect={route:this.planner.state.active,review:clone(answer.memory_review),causal_benefit_proven:false};
+        this.planner.active().memory_use=reviews.flatMap(review=>review.ids.filter(()=>!this.adaptiveRecovery||
+          ['apply','different_route','justified_retry'].includes(review.decision)).map(id=>({id,
+          decision:review.decision,reason:review.reason})));
+        this.state.memoryEffects.push(effect);this.event('memory_route_binding',effect);
+      }
+    } else if(role==='monitor') {
+      // Separate explicitly supplied frame citations; never manufacture transitions.
+      answer=clone(answer);
+      check(answer.memories===undefined||Array.isArray(answer.memories),'monitor memories must be an array');
+      for(const item of [answer,...(answer.memories??[])]) {
+        check(Array.isArray(item.evidence_ids),'unknown or missing evidence IDs');
+        const frames=item.evidence_ids.filter(id=>/^F\d+$/.test(id));
+        check(frames.every(id=>this.state.supplied.monitor.frame_ids.includes(id)),'unknown monitor frame');
+        item.frame_ids=[...new Set([...(item.frame_ids??[]),...frames])];
+        check(item.frame_ids.every(id=>this.state.supplied.monitor.frame_ids.includes(id)),'unknown monitor frame');
+        item.evidence_ids=item.evidence_ids.filter(id=>!frames.includes(id));
+        this.refs(role,item.evidence_ids);
+      }
+      check(['progress','stalled','uncertain','regression'].includes(answer.verdict)&&txt(answer.reason),'invalid monitor verdict');
+      if(answer.verdict==='stalled')check(answer.evidence_ids.length>=2,
+        'stalled needs at least 2 executed-transition evidence IDs supporting repeated lack of progress; use uncertain for one ineffective action, never add irrelevant history');
+      this.refs(role,answer.evidence_ids,answer.verdict==='stalled'?2:1);
+      check(answer.evidence_ids.includes(this.state.recent.at(-1)), 'monitor needs latest transition');
+      this.state.lastMonitor=this.state.step;
+      if(this.adaptiveRecovery) {
+        const latest=answer.latest_action??{evidence_id:this.state.recent.at(-1),outcome:'uncertain',
+          reason:'Monitor omitted the separate latest-action assessment',next_step:'Inspect the outcome of the latest GUI action'};
+        check(latest.evidence_id===this.state.recent.at(-1)&&
+          ['effective','ineffective','pending','uncertain'].includes(latest.outcome)&&txt(latest.reason),'invalid latest-action assessment');
+        if(latest.outcome==='ineffective')check(txt(latest.next_step),'ineffective action needs a recovery action');
+        answer.latest_action=clone(latest);
+        if(latest.outcome==='ineffective') {
+          const item={id:`U${this.state.step}`,step:this.state.step,evidence_id:latest.evidence_id,
+            reason:latest.reason,next_step:latest.next_step,status:'pending'};
+          this.state.recoveryItems.push(item);this.event('recovery_action_required',item);
+        } else if(latest.outcome==='effective') {
+          for(const item of this.state.recoveryItems.filter(r=>r.status==='pending'&&r.step<this.state.step)) {
+            item.status='superseded_by_effective_action';item.review_evidence=latest.evidence_id;
+          }
+        }
+        this.state.recoveryItems=this.state.recoveryItems.slice(-32);
+        const outcome=this.state.memoryOutcomes.find(r=>r.evidence_id===latest.evidence_id);
+        if(outcome){outcome.semantic_result=clone(latest);this.event('memory_action_reviewed',outcome);}
+      }
+      if(['stalled','regression'].includes(answer.verdict)) {
+        const active=this.planner.state.active;
+        if(answer.evidence_ids.filter(id=>this.state.evidence[id].semanticRoute===active).length>=2)
+          this.planner.queue('visual_monitor_stalled',answer.evidence_ids);
+      }
+      for(const candidate of answer.memories??[]) {
+        try {
+          this.refs(role,candidate.evidence_ids);
+          const item=this.memory.admit({...candidate,targets:[],claim_type:'hypothesis'},this.state.evidence,
+            this.state.supplied.monitor.evidence_ids,'unknown:visual',{},'visual_monitor');
+          this.visual.attachMemory({taskId:this.taskId,memory:this.memory,memoryId:item.id,transitionIds:item.evidence_ids});
+          this.event('memory_admitted',{id:item.id,evidence_ids:item.evidence_ids,status:item.status});
+        } catch(error) { this.event('memory_rejected',{reason:error.message}); }
+      }
+      this.state.feedback.push({role,step:this.state.step,verdict:answer.verdict,reason:answer.reason,
+        evidence_ids:answer.evidence_ids,latest_action:answer.latest_action??null});
+    } else if(role==='critic') {
+      if(stage==='verdict') {
+        check(this.hldCritic,'HLD GUI Critic disabled');
+        check(!this.state.criticControl.blocked[reviewKey(this.state)],'unchanged review circuit is open');
+        // Validation is pure: no partial accept/check closure if any field is invalid.
+        const result=validateVerdict(answer,this.state,this.verification.state);
+        this.state.completionAudit=result.audit;this.state.review=result.review;
+        this.verification.finish(result.accepted,this.state.current);
+        if(result.accepted){this.state.goalIssues=result.remaining;this.verification.state.checks.forEach(c=>c.status='observed');}
+        else this.releaseCritic(answer.assessments.some(a=>a.status==='unmet')||result.audit.decision==='mismatch'?'task_gap':'needs_inspection',
+          answer.assessments.filter(a=>a.status!=='met').map(a=>a.next_step).join('; ')||result.audit.next_step);
+        this.event('hld_gui_verdict',{...result.review,review_key:reviewKey(this.state)});
+      } else if(stage==='verify') {
+        check(this.activeVerification,'active verification disabled');
+        if(this.hldCritic)check(!this.state.criticControl.blocked[reviewKey(this.state)],'unchanged review circuit is open');
+        this.verification.begin(answer,this.state.obligations,this.state.current,this.state.step,
+          this.adaptiveRecovery?this.state.recent.slice(-3).map(id=>this.state.evidence[id]).filter(e=>
+            e.frame_ids.at(-1)===this.state.current&&e.executed&&e.complete&&e.action&&e.id&&
+            (!this.hldCritic||(e.action.inspection===true&&
+              this.state.transitions.find(t=>t.id===e.id)?.receipt.status!=='failure'))):[]);
+        this.state.review=null;this.state.completionAudit=null;
+        this.event('verification_requested',{checks:this.verification.view().checks});
+      } else if(stage==='check') {
+        check(this.activeVerification,'active verification disabled');
+        this.refs('critic',answer.evidence_ids);
+        check(answer.frame_ids?.every(id=>this.state.supplied.critic.frame_ids.includes(id)),'unknown verification frame');
+        this.verification.reviewCheck(answer,this.state.current,this.state.step);
+        this.event('verification_check_review',answer);
+        if(answer.decision==='mismatch')this.rejectVerification(answer.reason+'; '+answer.next_step);
+      } else if(stage==='audit') {
+        check(['supported','inspect','mismatch'].includes(answer.decision),'invalid independent task audit');
+        for(const key of ['target','requested_effect','observed_effect','reason'])check(txt(answer[key]),`audit ${key} required`);
+        check(Array.isArray(answer.frame_ids)&&answer.frame_ids.includes(this.state.current)&&answer.frame_ids.every(id=>this.state.supplied.critic.frame_ids.includes(id)),'audit needs supplied current screenshot');
+        check(typeof answer.equivalent==='boolean'&&Array.isArray(answer.unverified)&&answer.unverified.every(txt),'invalid audit equivalence or gaps');
+        if(answer.decision==='supported')check(answer.equivalent&&answer.unverified.length===0,'unresolved semantic mismatch cannot pass audit');
+        else check(txt(answer.next_step),'audit needs concrete next inspection');
+        this.state.completionAudit={...clone(answer),frame:this.state.current};
+        this.event('independent_task_audit',this.state.completionAudit);
+      } else if(stage==='plan') {
+        check(Array.isArray(answer.obligations)&&answer.obligations.length>0,'critic obligations required');
+        const ids=new Set();
+        for(const o of answer.obligations) {
+          check(/^G\d+$/.test(o.id)&&!ids.has(o.id)&&txt(o.quote)&&this.instruction.includes(o.quote)&&txt(o.predicate),'invalid public obligation');ids.add(o.id);
+        }
+        check(!this.state.contractReady,'obligations immutable');
+        // IDs carry no evidence at planning time. Preserve every predicate and quote,
+        // assigning fresh IDs if a model echoes reserved G0; never replace the original goal.
+        const obligations=clone(answer.obligations);
+        if(ids.has('G0')) {
+          obligations.forEach((o,index)=>{o.id=`G${index+1}`;});
+          this.event('obligation_ids_normalized',{reason:'reserved G0 echoed',count:obligations.length});
+        }
+        this.state.obligations.push(...obligations);this.state.contractReady=true;
+      } else {
+        check(this.state.contractReady,'critic contract missing');
+        check(['accept','revise','insufficient'].includes(answer.decision)&&Array.isArray(answer.assessments),'invalid critic decision');
+        const ids=new Set(), known=this.state.obligations.map(o=>o.id),remainingIssues=clone(this.state.goalIssues);
+        for(const a of answer.assessments) {
+          check(known.includes(a.id)&&!ids.has(a.id)&&['met','unmet','unknown'].includes(a.status)&&txt(a.reason),'invalid obligation assessment');ids.add(a.id);
+          check(Array.isArray(a.frame_ids)&&a.frame_ids.every(id=>this.state.supplied.critic.frame_ids.includes(id)),'unknown critic frame');
+          if(a.status==='met') {
+            check(a.basis==='visible_result'&&a.frame_ids.includes(this.state.current),'closure needs current visual evidence');
+            if(this.activeVerification) {
+              this.verification.validateAssessment(a);
+              this.refs('critic',a.evidence_ids);
+              if(remainingIssues[a.id]) {
+                check(a.evidence_ids.some(id=>Number(id.slice(1))>remainingIssues[a.id].latest_evidence),
+                  'target contradiction needs newer verification evidence');
+                delete remainingIssues[a.id];
+              }
+            }
+          }
+          else check(txt(a.next_step),'unresolved requirement needs next inspection');
+        }
+        check(ids.size===known.length,'critic must assess every obligation');
+        const auditOK=!this.semanticCompletionAudit||(this.state.completionAudit?.frame===this.state.current&&this.state.completionAudit?.decision==='supported');
+        const accepted=auditOK&&answer.decision==='accept'&&answer.assessments.every(a=>a.status==='met');
+        if(accepted)this.state.goalIssues=remainingIssues;
+        this.state.review={...clone(answer),accepted,frame:this.state.current,official_success:null};
+        if(this.activeVerification)this.verification.finish(accepted,this.state.current);
+        this.event('completion_review',this.state.review);
+      }
+    } else throw new Error('unknown role');
+    delete this.state.activeRoleErrors[role];
+    this.event('role_applied',{role,stage});
+    for(const e of this.planner.drain())this.event(e.event,e);
+    return this.schedule();
+  }
+  roleError(role, reason) {
+    check(['converter','planner','solver','monitor','critic'].includes(role),'unknown role');
+    const error={role,reason:String(reason).slice(0,400),step:this.state.step};
+    this.state.roleErrors.push(error);this.state.activeRoleErrors[role]=clone(error);
+    if(role==='planner') {this.state.lastPlan=this.state.step;this.planner.unavailable(String(reason),this.state.step);}
+    if(role==='monitor')this.state.lastMonitor=this.state.step;
+    if(role==='converter')this.state.lastConverterAttemptFrame=this.state.current;
+    this.event('role_unavailable',{role,reason:String(reason).slice(0,400)});
+  }
+  validateRouteFeedback(value) {
+    check(value&&value.route_id===this.planner.state.active&&
+      ['progress','stalled','contradicted','unknown'].includes(value.outcome)&&txt(value.reason),
+      'route_feedback needs the active route, outcome and reason');
+    this.refs('planner',value.evidence_ids);
+    check(value.evidence_ids.includes(this.state.recent.at(-1)), 'route_feedback needs latest executed transition');
+    check(value.evidence_ids.every(id=>this.state.evidence[id].semanticRoute===value.route_id),
+      'route_feedback must cite the route actually executed');
+    check(Array.isArray(value.checks)&&value.checks.length>0,'route_feedback needs public goal checks');
+    const known=new Set(this.state.obligations.map(o=>o.id)),seen=new Set();
+    for(const item of value.checks) {
+      check(known.has(item.goal_id)&&!seen.has(item.goal_id)&&
+        ['supported','contradicted','unknown'].includes(item.status)&&txt(item.reason),
+        'invalid public goal check');
+      seen.add(item.goal_id);
+    }
+    check(seen.has('G0'),'route_feedback must check the full original task G0');
+    check(Object.keys(this.state.goalIssues).every(id=>seen.has(id)),
+      'route_feedback must revisit unresolved target contradictions');
+    if(!this.adaptiveRecovery) {
+    check(value.outcome!=='progress'||value.checks.some(x=>x.status==='supported')&&
+      !value.checks.some(x=>x.status==='contradicted'), 'contradicted target cannot count as route progress');
+    check(!value.checks.some(x=>x.status==='contradicted')||value.outcome==='contradicted',
+      'target contradiction must remain explicit');
+    } else if(value.outcome==='contradicted') {
+      check(value.route_refuted===true&&txt(value.refutation),
+        'route contradiction requires an explicit refuted premise, not an unfinished goal');
+    }
+    return clone(value);
+  }
+  rejectVerification(reason) {
+    check(this.activeVerification,'active verification disabled');
+    this.verification.finish(false,this.state.current);
+    const ids=this.state.recent.slice(-2);
+    if(ids.length)this.planner.queue('completion_mismatch',ids);
+    this.state.feedback.push({role:'critic',verdict:'verification_failed',reason,evidence_ids:ids});
+    this.event('verification_rejected',{reason,evidence_ids:ids});
+  }
+  completionCandidate(value) {
+    check(this.activeVerification&&txt(value),'completion candidate text required');
+    this.state.completionCandidate={frame:this.state.current,attribution:'untrusted Solver proposal',text:value.slice(-12000)};
+    this.event('completion_candidate_recorded',{frame:this.state.current});
+  }
+  recover(kind,reason) {
+    check(this.adaptiveRecovery,'adaptive recovery is disabled');
+    if(kind==='contract') {
+      this.state.contractReady=true;this.event('original_task_contract_retained',{reason});
+      return this.schedule();
+    }
+    if(kind==='verification_protocol') {
+      // Keep valid checks and their actual evidence. A malformed reply is not
+      // a task contradiction and must not restart the complete verification plan.
+      this.state.review=null;
+    }
+    const item={id:`U${this.state.step}-${this.state.recoveryItems.length}`,step:this.state.step,
+      reason:String(reason),next_step:String(reason),status:'pending',kind};
+    this.state.recoveryItems.push(item);this.event('recoverable_control_issue',item);
+    if(kind==='solver_failure') {
+      const failed=[...new Set(this.state.recoveryItems.filter(r=>r.status==='pending'&&r.evidence_id&&
+        this.state.evidence[r.evidence_id]?.semanticRoute===this.planner.state.active).map(r=>r.evidence_id))];
+      if(failed.length>=2||this.state.loopCandidate?.step===this.state.step)
+        this.planner.queue('solver_recovery',failed.length>=2?failed.slice(-2):this.state.loopCandidate.evidence_ids);
+    }
+    return this.schedule();
+  }
+  releaseCritic(kind,reason) {
+    check(this.hldCritic&&txt(reason),'HLD Critic recovery needs a reason');
+    const key=reviewKey(this.state);
+    this.state.criticControl.blocked[key]={kind,reason,frame:this.state.current};
+    this.verification.state.phase=kind==='protocol'?'review_unavailable':'needs_revision';
+    this.verification.state.verified_frame=null;
+    if(kind==='protocol')this.state.review=null;
+    const ids=this.state.recent.slice(-2);
+    this.planner.queue(kind==='task_gap'?'completion_mismatch':'route_window',ids);
+    this.state.feedback.push({role:'critic',verdict:kind,reason,evidence_ids:ids,
+      task_failure_proven:false});
+    this.event('critic_control_released',{kind,reason,review_key:key,official_success:null});
+    return this.schedule();
+  }
+  propose({actions,description,points=[],inspectionAction=false}) {
+    check(!this.state.halted&&!this.state.pendingAction,'pending action must be observed before next dispatch');
+    check(Array.isArray(actions)&&actions.length>0&&actions.every(txt),'actions required');
+    if(actions.includes('DONE')) {
+      const auditOK=!this.semanticCompletionAudit||(this.state.completionAudit?.frame===this.state.current&&this.state.completionAudit?.decision==='supported');
+      const allowed=auditOK&&(!this.activeVerification||this.verification.allows(this.state.current))&&
+        actions.length===1&&this.state.review?.accepted===true&&this.state.review.frame===this.state.current;
+      this.event('completion_requested',{allowed,official_success:null});
+      return {allowed,review_required:!allowed};
+    }
+    if(actions.includes('FAIL')) return {allowed:actions.length===1,terminal:'failed'};
+    check(Array.isArray(points)&&points.length<=8&&points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)&&
+      p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1),'invalid GUI click points');
+    const action={name:'gui',arguments:{command:actions.join('\n'),description},description,points:clone(points)};
+    if(this.hldCritic)action.inspection=inspectionAction===true;
+    const callId=`A${this.state.step}`, key=digest(actions);
+    this.planner.dispatch({name:'gui',arguments:action.arguments,callId});
+    const active=this.planner.active();
+    const memoryUse=active?.memory_use??[];
+    this.state.pendingAction={action,callId,key,frame:this.state.current,route:this.planner.state.active,memory_use:clone(memoryUse)};
+    if(this.activeVerification&&this.verification.active()&&inspectionAction===true&&(!this.hldCritic||this.verification.state.phase==='verifying'))
+      this.state.pendingAction.verification_check_id=this.verification.active().id;
+    this.event('action_dispatched',{callId,key,route:this.planner.state.active,
+      memory_use:this.planner.active()?.memory_use??[],causal_benefit_proven:false});
+    for(const e of this.planner.drain())this.event(e.event,e);
+    return {allowed:true};
+  }
+  halt(reason) { this.state.halted=reason;this.event('halt',{reason,official_success:null}); }
+}

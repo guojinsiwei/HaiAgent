@@ -1,0 +1,78 @@
+from pathlib import Path
+import runpy,json
+B=Path(__file__).resolve().parent
+old=B.parent/'zh-framework-redraw/build.py'
+ns={};exec(compile(old.read_text(encoding='utf-8').split('def build(')[0],str(old),'exec'),{'__file__':str(old)},ns)
+# Re-execute class definitions in a shared namespace for their global references.
+ns={'__file__':str(old)};exec(old.read_text(encoding='utf-8').split('def build(')[0],ns);ns['B']=B/'03-drawio'
+F=ns['Figure'];f=F('ZH-runtime-blueprint',[],'Arial')
+m=f.xml.find('.//mxGraphModel');m.set('pageWidth','1800');m.set('pageHeight','1180')
+f.txt(45,25,1700,55,'ZH | From semantic decisions to evolving workflows',36,True,align='left')
+f.txt(45,88,1700,32,'A technical view of state, control and evidence',22,False,'#627a8c',align='left')
+f.box(40,150,1720,660,'#f3f8fc','#a8c0d1',14)
+f.txt(65,162,1660,40,'01   EXECUTION / one task, one bound workflow version',26,True,'#355f7f',align='left')
+# Data/control rails.
+f.box(72,228,350,120,'white','#8aa8bc',10);f.icon('screen',94,245,.8);f.txt(185,241,220,90,'Task + screenshot\nCurrent observation',23,True)
+f.box(485,228,780,120,'#e4edf7','#7295b4',10)
+f.txt(510,242,730,37,'Versioned role graph G',27,True)
+f.txt(510,286,730,42,'Roles · conditional gates · information flow',23)
+f.box(1335,228,390,120,'white','#8aa8bc',10);f.icon('chip',1350,245,.85);f.txt(1438,247,270,74,'Frozen LLM\nshared across roles',22,True)
+f.line([(422,285),(485,285)],'#527d9b');f.line([(1335,285),(1265,285)],'#527d9b')
+f.line([(875,348),(875,395)],'#527d9b')
+f.box(310,395,1120,230,'white','#527d9b',12)
+f.txt(330,406,1080,33,'Reasoning capabilities activated by G — illustrated, not a fixed chain',23,True)
+for x,title,body,fill in [(345,'Converter','Visible facts\n& unknowns','#e9e4f5'),(610,'Planner','Route / progress\n/ abandon conditions','#e4eff9'),(875,'Monitor','Progress / stalled\n/ uncertain','#e6f2e8'),(1140,'Solver','One visible\nGUI action','#fff0df')]:
+ f.box(x,465,245,130,fill,'#91a7b5',10);f.txt(x+10,476,225,35,title,25,True);f.txt(x+10,520,225,60,body,20)
+f.line([(310,515),(230,515),(230,705),(440,705)],'#527d9b',True)
+f.line([(1265,625),(1265,705),(1370,705)],'#527d9b')
+f.box(440,655,630,112,'#edf6e9','#87a47e',10);f.icon('doc',459,675,.75)
+f.txt(530,661,520,38,'Remember → task-local lessons',24,True)
+f.txt(530,704,520,52,'condition / lesson / avoid_when / source_steps\nReset at task boundary',19)
+f.line([(755,655),(755,625)],'#628960')
+f.box(1370,655,355,112,'white','#8aa8bc',10);f.icon('screen',1390,675,.75);f.txt(1490,670,220,80,'GUI environment\nAction → next view',21,True)
+f.line([(1545,655),(1545,385),(1710,385),(1710,207),(245,207),(245,228)],'#527d9b')
+f.txt(1480,395,210,33,'feedback',18,False,'#527d9b')
+# Task boundary and evolution timeline, distinct from runtime data rails.
+f.line([(72,845),(1720,845)],'#9bb1c1',True,False,2)
+f.txt(65,862,1650,39,'02   BETWEEN TASKS / evidence changes the workflow',26,True,'#355f7f',align='left')
+for x,title,body in [(75,'Training traces','Executed decisions\nand observations'),(490,'Graph proposal','Change roles, gates\nand information flow'),(905,'Paired fragment check','Same frozen input\nNext action; zero GUI'),(1320,'Accepted version','Locally executable\nBind at next task')]:
+ f.box(x,931,370,125,'#fff9ef','#b7a084',10);f.txt(x+15,942,340,38,title,24,True);f.txt(x+15,989,340,52,body,21)
+for x in [445,860,1275]:f.line([(x,994),(x+45,994)],'#9c8060')
+f.line([(1725,715),(1745,715),(1745,917),(55,917),(55,994),(75,994)],'#8ca0ad',True)
+f.line([(1505,1056),(1505,1110),(32,1110),(32,365),(455,365),(455,285),(485,285)],'#9c8060',True)
+f.txt(475,1071,800,32,'Next-task binding · no mid-task graph replacement',22,False,'#9c8060')
+f.txt(45,1136,1700,25,'Solid: current-task control and feedback     Dashed: recorded evidence and task-boundary updates',19,False,'#627a8c')
+f.save()
+(B/'03-drawio/design-note.json').write_text(json.dumps({'skill':'drawio-diagram-builder','independent_design':'Technical wiring blueprint with runtime rails and a task-boundary evolution timeline. No three-column panels.','native':'ZH-runtime-blueprint.drawio'},indent=2),encoding='utf-8')
+
+S=runpy.run_path(str(B.parent/'yz-five-overviews/build_vectors.py'))['SVG']
+s=S('zh-editorial',1420,980,'ZH: two timescales of adaptation','#f5f5f5')
+s.text('title',55,65,'ZH / Two timescales of adaptation',38,'#2d3142',600)
+s.text('sub',55,105,'Semantic decisions now. Revised workflows for subsequent tasks.',22,'#4f5d75')
+s.path('divider','M900,165 V835','#bdc2c9',1,arrow=False)
+s.text('live-label',55,178,'01  DURING A TASK',19,'#bf4520',600)
+s.text('evolve-label',960,178,'02  BETWEEN TASKS',19,'#bf4520',600)
+# Deliberately sparse editorial loop; no nested card-grid.
+s.module('observe',55,230,300,115,'Observe','Task goal + screenshot','#ffffff','#2d3142',25,21)
+s.module('route',500,230,330,150,'Form a semantic route','Facts / unknowns\nProgress / abandon rules','#fbede6','#bf4520',25,20)
+s.module('act',500,610,330,120,'Act through the GUI','One visible action\nInspect the next view','#ffffff','#2d3142',25,20)
+s.module('lessons',55,590,330,160,'Task-local lessons','Conditions + evidence\nCheck applicability\nReset each task','#ffffff','#2d3142',25,20)
+s.path('o-r','M355,286 H500','#4f5d75',2)
+s.path('r-a','M665,380 V610','#4f5d75',2)
+s.text('controlled',695,465,['Controlled by','a versioned','role graph'],20,'#4f5d75')
+s.path('a-l','M500,675 H385','#4f5d75',2)
+s.path('l-r','M220,590 V455 H580 V380','#4f5d75',2)
+s.text('local-reuse',265,443,'Conditional reuse',20,'#4f5d75')
+s.path('next-view','M780,730 V800 H30 V286 H55','#4f5d75',2)
+s.text('next-view-label',470,788,'Next screenshot / feedback',20,'#4f5d75')
+for id,y,title,body in [('traces',240,'Training evidence','Completed real trajectories'),('proposal',415,'Revise the role graph','Roles · gates · information flow'),('check',590,'Verify before binding','Same real input, two workflows\nNext action; zero GUI rollout')]:
+ s.module(id,960,y,400,135,title,body,'#ffffff' if id!='proposal' else '#fbede6','#2d3142' if id!='proposal' else '#bf4520',25,20)
+s.path('traceproposal','M1160,375 V415','#4f5d75',2)
+s.path('proposalcheck','M1160,550 V590','#4f5d75',2)
+s.path('newgraph','M1160,725 V872 H665 V730','#bf4520',2,True)
+s.text('binding',795,860,'Accepted graph → next task',21,'#bf4520')
+s.path('evidence','M830,675 H930 V307 H960','#4f5d75',2,True)
+s.text('footer',55,945,'The base model stays fixed. The graph governs reasoning roles; fragment checks establish local executability.',19,'#4f5d75')
+svg=s.finish();(B/'05-diagram-design/ZH-two-timescales.svg').write_text(svg,encoding='utf-8')
+(B/'05-diagram-design/ZH-two-timescales.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ZH — two timescales</title><style>body{margin:0;background:#f5f5f5}svg{display:block;width:100%;height:auto}</style></head><body>'+svg+'</body></html>',encoding='utf-8')
+(B/'05-diagram-design/design-note.json').write_text(json.dumps({'skill':'diagram-design','independent_design':'Editorial loop plus narrow adaptation spine; 7 major nodes, two restrained coral focal nodes, default style approved previously.','source':'ZH-two-timescales.html'},indent=2),encoding='utf-8')

@@ -1,0 +1,32 @@
+{
+  "arm": "exploration_local",
+  "features": {
+    "exploration": true,
+    "local_memory": true,
+    "task_memory": false,
+    "workflow_evolution": false
+  },
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "allow_live": false,
+  "limits": {
+    "max_steps": 30,
+    "max_requests": 180,
+    "max_seconds": 900
+  },
+  "graph": {
+    "entry": "solve",
+    "max_visits": 32,
+    "nodes": [
+      {
+        "id": "solve",
+        "role": "solver",
+        "when": "always",
+        "next": null
+      }
+    ]
+  },
+  "validation_tasks": [],
+  "design": "solver_seed_v1",
+  "task_manifest": []
+}

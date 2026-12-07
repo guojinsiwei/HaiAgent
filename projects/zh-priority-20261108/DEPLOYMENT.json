@@ -1,0 +1,48 @@
+{
+  "at_utc": "2026-11-08T16:00:54.102Z",
+  "status": "deployed_to_school_and_shared_Cube_modules",
+  "scope": [
+    "OS execution admission",
+    "OS independent cold reset queue",
+    "Web execution admission",
+    "Web shared cold initialization queue"
+  ],
+  "policy": {
+    "highest": "ZH normal train/heldout request that is actually queued",
+    "not_highest": "ZH evolution/development/validation requests; no reserved empty seats while evolving",
+    "other_groups": "unchanged valid-grade-count priority plus waiting compensation, every-fourth oldest normal turn and600s aging",
+    "non_preemptive": true,
+    "no_artificial_wait_timestamps": true
+  },
+  "transition": "Existing imported queue owners use the same old order until legacy tickets drain, avoiding mixed-selector deadlock. Future owners carry zh_solve_first_v1 metadata. In-flight tasks untouched.",
+  "capacity": {
+    "OS": 16,
+    "Web": 20,
+    "OS_cold": 4,
+    "Web_cold": 4,
+    "model": 32
+  },
+  "unchanged": [
+    "Agent source pins",
+    "learning frequency and Graph publication rules",
+    "OS150/Web149 task plans",
+    "current grades and experience",
+    "original1000CNY budgets and all reservations",
+    "CPU-only/no host parameter modifications"
+  ],
+  "validation": {
+    "school_Linux": 10,
+    "Cube1_Linux": 9,
+    "Cube2_production_flock": 2,
+    "real_execution_and_cold_ZH_first": true,
+    "native_four_slot_peak": 4,
+    "exception_release": true,
+    "model_calls": 0,
+    "GUI_actions": 0
+  },
+  "remote_receipts": {
+    "school": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-priority-20261108",
+    "Cube_shared": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-priority-20261108"
+  },
+  "queue_state_write_policy": "only on admission or15s cache refresh"
+}

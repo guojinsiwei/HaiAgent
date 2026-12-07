@@ -1,0 +1,40 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 44,
+  "intent_template_id": 303,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Open my todos page",
+  "intent_template": "Open my todos page",
+  "instantiation_dict": {},
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        "page",
+        "sort"
+      ],
+      "expected": {
+        "url": [
+          "__GITLAB__/dashboard/todos",
+          "__GITLAB__/dashboard/todos?state=pending"
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

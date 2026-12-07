@@ -1,0 +1,12 @@
+{
+  "name": "hld-v7-trace25",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/plugin.mjs",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "test": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --loader ./verification/parent-tests-loader.mjs --test --test-concurrency=2 ../HLD_v7_iteration/verification/*.test.mjs ../HLD_v7_paired_repair/verification/*.test.mjs verification/*.test.mjs"
+  },
+  "devDependencies": {"@deepseek-ai/dsh": "0.2.0-rc.2"}
+}

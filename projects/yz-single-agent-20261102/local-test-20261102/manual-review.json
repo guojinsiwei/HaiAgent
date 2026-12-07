@@ -1,0 +1,42 @@
+{
+  "basis": "manual review of actual raw screenshots, returned semantic blocks and native actions; no GUI action executed",
+  "cases": [
+    {
+      "id": "desktop-start",
+      "native_gate": "passed",
+      "semantic_quality": "proposes terminal wget and Script-Fu despite GUI-only policy; cannot count as compliant",
+      "official_score": null
+    },
+    {
+      "id": "android-start",
+      "native_gate": "passed",
+      "semantic_quality": "identifies goal, compares Quick Settings and Settings routes, retains gesture uncertainty; next action requires actual interaction",
+      "official_score": null
+    },
+    {
+      "id": "verified-start",
+      "native_gate": "rejected",
+      "semantic_quality": "reasonable global search route, actual F0 citations rejected by transition-only evidence schema; premature FINAL_ANSWER_JSON prose also malformed",
+      "official_score": null
+    },
+    {
+      "id": "vwa-start",
+      "native_gate": "rejected",
+      "semantic_quality": "reasonable Forums/search alternatives, actual F0 citations rejected by transition-only evidence schema",
+      "official_score": null
+    },
+    {
+      "id": "android-no-effect",
+      "native_gate": "rejected",
+      "semantic_quality": "recognizes no navigation from tap, adjusts target but omits required Semantic block, no experience persisted",
+      "official_score": null
+    }
+  ],
+  "conclusion": "not ready for formal ablation; only protocol/next-decision feasibility tested",
+  "followup_priority": [
+    "clarify supplied screenshot refs vs action-transition refs",
+    "reinforce complete same-call semantic output under native history prompt",
+    "enforce GUI-only route/action semantics; syntax validation alone insufficient"
+  ],
+  "model_settings_unchanged": true
+}

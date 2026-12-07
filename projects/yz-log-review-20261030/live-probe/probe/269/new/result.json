@@ -1,0 +1,104 @@
+{
+  "task": "269",
+  "variant": "new",
+  "group": "diagnostic_gap",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market women's Shoes category listing (cat=144, reached via Women > Shoes under Clothing, Shoes & Jewelry)",
+      "requested_effect": "Open the women shoes category page filtered to prices under $25",
+      "observed_effect": "F6 shows shopping/clothing-shoes-jewelry.html?cat=144&price=0-25 with 'Now Shopping by: Category: Shoes, Price: $0.00 - $24.99' and sandal/shoe products listed",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F6",
+        "F4",
+        "F3",
+        "F2"
+      ],
+      "reason": "F2 shows the Women filter applied (cat=27), F3 shows Shoes selected within it (cat=144), and F4-F6 show the same Shoes page with the price=0-25 filter applied and 'Price: $0.00 - $24.99 Remove This Item' displayed; visible products are footwear. Both the women-shoes category identity and the under-$25 filter are supported by raw screenshots."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F4",
+          "F3",
+          "F2"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "Full original task covered: category navigation (E1/E3) established Women then Shoes (F2->F3), and E4 applied price=0-25 yielding the filtered page persisted in F6.",
+        "next_step": ""
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F3",
+          "F2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "F2 shows 'Now Shopping by: Category: Women' then F3/F6 show 'Category: Shoes' with cat=144, proving Shoes under the Women branch; page lists shoe products (sandals, flip-flops).",
+        "next_step": ""
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F4"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "F6 URL shows ?cat=144&price=0-25 and the filter panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible product images are consistent with the filtered set.",
+        "next_step": ""
+      }
+    ]
+  },
+  "seconds": 18.90814784396207,
+  "frames": [
+    "F6",
+    "F0",
+    "T5_0",
+    "T5_1",
+    "T5_2",
+    "F4",
+    "F5",
+    "F1",
+    "F3",
+    "F2"
+  ],
+  "payload_sha256": "2bdca488db64f98afe52f6651b680ca61741efd9082718259092a9517d049647"
+}

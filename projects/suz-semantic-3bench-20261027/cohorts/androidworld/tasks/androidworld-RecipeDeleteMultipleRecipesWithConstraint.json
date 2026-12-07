@@ -1,0 +1,563 @@
+{
+  "id": "androidworld-RecipeDeleteMultipleRecipesWithConstraint",
+  "benchmark": "androidworld",
+  "class": "RecipeDeleteMultipleRecipesWithConstraint",
+  "params": {
+    "row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Eggplant Parmesan",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "8 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "as per recipe",
+          "directions": "Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Eggplant Parmesan",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "subject to change",
+          "directions": "Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Eggplant Parmesan",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "8 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "as per recipe",
+          "directions": "Slice eggplant, bread, and fry. Layer in a baking dish with marinara sauce and mozzarella cheese. Bake until bubbly. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      }
+    ],
+    "noise_row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Shrimp Avocado Salad",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "6 servings",
+          "preparationTime": "10 mins",
+          "source": "",
+          "ingredients": "as needed",
+          "directions": "Mix cooked shrimp with avocado, tomatoes, cucumber, and onion. Dress with lime juice, olive oil, salt, and pepper. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Chicken Alfredo Pasta",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "1 serving",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "as needed",
+          "directions": "Cook fettuccine pasta, toss with Alfredo sauce and grilled chicken strips. Serve with a sprinkle of Parmesan cheese. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Chickpea Vegetable Soup",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "6 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "n/a",
+          "directions": "Saut\u00e9 onions, carrots, and celery, add broth, canned tomatoes, and chickpeas. Simmer with spinach and seasonings. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Vegetarian Chili",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "1 serving",
+          "preparationTime": "3 hrs",
+          "source": "",
+          "ingredients": "optional ingredients",
+          "directions": "Cook onions, garlic, bell peppers, and carrots. Add canned tomatoes, kidney beans, black beans, corn, and chili seasoning. Simmer until vegetables are tender. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Chicken Caesar Salad Wrap",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "2 servings",
+          "preparationTime": "3 hrs",
+          "source": "",
+          "ingredients": "subject to change",
+          "directions": "Toss chopped romaine lettuce with Caesar dressing, grilled chicken strips, and Parmesan cheese. Wrap in a large tortilla. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Tomato Basil Bruschetta",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "1 serving",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "to preference",
+          "directions": "Top sliced baguette with a mix of chopped tomatoes, basil, garlic, olive oil, salt, and pepper. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Raspberry Almond Smoothie",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "8 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Blend together raspberries, almond milk, banana, and a scoop of almond butter until smooth. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Cauliflower Fried \"Rice\"",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Pulse cauliflower in a food processor until it resembles rice. Saut\u00e9 with vegetables, soy sauce, and add scrambled eggs. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Zucchini Noodles with Pesto",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "subject to change",
+          "directions": "Spiralize zucchini into noodles, saut\u00e9 with garlic, then mix with pesto sauce. Top with grated Parmesan cheese. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Lentil Soup",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "6 servings",
+          "preparationTime": "3 hrs",
+          "source": "",
+          "ingredients": "optional ingredients",
+          "directions": "Cook onions, carrots, celery, garlic, and lentils in vegetable broth until lentils are tender. Season with thyme and bay leaves. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Grilled Cheese with Tomato and Basil",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "45 mins",
+          "source": "",
+          "ingredients": "various amounts",
+          "directions": "Butter bread slices, layer with cheese, tomato slices, and basil. Grill until bread is toasted and cheese is melted. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Greek Salad Pita Pockets",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "2 hrs",
+          "source": "",
+          "ingredients": "varies",
+          "directions": "Fill pita pockets with lettuce, cucumber, tomato, feta, olives, and Greek dressing. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "BBQ Chicken Quesadillas",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "6 servings",
+          "preparationTime": "2 hrs",
+          "source": "",
+          "ingredients": "adjustable",
+          "directions": "Mix shredded cooked chicken with BBQ sauce. Place on tortillas with cheese, fold and cook until crispy. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Lentil Soup",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "2 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Cook onions, carrots, celery, garlic, and lentils in vegetable broth until lentils are tender. Season with thyme and bay leaves. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Classic Margherita Pizza",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "1 serving",
+          "preparationTime": "10 mins",
+          "source": "",
+          "ingredients": "to preference",
+          "directions": "Spread pizza dough with tomato sauce, top with slices of mozzarella cheese and fresh basil leaves. Bake until crust is golden. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Thai Peanut Noodle Salad",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "3-4 servings",
+          "preparationTime": "45 mins",
+          "source": "",
+          "ingredients": "see directions",
+          "directions": "Toss cooked noodles with a Thai peanut sauce, sliced red bell peppers, cabbage, carrots, and cilantro. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Chickpea Vegetable Soup",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "1 serving",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "various amounts",
+          "directions": "Saut\u00e9 onions, carrots, and celery, add broth, canned tomatoes, and chickpeas. Simmer with spinach and seasonings. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Avocado Toast with Egg",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "2 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "n/a",
+          "directions": "Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Quick Fried Rice",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "3-4 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "adjustable",
+          "directions": "Saut\u00e9 cooked rice with vegetables, add soy sauce and scrambled eggs. Toss until hot. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Chicken Caesar Salad Wrap",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "1 serving",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "n/a",
+          "directions": "Toss chopped romaine lettuce with Caesar dressing, grilled chicken strips, and Parmesan cheese. Wrap in a large tortilla. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Shrimp Avocado Salad",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "45 mins",
+          "source": "",
+          "ingredients": "as needed",
+          "directions": "Mix cooked shrimp with avocado, tomatoes, cucumber, and onion. Dress with lime juice, olive oil, salt, and pepper. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Salmon with Dill Sauce",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "8 servings",
+          "preparationTime": "45 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Bake salmon fillets and serve with a sauce made from Greek yogurt, dill, lemon juice, and garlic. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Vegetable Stir Fry with Tofu",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "1 serving",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "as per recipe",
+          "directions": "Stir-fry tofu cubes until golden, add assorted vegetables and a stir-fry sauce. Serve over rice or noodles. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Grilled Cheese with Tomato and Basil",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "adjustable",
+          "directions": "Butter bread slices, layer with cheese, tomato slices, and basil. Grill until bread is toasted and cheese is melted. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Lemon Garlic Tilapia",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "3-4 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "subject to change",
+          "directions": "Saut\u00e9 tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Vegetable Stir Fry with Tofu",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "8 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "to preference",
+          "directions": "Stir-fry tofu cubes until golden, add assorted vegetables and a stir-fry sauce. Serve over rice or noodles. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Moroccan Chickpea Stew",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "optional ingredients",
+          "directions": "Saut\u00e9 onions, garlic, carrots, and spices. Add canned chickpeas, diced tomatoes, and vegetable broth. Simmer until flavors meld. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Pesto Pasta with Peas",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "8 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "see directions",
+          "directions": "Cook pasta, stir in pesto sauce and cooked peas. Add Parmesan cheese before serving. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Lentil Soup",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "2 servings",
+          "preparationTime": "10 mins",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Cook onions, carrots, celery, garlic, and lentils in vegetable broth until lentils are tender. Season with thyme and bay leaves. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      }
+    ],
+    "ingredient": "eggplant",
+    "seed": 20261080
+  },
+  "instruction": "Delete the recipes from Broccoli app that use eggplant in the directions.",
+  "max_steps": 40,
+  "apps": [
+    "broccoli app"
+  ],
+  "instance_sha256": "b63f420030ca91214a3d205328382e48138561b5191f1dce38e6a086d5fcd9ae"
+}

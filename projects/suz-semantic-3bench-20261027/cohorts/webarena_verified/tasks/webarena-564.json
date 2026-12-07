@@ -1,0 +1,71 @@
+{
+  "sites": [
+    "gitlab",
+    "reddit"
+  ],
+  "task_id": 564,
+  "intent_template_id": 88,
+  "start_urls": [
+    "__GITLAB__",
+    "__REDDIT__"
+  ],
+  "intent": "Create a private repository named live_a_life with a README file containing links to the 3 most active DIY posts from the DIY forum. Use the Web IDE to create the README. Structure it with the repository name as the main heading, \"Most Active DIY Threads\" as a subheading, and a bulleted list of the posts as markdown links (using their titles as link text) in the same order they appear on the forum. Commit to the default branch.",
+  "intent_template": "Create a private repository named {{name}} with a README file containing links to the {{num}} most active DIY posts from the DIY forum. Use the Web IDE to create the README. Structure it with the repository name as the main heading, \"Most Active DIY Threads\" as a subheading, and a bulleted list of the posts as markdown links (using their titles as link text) in the same order they appear on the forum. Commit to the default branch.",
+  "instantiation_dict": {
+    "name": "live_a_life",
+    "num": 3
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__GITLAB__/projects",
+        "http_method": "POST",
+        "post_data": {
+          "project[template_name]": null,
+          "project[name]": "live_a_life",
+          "project[path]": "live_a_life",
+          "project[namespace_id]": "2505",
+          "project[visibility_level]": "0"
+        },
+        "response_status": 302
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "post_data_schema": {
+        "type": "object",
+        "properties": {
+          "$.actions[0].content": {
+            "type": "string",
+            "format": "markdown"
+          }
+        }
+      },
+      "expected": {
+        "url": "__GITLAB__/api/v4/projects/byteblaze%2Flive_a_life/repository/commits",
+        "http_method": "POST",
+        "post_data": {
+          "branch": "main",
+          "$.actions[0].action": "^(update|create)$",
+          "$.actions[0].file_path": "README.md",
+          "$.actions[0].content": "# live_a_life\n\n## Most Active DIY Threads\n\n- [Separate glued plastic parts](__REDDIT__/f/DIY/118903/separate-glued-plastic-parts)\n- [How would you fix this dryer vent mess?](__REDDIT__/f/DIY/118923/how-would-you-fix-this-dryer-vent-mess)\n- [Basement Bulkhead/Soffit + Wall Framing](__REDDIT__/f/DIY/118935/basement-bulkhead-soffit-wall-framing)",
+          "$.actions[1].action": null
+        },
+        "response_status": 201
+      }
+    }
+  ],
+  "revision": 2
+}

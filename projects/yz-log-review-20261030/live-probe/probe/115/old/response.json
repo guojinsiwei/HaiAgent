@@ -1,0 +1,155 @@
+{
+  "raw": "```json\n{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"Chloe Compete Tank product page, Reviews (3) tab on shopping-admin/chloe-compete-tank.html\",\"requested_effect\":\"Return the customer nickname(s) whose review rating is 3 stars or below for Chloe tank\",\"observed_effect\":\"F23 shows all 3 reviews: Concepcion 5 stars, Emerald 4 stars, Teofila 2 stars; only Teofila is at or below 3 stars, matching proposed answer ['Teofila']\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F23\",\"T23_0\",\"T23_1\",\"F21\",\"F22\"],\"reason\":\"Reviews page reached via 'Chloe tank' search results (F21 shows Chloe Compete Tank card clicked); all three reviews visible with star ratings; exactly one qualifying nickname, matching the answer\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"T23_0\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\",\"K1_3\"],\"evidence_ids\":[\"E23\",\"E22\",\"E21\",\"E20\"],\"reason\":\"Answer 'Teofila' matches the only review rated 2 stars visible on F23\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"T23_0\",\"T23_1\"],\"basis\":\"answer\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E23\"],\"reason\":\"Raw screenshot shows 'Review by Teofila' under the 2-star review 'Not for non-petite'; proposed answer ['Teofila'] matches\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"F21\",\"F22\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E21\",\"E22\",\"E23\"],\"reason\":\"F21 shows Chloe Compete Tank in 'Chloe tank' search results; F22/F23 show URL chloe-compete-tank.html and 'You're reviewing: Chloe Compete Tank'\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"T23_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_3\"],\"evidence_ids\":[\"E23\"],\"reason\":\"All 3 reviews visible with star icons: 5 stars (Concepcion), 4 stars (Emerald), 2 stars (Teofila); only Teofila qualifies, none omitted\",\"next_step\":\"none\"}]}\n```",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Chloe Compete Tank product page, Reviews (3) tab on shopping-admin/chloe-compete-tank.html",
+      "requested_effect": "Return the customer nickname(s) whose review rating is 3 stars or below for Chloe tank",
+      "observed_effect": "F23 shows all 3 reviews: Concepcion 5 stars, Emerald 4 stars, Teofila 2 stars; only Teofila is at or below 3 stars, matching proposed answer ['Teofila']",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F23",
+        "T23_0",
+        "T23_1",
+        "F21",
+        "F22"
+      ],
+      "reason": "Reviews page reached via 'Chloe tank' search results (F21 shows Chloe Compete Tank card clicked); all three reviews visible with star ratings; exactly one qualifying nickname, matching the answer"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "T23_0"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2",
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E23",
+          "E22",
+          "E21",
+          "E20"
+        ],
+        "reason": "Answer 'Teofila' matches the only review rated 2 stars visible on F23",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "T23_0",
+          "T23_1"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E23"
+        ],
+        "reason": "Raw screenshot shows 'Review by Teofila' under the 2-star review 'Not for non-petite'; proposed answer ['Teofila'] matches",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "F21",
+          "F22"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E21",
+          "E22",
+          "E23"
+        ],
+        "reason": "F21 shows Chloe Compete Tank in 'Chloe tank' search results; F22/F23 show URL chloe-compete-tank.html and 'You're reviewing: Chloe Compete Tank'",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "T23_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E23"
+        ],
+        "reason": "All 3 reviews visible with star icons: 5 stars (Concepcion), 4 stars (Emerald), 2 stars (Teofila); only Teofila qualifies, none omitted",
+        "next_step": "none"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F5",
+        "F6",
+        "F15",
+        "F16",
+        "F19",
+        "T20_0",
+        "F20",
+        "F21",
+        "F22",
+        "T23_0",
+        "T23_1",
+        "F23"
+      ],
+      "evidence_ids": [
+        "E6",
+        "E16",
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "```json\n{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"Chloe Compete Tank product page, Reviews (3) tab on shopping-admin/chloe-compete-tank.html\",\"requested_effect\":\"Return the customer nickname(s) whose review rating is 3 stars or below for Chloe tank\",\"observed_effect\":\"F23 shows all 3 reviews: Concepcion 5 stars, Emerald 4 stars, Teofila 2 stars; only Teofila is at or below 3 stars, matching proposed answer ['Teofila']\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F23\",\"T23_0\",\"T23_1\",\"F21\",\"F22\"],\"reason\":\"Reviews page reached via 'Chloe tank' search results (F21 shows Chloe Compete Tank card clicked); all three reviews visible with star ratings; exactly one qualifying nickname, matching the answer\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"T23_0\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\",\"K1_3\"],\"evidence_ids\":[\"E23\",\"E22\",\"E21\",\"E20\"],\"reason\":\"Answer 'Teofila' matches the only review rated 2 stars visible on F23\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"T23_0\",\"T23_1\"],\"basis\":\"answer\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E23\"],\"reason\":\"Raw screenshot shows 'Review by Teofila' under the 2-star review 'Not for non-petite'; proposed answer ['Teofila'] matches\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"F21\",\"F22\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E21\",\"E22\",\"E23\"],\"reason\":\"F21 shows Chloe Compete Tank in 'Chloe tank' search results; F22/F23 show URL chloe-compete-tank.html and 'You're reviewing: Chloe Compete Tank'\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F23\",\"T23_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_3\"],\"evidence_ids\":[\"E23\"],\"reason\":\"All 3 reviews visible with star icons: 5 stars (Concepcion), 4 stars (Emerald), 2 stars (Teofila); only Teofila qualifies, none omitted\",\"next_step\":\"none\"}]}\n```"
+    },
+    {
+      "event": "external_critic_status_derived",
+      "decision": "accept",
+      "source": "structured_decision",
+      "official_success": null
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

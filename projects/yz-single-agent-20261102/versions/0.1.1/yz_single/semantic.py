@@ -1,0 +1,114 @@
+"""Task-local semantic exploration state; the sole model supplies judgments."""
+import copy
+import json
+import re
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def text(value):
+    return isinstance(value, str) and 0 < len(value) <= 4000
+
+
+def texts(values, maximum=16):
+    return isinstance(values, list) and len(values) <= maximum and all(text(v) for v in values)
+
+
+def identifier(value):
+    return isinstance(value, str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,47}', value)
+
+
+class Exploration:
+    def __init__(self):
+        self.routes = {}
+        self.memories = {}
+        self.state = {'facts': [], 'unknowns': []}
+        self.selection = None
+
+    def context(self, evidence, frame):
+        return copy.deepcopy({'state': self.state, 'routes': list(self.routes.values()),
+            'experiences': list(self.memories.values()), 'previous_selection': self.selection,
+            'evidence': evidence, 'current_frame': frame,
+            'attribution': 'semantic entries are single-model interpretations, not official scores'})
+
+    def update(self, value, evidence, frame, supplied_frames=None):
+        require(isinstance(value, dict) and set(value) == {
+            'state', 'feedback', 'routes', 'selection', 'experiences', 'completion'}, 'semantic schema')
+        draft = copy.deepcopy(self)
+        frames = set(supplied_frames or [frame])
+        def refs(ids, nonempty=False, screenshots=False):
+            require(texts(ids) and len(ids) == len(set(ids)) and
+                    (bool(ids) or not nonempty) and all(i in evidence or screenshots and i in frames for i in ids), 'unknown/missing evidence')
+        state = value['state']
+        require(isinstance(state, dict) and set(state) == {'facts', 'unknowns'} and
+                texts(state['facts']) and texts(state['unknowns']), 'semantic state')
+        feedback = value['feedback']
+        require(isinstance(feedback, dict) and set(feedback) == {'outcome', 'reason', 'evidence_ids'} and
+                feedback['outcome'] in ('progress', 'stalled', 'contradicted', 'unknown') and text(feedback['reason']), 'feedback')
+        refs(feedback['evidence_ids'], feedback['outcome'] != 'unknown', screenshots=True)
+        require(feedback['outcome'] == 'unknown' or any(i in evidence for i in feedback['evidence_ids']),
+                'action progress requires an actual E transition, not a screenshot alone')
+        require(isinstance(value['routes'], list) and 1 <= len(value['routes']) <= 8, 'routes required')
+        ids = set()
+        for r in value['routes']:
+            require(isinstance(r, dict) and set(r) == {'id', 'description', 'preconditions', 'steps', 'status', 'reason', 'evidence_ids'}, 'route schema')
+            require(identifier(r['id']) and r['id'] not in ids and text(r['description']) and
+                    texts(r['preconditions']) and texts(r['steps']) and r['steps'] and
+                    r['status'] in ('candidate', 'active', 'rejected', 'completed') and text(r['reason']), 'route value')
+            refs(r['evidence_ids'], screenshots=True); ids.add(r['id']); draft.routes[r['id']] = copy.deepcopy(r)
+        require(len(draft.routes) <= 32, 'route archive full; retain task-local bounded state')
+        selection = value['selection']
+        require(isinstance(selection, dict) and set(selection) == {'route_id', 'reason', 'memory_checks'}, 'selection schema')
+        require(selection['route_id'] in draft.routes and draft.routes[selection['route_id']]['status'] == 'active' and
+                text(selection['reason']), 'select an active route')
+        checks = selection['memory_checks']; seen = set()
+        require(isinstance(checks, list) and len(checks) <= 32, 'memory checks')
+        for c in checks:
+            require(isinstance(c, dict) and set(c) == {'id', 'applicable', 'reason', 'frame_ids'} and
+                    c['id'] in self.memories and c['id'] not in seen and type(c['applicable']) is bool and
+                    text(c['reason']) and c['frame_ids'] == [frame], 'memory applicability needs current screenshot')
+            require(not c['applicable'] or self.memories[c['id']]['status'] == 'active', 'invalidated memory reused')
+            seen.add(c['id'])
+        require({i for i, m in self.memories.items() if m['status'] == 'active'} <= seen,
+                'check every active experience for applicability')
+        experiences = value['experiences']
+        require(isinstance(experiences, list) and len(experiences) <= 8, 'experiences limit')
+        seen = set()
+        for m in experiences:
+            require(isinstance(m, dict) and set(m) == {'id', 'claim', 'when', 'outcome', 'status', 'reason', 'evidence_ids'}, 'experience schema')
+            require(identifier(m['id']) and m['id'] not in seen and text(m['claim']) and texts(m['when']) and m['when'] and
+                    m['outcome'] in ('useful', 'ineffective', 'uncertain') and m['status'] in ('active', 'invalidated') and text(m['reason']), 'experience value')
+            refs(m['evidence_ids'], True)
+            if m['outcome'] == 'useful':
+                require(all(evidence[i]['receipt']['status'] != 'failure' for i in m['evidence_ids']), 'failed action cannot certify useful experience')
+            seen.add(m['id']); draft.memories[m['id']] = copy.deepcopy(m)
+        require(len(draft.memories) <= 32, 'experience archive full')
+        require(all(not c['applicable'] or draft.memories[c['id']]['status'] == 'active'
+                    for c in checks), 'cannot use experience invalidated this turn')
+        completion = value['completion']
+        require(isinstance(completion, dict) and set(completion) == {'status', 'reason', 'frame_ids'} and
+                completion['status'] in ('continue', 'success', 'failure') and text(completion['reason']) and
+                completion['frame_ids'] == [frame], 'completion needs current screenshot')
+        draft.state = copy.deepcopy(state); draft.selection = copy.deepcopy(selection)
+        return draft
+
+
+def split_response(response):
+    # Only this explicitly delimited block is semantic state. Never execute it.
+    pattern = r'\A\s*(?:# Step \d+:\s*)?## Semantic\s*\n```json\s*\n(.*?)\n```\s*\n'
+    match = re.match(pattern, response, re.S)
+    require(match is not None, 'missing single Semantic JSON block')
+    def unique(pairs):
+        result = {}
+        for k, v in pairs:
+            require(k not in result, 'duplicate semantic key')
+            result[k] = v
+        return result
+    value = json.loads(match[1], object_pairs_hook=unique,
+                       parse_constant=lambda _: require(False, 'nonfinite JSON'))
+    native = response[match.end():]
+    require('## Semantic' not in native, 'multiple semantic blocks')
+    return value, native

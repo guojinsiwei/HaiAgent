@@ -1,0 +1,45 @@
+2026-10-28：移除红叉；回查历史 Critic
+
+交付范围
+独立候选副本，来源 projects/SUZ-v05，逐文件来源哈希见 source-manifest.json。
+删除视觉警告状态机、红叉/黄色框渲染、Solver 附加标注图片、Planner/Monitor 标注指令和默认配置。
+保留原始截图、诊断裁剪、画面差分、任务内记忆、语义路线与 Critic 原逻辑。
+旧配置 visual_overlay/visual_warnings 即使仍为 true 也不能恢复标注；兼容检查点中的 visualWarnings 被丢弃。
+没有修改活跃发布目录、调度器、预算、实验题目；没有启动新实验。
+这是算法开发副本，不可整包替换最新 r21 部署：生产传输/预算修复应按现有发布流程保留并重新合并验收。
+
+验证
+服务器独立同名目录，CPU 离线测试，脚本化模型返回，新增真实模型调用 0。
+Node 61/61；Python 98/98。完整日志 node-validation.txt、python-validation.txt。
+覆盖：旧警告响应/检查点不能传入 Solver；旧开关不能生成标注；局部原图裁剪保留；截图来源哈希保留。
+本地 Windows 全套测试因 Linux fcntl 缺失及沙箱文件重命名权限受阻，最终结果采用服务器 Linux 完整回归。
+来源目录哈希核对未改变。
+
+历史 Critic 判断
+目前证据没有支持某一整版 Critic 已长期可靠。成功率较高的 Agent 整体成绩也不能替代 Critic 专项评价。
+早期 SUZ 审计（suz-semantic-3bench-20261027/current-repair/suz-mechanism-summary.json）：
+OSWorld 49 道已完成题，Critic 接受 32，其中 8 道未完全通过；WebArena 44 道已完成题，接受 24，其中 11 道未完全通过。
+该计数为任务中出现过 accept，和最终以 accept 结束的计数有区别。合计接受 56，19 未完全通过。
+这些旧题与新轮并非同一完整样本，不能用此比例直接断言版本改进幅度。
+最新 SUZ 审计（gui-transport-repair-r21-20261028/mechanism-audit）：55 道接受且已有官方评分，其中 15 道未完全通过。
+同时出现大量重复审查；WebArena 603 的快照有 134 次 Critic 请求、76 次独立任务审计，Planner 只有初始化的一次调用。
+
+最值得借鉴的历史代码：hld-efficiency-v9-repair-20261023/candidate/src/full-integration.mjs:473
+1. 检查后保存 checkedReview，状态标识未变时，格式重试复用 plan/receipts，仅重做 verdict。
+2. 同次审查只允许一次格式修复，重复失败记录 incomplete_critic_protocol；不把格式故障当成任务缺陷发给 Solver 无限修复。
+3. critic-cache.mjs 检查目标/依赖指纹与观察序号，拒绝跨状态、未知状态和跨会话盲目复用。
+4. review-policy.mjs 的 closureValid 按缺口对应证据，防止全局 accept 清空未解决问题。
+上述是代码层面值得恢复的性质；现有证据不证明 V9.1 的 Critic 判断准确率最好。
+该代码也包含 review 预算退出及 completed_with_unverified_critic 回退，不能直接整体搬入 GUI 实验。
+
+当前问题的实际位置
+SUZ-v05/src/controller.mjs:132 左右：验证状态 verifying/review_ready 强制 plan=false。
+SUZ-v05/python/suz_agent.py:298 起：每次 review_ready 再跑 audit，再跑 review；review 格式失败触发 recover，后续可再进入同一路径。
+verification.mjs 校验 K/E/F 引用与覆盖关系。这能保证结构有效，无法自动保证图像中的实际结果满足用户全部要求。
+把 audit、逐项 check、最终 review 堆叠，会产生多个模型判断之间的格式冲突。失败恢复缺少按证据状态去重与明确交还控制权的闭环。
+
+建议下一步（本次尚未改 Critic）
+借鉴 V9.1 的“有效证据保留、重复格式处理去重、失败退出审查”三点。
+每个未满足要求必须给出具体缺口和观察动作；确需改变任务方案时释放验证状态给 Planner。
+复用必须匹配当前页面/对象/操作后的证据状态，不能照搬 CLI 的文件指纹假设。
+验收样例应包含循环失败、错误接受、正确完成三个类别，衡量误放行率、误拦截率与额外请求数；离线协议测试通过不能代替真实视觉判断效果。

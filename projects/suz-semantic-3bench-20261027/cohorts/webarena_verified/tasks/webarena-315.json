@@ -1,0 +1,38 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 315,
+  "intent_template_id": 324,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Get the email addresses of the top 3 contributors (by commit count) to Pytorch GAN repo",
+  "intent_template": "Get the {{attribute}} of the top 3 contributors (by commit count) to {{repo}} repo{{retrieved_data_format_spec}}",
+  "instantiation_dict": {
+    "repo": "Pytorch GAN",
+    "attribute": "email addresses",
+    "retrieved_data_format_spec": ""
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          "eriklindernoren@live.se",
+          "eriklindernoren@gmail.com",
+          "pinnacle.chen@qq.com"
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

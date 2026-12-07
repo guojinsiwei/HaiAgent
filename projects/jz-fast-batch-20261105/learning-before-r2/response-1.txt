@@ -1,0 +1,85 @@
+```json
+{
+  "experiences": [
+    {
+      "kind": "task",
+      "condition": "Enabling a Chrome settings toggle (for example the Do Not Track request setting on the cookies/third-party-cookies page) that triggers a confirmation dialog after the click.",
+      "avoid_when": "Settings pages that apply changes immediately without a confirmation prompt, or verification steps where a fresh post-dismissal screenshot is unavailable.",
+      "lesson": "After clicking a Chrome settings toggle that opens a confirmation dialog, click Confirm in the dialog and then verify persistence on a fresh, settled screenshot of the settings page; compare the toggle state against the pre-change screenshot to prove the setting stayed enabled after the dialog was dismissed.",
+      "roles": {
+        "planner": "Plan the toggle click and explicitly include a dialog-confirmation step plus a final settled-state verification check.",
+        "solver": "Click the toggle, click Confirm in the dialog, then take a fresh screenshot of the settings page after the dialog closes.",
+        "monitor": "Verify the toggle is enabled in the fresh post-dialog screenshot, not in a transient dialog frame, comparing with the earlier off state."
+      },
+      "signals": ["chrome settings toggle enabled", "do not track confirmation dialog", "settings page settled state", "toggle persistence after dialog"],
+      "sources": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "snapshot_sha256": "2c06df51ddb67d23ac8414c788599d2b9526c5875de07e260e8fa4f4ac1e371d",
+          "evidence_ids": ["E4", "E3"],
+          "event_indices": [24, 98, 110, 150, 155],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "condition": "Changing VLC playback or interface behavior (for example disabling auto-close after playback, or raising the maximum displayed volume) via the VLC preferences GUI.",
+      "avoid_when": "VLC tasks where the target setting is already visible in Simple Preferences without switching to the All/advanced tree, or tasks where reopening preferences to verify is not required by the goal.",
+      "lesson": "VLC behavior settings live in Tools > Preferences; if the option is not in the Simple tabs (e.g. the auto-close playback option or the Qt maximum-volume value), switch to the All/advanced settings view and navigate the category tree, click Save, and reopen preferences to verify the value persisted. Field navigation (scrolling and expanding tree nodes) may take several clicks before the target option is visible.",
+      "roles": {
+        "planner": "Include the Simple-vs-All preferences decision, tree navigation steps, a Save step, and a reopen-to-verify step in the plan.",
+        "solver": "Navigate Tools > Preferences, switch to All settings when needed, locate the target node by scrolling/expanding the tree, change the option, click Save.",
+        "monitor": "Confirm the changed option value in a fresh screenshot and require reopened preferences to verify persistence before accepting."
+      },
+      "signals": ["vlc tools preferences", "advanced all settings tree", "vlc save preferences", "playlist playback option", "maximum volume setting"],
+      "sources": [
+        {
+          "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+          "snapshot_sha256": "de9e3c5daea567d4225fc6885b1fde1696d685b887448328c46a5fa5fb8ca42a",
+          "evidence_ids": ["E4", "E6", "E7", "E8"],
+          "event_indices": [24, 199, 224, 232, 233, 235, 236, 240, 241, 245, 246],
+          "outcome": "unknown"
+        },
+        {
+          "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+          "snapshot_sha256": "e50f1a5c8a14d04a364e2b5c33e062c366e5ed4b8c66f4fab72d76ba0713b779",
+          "evidence_ids": ["E6", "E7", "E8"],
+          "event_indices": [24, 150, 197, 199, 209, 214, 218, 219, 220],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "collaboration",
+      "condition": "A monitor or converter role call repeatedly fails with a model transport error during an active GUI route, and recovery attempts for that role are retried until the recovery attempt limit is reached.",
+      "avoid_when": "Transport failures resolve on the first recovery attempt, or when no dispatchable next action exists because the task genuinely needs the failed role's output to proceed.",
+      "lesson": "Observed information gap: when monitor/converter transport failures exhaust the recovery limit mid-route, the run halts without the Solver producing any next action, even though fresh observations and prior route state were available for a concrete next step. Conditional improvement: after one failed transport attempt for a support role, prefer a scheduled retry path that lets Solver act on the current observation while still recording the role's pending need, instead of re-attempting the same role until the recovery budget is spent. Counterexample: tasks where role retries succeeded on later attempts, or verification stages where acting without the monitor's verdict would bypass acceptance gates.",
+      "roles": {
+        "planner": "If consulted after repeated role transport failures, prioritize a solver-executable next step from the latest observation over re-planning.",
+        "solver": "On handoff after transport failure of a support role, propose the next concrete GUI action from the current observation rather than waiting for the failed role.",
+        "monitor": "Record the pending verification need explicitly so it is re-evaluated when the transport failure clears, rather than silently dropped at halt."
+      },
+      "signals": ["model transport failure role", "monitor recovery limit reached", "converter retry after transport error", "solver next action after failure"],
+      "sources": [
+        {
+          "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+          "snapshot_sha256": "de9e3c5daea567d4225fc6885b1fde1696d685b887448328c46a5fa5fb8ca42a",
+          "evidence_ids": ["E9"],
+          "event_indices": [24, 249, 251],
+          "outcome": "unknown"
+        },
+        {
+          "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+          "snapshot_sha256": "e50f1a5c8a14d04a364e2b5c33e062c366e5ed4b8c66f4fab72d76ba0713b779",
+          "evidence_ids": ["E8"],
+          "event_indices": [220, 221],
+          "outcome": "unknown"
+        }
+      ]
+    }
+  ],
+  "retire_ids": [],
+  "reason": "Protocol repair: the collaboration store rejected outcome 'effective' because the cited transport-failure runs had no accepted Monitor feedback matching the outcome. Both collaboration sources now cite the actual monitor/converter role operations and the subsequent halts with outcome 'unknown', since those runs ended in model transport failure without accepted Monitor output. The Chrome Do Not Track task lesson keeps outcome 'effective': it now cites the natively accepted Monitor role event (eligible index 98) plus the dispatched action, verdict acceptance and successful finalize in the same executed transition. The VLC preferences lesson combines two tasks: in one run the accepted Monitor feedback (expand the advanced settings tree node) was followed by a dispatched action that was observed, so that source is marked effective; the other run was cut short by a transport failure and remains unknown, so the lesson keeps its conditions and avoid_when to avoid overgeneralizing. No execution policy or workflow replacement is proposed: the only recurring coordination issue (transport-failure retry exhaustion halting runs mid-route) cannot be addressed within the permitted graph vocabulary without altering recovery semantics, and no other coordination problem recurred across two distinct tasks. No existing experiences were supplied, so retire_ids is empty."
+}
+```

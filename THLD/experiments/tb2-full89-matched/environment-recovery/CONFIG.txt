@@ -1,0 +1,9 @@
+THLD 全量 TB2 环境修复接续，2026-11-26
+
+恢复对象：headless-terminal、build-cython-ext、extract-moves-from-video、tune-mjcf、count-dataset-tokens。五题原预检均零模型，三份原生 cleanup_succeeded 和两次 VM/容器前 Docker 探测失败已核验。原始记录保留。
+
+修复仅在环境层：Docker 连续三次健康检查、有界等待；每批自身冷启动使用独占锁串行；安装命令等待 30 秒调整为 120 秒。此等待属于环境准备。模型解题时限 7200 秒、400 请求、600 工具、每题历史估算 8 元，50 题 2 并发/39 题 4 并发不变。模型入口、打包源码和所有 89 道官方任务哈希不变。
+
+接续器只替换原调度器，接管原在途 worker；在途题和正常 0 分不重跑。五道零调用故障优先重新预检，首次模型调用仍仅一次。恢复预检若再次失败则保留，不循环重试。原 paid usage 和未知预留不清空。统一结果固定分母 89，原结果与恢复记录通过 source 路径区分。
+
+实际启动和在途接管以远端 launch.json、started.json、progress.json 为准，不能仅凭部署或测试通过宣称已运行。

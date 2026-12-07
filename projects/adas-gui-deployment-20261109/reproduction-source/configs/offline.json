@@ -1,0 +1,12 @@
+{
+  "mode": "offline",
+  "model": {"model_id": "synthetic-fixture-v1", "max_output_tokens": 512},
+  "output_dir": "artifacts/adas-offline",
+  "search": {"new_candidates": 1, "debug_max": 3},
+  "budget": {"episodes": 100, "model_requests": 2000, "tokens": 100000000, "cost_usd": 0},
+  "episode": {"repeats": 1, "test_repeats": 1, "max_actions": 50, "max_model_requests": 150,
+              "max_observations": 200, "max_seconds": 15, "min_observe_interval": 0.0},
+  "manifests": {"opt": "configs/opt.json", "select": "configs/select.json"},
+  "selection": {"top_k": 3},
+  "protocol": {"version": "synthetic-v1", "platform": "synthetic", "official_benchmark": false}
+}

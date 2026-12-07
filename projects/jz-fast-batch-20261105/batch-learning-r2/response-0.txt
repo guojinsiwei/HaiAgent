@@ -1,0 +1,114 @@
+{
+  "experiences": [
+    {
+      "kind": "task",
+      "condition": "A browser or desktop settings toggle (e.g., Do Not Track, Do Not Disturb) has just been flipped in a settings surface, and the goal is the persisted final state rather than the intermediate click.",
+      "avoid_when": "Toggles or menu actions that apply instantly with no dialog (e.g., renaming a file, opening a popover); do not demand an extra confirmation where none exists, and skip when the confirmation dialog is already confirmed and the toggle verified on a re-observation.",
+      "lesson": "A settings toggle is often not final after the first click: applications may open a modal confirmation that must be accepted, or a preferences dialog that must be Saved. Verify on a fresh observation that the toggle remains in the target state after the dialog closes or Save completes; only then treat the setting as achieved. An intermediate frame showing the toggle on while a dialog is still open is not final-state evidence.",
+      "roles": {
+        "planner": "Include the confirmation/Save step as an explicit route step whenever a settings toggle is involved, and require a settled re-observation before completion.",
+        "solver": "After flipping a toggle, look for an open confirmation dialog or Save button and complete it; do not proceed to completion claims while such a dialog is still open.",
+        "monitor": "Compare the toggle state across before/after frames and explicitly flag whether a confirmation dialog or unsaved dialog is present; mark the action effective only for what it actually changed."
+      },
+      "signals": [
+        "settings toggle just clicked",
+        "confirmation dialog open",
+        "preferences dialog unsaved",
+        "toggle state before and after",
+        "persist setting final state"
+      ],
+      "sources": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "snapshot_sha256": "2c06df51ddb67d23ac8414c788599d2b9526c5875de07e260e8fa4f4ac1e371d",
+          "evidence_ids": ["E3"],
+          "event_indices": [98, 99],
+          "outcome": "effective"
+        },
+        {
+          "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+          "snapshot_sha256": "de9e3c5daea567d4225fc6885b1fde1696d685b887448328c46a5fa5fb8ca42a",
+          "evidence_ids": ["E7"],
+          "event_indices": [199, 200],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "condition": "In VLC media player preferences, the target option is not visible on the Simple Preferences Interface tab (e.g., playback exit behavior, record directory, or Qt volume display limits).",
+      "avoid_when": "The option is already visible in the Simple view or the setting lives in a different application entirely; do not switch to the advanced view redundantly, and check whether the current app offers the setting before switching tools.",
+      "lesson": "Many VLC options are absent from the Simple Preferences Interface tab. Switch 'Show settings' to the advanced (All) tree view and navigate to the relevant category (e.g., the Playlist category for quit-after-playback behavior, Interface > Main interfaces > Qt for display limits), or use the appropriate Simple tab such as Input / Codecs for the record directory. Inspect the pane contents before toggling anything, and Save after the change.",
+      "roles": {
+        "planner": "Plan a fallback that switches VLC preferences to the advanced tree view when the target option is not visible in the Simple Interface tab.",
+        "solver": "If the Simple view lacks the target option, switch to the All view, select the matching category node, read its options, change only the intended setting, and click Save.",
+        "monitor": "Record which preferences view and tab was active and whether the target option was present, so the route can distinguish 'not visible' from 'does not exist'."
+      },
+      "signals": [
+        "VLC Simple Preferences lacks option",
+        "switch to All settings view",
+        "advanced preferences tree category",
+        "VLC Input Codecs record directory",
+        "save preferences after change"
+      ],
+      "sources": [
+        {
+          "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+          "snapshot_sha256": "de9e3c5daea567d4225fc6885b1fde1696d685b887448328c46a5fa5fb8ca42a",
+          "evidence_ids": ["E3", "E7"],
+          "event_indices": [99, 100, 199, 200],
+          "outcome": "effective"
+        },
+        {
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+          "snapshot_sha256": "5ae40a2b41705ab4d1769f3f0a7af0c025c5a080751d775876b33a4a7b51dddc",
+          "evidence_ids": ["E9"],
+          "event_indices": [251, 252],
+          "outcome": "effective"
+        },
+        {
+          "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+          "snapshot_sha256": "e50f1a5c8a14d04a364e2b5c33e062c366e5ed4b8c66f4fab72d76ba0713b779",
+          "evidence_ids": ["E3"],
+          "event_indices": [98, 99],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "collaboration",
+      "condition": "A monitor report follows an action that changed a settings surface, and the goal state requires a persisted or confirmed final state.",
+      "avoid_when": "The observation already shows a fully settled, verified end state with no pending dialog or unsaved change; in that case an extra persistence checkpoint adds nothing.",
+      "lesson": "Observed information gap: solver actions flipped toggles or clicked settings while confirmation dialogs stayed open or changes were unsaved, so visual completion was premature. Monitor feedback that explicitly compares before/after frames and names the pending persistence step redirected the next solver action toward Confirm/Save, preventing a false completion. Retain this explicit pending-persistence check in monitor-to-solver handoff before any completion claim.",
+      "roles": {
+        "planner": "Treat monitor flags about open dialogs or unsaved changes as blocking the completion path until resolved.",
+        "solver": "Act on monitor feedback naming the pending confirmation or Save step before considering the setting done.",
+        "monitor": "Always report whether a dialog is still open or a change is unsaved, and name the exact next action needed to reach the settled state."
+      },
+      "signals": [
+        "monitor flags unsaved change",
+        "confirmation dialog still open",
+        "toggle not yet finalized",
+        "settled state verification pending"
+      ],
+      "sources": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "snapshot_sha256": "2c06df51ddb67d23ac8414c788599d2b9526c5875de07e260e8fa4f4ac1e371d",
+          "evidence_ids": ["E3"],
+          "event_indices": [98, 99],
+          "outcome": "effective"
+        },
+        {
+          "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+          "snapshot_sha256": "de9e3c5daea567d4225fc6885b1fde1696d685b887448328c46a5fa5fb8ca42a",
+          "evidence_ids": ["E7"],
+          "event_indices": [199, 200],
+          "outcome": "effective"
+        }
+      ]
+    }
+  ],
+  "retire_ids": [],
+  "reason": "Three reusable lessons emerge from the batch. First, settings toggles are frequently not final on a single click: in the Chrome Do Not Track task the toggle opened a confirmation dialog that had to be accepted, and in the VLC auto-close task the unchecked option remained unsaved with the dialog open; in both cases accepted Monitor reports explicitly flagged the pending persistence step, so the next action targeted Confirm/Save. Second, across all three VLC tasks the target option was missing from Simple Preferences and required the advanced (All) tree view or a different tab (Playlist for quit-after-playback, Input / Codecs for the record directory), which is a consistent prerequisite worth retaining. Third, as a collaboration observation, monitor feedback comparing before/after frames and naming the pending confirmation/Save step reliably closed the information gap between a click and the actual goal state, so this checkpoint should stay in the monitor-to-solver handoff. No replacement workflow is proposed: the only coordination anomalies are two halts labeled 'model transport failed: ValueError; recovery attempt limit reached' (during a converter call and a monitor call) and one 'runner_step_limit' halt. Without explicit attempt or timing records these do not establish a retry, a workflow defect, or a bypassable budget, and budget guards cannot be relaxed via graph changes. The existing observe/monitor/solver/verify loop otherwise advanced cleanly to visual acceptance in the successful tasks, so a graph change would be unsupported. No existing experiences were supplied to retire."
+}

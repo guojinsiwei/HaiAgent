@@ -1,0 +1,81 @@
+{
+  "experiences": [
+    {
+      "condition": "A planner role receives a structured context in which bounded retrieval has omitted some archived observations, and the environment validates that every observation ID cited in planner output exists in the supplied context; resubmission is attempted after a rejection.",
+      "avoid_when": "Do not apply when the planner's supplied context already contains every observation it cites (normal citation is then correct); when a rejection message indicates a pure field-format problem with a stated fix; or when the active route is off-target, because retaining it without reselection can lock in a wrong direction and an explicit switch or repair request is preferable. Also, a single rejection does not establish that the citation habit is wrong: in the source trajectory rejection reasons differed across attempts (citation validity vs. an anomaly classification), so diagnose each stated reason instead of assuming one cause.",
+      "lesson": "Before submitting planner output, restrict observation citations to IDs present in the currently supplied context; for items omitted by retrieval limits, mark them unknown, use permitted memory references, or request retrieval instead of citing the omitted ID. If submissions are repeatedly rejected, treat this as a degradation signal: report the exact rejection reasons and unresolved citations to the monitoring layer rather than resubmitting near-identical output. If the planner becomes unavailable while the active route is already on target, retaining that route without reselection preserves progress but forfeits route re-evaluation; record it as a degraded mode so downstream roles know planning was skipped, not performed.",
+      "roles": {
+        "planner": "Pre-validate the citation list against the IDs visible in the supplied context before each submission; on rejection, repair only the stated defect (format, unknown IDs, or anomaly classification) and change one thing at a time; log which needed observations were omitted.",
+        "solver": "When planner output is unavailable after repeated rejections, continue the active on-target route without inventing new navigational directions, and hand an honest state account to verification instead of waiting idle or improvising.",
+        "monitor": "Track consecutive role-protocol rejections as an anomaly signal; surface the specific reason string and, when determinable, which cited IDs were unknown, so the planner can repair in one attempt and the fallback decision stays auditable."
+      },
+      "signals": [
+        "planner protocol rejection unknown evidence ids",
+        "planner unavailable fallback retain active route",
+        "bounded retrieval omitted observation citation",
+        "repeated role rejection anomaly signal"
+      ],
+      "sources": [
+        {
+          "task_id": "webarena-160",
+          "snapshot_sha256": "8636a65db73c4e93b06f0674fbb07312c7c81a55459befa65c13ff448d38e6b4",
+          "evidence_ids": ["E13", "E16", "E17"],
+          "event_indices": [129, 140, 142, 155, 157, 254, 263],
+          "outcome": "unknown"
+        }
+      ]
+    },
+    {
+      "condition": "A converter role turns a step batch of executed transitions into semantic-trace segments, and the trace layer validates that the segments partition exactly the current batch's transitions once each in chronological order; earlier observations may be semantically continuous with the current one.",
+      "avoid_when": "Do not apply when the batch itself contains multiple transitions (each must then appear exactly once across segments); when a rejection message states a different partition rule; or when prior-step context is genuinely required for interpretation, in which case it belongs in the narrative or unknowns rather than in the segment's citation list.",
+      "lesson": "Partition segments strictly over the current batch: every transition in the batch assigned to exactly one segment, in chronological order, and no earlier-step observation folded into a segment's citation list. Continuity with earlier observations belongs in the summary text or unknowns. Downstream consumers should treat a failed partition as 'trace not ready for this batch' and wait for the corrected trace instead of consuming a partial one.",
+      "roles": {
+        "planner": "Gate planning on the trace update confirming full batch coverage with no pending items; if conversion failed, base route evaluation on the raw executed transition record and explicitly flag the trace as incomplete.",
+        "solver": "If a conversion failure is announced, avoid conditioning the next action on a half-converted trace; rely on the executed transition receipt and wait for the corrected trace before route-relevant decisions.",
+        "monitor": "Check that the union of segment citations equals the batch's transitions exactly once each; flag inclusion of prior-step observations as a partition violation rather than a content error."
+      },
+      "signals": [
+        "semantic trace segment partition batch",
+        "converter partition rejection chronological order",
+        "trace pending coverage not ready"
+      ],
+      "sources": [
+        {
+          "task_id": "webarena-160",
+          "snapshot_sha256": "8636a65db73c4e93b06f0674fbb07312c7c81a55459befa65c13ff448d38e6b4",
+          "evidence_ids": ["E19", "E20"],
+          "event_indices": [148, 149, 150, 247, 249, 250, 251],
+          "outcome": "unknown"
+        }
+      ]
+    },
+    {
+      "condition": "A navigation or selection task whose acceptance hinges on a comparative claim (best/cheapest/smallest) evaluated over an inspected subset of options, where the actor is about to submit for completion review and a verifier will adjudicate from the final visible state plus captured segment evidence.",
+      "avoid_when": "Do not apply when the task demands exhaustive comparison over the full option set (a bounded claim would then be wrong and further inspection is required); when the decisive identifiers cannot be brought into the final view or captured segments (supply targeted captures instead); or when a suitable option was visible but not examined, in which case the claim must be scoped only to what was genuinely inspected. Never read verifier acceptance as official task success while the execution receipt remains unverified.",
+      "lesson": "Before requesting completion review, position the interface so the decisive identifiers for each goal are readable in the final state or captured segments, and phrase comparative claims as bounded over the inspected set with the uninspected remainder recorded as unknown. Verifier checks should name the concrete identifier categories to read (title, price, stock/identifier line, breadcrumb or URL, stated capacity or specification) and the discriminating alternatives already seen, so acceptance rests on readable evidence rather than the actor's assertion.",
+      "roles": {
+        "planner": "When declaring a route target reached, state whether the comparative premise is bounded or exhaustive and hand the verifier a check scope matching what was actually inspected, listing the uninspected remainder as unknown.",
+        "solver": "Before terminating, make one positioning action that brings the decisive identifiers into the final view, and report status consistent with the receipt (unverified stays unverified) rather than asserting success.",
+        "monitor": "Anchor acceptance on reading the named identifier categories from the final state and captured segments; keep comparisons bounded to the inspected set and record anything unverified instead of inferring it."
+      },
+      "signals": [
+        "final state decisive evidence positioning",
+        "bounded best among inspected options",
+        "verifier checks concrete identifiers",
+        "completion review evidence handoff"
+      ],
+      "sources": [
+        {
+          "task_id": "webarena-160",
+          "snapshot_sha256": "8636a65db73c4e93b06f0674fbb07312c7c81a55459befa65c13ff448d38e6b4",
+          "evidence_ids": ["E15", "E18", "E19", "E20"],
+          "event_indices": [160, 162, 164, 260, 261, 265, 266, 267, 268],
+          "outcome": "unknown"
+        }
+      ]
+    }
+  ],
+  "retire_ids": [],
+  "reason": "Three handoff frictions are observable in the supplied window. (1) Concrete handoff problem: planner submissions near the end were rejected repeatedly with differing reasons (an evidence_ids format rule, then 'unknown or missing evidence IDs', then an anomaly classification), culminating in planner unavailability and a fallback that retained the active route without reselection; the role-specific improvement is planner-side pre-validation of citations against the supplied context and monitor-side surfacing of exact rejection reasons, with the fallback treated as degraded mode. The specific observation IDs that triggered the 'unknown or missing' rejections are unknown from the supplied data; the cited evidence IDs are those referenced inside the rejected submissions. (2) A converter segment folded a prior-step observation into the current batch's partition and was rejected; the retry cited only the current batch's transition and the trace updated cleanly. (3) Solver-to-verifier handoff: the solver positioned the final view and terminated, and the verifier's checks named concrete identifier categories and bounded the comparative claim to inspected options before accepting; however, every transition receipt reads 'task success unverified', official success is null, and the halt reason is a visual-acceptance model claim, so no task success is inferred. No accepted Monitor-role output exists in the supplied window (observed roles: planner, solver, converter, critic), so all outcomes are recorded as unknown rather than effective/ineffective. No existing experiences were supplied, so nothing is retired. These are unevaluated candidates; observed associations do not establish causal benefit.",
+  "notes": ""
+}

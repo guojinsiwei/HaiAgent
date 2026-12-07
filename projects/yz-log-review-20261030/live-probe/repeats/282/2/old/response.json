@@ -1,0 +1,150 @@
+{
+  "raw": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market search results for 'Nike slide slipper' (page 1, items 1-12)\",\"requested_effect\":\"Return object with keys names (full Nike slide slipper product names), min and max (numbers) only\",\"observed_effect\":\"Raw screenshots F12/F13/T18_0 show 9 Nike slide products with names and prices: Victori One Comfort Slide $36.86, Air Max Camden Slide $69.00, Benassi JDI Fanny Pack Slides $54.94, Offcourt Slide $48.61, Jordan Break Slide $42.81, Victori One Slide $61.00, Benassi Solarsoft (Black/White) $39.95, Benassi Solarsoft (Midnight Navy/Blue) $90.65, Owaysis Slide $73.99; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01, page-2 slippers in F9) correctly excluded\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F18\",\"T18_0\",\"F13\",\"F12\",\"F9\"],\"reason\":\"Proposed answer contains exactly keys names/min/max, all 9 names traceable verbatim to on-screen card text, min=36.86 and max=90.65 match observed prices; page 2 (F9) shows only non-Nike slippers, consistent with the captured set being the available Nike models\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F18\",\"T18_0\",\"F13\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_3\"],\"evidence_ids\":[\"E18\",\"E13\"],\"reason\":\"Full original task satisfied: names and price range returned in the exact requested object format, verified against raw screenshots\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"All 9 Nike slide product full names visible and matching the proposed list, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"Prices for all captured Nike models visible: min 36.86 (Victori One Comfort Slide) and max 90.65 (Benassi Solarsoft Midnight Navy/Blue) supported by on-screen values\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F18\"],\"basis\":\"answer\",\"check_ids\":[\"K1_3\"],\"evidence_ids\":[\"E18\"],\"reason\":\"Proposed answer is a bare object with only names (9 exact on-screen names), min:36.86 and max:90.65 as numbers, no extra keys or prose\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market search results for 'Nike slide slipper' (page 1, items 1-12)",
+      "requested_effect": "Return object with keys names (full Nike slide slipper product names), min and max (numbers) only",
+      "observed_effect": "Raw screenshots F12/F13/T18_0 show 9 Nike slide products with names and prices: Victori One Comfort Slide $36.86, Air Max Camden Slide $69.00, Benassi JDI Fanny Pack Slides $54.94, Offcourt Slide $48.61, Jordan Break Slide $42.81, Victori One Slide $61.00, Benassi Solarsoft (Black/White) $39.95, Benassi Solarsoft (Midnight Navy/Blue) $90.65, Owaysis Slide $73.99; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01, page-2 slippers in F9) correctly excluded",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F18",
+        "T18_0",
+        "F13",
+        "F12",
+        "F9"
+      ],
+      "reason": "Proposed answer contains exactly keys names/min/max, all 9 names traceable verbatim to on-screen card text, min=36.86 and max=90.65 match observed prices; page 2 (F9) shows only non-Nike slippers, consistent with the captured set being the available Nike models"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F18",
+          "T18_0",
+          "F13"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E18",
+          "E13"
+        ],
+        "reason": "Full original task satisfied: names and price range returned in the exact requested object format, verified against raw screenshots",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F12",
+          "F13",
+          "T18_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E18"
+        ],
+        "reason": "All 9 Nike slide product full names visible and matching the proposed list, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F12",
+          "F13",
+          "T18_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E18"
+        ],
+        "reason": "Prices for all captured Nike models visible: min 36.86 (Victori One Comfort Slide) and max 90.65 (Benassi Solarsoft Midnight Navy/Blue) supported by on-screen values",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F18"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E18"
+        ],
+        "reason": "Proposed answer is a bare object with only names (9 exact on-screen names), min:36.86 and max:90.65 as numbers, no extra keys or prose",
+        "next_step": "none"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F9",
+        "F10",
+        "F12",
+        "F13",
+        "F15",
+        "F16",
+        "F17",
+        "T18_0",
+        "T18_1",
+        "T18_2",
+        "F18"
+      ],
+      "evidence_ids": [
+        "E4",
+        "E6",
+        "E10",
+        "E13",
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market search results for 'Nike slide slipper' (page 1, items 1-12)\",\"requested_effect\":\"Return object with keys names (full Nike slide slipper product names), min and max (numbers) only\",\"observed_effect\":\"Raw screenshots F12/F13/T18_0 show 9 Nike slide products with names and prices: Victori One Comfort Slide $36.86, Air Max Camden Slide $69.00, Benassi JDI Fanny Pack Slides $54.94, Offcourt Slide $48.61, Jordan Break Slide $42.81, Victori One Slide $61.00, Benassi Solarsoft (Black/White) $39.95, Benassi Solarsoft (Midnight Navy/Blue) $90.65, Owaysis Slide $73.99; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01, page-2 slippers in F9) correctly excluded\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F18\",\"T18_0\",\"F13\",\"F12\",\"F9\"],\"reason\":\"Proposed answer contains exactly keys names/min/max, all 9 names traceable verbatim to on-screen card text, min=36.86 and max=90.65 match observed prices; page 2 (F9) shows only non-Nike slippers, consistent with the captured set being the available Nike models\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F18\",\"T18_0\",\"F13\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_3\"],\"evidence_ids\":[\"E18\",\"E13\"],\"reason\":\"Full original task satisfied: names and price range returned in the exact requested object format, verified against raw screenshots\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"All 9 Nike slide product full names visible and matching the proposed list, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F12\",\"F13\",\"T18_0\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E13\",\"E18\"],\"reason\":\"Prices for all captured Nike models visible: min 36.86 (Victori One Comfort Slide) and max 90.65 (Benassi Solarsoft Midnight Navy/Blue) supported by on-screen values\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F18\"],\"basis\":\"answer\",\"check_ids\":[\"K1_3\"],\"evidence_ids\":[\"E18\"],\"reason\":\"Proposed answer is a bare object with only names (9 exact on-screen names), min:36.86 and max:90.65 as numbers, no extra keys or prose\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

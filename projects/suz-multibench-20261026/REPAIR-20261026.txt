@@ -1,0 +1,84 @@
+WebArena / AndroidWorld repair audit — 2026-10-26
+
+Active independent repair directories:
+  WebArena: repair7-web
+  AndroidWorld: repair5-android
+Remote parent: /data/share/lizh639/suz-multibench-20261026
+Original deployments, preflight failures, task files, results and stopped containers preserved.
+
+Fixes:
+1. Docker CPU contract accepts HostConfig.Devices=null (normal for CPU web worker).
+   Still rejects GPU runtime/device requests, privileged containers, and non-KVM devices.
+2. Reddit official env-ctrl HTTP /init omitted required base_url.
+   Use official CLI init --base-url http://site/, parse JSON stdout independently of stderr logs.
+3. Official WebArena HTML grader navigation waited for full page load and timed out.
+   During grading only, default goto wait_until is DOMContentLoaded, with a 120-second navigation limit
+   (the server response itself exceeded the original 30-second limit). Original evaluator
+   functions, exact task targets, locators, required contents and scoring stay unchanged.
+   Record every grading navigation; close browser contexts explicitly to flush HAR.
+4. Empty per-trial Docker networks exhausted default address pools.
+   Archived inspection/attachment metadata and removed 29 owned idle networks only.
+   New web launcher records network metadata and releases empty networks after its
+   worker/site stop; all containers and result files remain preserved.
+5. Android a11y-forwarder cold-start failed to produce a tree.
+   Use the official AndroidWorld UIAUTOMATOR controller backend, with fresh unique XML
+   dump paths, bounded retries, parse validation, and failure on missing/empty trees.
+   UI structures remain action/evaluator internal; models receive screenshots only.
+6. Complete adbd root restart and require 3 stable readiness samples before setup.
+7. Official Android application cold-start command used a 5-second timeout. Timeout
+   restarted the ADB server and immediate retry hit device offline. Allow 45 seconds
+   for am start / monkey application launch only. All commands, other timeouts and
+   official retry counts stay unchanged.
+
+8. Both old images copied a 239-byte Python nodejs_wheel entry-point script as node.
+   Its shebang referenced a host-only virtual environment, so the controller failed
+   before any model request. New child images copy the actual ELF Node binary
+   (SHA256 7f2f00a34545c2b520f2f693eab31a0357db8951a6756848067fd4b0bb547565).
+   Both child images pass zero-network runtime checks: two offline Solver predictions
+   and Critic/Planner/Solver context RPCs. Every new worker repeats this check before boot.
+   The two failed Android repair4 canaries made 0 model requests and incurred CNY0.
+
+9. Increasing navigation timeout exposed HTTP504 responses caused by slow Reddit
+   comment queries. Added an index covering (submission_id,parent_id,visibility,timestamp)
+   and ANALYZE comments in each fresh Reddit site. No task rows or task criteria changed.
+   All 14 target pages for tasks717/724 then returned HTTP200 in 0.219–6.769 seconds,
+   and both full preflights passed. HTTP5xx now raises an engineering error instead
+   of being mistaken for a valid zero score. Web repair5 preflight outcomes are excluded.
+
+Verification:
+  Android repair4: 15 local and server regression tests passed.
+  Web repair6: 12 local and server regression tests passed, including HTTP504 rejection.
+  Each benchmark requires all 10 frozen task preflights, including multiple GUI
+  actions, fresh screenshots and official deterministic grading, before model calls.
+  Gate fingerprint covers harness/source/config/task files and exact image IDs.
+  First baseline/SUZ pair is part of the original experiment and gates remaining tasks.
+
+Budget / resource contract:
+  Original independent CNY320 total; cumulative CNY8 per benchmark/arm/task.
+  Single shared SQLite ledger: accounting/budget.sqlite, mounted as /accounting.
+  All helper/role calls count. Failed unknown provider charges retain reservations.
+  No keys mounted during zero-model preflights.
+  GLM-5.3-Flash only. No GPT calls or scheduled tasks.
+  CPU-only runc; Android permits /dev/kvm only and uses software SwiftShader rendering.
+  No physical GPU devices, GPU runtime, privileged containers or GPU model deployment.
+  Android preflight concurrency4; Web preflight reduced to2 after a shopping
+  initialization exceeded180 seconds under4-way cold boot. Formal concurrency2 each.
+  OSWorld and unrelated workloads untouched.
+
+For live status use remote active-repairs.json, dispatch-*.json, and each trial's
+worker-status.json / deployment.json / result.json. Preflight score0 is an expected
+unsolved initial state; it is not a formal experiment result.
+
+Child images:
+  suz-android-runtime-fixed:20261026
+    sha256:58489d5e46307f7cc2cdd5c8b431f0de8989d028fb7e4d7c3d30f330eb2cad49
+  suz-web-runtime-fixed:20261026
+    sha256:bcca9784a063da56b4e1e47ca7741d937b280f628b38d8cf62e24a4de391cd97
+
+10. Shopping initialization may exceed180 seconds under simultaneous cold boots.
+    Web repair7 increases only the initialization HTTP timeout to600 seconds and
+    reduces preflight concurrency4->2. All harness, SUZ, task, model config and
+    image contents were explicitly compared against repair6 and found identical.
+    The seven passing repair6 preflights were reused with original-path/hash
+    provenance; three remaining tasks are checked anew. No original evidence edited.
+    Broader runtime/scoring changes in earlier revisions required fresh preflights.

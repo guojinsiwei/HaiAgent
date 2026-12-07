@@ -1,0 +1,41 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 458,
+  "intent_template_id": 247,
+  "start_urls": [
+    "__SHOPPING_ADMIN__/catalog/product/edit/id/1481/"
+  ],
+  "intent": "Reduce the price of the product on the current page by $5",
+  "intent_template": "{{action}} the price of the product on the current page by {{amount}}",
+  "instantiation_dict": {
+    "amount": "$5",
+    "action": "Reduce"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "^__SHOPPING_ADMIN__/catalog/product/save/id/1481/type/(simple|configurable)/store/0/set/\\d+/back/edit$",
+        "http_method": "POST",
+        "post_data": {
+          "product[price]": "27.00"
+        },
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

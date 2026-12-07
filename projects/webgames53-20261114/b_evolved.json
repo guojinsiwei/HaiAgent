@@ -1,0 +1,558 @@
+{
+  "collaboration_experiences": [
+    {
+      "avoid_when": "Very simple, single-obligation tasks where the final frame shows the settled target state unambiguously and no source/semantics ambiguity was raised; the extra check call adds model cost without new information.",
+      "condition": "When a Solver completion candidate enters verification (capture completes with verification_active): the Critic verdict stage currently evaluates only the rendered final frame against the contract, without an independent check pass against the original instruction and raw history.",
+      "lesson": "Smallest testable workflow hypothesis: route completion candidates through the existing Critic 'check' stage before review/verdict by changing needs_verify.on_true from 'review_pending' to 'check', so the critic must explicitly re-verify each contract obligation against raw frames (source identity, semantic filters, fold-off content) before acceptance. Evidence from task b070486d-e161-459b-aa2b-ef442d973b92: the monitor flagged residual uncertainty along the flow — after the 'Oseltamivir (Tamiflu)' click it noted a dedicated Side Effects section was only partially in view (monitor/7, step 7), and the earlier monitor pass flagged that Tamiflu-specific results required the 'Drugs' filter because the visible top result was a different drug (monitor/5, step 5) after the flow abandoned the initially implied drugs.com source via a WebMD search detour (steps 1-4) — yet the verdict stage accepted the rendered frame and the workflow finalized success with official_score 0.0. A mandatory check pass keyed on the original instruction could catch such partial-evidence/semantics mismatches before acceptance. The check node already exists and is reachable (review_mode.on_false -> check_ready), so this is a single-edge change with bounded cost (one extra critic call per task).",
+      "sources": [
+        {
+          "steps": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "task_id": "b070486d-e161-459b-aa2b-ef442d973b92"
+        }
+      ]
+    },
+    {
+      "avoid_when": "Runs where the Monitor never flags ineffective actions, or very early steps where the initial plan is still fresh and cheap local retries are appropriate; also avoid when max_model_requests budget is already near exhaustion.",
+      "condition": "When the Monitor flags the latest Solver action as ineffective (or a low-progress navigation loop emerges): the workflow currently recovers by looping the Solver back into retry-style micro-navigation without re-consulting the Planner, because monitor.on_success routes to plan_needed whose 'scheduled' gate keeps the Planner unscheduled after the initial plan.",
+      "lesson": "Smallest testable workflow hypothesis: after each Monitor run, force a Planner re-plan when the latest action was ineffective, by inserting a branch node 'plan_gate' (condition monitor_latest_ineffective; on_true -> planner, on_false -> plan_needed) and changing monitor.on_success from 'plan_needed' to 'plan_gate'. Raw evidence: in 82e3c869-49f6-4305-a7ce-f3e64a0618e7 (official_score 0.0, halted on step limit) the first folder double-click failed (monitor/1 flagged it ineffective at F1; raw step 1), and recovery was left to the Solver alone, which then consumed ~15 steps of one-action-per-step navigation (arrow-key photo sifting, re-selection changes) without any Planner re-plan after step 0 — the task never reached folder creation/paste/compression. In 7e287123-70ca-47b9-8521-47db09b69b14 (official_score 0.0, halted on step limit) the zoom-dropdown click was also flagged ineffective (monitor/7; raw steps 6-7) and again recovery was local-only; the Planner was invoked only twice across the whole run and the task never reached the Calc authoring stage. Forcing a Planner call on monitor_latest_ineffective is a single-node change that gives the Planner a chance to prune redundant micro-steps and batch the remaining work when the current route is visibly wasting budget. The benefit is unproven — it is a paired-screen test; cost is one extra planner model call only after ineffective actions.",
+      "sources": [
+        {
+          "steps": [
+            6,
+            7,
+            8
+          ],
+          "task_id": "7e287123-70ca-47b9-8521-47db09b69b14"
+        },
+        {
+          "steps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "task_id": "82e3c869-49f6-4305-a7ce-f3e64a0618e7"
+        }
+      ]
+    },
+    {
+      "avoid_when": "Runs where the monitor almost never fails, or where the immediately preceding planner output is fresh and the failure is transient (e.g., a single protocol rejection likely to succeed on retry); also avoid when the model-request budget is nearly exhausted.",
+      "condition": "When the Monitor role call fails (protocol rejection or staleness error) after a Solver action, and the graph falls through monitor.on_failure to plan_needed, whose 'scheduled' gate skips the Planner after the initial plan, so the Solver retries with no monitor feedback or route reselection.",
+      "lesson": "Smallest testable workflow hypothesis: change monitor.on_failure from 'plan_needed' to 'planner' so a failed Monitor pass forces one Planner re-plan instead of a blind Solver retry. Raw evidence from task 13584542-872b-42d8-b299-866967b5c3ef (official_score 0.0, halted on step limit): at step 1 the monitor rejected twice with 'GUI control: stale or invalid subgoal review', monitor.on_failure routed through plan_needed (planner not scheduled) directly to the Solver, and the Solver immediately re-issued the identical ineffective Super+type 'terminal'+Enter search (step 1 action producing E2, then the same mechanism again at E3) that the later successful monitor at step 3 finally flagged as stalled, wasting budget on a mechanism that had already produced zero visible change. Forcing a Planner call on monitor failure gives route reselection (as happened at step 3, where the planner switched D1->D2 to the app-grid launch that eventually worked) one step earlier. Cost is bounded: one extra planner model call per monitor failure only; benefit unproven and to be assessed on the paired screen.",
+      "sources": [
+        {
+          "steps": [
+            1,
+            2,
+            3
+          ],
+          "task_id": "13584542-872b-42d8-b299-866967b5c3ef"
+        }
+      ]
+    },
+    {
+      "avoid_when": "Tasks where the final frame unambiguously matches every obligation and the Monitor's last verdict is conclusive (e.g., 3ce045a0, score 1.0); the extra critic check call adds model cost without new information. Also avoid when remaining model budget is nearly exhausted.",
+      "condition": "When a Solver completion candidate enters verification (capture completes with verification_active) and raw Monitor feedback contains residual uncertainty about whether the rendered final state actually satisfies a contract obligation (e.g., exit-status echoes standing in for independent checks, unsettled listings, partially visible content).",
+      "lesson": "Smallest testable workflow hypothesis: change needs_verify.on_true from 'review_pending' to 'check', so every completion candidate passes through the existing Critic 'check' stage (critic, stage=check) before verdict — the critic must explicitly re-verify each contract obligation against raw frames and the original instruction before acceptance. Raw evidence from task 4783cc41-c03c-4e1b-89b4-50658f642bd5 (official_score 0.0): the monitor flagged that the 'COPY_OK' echo reflects command exit status rather than an independent check and that only subdirectory listings (not file contents) were visible, yet the verify->verdict path accepted the rendered frame and the workflow finalized success with score 0.0. Contrast from task 4d117223-a354-47fb-8b45-62ab1390a95f (official_score 1.0): there the critic verify stage produced concrete checks (settled listing K1_1, directory modes K1_2) that caught the unsettled listing and forced a revision, and the corrected run passed verification later — a mandatory check pass shows the pattern that catches the exact class of evidence shortfall the verdict stage glossed over. The check node already exists and is reachable (review_mode.on_false -> check_ready -> check), so this is a single-edge change with bounded cost (one extra critic model call per completion). Benefit is unproven; it is a paired-screen test.",
+      "sources": [
+        {
+          "steps": [
+            2
+          ],
+          "task_id": "4783cc41-c03c-4e1b-89b4-50658f642bd5"
+        },
+        {
+          "steps": [
+            2,
+            3
+          ],
+          "task_id": "4d117223-a354-47fb-8b45-62ab1390a95f"
+        }
+      ]
+    },
+    {
+      "avoid_when": "Runs where the Planner has not failed (no protocol rejections) or where retrieve_evidence returned useful evidence; also avoid when model-request budget is near exhaustion, and never extend the retry beyond one bounded pass.",
+      "condition": "When a Planner role call fails on protocol rejection and planner_evidence retrieves nothing, planner_retry_gate (evidence_retrieved=false) currently falls through to review_pending -> solver, so a Solver call is consumed even though the pending item is a Planner-side failure that only the Planner can resolve (e.g., a Critic verdict that left pending reopen-inspection checks).",
+      "lesson": "Smallest testable workflow hypothesis: change planner_retry_gate.on_false from 'review_pending' to 'planner_retry', giving the Planner one bounded retry (planner_retry.on_failure/on_success -> review_pending) before any Solver call. Evidence from task 8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89 (official_score 1.0): at step 11 the Critic released needs_inspection with pending reopen-inspection checks on the 'Record directory or filename' field, leaving a pending decision that requires Planner-driven route selection; in that run the role-hand-off path after planner failure bypassed planner_retry, and the workflow ended by exhausting its solver-call budget instead of completing the requested inspection. Contrast task 9195653c-f4aa-453d-aa95-787f6ccfaae9 (official_score 1.0): at step 22 the Planner's route-window re-selection (retaining D3) directly guided the Solver's final Save-and-close verification, which completed cleanly — showing the pipeline works when Planner hand-offs do not fail, and that a bounded planner retry is the correct recovery when they do. This is a single-edge change with bounded cost (one extra planner model call only after a failed Planner call); the benefit is unproven and to be assessed on the paired screen.",
+      "sources": [
+        {
+          "steps": [
+            11
+          ],
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89"
+        },
+        {
+          "steps": [
+            22
+          ],
+          "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9"
+        }
+      ]
+    },
+    {
+      "avoid_when": "Runs where the Solver self-corrects after its first protocol rejection in a single retry without burning extra budget, or when the planner itself is the failing role (planner protocol failures would only add a failing call); also avoid when the model-request budget is nearly exhausted.",
+      "condition": "When a Solver call ends in a protocol/execution error (solver_recover kind=solver_protocol) and the raw trajectory shows the recovery loop returns the Solver to retry the same failing mechanism without any route reselection.",
+      "lesson": "Smallest testable workflow hypothesis: change solver_recover.next from 'solver' to 'planner', so that after a Solver protocol/execution error the Planner gets one bounded re-plan (route reselection) before the Solver retries, instead of an unconditional blind re-invocation. Raw evidence from task 7aeae0e2-70ee-4705-821d-1bba5d5b2ddd: at step 2 the Solver's output was protocol-rejected ('ambiguous multiple GUI code blocks; return one action only'), and because solver_recover loops directly back to solver, the retry consumed an extra Solver model call before the mechanism could be reconsidered (raw steps 2-3); in task 0ed39f63-6049-43d4-ba4d-5fa2fe04a951 the same recovery shape repeatedly re-invoked the Solver at a frame where its terminal-format output kept failing, consuming recovery iterations rather than re-planning (raw steps 2-3 show the same one-mechanism retry pattern). Routing the recover through the planner gives the workflow one chance to change mechanism or route after a concrete failure instead of repeating it. Benefit is unproven — paired-screen assessment required; cost is at most one extra planner model call per solver error.",
+      "sources": [
+        {
+          "steps": [
+            2,
+            3
+          ],
+          "task_id": "0ed39f63-6049-43d4-ba4d-5fa2fe04a951"
+        },
+        {
+          "steps": [
+            2,
+            3
+          ],
+          "task_id": "7aeae0e2-70ee-4705-821d-1bba5d5b2ddd"
+        }
+      ]
+    }
+  ],
+  "graph": {
+    "entry": "observe_entry",
+    "hook": "agent_main",
+    "max_model_requests": 32,
+    "max_role_calls": 16,
+    "max_solver_calls": 4,
+    "max_steps": 96,
+    "nodes": [
+      {
+        "id": "audit",
+        "on_failure": "review_recover",
+        "on_success": "audit_supported",
+        "role": "critic",
+        "stage": "audit",
+        "type": "role"
+      },
+      {
+        "condition": {
+          "kind": "audit_supported"
+        },
+        "id": "audit_supported",
+        "on_false": "review_recover",
+        "on_true": "review",
+        "type": "branch"
+      },
+      {
+        "id": "await_observation",
+        "next": "observe_entry",
+        "type": "yield"
+      },
+      {
+        "id": "capture",
+        "on_failure": "solver_recover",
+        "on_success": "needs_verify",
+        "type": "capture_completion"
+      },
+      {
+        "id": "check",
+        "on_failure": "review_recover",
+        "on_success": "check_ready",
+        "role": "critic",
+        "stage": "check",
+        "type": "role"
+      },
+      {
+        "condition": {
+          "kind": "check_ready"
+        },
+        "id": "check_ready",
+        "on_false": "checks_finished",
+        "on_true": "check",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "verification_ready"
+        },
+        "id": "checks_finished",
+        "on_false": "solver",
+        "on_true": "audit",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "planner_contract"
+        },
+        "id": "contract_author",
+        "on_false": "critic_contract",
+        "on_true": "planner_contract",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "contract_needed"
+        },
+        "id": "contract_needed",
+        "on_false": "monitor_needed",
+        "on_true": "contract_author",
+        "type": "branch"
+      },
+      {
+        "id": "convert",
+        "on_failure": "contract_needed",
+        "on_success": "contract_needed",
+        "role": "converter",
+        "stage": null,
+        "type": "role"
+      },
+      {
+        "id": "critic_contract",
+        "on_failure": "retain_contract",
+        "on_success": "monitor_needed",
+        "role": "critic",
+        "stage": "plan",
+        "type": "role"
+      },
+      {
+        "id": "dispatch",
+        "on_failure": "solver_recover",
+        "on_success": "await_observation",
+        "type": "dispatch"
+      },
+      {
+        "id": "end",
+        "type": "end"
+      },
+      {
+        "id": "failure_recover",
+        "kind": "solver_failure",
+        "next": "monitor_needed",
+        "type": "recover"
+      },
+      {
+        "id": "finish_success",
+        "mode": "success",
+        "on_failure": "review_recover",
+        "on_success": "end",
+        "type": "finalize"
+      },
+      {
+        "condition": {
+          "kind": "has_verification_evidence"
+        },
+        "id": "hld_evidence",
+        "on_false": "review_recover",
+        "on_true": "verdict_1",
+        "type": "branch"
+      },
+      {
+        "id": "monitor",
+        "on_failure": "plan_needed",
+        "on_success": "plan_gate",
+        "role": "monitor",
+        "stage": null,
+        "type": "role"
+      },
+      {
+        "condition": {
+          "kind": "scheduled",
+          "role": "monitor"
+        },
+        "id": "monitor_needed",
+        "on_false": "plan_needed",
+        "on_true": "monitor",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "verification_active"
+        },
+        "id": "needs_verify",
+        "on_false": "verify",
+        "on_true": "check",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "scheduled",
+          "role": "converter"
+        },
+        "id": "observe_entry",
+        "on_false": "contract_needed",
+        "on_true": "convert",
+        "type": "branch"
+      },
+      {
+        "id": "plan_convert",
+        "on_failure": "planner",
+        "on_success": "plan_semantics",
+        "role": "converter",
+        "stage": null,
+        "type": "role"
+      },
+      {
+        "condition": {
+          "kind": "monitor_latest_ineffective"
+        },
+        "id": "plan_gate",
+        "on_false": "plan_needed",
+        "on_true": "planner",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "scheduled",
+          "role": "planner"
+        },
+        "id": "plan_needed",
+        "on_false": "review_pending",
+        "on_true": "plan_semantics",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "pending_semantics"
+        },
+        "id": "plan_semantics",
+        "on_false": "planner",
+        "on_true": "plan_convert",
+        "type": "branch"
+      },
+      {
+        "id": "planner",
+        "on_failure": "planner_evidence",
+        "on_success": "review_pending",
+        "role": "planner",
+        "stage": null,
+        "type": "role"
+      },
+      {
+        "id": "planner_contract",
+        "on_failure": "retain_contract",
+        "on_success": "review_contract",
+        "role": "planner",
+        "stage": "contract",
+        "type": "role"
+      },
+      {
+        "id": "planner_evidence",
+        "max_items": 4,
+        "next": "planner_retry_gate",
+        "role": "planner",
+        "source": "missing_role_evidence",
+        "type": "retrieve_evidence"
+      },
+      {
+        "id": "planner_retry",
+        "on_failure": "review_pending",
+        "on_success": "review_pending",
+        "role": "planner",
+        "stage": null,
+        "type": "role"
+      },
+      {
+        "condition": {
+          "kind": "evidence_retrieved"
+        },
+        "id": "planner_retry_gate",
+        "on_false": "planner_retry",
+        "on_true": "planner_retry",
+        "type": "branch"
+      },
+      {
+        "id": "retain_contract",
+        "kind": "contract",
+        "next": "monitor_needed",
+        "type": "recover"
+      },
+      {
+        "id": "review",
+        "on_failure": "review_recover",
+        "on_success": "finish_success",
+        "role": "critic",
+        "stage": "review",
+        "type": "role"
+      },
+      {
+        "id": "review_contract",
+        "on_failure": "retain_contract",
+        "on_success": "monitor_needed",
+        "type": "review_contract"
+      },
+      {
+        "condition": {
+          "kind": "hld_critic"
+        },
+        "id": "review_mode",
+        "on_false": "check_ready",
+        "on_true": "hld_evidence",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "verification_active"
+        },
+        "id": "review_pending",
+        "on_false": "solver",
+        "on_true": "review_mode",
+        "type": "branch"
+      },
+      {
+        "id": "review_recover",
+        "kind": "verification_protocol",
+        "next": "plan_needed",
+        "type": "recover"
+      },
+      {
+        "id": "solver",
+        "on_action": "dispatch",
+        "on_done": "capture",
+        "on_error": "solver_recover",
+        "on_fail": "failure_recover",
+        "type": "solver"
+      },
+      {
+        "id": "solver_recover",
+        "kind": "solver_protocol",
+        "next": "planner",
+        "type": "recover"
+      },
+      {
+        "id": "verdict_1",
+        "on_failure": "review_recover",
+        "on_success": "verdict_pending_1",
+        "role": "critic",
+        "stage": "verdict",
+        "type": "role"
+      },
+      {
+        "id": "verdict_2",
+        "on_failure": "review_recover",
+        "on_success": "verdict_pending_2",
+        "role": "critic",
+        "stage": "verdict",
+        "type": "role"
+      },
+      {
+        "id": "verdict_3",
+        "on_failure": "review_recover",
+        "on_success": "verdict_pending_3",
+        "role": "critic",
+        "stage": "verdict",
+        "type": "role"
+      },
+      {
+        "condition": {
+          "kind": "verification_complete"
+        },
+        "id": "verdict_complete",
+        "on_false": "plan_needed",
+        "on_true": "finish_success",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "verification_active"
+        },
+        "id": "verdict_pending_1",
+        "on_false": "verdict_complete",
+        "on_true": "verdict_2",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "verification_active"
+        },
+        "id": "verdict_pending_2",
+        "on_false": "verdict_complete",
+        "on_true": "verdict_3",
+        "type": "branch"
+      },
+      {
+        "condition": {
+          "kind": "verification_active"
+        },
+        "id": "verdict_pending_3",
+        "on_false": "verdict_complete",
+        "on_true": "review_recover",
+        "type": "branch"
+      },
+      {
+        "id": "verify",
+        "on_failure": "review_recover",
+        "on_success": "review_pending",
+        "role": "critic",
+        "stage": "verify",
+        "type": "role"
+      }
+    ],
+    "schema_version": 1
+  },
+  "task_experiences": [],
+  "training_task_ids": [
+    "02ce9a50-7af2-47ed-8596-af0c230501f8",
+    "045bf3ff-9077-4b86-b483-a1040a949cff",
+    "0bf05a7d-b28b-44d2-955a-50b41e24012a",
+    "0ed39f63-6049-43d4-ba4d-5fa2fe04a951",
+    "13584542-872b-42d8-b299-866967b5c3ef",
+    "1e8df695-bd1b-45b3-b557-e7d599cf7597",
+    "26150609-0da3-4a7d-8868-0faf9c5f01bb",
+    "26660ad1-6ebb-4f59-8cba-a8432dfe8d38",
+    "26a8440e-c166-4c50-aef4-bfb77314b46b",
+    "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+    "2c1ebcd7-9c6d-4c9a-afad-900e381ecd5e",
+    "347ef137-7eeb-4c80-a3bb-0951f26a8aff",
+    "357ef137-7eeb-4c80-a3bb-0951f26a8aff",
+    "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+    "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+    "4172ea6e-6b77-4edb-a9cc-c0014bd1603b",
+    "44ee5668-ecd5-4366-a6ce-c1c9b8d4e938",
+    "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+    "4bcb1253-a636-4df4-8cb0-a35c04dfef31",
+    "4d117223-a354-47fb-8b45-62ab1390a95f",
+    "4e6fcf72-daf3-439f-a232-c434ce416af6",
+    "510f64c8-9bcc-4be1-8d30-638705850618",
+    "5203d847-2572-4150-912a-03f062254390",
+    "57242fad-77ca-454f-b71b-f187181a9f23",
+    "59155008-fe71-45ec-8a8f-dc35497b6aa8",
+    "62f7fd55-0687-4a43-b6e1-3eda16fc6252",
+    "6766f2b8-8a72-417f-a9e5-56fcaa735837",
+    "6c4c23a1-42a4-43cc-9db1-2f86ff3738cc",
+    "6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+    "72f83cdc-bf76-4531-9a1b-eb893a13f8aa",
+    "7767eef2-56a3-4cea-8c9f-48c070c7d65b",
+    "7a4deb26-d57d-4ea9-9a73-630f66a7b568",
+    "7a5a7856-f1b6-42a4-ade9-1ca81ca0f263",
+    "7aeae0e2-70ee-4705-821d-1bba5d5b2ddd",
+    "7e287123-70ca-47b9-8521-47db09b69b14",
+    "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+    "81c425f5-78f3-4771-afd6-3d2973825947",
+    "82e3c869-49f6-4305-a7ce-f3e64a0618e7",
+    "88fe4b2d-3040-4c70-9a70-546a47764b48",
+    "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+    "8d9fd4e2-6fdb-46b0-b9b9-02f06495c62f",
+    "8df7e444-8e06-4f93-8a1a-c5c974269d82",
+    "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+    "982d12a5-beab-424f-8d38-d2a48429e511",
+    "98e8e339-5f91-4ed2-b2b2-12647cb134f4",
+    "9b7bc335-06b5-4cd3-9119-1a649c478509",
+    "9f3f70fc-5afc-4958-a7b7-3bb4fcb01805",
+    "a1af9f1c-50d5-4bc3-a51e-4d9b425ff638",
+    "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+    "af630914-714e-4a24-a7bb-f9af687d3b91",
+    "b070486d-e161-459b-aa2b-ef442d973b92",
+    "b21acd93-60fd-4127-8a43-2f5178f4a830",
+    "b3d4a89c-53f2-4d6b-8b6a-541fb5d205fa",
+    "bc2b57f3-686d-4ec9-87ce-edf850b7e442",
+    "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+    "d9b7c649-c975-4f53-88f5-940b29c47247",
+    "da52d699-e8d2-4dc5-9191-a2199e0b6a9b",
+    "dfac9ee8-9bc4-4cdc-b465-4a4bfcd2f397",
+    "e2dd0213-26db-4349-abe5-d5667bfd725c",
+    "e528b65e-1107-4b8c-8988-490e4fece599",
+    "ef9d12bd-bcee-4ba0-a40e-918400f43ddf",
+    "f918266a-b3e0-4914-865d-4faa564f1aef",
+    "fc6d8143-9452-4171-9459-7f515143419a",
+    "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3"
+  ],
+  "version_id": "v-527c89f854bb30e8b5a7b343c97f576cfafd1ac5d484660218d4d49171390eb2"
+}

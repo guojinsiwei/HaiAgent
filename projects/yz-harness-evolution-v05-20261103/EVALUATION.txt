@@ -1,0 +1,46 @@
+v04 外部验证工件约定
+
+报告 JSON:
+{
+  "schema_version": 1,
+  "provenance": "real_model",
+  "candidate_id": "注册表候选版本ID",
+  "parent_id": "注册表当前active版本ID",
+  "runtime_sha256": "node cli.mjs lock 返回的sha256",
+  "evidence_root": "验证工件目录的绝对路径",
+  "cost_ratio_limit": 1.05,
+  "local_cases": [正常片段, 失败片段],
+  "task_cases": [独立任务级配对]
+}
+
+每个 case:
+{case_id, task_id, kind: "normal"|"failure", baseline: bundle, candidate: bundle}
+task_cases 不要求 kind。case_id 全报告唯一，task_id 必须排除训练/选择任务。
+
+每个 bundle:
+{input:{path,sha256},request:{path,sha256},response:{path,sha256},
+ gate:{path,sha256},ledger:{path,sha256}}
+path 为 evidence_root 内的相对文件路径，sha256 为实际字节哈希；越界链接拒绝。
+input 是冻结非干预输入，局部场景包括原任务、控制器状态、上下文、截图引用等；
+任务级包括初始任务环境/种子与重置条件，不要求后续分叉轨迹相同。
+request/response 保存真实请求与原始返回；任务级可为完整请求/返回档案。
+
+gate JSON:
+{producer:"production_gate"|"production_task_gate", input_sha256,response_sha256,
+ accepted:boolean,false_accept:boolean,quality_score:number}
+quality_score 在[0,1]，任务级仅0/1且必须等于正确原生验收结果。
+局部 gate 的 accepted 表示所截步骤的原生门控结果，不能把 Solver DONE 当作最终任务成功。
+false_accept 和局部质量由预先制定的规则/独立审查标注，不能采信模型自评。
+
+ledger JSON:
+{provenance:"real_model",settled:true,calls:正整数,cost:非负数,
+ model,config_sha256,screenshot_sha256,input_sha256,request_sha256,response_sha256,
+ runtime_sha256,policy_id}
+同一配对模型、非干预配置哈希和冻结截图哈希一致。账本包含该侧全部实际调用费用，
+费用单位全报告一致。config_sha256 不包含被评估的策略差异。
+本版报告导入只接受有实际调用的完整配对；零修复调用案例可保留在外围回归记录，
+不单独充当此处的真实模型收益配对。
+
+所有字段由外部评测器生成/适配，原始日志一同归档。哈希校验只能验证工件一致性，
+不认证任意人工填写的 real_model/producer 标签。测试中的仿造工件不得用于正式晋级。
+报告示例仅说明格式，未包含真实评测结果；本版尚无候选通过真实效果验证。

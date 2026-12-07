@@ -1,0 +1,23 @@
+{
+  "graph": {
+    "begin": [
+      "converter",
+      "planner",
+      "solver"
+    ],
+    "advance": [
+      "monitor",
+      "planner",
+      "solver"
+    ],
+    "recover": [
+      "monitor",
+      "planner",
+      "solver"
+    ],
+    "finish": [
+      "critic"
+    ]
+  },
+  "reason": "The failed run (score 0.0, 129090 tokens) cycled advance��advance��recover repeatedly with 12 monitor and 13 solver calls; GIMP GUI evidence shows the task is a color-mode conversion (frame bf763a2e 'Decomposing' progress bar, current frame with 'gate-CMYK.jpeg-2.0' title 'Grayscale 8-bit ... 4 layers' and cyan/magenta/yellow/black layers), where blind advance loops without replanning wasted tokens and still scored 0. The successful run (score 1.0, 53869 tokens) routed almost everything through recover, i.e. monitor+planner+solver, showing planner-in-the-loop after each check is what succeeds. Constraint requires monitor in advance/recover, so the highest-value change is inserting planner into advance: each GUI verification is immediately followed by replanning, cutting the oscillation between advance and recover seen in the failed trace while keeping all five roles and the required begin [converter, planner, solver] and finish [critic]."
+}

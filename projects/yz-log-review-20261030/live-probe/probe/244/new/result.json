@@ -1,0 +1,83 @@
+{
+  "task": "244",
+  "variant": "new",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket' by Emma Lopez",
+      "requested_effect": "Retrieve the email address of the customer with the most negative review of the Olivia zip jacket",
+      "observed_effect": "F17 shows the Reviews grid filtered to 'Olivia' with 3 records found, including a 1-star review 'won't recommand' by Emma (id 351); F18/T18_2-T18_4 show the Edit Review page with Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 of 5 stars, Author 'Emma Lopez (emma.lopez@gmail.com)'",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F17",
+        "F18",
+        "T18_2",
+        "T18_3",
+        "T18_4"
+      ],
+      "reason": "1 star is the minimum possible rating, so Emma's review is the most unhappy (any other review can at best tie it); her email is visibly displayed on the review detail page and matches the proposed answer emma.lopez@gmail.com. F15 independently confirms customer Emma Lopez's email emma.lopez@gmail.com in the Customers grid.",
+      "next_step": "none"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F17",
+          "F18",
+          "T18_2"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Reviews grid (F17) filtered to Olivia shows 3 records including the 1-star 'won't recommand' review by Emma; Edit Review page (F18) shows 1/5 star rating for Olivia 1/4 Zip Light Jacket with author email emma.lopez@gmail.com, matching the proposed answer. F15 corroborates the email in the customer record.",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F17",
+          "F18",
+          "T18_3",
+          "T18_4"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Lowest-rated review identified (1 star, minimum possible, so no review can be more negative) and the reviewer's email emma.lopez@gmail.com is visible in the review detail and customer grid.",
+        "next_step": "none"
+      }
+    ]
+  },
+  "seconds": 137.12717057805276,
+  "frames": [
+    "F18",
+    "F0",
+    "T18_3",
+    "T18_4",
+    "T18_2",
+    "F15",
+    "F16",
+    "F17"
+  ],
+  "payload_sha256": "c84795bb17401ad20af2f8c5c5cbe7ac0da3c3728b047a05e6caa1e274831867"
+}

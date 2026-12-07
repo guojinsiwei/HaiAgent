@@ -1,0 +1,657 @@
+{
+  "version": 3,
+  "taskId": "7a4e4bc8-922c-4c84-865c-25ba34136be1",
+  "instruction": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\". Finish the work and don't touch irrelevant regions, even if they are blank.",
+  "step": 2,
+  "current": "F2",
+  "frames": [
+    {
+      "id": "F0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "fc3e4316aa3dfa4012d0ee8df032fb2f8eb9fec9660cb5f4aa088fd3aa7c7152",
+      "mime": "image/png",
+      "pixel_sha256": "46bd8e43e690be715d0e6651d8186fed327cc89b38bf790af2dc7c3a8d46bee4"
+    },
+    {
+      "id": "F1",
+      "step": 1,
+      "phase": "observation",
+      "sha256": "a8fa6ff50a9e8c67db40d5b28175c6b4313c9105acf8ebec309636e59c96efc1",
+      "mime": "image/png",
+      "pixel_sha256": "6fe107145714bb666f576048878232d563553f9e5f3b12d05ee1d2ff53ff2802"
+    },
+    {
+      "id": "F2",
+      "step": 2,
+      "phase": "observation",
+      "sha256": "2f090b7af68401e8e1cdcf45d431006a6d907d852c3d66cb51f0a99287035bfa",
+      "mime": "image/png",
+      "pixel_sha256": "6fec3f8da61f5ec6a3a19a0289884416c43bf2387c59692849caa48b64d5ddd2"
+    },
+    {
+      "id": "T2_0",
+      "step": 2,
+      "phase": "observation",
+      "sha256": "293427a560efd02e9b195eec0ead858e78ed666d6fbd1caa99670313b83ef4ac",
+      "mime": "image/png"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "E1",
+      "before": "F0",
+      "after": "F1",
+      "action": {
+        "name": "gui",
+        "arguments": {
+          "command": "pyautogui.click(x=426, y=296)",
+          "description": "Click the column D header (labeled \"D\" at the top of the Date column) to select the entire Date column."
+        },
+        "description": "Click the column D header (labeled \"D\" at the top of the Date column) to select the entire Date column.",
+        "points": [
+          {
+            "x": 0.221875,
+            "y": 0.2740740740740741,
+            "gesture": "click"
+          }
+        ],
+        "objective_command": "pyautogui.click(x=426, y=296)",
+        "inspection": true,
+        "read_only": false
+      },
+      "receipt": {
+        "status": "unknown",
+        "publicMessage": "Environment returned a screenshot; execution success unverified"
+      },
+      "taskProgress": "unassessed",
+      "taskComplete": "unassessed"
+    },
+    {
+      "id": "E2",
+      "before": "F1",
+      "after": "F2",
+      "action": {
+        "name": "gui",
+        "arguments": {
+          "command": "pyautogui.hotkey('ctrl', 'x')",
+          "description": "Press Ctrl+X to cut the selected Date column (column D)."
+        },
+        "description": "Press Ctrl+X to cut the selected Date column (column D).",
+        "points": [],
+        "objective_command": "pyautogui.hotkey('ctrl', 'x')",
+        "inspection": true,
+        "read_only": false
+      },
+      "receipt": {
+        "status": "unknown",
+        "publicMessage": "Environment returned a screenshot; execution success unverified"
+      },
+      "taskProgress": "unassessed",
+      "taskComplete": "unassessed"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "complete": true,
+      "executed": true,
+      "tool": "gui",
+      "callId": "A0",
+      "key": "3ea0322e4dba7bfb5b52c619f5b4a622440b41fae5c36d5ea5e20051b04756b0",
+      "before": "unknown:visual",
+      "after": "unknown:visual",
+      "stdout": "Environment returned a screenshot; execution success unverified",
+      "stderr": "",
+      "semanticRoute": "D1",
+      "frame_ids": [
+        "F0",
+        "F1"
+      ],
+      "action": {
+        "name": "gui",
+        "arguments": {
+          "command": "pyautogui.click(x=426, y=296)",
+          "description": "Click the column D header (labeled \"D\" at the top of the Date column) to select the entire Date column."
+        },
+        "description": "Click the column D header (labeled \"D\" at the top of the Date column) to select the entire Date column.",
+        "points": [
+          {
+            "x": 0.221875,
+            "y": 0.2740740740740741,
+            "gesture": "click"
+          }
+        ],
+        "objective_command": "pyautogui.click(x=426, y=296)",
+        "inspection": true,
+        "read_only": false
+      },
+      "image_identity_equal": false,
+      "visual_metrics": {
+        "pixel_sha256": "6fe107145714bb666f576048878232d563553f9e5f3b12d05ee1d2ff53ff2802",
+        "mean_absolute_difference": 0.011823347503063726,
+        "changed_pixel_fraction": 0.06414794921875
+      },
+      "task_progress": "unassessed"
+    },
+    "E2": {
+      "id": "E2",
+      "complete": true,
+      "executed": true,
+      "tool": "gui",
+      "callId": "A1",
+      "key": "78c65ef92a82ba9b25ddc08eb2693d8450d7f3ffc2261347bb64eda5edaff7f4",
+      "before": "unknown:visual",
+      "after": "unknown:visual",
+      "stdout": "Environment returned a screenshot; execution success unverified",
+      "stderr": "",
+      "semanticRoute": "D1",
+      "frame_ids": [
+        "F1",
+        "F2"
+      ],
+      "action": {
+        "name": "gui",
+        "arguments": {
+          "command": "pyautogui.hotkey('ctrl', 'x')",
+          "description": "Press Ctrl+X to cut the selected Date column (column D)."
+        },
+        "description": "Press Ctrl+X to cut the selected Date column (column D).",
+        "points": [],
+        "objective_command": "pyautogui.hotkey('ctrl', 'x')",
+        "inspection": true,
+        "read_only": false
+      },
+      "image_identity_equal": false,
+      "visual_metrics": {
+        "pixel_sha256": "6fec3f8da61f5ec6a3a19a0289884416c43bf2387c59692849caa48b64d5ddd2",
+        "mean_absolute_difference": 0.01102191202001634,
+        "changed_pixel_fraction": 0.0211181640625
+      },
+      "task_progress": "unassessed"
+    }
+  },
+  "pendingAction": null,
+  "recent": [
+    "E1",
+    "E2"
+  ],
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\". Finish the work and don't touch irrelevant regions, even if they are blank.",
+      "predicate": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\". Finish the work and don't touch irrelevant regions, even if they are blank."
+    },
+    {
+      "id": "G1",
+      "quote": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\"",
+      "predicate": "In the final saved state of the sheet, the header row (row 1) reads, left to right: Date, First Name, Last Name, Order ID, Sales, with each column's data rows moved together with its header (Date values in A, First Name in B, Last Name in C, Order ID in D, Sales in E), preserving all 23 data rows and their values.",
+      "evidence_requirement": "Raw screenshot of the final sheet showing row 1 headers in the order Date, First Name, Last Name, Order ID, Sales and the corresponding data columns aligned under them (e.g., row 2: 9/11/2022, Benedict, Cucumber, 76, 2492), with no data lost or duplicated.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "don't touch irrelevant regions, even if they are blank",
+      "predicate": "All cells outside the five data columns A–E rows 1–23 (e.g., column A's original blank cells, columns F onward, rows 24+) remain unchanged; no content inserted, deleted, or formatted outside the reordered columns.",
+      "evidence_requirement": "Raw final screenshot showing columns F onward and rows below 23 still empty and unmodified, and no stray content in previously blank regions.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G3",
+      "quote": "Finish the work",
+      "predicate": "The reordered spreadsheet is saved to the original file (Name_Order_Id_move_column.xlsx) so the change persists; no unsaved-changes indicator remains.",
+      "evidence_requirement": "Raw screenshot of the final state showing the document saved (title bar without modified marker / save completed) with the reordered columns in place; if a Keep Current Format dialog appeared, it was confirmed so the .xlsx is saved.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    }
+  ],
+  "contractReady": true,
+  "review": null,
+  "diagnosis": null,
+  "lastMonitor": -1,
+  "lastPlan": 0,
+  "lastConverterAttemptFrame": "F0",
+  "roleErrors": [],
+  "events": [
+    {
+      "type": "observation",
+      "step": 0,
+      "frame_id": "F0",
+      "sha256": "fc3e4316aa3dfa4012d0ee8df032fb2f8eb9fec9660cb5f4aa088fd3aa7c7152",
+      "keyframes": 0
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 0,
+      "frame_id": "F0",
+      "evidence_ids": [],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 0,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "active": null
+    },
+    {
+      "type": "acceptance_checklist_frozen",
+      "step": 0,
+      "version": 1,
+      "author": "planner",
+      "hash": "e0a3345596bf0e19994974795f3e40c8218f96431e24ca7c60f0ca7f3fdf43fd",
+      "obligations": [
+        {
+          "id": "G0",
+          "quote": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\". Finish the work and don't touch irrelevant regions, even if they are blank.",
+          "predicate": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\". Finish the work and don't touch irrelevant regions, even if they are blank."
+        },
+        {
+          "id": "G1",
+          "quote": "Reorder the columns to be \"Date\", \"First Name\", \"Last Name\", \"Order ID\", \"Sales\"",
+          "predicate": "In the final saved state of the sheet, the header row (row 1) reads, left to right: Date, First Name, Last Name, Order ID, Sales, with each column's data rows moved together with its header (Date values in A, First Name in B, Last Name in C, Order ID in D, Sales in E), preserving all 23 data rows and their values.",
+          "evidence_requirement": "Raw screenshot of the final sheet showing row 1 headers in the order Date, First Name, Last Name, Order ID, Sales and the corresponding data columns aligned under them (e.g., row 2: 9/11/2022, Benedict, Cucumber, 76, 2492), with no data lost or duplicated.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G2",
+          "quote": "don't touch irrelevant regions, even if they are blank",
+          "predicate": "All cells outside the five data columns A–E rows 1–23 (e.g., column A's original blank cells, columns F onward, rows 24+) remain unchanged; no content inserted, deleted, or formatted outside the reordered columns.",
+          "evidence_requirement": "Raw final screenshot showing columns F onward and rows below 23 still empty and unmodified, and no stray content in previously blank regions.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G3",
+          "quote": "Finish the work",
+          "predicate": "The reordered spreadsheet is saved to the original file (Name_Order_Id_move_column.xlsx) so the change persists; no unsaved-changes indicator remains.",
+          "evidence_requirement": "Raw screenshot of the final state showing the document saved (title bar without modified marker / save completed) with the reordered columns in place; if a Keep Current Format dialog appeared, it was confirmed so the .xlsx is saved.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": "contract"
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": null
+    },
+    {
+      "type": "semantic_planner_started",
+      "step": 0,
+      "event": "semantic_planner_started",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "call": 1
+    },
+    {
+      "type": "semantic_route_selected",
+      "step": 0,
+      "event": "semantic_route_selected",
+      "revision": 1,
+      "from": null,
+      "to": "D1",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "reason": "Initial planning: the sheet is stable and fully visible; a minimal two-column cut/insert sequence transforms the current order into the target order with the least risk to irrelevant regions.",
+      "evidence_ids": [
+        "F0"
+      ],
+      "contrast": {
+        "dimension": "mechanism",
+        "reason": "Initial plan chosen; no prior route exists. Cut + insert-cut-cells is preferred over copy-paste-then-delete because it avoids leaving duplicate or blank columns that would violate the untouched-regions constraint."
+      },
+      "source": "planner",
+      "semantic_validity": "model_judgment",
+      "proposed_ids": [
+        "D1"
+      ],
+      "evaluations": [
+        {
+          "route_id": "D1",
+          "suitability": 0.85,
+          "disposition": "retain",
+          "reason": "Direct two-move column manipulation matches the target exactly, preserves data alignment, and avoids touching regions outside A-E; low cost, minor uncertainty only about dialog handling on save",
+          "evidence_ids": [
+            "F0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "semantic_window_updated",
+      "step": 0,
+      "event": "semantic_window_updated",
+      "revision": 1,
+      "retained": [
+        "D1"
+      ],
+      "evicted": [],
+      "capacity": 6
+    },
+    {
+      "type": "action_dispatched",
+      "step": 0,
+      "callId": "A0",
+      "key": "3ea0322e4dba7bfb5b52c619f5b4a622440b41fae5c36d5ea5e20051b04756b0",
+      "route": "D1",
+      "memory_use": [],
+      "causal_benefit_proven": false
+    },
+    {
+      "type": "semantic_route_action",
+      "step": 0,
+      "event": "semantic_route_action",
+      "route_id": "D1",
+      "callId": "A0",
+      "tool": "gui"
+    },
+    {
+      "type": "transition",
+      "step": 1,
+      "evidence_id": "E1",
+      "receipt": {
+        "status": "unknown",
+        "publicMessage": "Environment returned a screenshot; execution success unverified"
+      },
+      "route": "D1"
+    },
+    {
+      "type": "observation",
+      "step": 1,
+      "frame_id": "F1",
+      "sha256": "a8fa6ff50a9e8c67db40d5b28175c6b4313c9105acf8ebec309636e59c96efc1",
+      "keyframes": 0
+    },
+    {
+      "type": "action_dispatched",
+      "step": 1,
+      "callId": "A1",
+      "key": "78c65ef92a82ba9b25ddc08eb2693d8450d7f3ffc2261347bb64eda5edaff7f4",
+      "route": "D1",
+      "memory_use": [],
+      "causal_benefit_proven": false
+    },
+    {
+      "type": "semantic_route_observation",
+      "step": 1,
+      "event": "semantic_route_observation",
+      "route_id": "D1",
+      "evidence_id": "E1",
+      "complete": true,
+      "task_success": null
+    },
+    {
+      "type": "semantic_route_action",
+      "step": 1,
+      "event": "semantic_route_action",
+      "route_id": "D1",
+      "callId": "A1",
+      "tool": "gui"
+    },
+    {
+      "type": "transition",
+      "step": 2,
+      "evidence_id": "E2",
+      "receipt": {
+        "status": "unknown",
+        "publicMessage": "Environment returned a screenshot; execution success unverified"
+      },
+      "route": "D1"
+    },
+    {
+      "type": "observation",
+      "step": 2,
+      "frame_id": "F2",
+      "sha256": "2f090b7af68401e8e1cdcf45d431006a6d907d852c3d66cb51f0a99287035bfa",
+      "keyframes": 1
+    },
+    {
+      "type": "halt",
+      "step": 2,
+      "reason": "provider exceeded configured token bound; stop and reconcile pricing/caps",
+      "official_success": null
+    }
+  ],
+  "supplied": {
+    "converter": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": []
+    },
+    "planner": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false
+    },
+    "solver": {
+      "frame_id": "F2",
+      "frame_ids": [
+        "F2",
+        "F0",
+        "F1"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E2"
+      ],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false
+    }
+  },
+  "feedback": [],
+  "memoryEffects": [],
+  "activeRoleErrors": {},
+  "halted": "provider exceeded configured token bound; stop and reconcile pricing/caps",
+  "reliableEvidence": true,
+  "goalEvidence": {},
+  "requestedEvidence": [],
+  "lastPotentialWriteStep": 2,
+  "transientFrames": [
+    {
+      "id": "T2_0",
+      "step": 2,
+      "phase": "observation",
+      "sha256": "293427a560efd02e9b195eec0ead858e78ed666d6fbd1caa99670313b83ef4ac",
+      "mime": "image/png",
+      "evidence_id": "E2",
+      "offset_seconds": 3.4058,
+      "ocr_text": "Acti\ntie:\nLib\nOct 29 1\nQ\na\n- LibreOffice Calc\na\nFile Edit View\nInsert Format Styles Sheet Data Tools window Help\n6a\n40\nBA\n9\n9\ntA BHF\nBIU-A-6-\n09,\nGet involved\nx\nCi} Help us make LibreOffice even better!\n=\nCi} Your donations support our worldwide community.\nDonate\nx\ns\n“|\nA\nR\ns\nFirst Name\nSales\nBenedict\n“Order 1D\n19/11/2022\n2492\n2\nBlake\n112\nH\n2492\n3604\n1/17/2023\n2487\nBey\nArnold\n36\n2/6/2023\n2285\nClint\n51\n18/6/2022\n1052\nfx\nOlivia\n912\n1020\nParah\n6540\n111/4/2022\n415\n6603\n1069\nElijah\n10\nTom\n36\n8/14/2022\n1669",
+      "historical": true
+    }
+  ],
+  "routeFeedback": [],
+  "goalIssues": {},
+  "recoveryItems": [],
+  "memoryOutcomes": [],
+  "criticControl": {
+    "blocked": {},
+    "schema": 1
+  },
+  "contractVersion": {
+    "version": 1,
+    "author": "planner",
+    "hash": "e0a3345596bf0e19994974795f3e40c8218f96431e24ca7c60f0ca7f3fdf43fd"
+  },
+  "memory": {
+    "next": 1,
+    "items": [],
+    "evicted": []
+  },
+  "planner": {
+    "version": 2,
+    "phase": "solving",
+    "reconnaissance": [],
+    "routes": [
+      {
+        "id": "D1",
+        "hypothesis": "Moving whole columns via cut + 'Insert Cut Cells' (or paste over inserted blank column) relocates header and data together, achieving the target order in two column moves.",
+        "mechanism": "Two whole-column moves: (1) select column D (Date), cut, then insert cut cells at column A so Date becomes column A; (2) after the first move the order is Date, First Name, Order ID, Last Name, Sales — select the Order ID column (now C), cut, and insert cut cells at column D so it lands after Last Name. Verify row 1 reads Date, First Name, Last Name, Order ID, Sales, then save with Ctrl+S and confirm any 'Keep Current Format' dialog to preserve .xlsx.",
+        "target": "G1 column order, G3 saved state, G2 untouched regions (whole-column operations on A-E only)",
+        "progress_signal": "Row 1 headers visibly reorder after each insert; title bar shows saved state after Ctrl+S",
+        "abandon_when": "Insert Cut Cells unavailable or data misaligns/duplicates after a move; switch to an alternative mechanism (e.g., insert blank column then paste-cut)",
+        "steps": [
+          "Inspect current headers and confirm no unsaved-changes marker; optionally dismiss info banners via their visible Close buttons",
+          "Select column D header, Ctrl+X to cut the Date column",
+          "Right-click column A header and choose Insert Cut Cells (or equivalent) so Date becomes column A with its data",
+          "Verify order is now Date, First Name, Order ID, Last Name, Sales; select the Order ID column (now C) and cut",
+          "Insert cut cells at column D so Order ID sits between Last Name and Sales",
+          "Verify row 1 = Date, First Name, Last Name, Order ID, Sales and data rows aligned (row 2: 9/11/2022, Benedict, Cucumber, 76, 2492); save via Ctrl+S and confirm Keep Current Format if prompted"
+        ],
+        "evidence_ids": [
+          "F0"
+        ],
+        "signature": "2859598f5e26e4c26f1d87ba0c686623a9b9622e204a858347cf6c9a0d6f85cc",
+        "created_revision": 1,
+        "status": "active",
+        "executions": 2,
+        "reviewed_at": 0,
+        "complete_observations": 2,
+        "public_checks": 0,
+        "evidence_ids_observed": [
+          "E1",
+          "E2"
+        ],
+        "evaluation": {
+          "route_id": "D1",
+          "suitability": 0.85,
+          "disposition": "retain",
+          "reason": "Direct two-move column manipulation matches the target exactly, preserves data alignment, and avoids touching regions outside A-E; low cost, minor uncertainty only about dialog handling on save",
+          "evidence_ids": [
+            "F0"
+          ],
+          "revision": 1
+        },
+        "started_clock": 0,
+        "visited": true
+      }
+    ],
+    "archive": [],
+    "nextRouteId": 2,
+    "totalGenerated": 1,
+    "totalVisited": 1,
+    "evicted": 0,
+    "active": "D1",
+    "pending": null,
+    "calls": 1,
+    "lastAttemptClock": 0,
+    "revision": 1,
+    "switches": 0,
+    "history": [
+      {
+        "revision": 1,
+        "from": null,
+        "to": "D1",
+        "trigger": {
+          "kind": "initial",
+          "evidence_ids": []
+        },
+        "reason": "Initial planning: the sheet is stable and fully visible; a minimal two-column cut/insert sequence transforms the current order into the target order with the least risk to irrelevant regions.",
+        "evidence_ids": [
+          "F0"
+        ],
+        "contrast": {
+          "dimension": "mechanism",
+          "reason": "Initial plan chosen; no prior route exists. Cut + insert-cut-cells is preferred over copy-paste-then-delete because it avoids leaving duplicate or blank columns that would violate the untouched-regions constraint."
+        },
+        "source": "planner",
+        "semantic_validity": "model_judgment",
+        "proposed_ids": [
+          "D1"
+        ],
+        "evaluations": [
+          {
+            "route_id": "D1",
+            "suitability": 0.85,
+            "disposition": "retain",
+            "reason": "Direct two-move column manipulation matches the target exactly, preserves data alignment, and avoids touching regions outside A-E; low cost, minor uncertainty only about dialog handling on save",
+            "evidence_ids": [
+              "F0"
+            ]
+          }
+        ]
+      }
+    ],
+    "bindings": {},
+    "lastPolicyEpisode": 0,
+    "lastMonitor": null,
+    "lastRejection": null,
+    "lastError": null,
+    "taskModel": {
+      "problem": "Reorder spreadsheet columns in LibreOffice Calc from current order (A=First Name, B=Order ID, C=Last Name, D=Date, E=Sales) to target order (Date, First Name, Last Name, Order ID, Sales), then save, without touching cells outside A1:E23.",
+      "environment": "LibreOffice Calc on Ubuntu with Name_Order_Id_move_column.xlsx open; Sheet1 has 22 data rows (rows 2-23); columns F+ and rows 24+ appear blank; cell A1 selected; two dismissible info banners at top; some Date cells show ### due to narrow column width (display only, data intact).",
+      "unknowns": [
+        "Whether the file has unsaved changes already",
+        "Exact date values hidden behind ### display",
+        "Whether any data exists beyond the visible area"
+      ]
+    },
+    "protocolFailures": 0
+  },
+  "semanticTrace": {
+    "version": 1,
+    "taskId": "7a4e4bc8-922c-4c84-865c-25ba34136be1",
+    "current": {
+      "frame_id": "F0",
+      "app": "LibreOffice Calc",
+      "surface": "Name_Order_Id_move_column.xlsx - Sheet1",
+      "visible_facts": [
+        "Spreadsheet with headers in row 1: A=First Name, B=Order ID, C=Last Name, D=Date, E=Sales",
+        "Data rows 2-23 populated; columns F onward appear blank",
+        "Cell A1 selected per Name Box",
+        "Two info banners (donation/community) visible at top",
+        "Some Date cells in column D display ### (narrow column)"
+      ],
+      "unknowns": [
+        "Whether file has unsaved changes",
+        "Exact contents of ### cells",
+        "Whether data exists beyond visible area"
+      ],
+      "source": "converter",
+      "attribution": "visual_interpretation"
+    },
+    "records": [],
+    "segments": [],
+    "lastEvidenceNumber": 0,
+    "nextSegmentId": 1
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1
+  }
+}

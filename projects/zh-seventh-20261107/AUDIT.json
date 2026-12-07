@@ -1,0 +1,54 @@
+{
+  "at": "2026-11-07T14:18:17.515940+00:00",
+  "scope": "Read-only post-freeze audit; no Agent source edits, model calls, GUI actions, server operations.",
+  "source_sha256_audited": "cf080a945af6c50b4e38258333459db10825308655bd90adf92a4dd14201c454",
+  "source_files_changed_during_audit": [],
+  "model_calls": 0,
+  "gui_actions": 0,
+  "findings": [
+    {
+      "severity": "blocking_for_behavior_change_claim",
+      "component": "additive/graph.py:execution_signature",
+      "finding": "An always-true branch still includes its unreachable false branch in the behavior signature. A new false-only planner can mark an otherwise identical workflow as changed and pass a tied two-pair screen.",
+      "reproduction": {
+        "parent": "monitor(when=stalled) -> solver",
+        "candidate": "monitor(when=stalled) -> branch(always,true=solver,false=planner->solver)",
+        "signature_diff": true,
+        "stalled_false_roles_both": [
+          "solver"
+        ],
+        "stalled_true_roles_both": [
+          "monitor",
+          "solver"
+        ]
+      },
+      "recommended_fix": "Canonicalize condition=always to its true edge in the signature, with regression; disclose actual observed role invocation changes separately from graph publication.",
+      "parent_notified": true,
+      "source_modified": false
+    },
+    {
+      "severity": "limitation",
+      "component": "additive/client.py:complete and additive/evolution.py:learn",
+      "finding": "The two proposal repairs handle received decoded objects failing local schema checks. Malformed/truncated JSON raised inside complete remains a lane failure, as does an unknown transport failure. Broker errors also arrive as RuntimeError.",
+      "effect": "The real online incidents with valid JSON but wrong field types, sources, or graph structures reach the repair loop. It does not cover all malformed text replies.",
+      "recommended_reporting": "Say two schema/provenance repair attempts, not all model-output faults repaired. Future typed known-output errors could permit bounded repair without replaying unknown transport."
+    },
+    {
+      "severity": "limitation",
+      "component": "BrokerClient.actual_requests and cost",
+      "finding": "RPC counters update only on successful complete responses; an exception can leave client properties at their previous values although server ledger has an unsettled or charged request.",
+      "effect": "Current safe retry additionally requires explicit environment_clean and retry_safe_zero_start flags, so stale zero counters alone cannot trigger replay. Server ledger remains authoritative."
+    }
+  ],
+  "passed_checks": [
+    "Nonterminal Solver actions are stored only as drafts. runner calls env.step/finish only after next_action returns the final terminal Solver action.",
+    "Every reachable terminal is an unconditional Solver; finite DAG and absolute visit/request/time limits preserved.",
+    "Graph schema and draft-monitor-revision example match executor syntax. State mutations are visible to subsequent conditional edges.",
+    "Release tasks selected deterministically before observing outcomes: first development plus first validation, two paired episodes each.",
+    "Completed outcomes require exact task/version binding, finite score0..1, and engineering_error=False. Unknown/incomplete outcomes become inconclusive.",
+    "Publication requires aggregate noninferiority and records provisional/limited_two_pair/heldout_benefit_proven=False. Cost is measured but not gated.",
+    "Prepare launcher creates distinct maintenance/zh root, checks no existing arms, same frozen tasks/G0, new registry; former six groups are read-only.",
+    "Later training reads registry.current at wave boundaries; heldout freezes current published version and never learns.",
+    "Engineering retry requires explicit zero actual requests, zero actions, clean environment and retry_safe flag, at most once; partial completed outcomes retained."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "sites": [
+    "map"
+  ],
+  "task_id": 253,
+  "intent_template_id": 501,
+  "start_urls": [
+    "__MAP__"
+  ],
+  "intent": "Get the phone number for Carnegie Mellon Café",
+  "intent_template": "Get the {{information}} for {{location}}{{retrieved_data_format_spec}}",
+  "instantiation_dict": {
+    "information": "phone number",
+    "location": "Carnegie Mellon Café",
+    "retrieved_data_format_spec": ""
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "NOT_FOUND_ERROR",
+        "retrieved_data": null
+      }
+    }
+  ],
+  "revision": 2
+}

@@ -1,0 +1,102 @@
+{
+  "task": "147",
+  "variant": "old",
+  "group": "diagnostic_gap",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Order #000000175 (One Stop Market order history, order dated September 1, 2022)",
+      "requested_effect": "Return the size of the picture frame bought in 2022 as a list of objects with keys \"width\" and \"height\"",
+      "observed_effect": "Order #000000175 dated 9/1/2022 visibly contains 'Framed Wall Art Easy to Hang Size16\"x24\"' with Color 'Mist 16*24' (F66/T66_0/T67_0); proposed answer is [{\"width\":16,\"height\":24}], a list with exactly the requested keys matching the observed size",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F66",
+        "T66_0",
+        "T67_0",
+        "F67"
+      ],
+      "reason": "The 2022 order containing the picture frame was located via order history, its size 16\"x24\" is visible in raw screenshots, and the answer format matches the request. Other 2022 orders inspected (e.g., #178, #155) contain no picture frame product.",
+      "next_step": "None"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F66",
+          "T66_0",
+          "T67_0",
+          "F67"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E66",
+          "E67",
+          "E68",
+          "E69"
+        ],
+        "reason": "All obligations covered: 2022 order #175 contains the framed wall art with size 16\"x24\" visible in raw screenshots, and the answer is a list of objects with keys width and height",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F66",
+          "T66_0",
+          "T67_0",
+          "F67"
+        ],
+        "basis": "historical_event",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E66",
+          "E67"
+        ],
+        "reason": "Order history F67 shows 2022 orders; order #000000175 (9/1/2022) visibly contains 'Framed Wall Art ... Size16\"x24\"' with Color 'Mist 16*24' in F66/T66_0/T67_0",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F66",
+          "T66_0"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E66"
+        ],
+        "reason": "Proposed answer [{\"width\":16,\"height\":24}] is a list of one object with exactly keys \"width\" and \"height\", matching the 'Size16\"x24\"' text visible in F66/T66_0",
+        "next_step": "None"
+      }
+    ]
+  },
+  "seconds": 18.109147056995425,
+  "frames": [
+    "F69",
+    "F0",
+    "T52_0",
+    "T52_1",
+    "T67_0",
+    "F66",
+    "T66_0",
+    "F67",
+    "F68",
+    "F65",
+    "F51",
+    "F52"
+  ],
+  "payload_sha256": "bcb3a51abeaace7b2a3453c23bf7acaf3eb511b70864865991101d0626721883"
+}

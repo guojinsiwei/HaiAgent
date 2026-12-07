@@ -1,0 +1,18 @@
+{
+  "description": "Overlay for both baseline and candidate. Not standalone launch configuration; budget, frozen runtime, registry and batch learning integration remain required.",
+  "runtime_overrides": {
+    "solver_reasoning_effort": "low",
+    "role_reasoning_effort": "low",
+    "output_recovery_reasoning_effort": "low",
+    "adaptive_recovery": true,
+    "max_steps": 10,
+    "max_requests": 40,
+    "max_seconds": 600,
+    "initial_output_tokens": 16384,
+    "max_output_tokens": 32768,
+    "truncation_recovery_tokens": 32768
+  },
+  "learning_role_reasoning_effort": "low",
+  "retain_original_model": true,
+  "autostart": false
+}

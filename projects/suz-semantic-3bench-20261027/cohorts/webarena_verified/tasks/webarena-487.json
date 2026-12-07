@@ -1,0 +1,44 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 487,
+  "intent_template_id": 275,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Change the page title of \"Enable Cookies\" page on my site to \"Cookie monster coming to your place\".",
+  "intent_template": "Change the page title of \"{{old_heading}}\" page on my site to \"{{heading}}\".",
+  "instantiation_dict": {
+    "heading": "Cookie monster coming to your place",
+    "old_heading": "Enable Cookies"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__SHOPPING_ADMIN__/cms/page/save/back/edit",
+        "http_method": "POST",
+        "post_data": {
+          "title": "Cookie monster coming to your place",
+          "is_active": "1",
+          "store_id[0]": "0",
+          "page_id": "3"
+        },
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

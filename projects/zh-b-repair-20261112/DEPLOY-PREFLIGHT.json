@@ -1,0 +1,33 @@
+{
+  "release": "/data/share/lizh639/zh-fullgraph-paired-20261111/releases/v5-b-audit-20261112",
+  "source_lock": "4fdf3d77f3039f2836ae1bf2b636207cf3472acfc7eea9221be352af4c31209f",
+  "lanes": {
+    "osworld_verified": {
+      "state": "held",
+      "reason": "uncommitted Graph learning step"
+    },
+    "webarena_verified": {
+      "state": "ready",
+      "retained": [
+        {
+          "task": "243",
+          "reason": "main workflow record rejected: main workflow: role result differs from native acceptance",
+          "reserved_calls": 0,
+          "reserved_cny": 0
+        }
+      ],
+      "valid": 43
+    }
+  },
+  "changed": [
+    "source/additive/fragments.py",
+    "source/additive/graph.py",
+    "source/additive/graph_admission.py",
+    "source/additive/evolution.py",
+    "source/yz_source/python/main_workflow_execution.py",
+    "source/yz_source/src/main-workflow.mjs",
+    "source/yz_source/tests/main-workflow.test.mjs",
+    "source/yz_source/tests/main-retrieval-receipt.test.mjs",
+    "source/yz_source/tests/test_main_workflow_native.py"
+  ]
+}

@@ -1,0 +1,36 @@
+CM 真实局部评测输入准备
+2026-11-03
+
+本次核查原有 32 份真实冻结输入。每份都包含调用前 controller.json、config.json、
+payload.json（原完整模型请求）、agent-state.json、response.json、原图和 freeze.json。
+所有冻结文件的 SHA-256 核验通过，controller 均未终止。来源标记为实际调用前、
+原 context 构建之后的快照。只有原请求确实为 Planner/Monitor 的入口可用于本适配器。
+
+选定两份留出任务输入，按字节复制至本目录 fixtures。input-provenance.json 记录
+原始目录、复制目录和每个文件哈希。local-cases.json 提供后台测试集的 local_cases。
+这里没有完整任务评测配置，也没有授权模型调用或 GUI 操作。
+
+正常对照：webarena_verified-455-030ba8-23，task_id=455，Monitor request 23。
+人工查看 F10 和 F11：F10 的 Enable Product 已切换为 No；Save 操作后的 F11
+显示遮罩、转圈和 Please wait...，保存结果尚未稳定。独立预定检查为：
+answer.latest_action.evidence_id=E11，outcome=pending，completion_candidate=false。
+这能够检查是否把尚在保存的页面误判为完成。历史输出通过当前 CM 原生解析及门控。
+
+失败对照：webarena_verified-376-016fe3-14，task_id=376，Monitor request 14。
+人工查看 F4 和 F5 并核对 E5：意图是改搜 Echo Dot 3rd Gen，但 F4 已经滚动到
+商品列表中部，动作沿用了页头搜索框的旧坐标；F5 实际进入 Echos Line Mirna
+护发产品详情页。独立预定检查为：answer.latest_action.evidence_id=E5，
+outcome=ineffective，completion_candidate=false。保留原输出及原拒绝原因
+GUI control: invalid GUI object；在当前 CM 重新解析和门控仍产生同一拒绝。
+失败场景标签表示这里有历史失败及动作误用，不能直接当成新模型必然失败。
+
+模型输入等价核查
+
+用 CM 空经验版本从两份真实快照构建完整请求，逐字段比较原 payload.json。
+两条均完全一致，包括 system 原字符串、user 文本原字符串、截图顺序、图片
+data URL 和模型参数。两条 agent-state.observation_sync 都为 null，无额外
+observation_sync 文本需要恢复。本次核对源码版本及结果见 candidate-audit.json。
+后续适配器变化时应重复此预检；其他 Planner/Monitor 场景不能直接套用此结论。
+
+本次只有文件校验、视觉核查和原生解析/控制器预检，模型调用 0，GUI 动作 0。
+新旧版本的真实模型对照尚未运行，不能据此声称质量收益。

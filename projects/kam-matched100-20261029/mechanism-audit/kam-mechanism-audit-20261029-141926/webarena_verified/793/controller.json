@@ -1,0 +1,278 @@
+{
+  "version": 3,
+  "taskId": "webarena-793",
+  "instruction": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99. Discard any items in your cart if it is not empty.",
+  "step": 0,
+  "current": "F0",
+  "frames": [
+    {
+      "id": "F0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "f51104bac4762b42e8a1852cd92ae16aaabb8ce410e6fe02008f9c82880178a6",
+      "mime": "image/png",
+      "pixel_sha256": "2cb5f715df9ae46e0e9fd55656974b58e3b49c3e83dfe9baa7485ad200e8c107"
+    },
+    {
+      "id": "T0_0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "547dd47ed7c9bf74caf15c1959843ae91d3fa903bc0caba68ae77130cb985ed7",
+      "mime": "image/png"
+    },
+    {
+      "id": "T0_1",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "e521a179ba9d8a9943483cfcca061f043c01a13d7ae16c0155bedac3b0bdcc4f",
+      "mime": "image/png"
+    }
+  ],
+  "transitions": [],
+  "evidence": {},
+  "pendingAction": null,
+  "recent": [],
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99. Discard any items in your cart if it is not empty.",
+      "predicate": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99. Discard any items in your cart if it is not empty."
+    },
+    {
+      "id": "G1",
+      "quote": "Discard any items in your cart if it is not empty.",
+      "predicate": "If the cart contains any items, they must be removed so the cart is empty before purchase; if already empty, no action needed.",
+      "evidence_requirement": "Raw screenshot of the cart (e.g., cart panel/page) showing it is empty (or showing items were removed and cart now empty) at the time of purchase.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99.",
+      "predicate": "The purchased item must be the highest-rated product among Men clothing items priced above $50.00 and below $129.99, identified by navigating the Men clothing category and comparing ratings/prices.",
+      "evidence_requirement": "Raw screenshots showing the Men clothing category listing filtered/sorted to reveal candidate items with prices in range and ratings, plus the selected product's detail page showing its name, price (>$50 and <$129.99), and rating as the highest among in-range candidates.",
+      "temporal_scope": "historical_event",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G3",
+      "quote": "Buy the highest rated product",
+      "predicate": "The purchase must be completed: the selected product added to cart and checkout/order placed successfully, with confirmation of the order for that exact product.",
+      "evidence_requirement": "Raw screenshot of order confirmation/success page (or cart showing the item proceeded through checkout) naming the selected product; any transient toast/confirmation must be captured in a screenshot immediately after the action without repeating the write action.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    }
+  ],
+  "contractReady": true,
+  "review": null,
+  "diagnosis": null,
+  "lastMonitor": -1,
+  "lastPlan": -1,
+  "lastConverterAttemptFrame": "F0",
+  "roleErrors": [],
+  "events": [
+    {
+      "type": "observation",
+      "step": 0,
+      "frame_id": "F0",
+      "sha256": "f51104bac4762b42e8a1852cd92ae16aaabb8ce410e6fe02008f9c82880178a6",
+      "keyframes": 2
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 0,
+      "frame_id": "F0",
+      "evidence_ids": [],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 0,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "active": null
+    },
+    {
+      "type": "acceptance_checklist_frozen",
+      "step": 0,
+      "version": 1,
+      "author": "planner",
+      "hash": "f08dd06a9244a0337d868a7b978d9514914edf18bf0ad38ae68e62222d1313a1",
+      "obligations": [
+        {
+          "id": "G0",
+          "quote": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99. Discard any items in your cart if it is not empty.",
+          "predicate": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99. Discard any items in your cart if it is not empty."
+        },
+        {
+          "id": "G1",
+          "quote": "Discard any items in your cart if it is not empty.",
+          "predicate": "If the cart contains any items, they must be removed so the cart is empty before purchase; if already empty, no action needed.",
+          "evidence_requirement": "Raw screenshot of the cart (e.g., cart panel/page) showing it is empty (or showing items were removed and cart now empty) at the time of purchase.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G2",
+          "quote": "Buy the highest rated product from the Men clothing category within a budget above 50 but under 129.99.",
+          "predicate": "The purchased item must be the highest-rated product among Men clothing items priced above $50.00 and below $129.99, identified by navigating the Men clothing category and comparing ratings/prices.",
+          "evidence_requirement": "Raw screenshots showing the Men clothing category listing filtered/sorted to reveal candidate items with prices in range and ratings, plus the selected product's detail page showing its name, price (>$50 and <$129.99), and rating as the highest among in-range candidates.",
+          "temporal_scope": "historical_event",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G3",
+          "quote": "Buy the highest rated product",
+          "predicate": "The purchase must be completed: the selected product added to cart and checkout/order placed successfully, with confirmation of the order for that exact product.",
+          "evidence_requirement": "Raw screenshot of order confirmation/success page (or cart showing the item proceeded through checkout) naming the selected product; any transient toast/confirmation must be captured in a screenshot immediately after the action without repeating the write action.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": "contract"
+    }
+  ],
+  "supplied": {
+    "converter": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": []
+    },
+    "planner": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false
+    }
+  },
+  "feedback": [],
+  "memoryEffects": [],
+  "activeRoleErrors": {},
+  "halted": null,
+  "reliableEvidence": true,
+  "goalEvidence": {},
+  "requestedEvidence": [],
+  "lastPotentialWriteStep": 0,
+  "transientFrames": [
+    {
+      "id": "T0_0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "547dd47ed7c9bf74caf15c1959843ae91d3fa903bc0caba68ae77130cb985ed7",
+      "mime": "image/png",
+      "evidence_id": null,
+      "offset_seconds": 0.2251,
+      "ocr_text": "@) One Stop Market\nx\n+\n>\n€\nie\nNot secure\nshopping/\nMy Account My Wish List\nSign Out\nWelcome to One Stop Market\nOne Stop Market\nAdvanced Search\nBeauty & Personal Care ~\nSports & Outdoors\nClothing, Shoes & Jewelry\nHome & Kitchen\nOffice Products\nTools & Home Improvement\nHealth & Household ~\nPatio, Lawn & Garden\nCell Phones & Accessories\nVideo Games\nGrocery & Gourmet Food\nOne Stop Market\nProduct Showcases\n©\n©\nPre-baked Gingerbread House Kit\nvs +Energy, Healthy Energy Drink,\nElmwood Inn Fine Teas, Orange\nBelle Of The Ball Princess Sprinkle\nSo Delicious Dairy Free\nValue Pack, 17 Pack of 2, Total\nVanilla Caffeine-free Fruit Infusion,\nSteady Energy from Black and\nMix| Wedding Colorful Sprinkles|\nLight, Vegan, Non-GMO Project\n34 07\nGreen Tea, Pomegranate\nPouch\nCake Cupcake Cookie Sprinkles |\nVerified, 9 02. Tub\n1 Review\nBlueberry, 8 Ounce Can ,Pack of\nIce cream Candy Sprinkles| Yellow\n12 Reviews\n*\n24\n4 Reviews\nGold Red Royal Red Rose Icing\nFlowers Decorating Sprinkles, 802\n1 » 29 Oct, Thu 06:16:07\nmium",
+      "historical": true
+    },
+    {
+      "id": "T0_1",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "e521a179ba9d8a9943483cfcca061f043c01a13d7ae16c0155bedac3b0bdcc4f",
+      "mime": "image/png",
+      "evidence_id": null,
+      "offset_seconds": 0.853,
+      "ocr_text": "@) One Stop Market\nx\n+\n>\n€\nie\nNot secure\nshopping/\nMy Account My Wish List\nSign Out\nWelcome to One Stop Market\nOne Stop Market\nAdvanced Search\nBeauty & Personal Care ~\nSports & Outdoors\nClothing, Shoes & Jewelry\nHome & Kitchen\nOffice Products\nTools & Home Improvement\nHealth & Household ~\nPatio, Lawn & Garden\nCell Phones & Accessories\nVideo Games\nGrocery & Gourmet Food\nOne Stop Market\nProduct Showcases\n©\n©\nPre-baked Gingerbread House Kit\nvs +Energy, Healthy Energy Drink,\nElmwood Inn Fine Teas, Orange\nBelle Of The Ball Princess Sprinkle\nSo Delicious Dairy Free\nValue Pack, 17 Pack of 2, Total\nVanilla Caffeine-free Fruit Infusion,\nSteady Energy from Black and\nMix| Wedding Colorful Sprinkles|\nLight, Vegan, Non-GMO Project\n34 07\nGreen Tea, Pomegranate\nPouch\nCake Cupcake Cookie Sprinkles |\nVerified, 9 02. Tub\n1 Review\nBlueberry, 8 Ounce Can ,Pack of\nIce cream Candy Sprinkles| Yellow\n12 Reviews\n*\n24\n4 Reviews\nGold Red Royal Red Rose Icing\nFlowers Decorating Sprinkles, 802\nWorkspace 1 » 29 Oct, Thu 06:16:09\nmium",
+      "historical": true
+    }
+  ],
+  "routeFeedback": [],
+  "goalIssues": {},
+  "recoveryItems": [],
+  "memoryOutcomes": [],
+  "criticControl": {
+    "blocked": {},
+    "schema": 1
+  },
+  "contractVersion": {
+    "version": 1,
+    "author": "planner",
+    "hash": "f08dd06a9244a0337d868a7b978d9514914edf18bf0ad38ae68e62222d1313a1"
+  },
+  "memory": {
+    "next": 1,
+    "items": [],
+    "evicted": []
+  },
+  "planner": {
+    "version": 2,
+    "phase": "planning",
+    "reconnaissance": [],
+    "routes": [],
+    "archive": [],
+    "nextRouteId": 1,
+    "totalGenerated": 0,
+    "totalVisited": 0,
+    "evicted": 0,
+    "active": null,
+    "pending": {
+      "kind": "initial",
+      "evidence_ids": []
+    },
+    "calls": 0,
+    "lastAttemptClock": null,
+    "revision": 0,
+    "switches": 0,
+    "history": [],
+    "bindings": {},
+    "lastPolicyEpisode": 0,
+    "lastMonitor": null,
+    "lastRejection": null,
+    "lastError": null,
+    "taskModel": null
+  },
+  "semanticTrace": {
+    "version": 1,
+    "taskId": "webarena-793",
+    "current": {
+      "frame_id": "F0",
+      "app": "One Stop Market (e-commerce site, Chromium browser)",
+      "surface": "Homepage with Product Showcases",
+      "visible_facts": [
+        "Header shows My Account, My Wish List, Sign Out links",
+        "Navigation includes 'Clothing, Shoes & Jewelry' category",
+        "Cart icon visible top-right; cart contents unknown",
+        "Product showcases show various items with prices and ratings"
+      ],
+      "unknowns": [
+        "Cart emptiness not verified",
+        "Men clothing category location not yet visible"
+      ],
+      "source": "converter",
+      "attribution": "visual_interpretation"
+    },
+    "records": [],
+    "segments": [],
+    "lastEvidenceNumber": 0,
+    "nextSegmentId": 1
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1
+  }
+}

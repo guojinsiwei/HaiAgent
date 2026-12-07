@@ -1,0 +1,47 @@
+换路目标证据协议与转换调度修复（2026-10-29）
+
+状态：已随 2026-10-29 工程修复版部署到 kam-yz-engineering-rerun-20261029，通过服务器回归和真实环境预检，重跑队列已启动。先前正常旧任务继续使用其原发布版本完成。
+
+Planner → Solver / Monitor
+沿用 execution_decision.contract，新增 goal_test：
+goal_ids：只能引用现有原任务 obligations，禁止通过本协议创建或改写验收目标。
+missing_evidence：原任务尚缺的证据。
+hypothesis：本条路线准备检验的假设。
+support_when / refute_when：可区分的支持和反驳条件。
+原 expected_observation 只描述局部 UI 变化，action_pattern 继续约束真实原生动作。
+新契约由控制器标记 version=2，模型不决定协议版本。
+
+Monitor → Controller
+status 继续判断动作是否落实。
+version=2 的 outcome 根据 goal_test 检验与目标关联的假设；仅打开页面不足以支持排名等目标假设。
+新增 goal_assessment：status=progress|none|unknown、goal_ids、evidence_ids、reason。
+progress 额外要求非空 new_evidence，必须引用该次复核中的真实执行证据及契约关联的原任务目标。
+所有被引用的转移继续要求检查前后截图；失败回执不能作为目标进展证据。
+三项判断独立记录。假设被反驳可以是有用的负面探索，但不会自动产生目标证据或任务成功。
+这里的文本含义和视觉有效性由模型判断；结构校验不能保证模型判断正确。
+
+日志与兼容
+新增 route_goal_assessed、route_hypothesis_evaluated 事件及 hypothesis_evaluated、
+hypothesis_supported、hypothesis_refuted、goal_progress 计数。goal_progress 按换路尝试最多计一次。
+旧 checkpoint 的换路继续按照旧局部观察语义复核，scope=legacy_local_observation。
+旧 supported 不追溯转换为假设支持或目标进展；新实验分析使用新计数并检查 evaluation_scope。
+Critic 不接收这些探索判断，不依据探索计数判定任务完成。
+
+转换调度
+所有普通 Planner 调用在 _role 统一入口刷新语义轨迹，包括 Monitor 新触发及控制恢复等入口。
+当前帧已有成功转换且无待处理转移时不额外请求。
+如果之前转换失败产生积压，则按原顺序每批最多四条补齐；成功批次必须推进 watermark。
+同帧允许继续转换尚未处理的新批次，重复证据仍会被拒绝。
+转换失败沿用既有一次协议修复，失败后本帧不循环重试，Planner 获得原始证据。
+planner_semantic_readiness 明确记录当前帧、转换帧、待处理条数、缺少的触发证据及完整性。
+这可能增加异常触发时此前漏掉的必要转换请求，不更改线上并发、超时或预算设置。
+
+验证
+Node 全套 144 项通过。
+Windows Python 常规离线套件 171 项通过；另运行 five-role 套件 10 项通过，共 181 个不同 Python 测试。
+针对性测试覆盖协议缺失/虚构目标、无证据进展、执行与目标分离、负面探索、旧快照恢复、
+Monitor 触发后转换顺序、失败时原图降级、同帧分批补齐积压，以及 Python→Node→Solver 的实际协议链。
+使用脚本模型输出与合成截图，无付费模型调用；不代表真实 GUI 成功率验证。
+默认沙箱临时目录导致权限失败后，测试改用工作区中、源码目录外的临时目录，未修改生产权限逻辑。
+验证日志：validation/goal-contract-node-full.log、validation/goal-contract-python-full.log、
+validation/goal-contract-python.log。哈希记录：validation/goal-contract-validation.json。

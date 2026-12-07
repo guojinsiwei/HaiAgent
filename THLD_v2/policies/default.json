@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "name": "thld-default",
+  "roles": {
+    "begin": ["planner", "solver"],
+    "advance": ["solver"],
+    "diagnose": ["monitor", "solver"],
+    "replan": ["monitor", "planner", "solver"],
+    "finish": ["critic"]
+  },
+  "signals": {
+    "sameExperiment": 2,
+    "noInformation": 3,
+    "noObligationProgress": 5,
+    "maxRecentFrames": 8,
+    "maxEvidenceRefs": 12
+  },
+  "strategies": {
+    "planner": "Choose a falsifiable route that advances one pending obligation.",
+    "monitor": "Classify the latest real observation and identify the smallest unresolved blocker.",
+    "solver": "Prefer an implementation change or a discriminating experiment; cite changed inputs for reruns.",
+    "critic": "Check every original obligation against current public evidence independently."
+  }
+}

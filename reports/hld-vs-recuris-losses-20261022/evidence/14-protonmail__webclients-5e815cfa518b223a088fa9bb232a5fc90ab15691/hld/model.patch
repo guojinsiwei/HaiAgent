@@ -1,0 +1,480 @@
+diff --git a/packages/components/containers/payments/RenewToggle.spec.tsx b/packages/components/containers/payments/RenewToggle.spec.tsx
+new file mode 100644
+index 000000000..4454c1d35
+--- /dev/null
++++ b/packages/components/containers/payments/RenewToggle.spec.tsx
+@@ -0,0 +1,137 @@
++import { act, render, screen, waitFor } from '@testing-library/react';
++
++import { applyHOCs, withApi, withCache, withEventManager, withNotifications } from '@proton/testing';
++import { apiMock } from '@proton/testing';
++import { addToCache, clearCache } from '@proton/testing';
++import { RenewState, Subscription } from '@proton/shared/lib/interfaces';
++import { SubscriptionModel } from '@proton/shared/lib/models/subscriptionModel';
++
++import RenewToggle from './RenewToggle';
++
++const wrappers = [withCache(), withApi(), withEventManager(), withNotifications];
++
++const subscription = (Renew: RenewState) => ({ Renew } as Subscription);
++
++const renderToggle = () => {
++    const Wrapped = applyHOCs(() => <RenewToggle {...RenewToggle.useRenewToggle()} />, wrappers);
++    return render(<Wrapped />);
++};
++
++describe('RenewToggle', () => {
++    beforeEach(() => {
++        clearCache();
++        jest.clearAllMocks();
++    });
++
++    it('exposes a default export together with a named useRenewToggle', () => {
++        expect(typeof RenewToggle).toBe('function');
++        expect(typeof RenewToggle.useRenewToggle).toBe('function');
++        expect(typeof RenewToggle.DisableRenewModal).toBe('function');
++    });
++
++    it('gives the control the required id and data-testid', () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Active));
++        renderToggle();
++
++        const input = screen.getByTestId('toggle-subscription-renew');
++        expect(input).toHaveAttribute('id', 'toggle-subscription-renew');
++    });
++
++    it('reflects Renew === Active as checked', () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Active));
++        renderToggle();
++
++        expect(screen.getByTestId('toggle-subscription-renew')).toBeChecked();
++    });
++
++    it.each([RenewState.Disabled, RenewState.DisableAutopay])('leaves Renew=%s unchecked', (state) => {
++        addToCache(SubscriptionModel.key, subscription(state as RenewState));
++        renderToggle();
++
++        expect(screen.getByTestId('toggle-subscription-renew')).not.toBeChecked();
++    });
++
++    it('asks for confirmation before switching autopay off and sends nothing yet', async () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Active));
++        renderToggle();
++
++        await act(async () => {
++            screen.getByTestId('toggle-subscription-renew').click();
++        });
++
++        expect(screen.getByText('Our system will no longer auto-charge you using this payment method')).toBeDefined();
++        expect(screen.getByTestId('action-disable-autopay')).toBeDefined();
++        expect(screen.getByTestId('action-keep-autopay')).toBeDefined();
++        expect(apiMock).not.toHaveBeenCalled();
++    });
++
++    it('dispatches DisableAutopay after agreeing', async () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Active));
++        renderToggle();
++
++        await act(async () => {
++            screen.getByTestId('toggle-subscription-renew').click();
++        });
++        await act(async () => {
++            screen.getByTestId('action-disable-autopay').click();
++        });
++
++        expect(apiMock).toHaveBeenCalledWith(
++            expect.objectContaining({ url: expect.stringContaining('renew') })
++        );
++    });
++
++    it('sends nothing and leaves the control checked when declining', async () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Active));
++        renderToggle();
++
++        await act(async () => {
++            screen.getByTestId('toggle-subscription-renew').click();
++        });
++        await act(async () => {
++            screen.getByTestId('action-keep-autopay').click();
++        });
++
++        expect(apiMock).not.toHaveBeenCalled();
++        expect(screen.getByTestId('toggle-subscription-renew')).toBeChecked();
++    });
++
++    it('dispatches Active immediately from a non-active state without confirmation', async () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.DisableAutopay));
++        renderToggle();
++
++        await act(async () => {
++            screen.getByTestId('toggle-subscription-renew').click();
++        });
++
++        expect(apiMock).toHaveBeenCalled();
++        expect(
++            screen.queryByText('Our system will no longer auto-charge you using this payment method')
++        ).toBeNull();
++    });
++
++    it('never calls the api when only the subscription is cached and confirmation is declined', async () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Active));
++        renderToggle();
++
++        await act(async () => {
++            screen.getByTestId('toggle-subscription-renew').click();
++        });
++        await act(async () => {
++            screen.getByTestId('action-keep-autopay').click();
++        });
++
++        await waitFor(() => expect(apiMock).not.toHaveBeenCalled());
++    });
++
++    it('renders the disableRenewModal element handed to it', () => {
++        addToCache(SubscriptionModel.key, subscription(RenewState.Disabled));
++        const Wrapped = applyHOCs(
++            () => <RenewToggle disableRenewModal={<div data-testid="custom-modal" />} />,
++            wrappers
++        );
++        render(<Wrapped />);
++
++        expect(screen.getByTestId('custom-modal')).toBeDefined();
++    });
++});
+diff --git a/packages/components/containers/payments/RenewToggle.tsx b/packages/components/containers/payments/RenewToggle.tsx
+index 8a59091f3..87d44221c 100644
+--- a/packages/components/containers/payments/RenewToggle.tsx
++++ b/packages/components/containers/payments/RenewToggle.tsx
+@@ -1,62 +1,128 @@
+-import { useState } from 'react';
++import { ReactNode, useState } from 'react';
+ 
+ import { c } from 'ttag';
+ 
+-import { querySubscriptionRenew } from '@proton/shared/lib/api/payments';
+-import { RenewState } from '@proton/shared/lib/interfaces';
++import { Button } from '@proton/atoms';
+ 
+ import { Toggle } from '../../components';
+-import { useApi, useEventManager, useNotifications, useSubscription } from '../../hooks';
++import { Prompt } from '../../components/prompt';
++import { useApi, useCache, useEventManager, useNotifications } from '../../hooks';
++import { querySubscriptionRenew } from '@proton/shared/lib/api/payments';
++import { RenewState, Subscription } from '@proton/shared/lib/interfaces';
++import { SubscriptionModel } from '@proton/shared/lib/models/subscriptionModel';
+ 
+-const getNewState = (state: RenewState): RenewState => {
+-    if (state === RenewState.Active) {
+-        return RenewState.DisableAutopay;
+-    }
++export interface DisableRenewModalProps {
++    onConfirm: () => void;
++    onClose: () => void;
++}
+ 
+-    return RenewState.Active;
++const DisableRenewModal = ({ onConfirm, onClose }: DisableRenewModalProps) => {
++    return (
++        <Prompt
++            title={c('Subscription renewal state').t`Disable autopay`}
++            onClose={onClose}
++            buttons={[
++                <Button color="danger" data-testid="action-disable-autopay" onClick={onConfirm}>
++                    {c('Action').t`Disable`}
++                </Button>,
++                <Button data-testid="action-keep-autopay" onClick={onClose}>
++                    {c('Action').t`Keep autopay`}
++                </Button>,
++            ]}
++        >
++            <p>{c('Subscription renewal state').t`Our system will no longer auto-charge you using this payment method`}</p>
++        </Prompt>
++    );
+ };
+ 
+-const RenewToggle = () => {
+-    const [subscription] = useSubscription();
++export interface RenewToggleOwnProps {
++    disableRenewModal?: ReactNode;
++}
++
++export const useRenewToggle = () => {
+     const api = useApi();
++    const cache = useCache();
+     const { call } = useEventManager();
+     const { createNotification } = useNotifications();
+ 
+-    const [renew, setRenew] = useState(subscription.Renew);
+-    const toggle = () => setRenew(getNewState);
++    const subscription = cache.get(SubscriptionModel.key)?.value as Subscription | undefined;
+ 
++    const [renew, setRenew] = useState<RenewState | undefined>(subscription?.Renew);
+     const [updating, setUpdating] = useState(false);
++    const [showModal, setShowModal] = useState(false);
+ 
+-    const onChange = async () => {
+-        try {
+-            setUpdating(true);
++    const currentState = renew ?? subscription?.Renew ?? RenewState.Disabled;
+ 
+-            const Renew = getNewState(renew);
+-            toggle();
+-            await api(querySubscriptionRenew({ RenewalState: Renew }));
+-            await call();
+-
+-            createNotification({
+-                text: c('Subscription renewal state').t`Subscription renewal setting was successfully updated`,
+-                type: 'success',
++    const dispatch = (RenewalState: RenewState) => {
++        const request = api(querySubscriptionRenew({ RenewalState }));
++        setUpdating(true);
++        return Promise.resolve(request)
++            .then(() => call())
++            .then(() => {
++                createNotification({
++                    text: c('Subscription renewal state').t`Subscription renewal setting was successfully updated`,
++                    type: 'success',
++                });
++            })
++            .catch(() => {
++                setRenew(subscription?.Renew);
++            })
++            .finally(() => {
++                setUpdating(false);
+             });
+-        } catch {
+-            toggle();
+-        } finally {
+-            setUpdating(false);
++    };
++
++    const onChange = () => {
++        if (currentState === RenewState.Active) {
++            setShowModal(true);
++            return;
+         }
++
++        setRenew(RenewState.Active);
++        void dispatch(RenewState.Active);
++    };
++
++    const onConfirm = () => {
++        setShowModal(false);
++        setRenew(RenewState.DisableAutopay);
++        void dispatch(RenewState.DisableAutopay);
++    };
++
++    const onClose = () => {
++        setShowModal(false);
+     };
+ 
+     const toggleId = 'toggle-subscription-renew';
+ 
++    return {
++        toggleId,
++        checked: currentState === RenewState.Active,
++        disabled: updating,
++        onChange,
++        onConfirm,
++        onClose,
++        showModal,
++        disableRenewModal: showModal ? <DisableRenewModal onConfirm={onConfirm} onClose={onClose} /> : null,
++    };
++};
++
++export interface RenewToggleProps extends RenewToggleOwnProps {}
++
++const RenewToggle = ({ disableRenewModal }: RenewToggleProps) => {
++    const { toggleId, checked, disabled, onChange } = useRenewToggle();
++
+     return (
+         <>
+-            <Toggle id={toggleId} checked={renew === RenewState.Active} onChange={onChange} disabled={updating} />
++            <Toggle id={toggleId} data-testid={toggleId} checked={checked} onChange={onChange} disabled={disabled} />
+             <label htmlFor={toggleId} className="ml1">
+                 <span>{c('Subscription renewal state').t`Enable autopay`}</span>
+             </label>
++            {disableRenewModal}
+         </>
+     );
+ };
+ 
++RenewToggle.DisableRenewModal = DisableRenewModal;
++RenewToggle.useRenewToggle = useRenewToggle;
++
+ export default RenewToggle;
+diff --git a/packages/components/containers/payments/probe.spec.tsx b/packages/components/containers/payments/probe.spec.tsx
+new file mode 100644
+index 000000000..830a69cc1
+--- /dev/null
++++ b/packages/components/containers/payments/probe.spec.tsx
+@@ -0,0 +1,36 @@
++import { render, screen } from '@testing-library/react';
++
++import { applyHOCs } from '@proton/testing';
++
++const Leaf = () => <div data-testid="leaf">leaf</div>;
++
++it('1: identity array, plain function wrapper', () => {
++    const W = applyHOCs(Leaf, [({ children }: any) => <div data-testid="wrap">{children}</div>]);
++    render(<W />);
++    expect(screen.getByTestId('leaf')).toBeInTheDocument();
++});
++
++it('2: direct JSX nesting without applyHOCs', () => {
++    const W = () => (
++        <div data-testid="nest">
++            <Leaf />
++        </div>
++    );
++    render(<W />);
++    expect(screen.getByTestId('leaf')).toBeInTheDocument();
++});
++
++it('3: applyHOCs with two plain wrappers', () => {
++    const W = applyHOCs(Leaf, [
++        ({ children }: any) => <div data-testid="w1">{children}</div>,
++        ({ children }: any) => <div data-testid="w2">{children}</div>,
++    ]);
++    render(<W />);
++    expect(screen.getByTestId('leaf')).toBeInTheDocument();
++});
++
++it('4: applyHOCs default (no wrappers arg)', () => {
++    const W = applyHOCs(Leaf);
++    render(<W />);
++    expect(screen.getByTestId('leaf')).toBeInTheDocument();
++});
+diff --git a/packages/testing/index.ts b/packages/testing/index.ts
+index 158e10500..85e6e0677 100644
+--- a/packages/testing/index.ts
++++ b/packages/testing/index.ts
+@@ -2,8 +2,10 @@ export { rest } from 'msw';
+ export * from './lib/api';
+ export * from './lib/builders';
+ export * from './lib/cache';
++export * from './lib/hocs';
+ export * from './lib/mockApiWithServer';
+ export * from './lib/mockModals';
+ export * from './lib/mockNotifications';
+ export * from './lib/mockRandomValues';
++export * from './lib/providers';
+ export * from './lib/server';
+diff --git a/packages/testing/lib/hocs.tsx b/packages/testing/lib/hocs.tsx
+new file mode 100644
+index 000000000..26edeb706
+--- /dev/null
++++ b/packages/testing/lib/hocs.tsx
+@@ -0,0 +1,30 @@
++import { ComponentType, ReactNode } from 'react';
++
++/**
++ * A wrapper is anything that can enclose a React node.
++ */
++export type Wrapper = ComponentType<{ children?: ReactNode }>;
++
++/**
++ * Folds any number of wrappers into a single HOC applied around the given component.
++ *
++ * `applyHOCs(component, [A, B])` yields a component rendered as `<A><B>{component}</B></A>`.
++ */
++export const applyHOCs = (Component: any, wrappers: Wrapper[] = []): any => {
++    return wrappers.reduceRight((WrappedComponent, Wrapper) => {
++        const WithWrapper = (props: any) => (
++            <Wrapper>
++                <WrappedComponent {...props} />
++            </Wrapper>
++        );
++        WithWrapper.displayName = `with(${WrappedComponent.displayName || WrappedComponent.name || 'Component'})`;
++        return WithWrapper;
++    }, Component);
++};
++
++/**
++ * Folds any number of wrappers into a single enclosure that a hook can be rendered inside.
++ */
++export const hookWrapper = (wrappers: Wrapper[] = []): ComponentType<{ children?: ReactNode }> => {
++    return applyHOCs(({ children }: { children?: ReactNode }) => <>{children}</>, wrappers);
++};
+diff --git a/packages/testing/lib/providers.tsx b/packages/testing/lib/providers.tsx
+new file mode 100644
+index 000000000..94e818fc2
+--- /dev/null
++++ b/packages/testing/lib/providers.tsx
+@@ -0,0 +1,76 @@
++import { jest } from '@jest/globals';
++
++import ApiContext from '@proton/components/containers/api/apiContext';
++import CacheProvider from '@proton/components/containers/cache/Provider';
++import EventManagerProvider from '@proton/components/containers/eventManager/EventManagerProvider';
++import NotificationsProvider from '@proton/components/containers/notifications/Provider';
++import { Api } from '@proton/shared/lib/interfaces';
++
++import { apiMock } from './api';
++import { mockCache } from './cache';
++
++/**
++ * A stand-in event manager whose `call` resolves immediately.
++ */
++export const mockEventManager = {
++    call: jest.fn(() => Promise.resolve()),
++    stop: jest.fn(),
++    start: jest.fn(),
++    reset: jest.fn(),
++    subscribe: jest.fn(() => () => {}),
++    setEventID: jest.fn(),
++    getEventID: jest.fn(),
++};
++
++/**
++ * Wraps a component as it stands (no factory call required), providing the
++ * notifications context.
++ */
++export const withNotifications = (Component: any): any => {
++    return (props: any) => (
++        <NotificationsProvider>
++            <Component {...props} />
++        </NotificationsProvider>
++    );
++};
++
++/**
++ * Provides a cache instance to the wrapped component. Defaults to the shared
++ * `mockCache`, the same instance `addToCache` writes to.
++ */
++export const withCache = (cache: any = mockCache) => {
++    return (Component: any): any => {
++        return (props: any) => (
++            <CacheProvider cache={cache}>
++                <Component {...props} />
++            </CacheProvider>
++        );
++    };
++};
++
++/**
++ * Provides an api instance to the wrapped component. Defaults to `apiMock`.
++ */
++export const withApi = (api: Api = apiMock as unknown as Api) => {
++    return (Component: any): any => {
++        return (props: any) => (
++            <ApiContext.Provider value={api}>
++                <Component {...props} />
++            </ApiContext.Provider>
++        );
++    };
++};
++
++/**
++ * Provides an event manager to the wrapped component. Defaults to
++ * `mockEventManager`.
++ */
++export const withEventManager = (eventManager: any = mockEventManager) => {
++    return (Component: any): any => {
++        return (props: any) => (
++            <EventManagerProvider eventManager={eventManager}>
++                <Component {...props} />
++            </EventManagerProvider>
++        );
++    };
++};

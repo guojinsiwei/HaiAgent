@@ -1,0 +1,58 @@
+{
+  "id": "androidworld-ExpenseDeleteMultiple",
+  "benchmark": "androidworld",
+  "class": "ExpenseDeleteMultiple",
+  "params": {
+    "row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Miscellaneous Gifts",
+          "amount": 13762,
+          "category": 1,
+          "note": "A need",
+          "created_date": 1696996800000,
+          "modified_date": 1696996800000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Health Insurance",
+          "amount": 40826,
+          "category": 9,
+          "note": "Want to have",
+          "created_date": 1696834800000,
+          "modified_date": 1696834800000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Environmental",
+          "amount": 19047,
+          "category": 11,
+          "note": "I may repeat this",
+          "created_date": 1696215600000,
+          "modified_date": 1696215600000,
+          "expense_id": -1
+        }
+      }
+    ],
+    "seed": 20261044
+  },
+  "instruction": "Delete the following expenses from pro expense: Miscellaneous Gifts, Health Insurance, Environmental.",
+  "max_steps": 20,
+  "apps": [
+    "pro expense"
+  ],
+  "instance_sha256": "030261bf4d27cd0386acad37b43983b8eb92eab252d97dc35266f9247dd798cc"
+}

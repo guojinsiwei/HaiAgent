@@ -1,0 +1,44 @@
+{
+  "sites": [
+    "shopping"
+  ],
+  "task_id": 354,
+  "intent_template_id": 137,
+  "start_urls": [
+    "__SHOPPING__"
+  ],
+  "intent": "Go to the page showing living room furniture products sorted by descending price",
+  "intent_template": "Go to the page showing {{product_category}} products sorted by {{order}} price",
+  "instantiation_dict": {
+    "product_category": "living room furniture",
+    "order": "descending"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__SHOPPING__/home-kitchen/furniture/living-room-furniture.html",
+        "query_params": {
+          "product_list_order": [
+            "price"
+          ],
+          "product_list_dir": [
+            "desc"
+          ]
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

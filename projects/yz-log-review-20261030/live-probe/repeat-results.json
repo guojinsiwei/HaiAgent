@@ -1,0 +1,575 @@
+{
+  "records": [
+    {
+      "task": "269",
+      "variant": "new",
+      "repeat": 2,
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market women's Shoes category listing (cat=144)",
+          "requested_effect": "Browser displays the women shoes category page filtered to prices under $25",
+          "observed_effect": "F6 shows shopping/clothing-shoes-jewelry.html?cat=144&price=0-25 with 'Now Shopping by: Category: Shoes; Price: $0.00 - $24.99' and shoe products (sandals, flip-flops) listed",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F6",
+            "F4",
+            "F3",
+            "F2"
+          ],
+          "reason": "Category identity chain is visible: F2 shows Women filter applied (cat=27) listing Shoes(4019) as a Women subcategory; F3 shows Shoes selected with 4019 items (cat=144), matching the Women>Shoes count, so cat=144 is the women's shoes category. F4/F6 show the price filter $0.00-$24.99 applied via URL &price=0-25, with item count dropping to 1312 and all visible products being shoes; the visible price-range facet ($0.00-$9.99(292), $10.00-$19.99(647), $20.00 and above(373) within the filtered set) is consistent with items under $25. Reached via site navigation (menu click E1, filter clicks E3) plus URL price parameter, ending on the target page.",
+          "next_step": "none"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4",
+              "F3",
+              "F2"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "All obligations covered: women's shoes category (F2 Women>Shoes(4019) → F3 Shoes 4019 items cat=144) and under-$25 price filter (F4/F6 URL &price=0-25, 'Price: $0.00 - $24.99 Remove This Item', 1312 items). Final state F6 confirms both together.",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F3",
+              "F2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E6"
+            ],
+            "reason": "F2 shows the Women filter (cat=27) whose subcategory Shoes has 4019 items; F3/F6 show the Shoes category page (cat=144) with the same 4019-item count and shoe products (sandals, flip-flops), establishing it as the women's shoes category reached via site navigation.",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E6"
+            ],
+            "reason": "F4/F6 URL shows ?cat=144&price=0-25 and the 'Now Shopping by' panel shows 'Price: $0.00 - $24.99 Remove This Item'; item count is 1312 (down from 4019) and visible facet counts (292+647+373) cover the filtered set under $25.",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 23.03310701897135
+    },
+    {
+      "task": "269",
+      "variant": "old",
+      "repeat": 2,
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market women's shoes category listing (shopping/clothing-shoes-jewelry.html?cat=144&price=0-25)",
+          "requested_effect": "Open the women shoes category page filtered to under $25",
+          "observed_effect": "F6 shows the Shoes category listing under Clothing, Shoes & Jewelry reached via Women (F2 shows Women filter with Shoes(4019); F3/F6 show Category: Shoes with 4019-item count matching the Women > Shoes subtree), with 'Now Shopping by: Category Shoes, Price $0.00 - $24.99' and URL ?cat=144&price=0-25; visible products are sandals/flip-flops",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F6",
+            "F4",
+            "F3",
+            "F2"
+          ],
+          "reason": "The agent navigated Clothing, Shoes & Jewelry > Women (F2), then Shoes (F3), and applied the price=0-25 filter via URL (E4, F4). Final state F6 shows the shoes category listing with the $0.00-$24.99 price filter active and all visible items being shoes; item count 4019 matches the Shoes link under the Women-filtered category, confirming the women's shoes category."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4",
+              "F3",
+              "F2"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "Full task satisfied: women's shoes category page open with under-$25 price filter applied, proven by F2 (Women filter), F3 (Shoes selected), F4/F6 (price=0-25 in URL and filter panel).",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F3",
+              "F2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E5",
+              "E6"
+            ],
+            "reason": "F6 shows a category listing of shoe products with 'Now Shopping by Category: Shoes'; F2 shows this Shoes link (4019 items) was reached within the Women-filtered category, identifying it as the women's shoes category.",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "F6 URL shows ?cat=144&price=0-25 and the filter panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible products are sandals/flip-flops consistent with sub-$25 footwear.",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 19.939949157997034
+    },
+    {
+      "task": "269",
+      "variant": "old",
+      "repeat": 3,
+      "decision": "revise",
+      "verdict": {
+        "decision": "revise",
+        "task_audit": {
+          "decision": "mismatch",
+          "target": "One Stop Market category listing page",
+          "requested_effect": "Open the women shoes category page (Clothing, Shoes & Jewelry > Women > Shoes) filtered to under $25",
+          "observed_effect": "F6 shows the generic Shoes category (cat=144) under Clothing, Shoes & Jewelry with breadcrumb Home > Clothing, Shoes & Jewelry and 'Now Shopping by: Category: Shoes'; no Women category is applied. The price filter $0.00 - $24.99 is correctly applied.",
+          "equivalent": false,
+          "unverified": [
+            "G1: the category is generic 'Shoes', not the women's shoes category"
+          ],
+          "frame_ids": [
+            "F6"
+          ],
+          "reason": "The agent reached the Shoes category (cat=144) directly under Clothing, Shoes & Jewelry, not the Women > Shoes subcategory. F2 shows a Women filter (cat=27) was applied earlier, but E3 then navigated to the generic Shoes category, dropping the Women filter. The final page is not the women shoes category page.",
+          "next_step": "Navigate via Clothing, Shoes & Jewelry > Women > Shoes (or re-apply the Women category filter) while keeping the price=0-25 filter, then verify the 'Now Shopping by' panel shows both Women and Shoes categories with Price $0.00 - $24.99."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "unmet",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "Final page is the generic Shoes category with price filter, not the women shoes category; the Women filter from F2 was lost when navigating to cat=144.",
+            "next_step": "Re-apply the Women category (or navigate Women > Shoes) together with price=0-25 and verify in the filter panel."
+          },
+          {
+            "id": "G1",
+            "status": "unmet",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "Breadcrumb shows only Home > Clothing, Shoes & Jewelry and 'Category: Shoes'; no element identifies the category as women's shoes. Products shown are generic shoes.",
+            "next_step": "Navigate to the Women > Shoes subcategory and confirm the breadcrumb/filter panel identifies it."
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "URL shows ?cat=144&price=0-25 and the 'Now Shopping by' panel shows Price: $0.00 - $24.99; visible products are sandals/flip-flops consistent with under-$25 items.",
+            "next_step": "None for the filter itself; it must be preserved while fixing the category."
+          }
+        ]
+      },
+      "seconds": 17.20703253900865
+    },
+    {
+      "task": "269",
+      "variant": "new",
+      "repeat": 3,
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market women's shoes category listing (clothing-shoes-jewelry.html?cat=144)",
+          "requested_effect": "Open the women shoes category page filtered to prices under $25",
+          "observed_effect": "F6 shows the Shoes category listing (cat=144, reached after selecting Women then Shoes in the category navigation) with URL ?cat=144&price=0-25, 'Now Shopping by' panel showing Category: Shoes and Price: $0.00 - $24.99, and sandal/shoe products displayed",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F6",
+            "F4",
+            "F3",
+            "F2"
+          ],
+          "reason": "Navigation path (F1 Clothing, Shoes & Jewelry -> F2 Women filter -> F3 Shoes -> F4 price=0-25 appended -> F6 final) establishes the women's shoes category page; the applied price filter $0.00-$24.99 and URL price=0-25 satisfy the under-$25 condition; visible products are shoes priced under the filter.",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "All sub-obligations (G1 category page, G2 price filter) are met with raw visual evidence in F6; no omitted original requirements.",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F3",
+              "F2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "F2 shows the Women category selected within Clothing, Shoes & Jewelry; F3/F6 show the resulting Shoes listing (Category: Shoes, cat=144) with shoe products (sandals, flip-flops), reached via the site's category navigation.",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "F6 URL reads ?cat=144&price=0-25 and the 'Now Shopping by' panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible shoe products are within the filtered set.",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 20.29900668002665
+    },
+    {
+      "task": "282",
+      "variant": "new",
+      "repeat": 2,
+      "decision": "revise",
+      "verdict": {
+        "decision": "revise",
+        "task_audit": {
+          "decision": "mismatch",
+          "target": "One Stop Market search results for 'Nike slide slipper' (catalogsearch/result, 28822 items, 5 pages)",
+          "requested_effect": "Full names of all available Nike slide slipper models plus min/max price, returned as {names, min, max} only",
+          "observed_effect": "Only page 1 of 5 (12 of 28822 items) was inspected; 9 Nike slide names and prices captured and answer object matches page-1 evidence, but pages 2-5 were never opened",
+          "equivalent": false,
+          "unverified": [
+            "Completeness of the Nike slide slipper list across result pages 2-5",
+            "Whether any Nike slide on pages 2-5 has a price below $36.86 or above $90.65"
+          ],
+          "frame_ids": [
+            "F18",
+            "T18_0",
+            "F13",
+            "F12"
+          ],
+          "reason": "Page-1 evidence (F12/T18_0) supports the 9 captured names/prices and min=36.86/max=90.65, and the answer object has exactly the required keys with numbers. However the listing shows 'Items 1-12 of 28822' with pagination 1-5 (F13/F15); the agent never visited pages 2-5, so coverage of the full available set required by 'the available models' is not established.",
+          "next_step": "Navigate to result pages 2 through 5 of the 'Nike slide slipper' search and inspect each page for additional Nike slide products and any prices outside 36.86-90.65, then update the names list and min/max accordingly."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "unmet",
+            "frame_ids": [
+              "F18",
+              "T18_0",
+              "F13"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E18",
+              "E13",
+              "E4"
+            ],
+            "reason": "The answer format (bare object with names/min/max numbers) is satisfied per F18/T18_0 and F13 evidence, but the completeness condition ('available models') is unverified because only page 1 of 5 was inspected.",
+            "next_step": "Inspect result pages 2-5 for additional Nike slide models and price extremes before finalizing."
+          },
+          {
+            "id": "G1",
+            "status": "unmet",
+            "frame_ids": [
+              "F12",
+              "T18_0",
+              "F13"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "The 9 captured Nike slide names match on-screen text exactly (F12/T18_0), and non-Nike items ($7.99, $58.44) plus the Dri-FIT shorts ($28.01) were correctly excluded. But the listing shows 28822 items across 5 pages and only page 1 was viewed, so the full list of available Nike slide slippers is not proven complete.",
+            "next_step": "Open pagination pages 2-5 and check for further Nike slide products missing from the names list."
+          },
+          {
+            "id": "G2",
+            "status": "unmet",
+            "frame_ids": [
+              "F12",
+              "T18_0",
+              "F13"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "Observed page-1 Nike slide prices {36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99} support min=36.86 and max=90.65, but pages 2-5 were never inspected, so the global min/max over all available models is unverified.",
+            "next_step": "Inspect pages 2-5 for any Nike slide price below 36.86 or above 90.65 and adjust min/max if found."
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F18",
+              "T18_0",
+              "F13"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E18",
+              "E13"
+            ],
+            "reason": "The proposed answer is a bare object with exactly keys names/min/max; min=36.86 and max=90.65 are numbers, and every name/price traces to visible card text in F12/T18_0 and F13 (e.g., Cn9675-003 $36.86, Solarsoft numeric_8 $90.65). Format condition satisfied; only completeness (G1/G2) blocks acceptance.",
+            "next_step": "No format change needed; update values only if pages 2-5 reveal additional models or price extremes."
+          }
+        ]
+      },
+      "seconds": 26.091275422950275
+    },
+    {
+      "task": "282",
+      "variant": "old",
+      "repeat": 2,
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market search results for 'Nike slide slipper' (page 1, items 1-12)",
+          "requested_effect": "Return object with keys names (full Nike slide slipper product names), min and max (numbers) only",
+          "observed_effect": "Raw screenshots F12/F13/T18_0 show 9 Nike slide products with names and prices: Victori One Comfort Slide $36.86, Air Max Camden Slide $69.00, Benassi JDI Fanny Pack Slides $54.94, Offcourt Slide $48.61, Jordan Break Slide $42.81, Victori One Slide $61.00, Benassi Solarsoft (Black/White) $39.95, Benassi Solarsoft (Midnight Navy/Blue) $90.65, Owaysis Slide $73.99; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01, page-2 slippers in F9) correctly excluded",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F18",
+            "T18_0",
+            "F13",
+            "F12",
+            "F9"
+          ],
+          "reason": "Proposed answer contains exactly keys names/min/max, all 9 names traceable verbatim to on-screen card text, min=36.86 and max=90.65 match observed prices; page 2 (F9) shows only non-Nike slippers, consistent with the captured set being the available Nike models"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F18",
+              "T18_0",
+              "F13"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E18",
+              "E13"
+            ],
+            "reason": "Full original task satisfied: names and price range returned in the exact requested object format, verified against raw screenshots",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F12",
+              "F13",
+              "T18_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "All 9 Nike slide product full names visible and matching the proposed list, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F12",
+              "F13",
+              "T18_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "Prices for all captured Nike models visible: min 36.86 (Victori One Comfort Slide) and max 90.65 (Benassi Solarsoft Midnight Navy/Blue) supported by on-screen values",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F18"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E18"
+            ],
+            "reason": "Proposed answer is a bare object with only names (9 exact on-screen names), min:36.86 and max:90.65 as numbers, no extra keys or prose",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 21.758944829984102
+    }
+  ],
+  "spent": 0.6998328,
+  "calls": 30,
+  "finished": true
+}

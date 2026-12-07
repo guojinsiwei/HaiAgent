@@ -1,0 +1,89 @@
+{
+  "host": "l20-G8600-V7",
+  "tasks": 89,
+  "method_unchanged": true,
+  "tests_unchanged": true,
+  "harbor": "0.24.0",
+  "docker_root": "/mnt/data4/docker/lib",
+  "bridge_gateway": "172.17.0.1",
+  "infrastructure_changes": [
+    {
+      "path": "benchmarks/tb2-hld-recuris50-20261020/dependencies/network_proxy.py",
+      "before": "78bcf9a179d0ca325151669b4f934b666b265cb016e307f953d0436cbaa8dffd",
+      "after": "c7004ecba8da1ab6ebc34664f4f3d65de74afe7302995de9f51e6cfc4929b4b1"
+    },
+    {
+      "path": "benchmarks/tb2-hld-recuris50-20261020/image_readiness.py",
+      "before": "8468f60a73ab2faff985bbca4e8d7dd1d222d9e2c788688111f8c4d23ec3da53",
+      "after": "cbb07333fe4a977e39f5db65bfd72e4d2188c3f08bd4a00481fd5ddba9aec2b9"
+    },
+    {
+      "path": "benchmarks/tb2-hld-recuris39-20261021/dependencies/network_proxy.py",
+      "before": "78bcf9a179d0ca325151669b4f934b666b265cb016e307f953d0436cbaa8dffd",
+      "after": "c7004ecba8da1ab6ebc34664f4f3d65de74afe7302995de9f51e6cfc4929b4b1"
+    },
+    {
+      "path": "benchmarks/tb2-hld-recuris39-20261021/image_readiness.py",
+      "before": "9cf7695f78b9da4d12946c95965393f018c65fa3786f26976bc8721cbda10103",
+      "after": "d6c518aa9a6ad3fa111a2228e098e7d8a51024068ee56b9abd2a942918b3f33a"
+    },
+    {
+      "path": "worker.py",
+      "before": "54262a64f069be598dc02c9508a090e62f5617bced0837616ca5ea02e4e7bce3",
+      "after": "de5c79cb8595b73e92f178d1c78906a72553cebe706540e6ed2f03079a855c21"
+    }
+  ],
+  "deployment_sha256": {
+    "coordinator.py": "2bd90a50aa66cff17d2922db437474398f86f3cdc1f74194d8bfb7efa33bbebf",
+    "worker.py": "0e7244a771b80a6b06f79936dbabb652d86aea990d38d773b8fbdd978eb8ef6c",
+    "agents.py": "09a0c7b36919fd8e354bbbd90a0aac02f637544a44869f4244eae0ddb4edeae2",
+    "entry_harbor.py": "b9980ff4447a174071b636eef75b3756e6e33c0ea17dff955ba9e671c85ef08d",
+    "environment_start.py": "44bfc7031170e51ead11a72d8968ec19b05299ef6c2485d1feba610f37ad1c9a",
+    "storage_guard.py": "d55795ffefd7db062c48684b955f508a28a48fe7bea3b183b6ea372c5e371247",
+    "runtime.tar.gz": "5bf5e07b11484acf7eaec34fb561104cf946c7fad680e98cb266cf2f933a9540",
+    "ready.json": "b7f345da3b05a11c9b3d4c84f36d8c43747c7cca4155cdcd7f97040137640451",
+    "migrated_proxy.py": "b2ef47893051050d7d26f11f40f6334d3391528fe4621f3b52dc8eda4f95586c",
+    "native_preflight.py": "f5914935456e2e2a8eadfb93a8ae8fbfd7c0080b9f748aa337f570c82ae2fdd6",
+    "NATIVE-PREFLIGHT.json": "4061afdfa593b7221090faf91b9daceec7db9848389469932745f1f8446dd905",
+    "DOCKER-USER-COMPAT.json": "d911800e0d37133cb6f62c4e6fac81ab8511f2a74c238881a1b3e52187311ffa",
+    "FILE-MODES.json": "09e1be485addd6790690743f30c8190d017c4da19ccccb00ae08485a4dd12aad",
+    "benchmarks/tb2-hld-recuris39-20261021/submission_snapshot.py": "b3c5f4d8a88a6ab7c6037c7887631c6b6a28dcd2e6c0e2aff803e028724c84da",
+    "benchmarks/tb2-hld-recuris39-20261021/image_readiness.py": "d6c518aa9a6ad3fa111a2228e098e7d8a51024068ee56b9abd2a942918b3f33a",
+    "benchmarks/tb2-hld-recuris39-20261021/storage.py": "4b8e10c22e26273a16087678fa5d26f64a8308e9a538f3ab83fe8b513e8f356a",
+    "benchmarks/tb2-hld-recuris39-20261021/lifecycle_guard.py": "4796158a6bf6f8494ba9b6f704156e39880b45604d892519623d81c79416d9c4",
+    "benchmarks/tb2-hld-recuris39-20261021/verifier_setup.py": "e15657670213e10f891c1c66e886e6542056f14421286d7adf3f3a0a98333b39",
+    "benchmarks/tb2-hld-recuris50-20261020/submission_snapshot.py": "b3c5f4d8a88a6ab7c6037c7887631c6b6a28dcd2e6c0e2aff803e028724c84da",
+    "benchmarks/tb2-hld-recuris50-20261020/image_readiness.py": "cbb07333fe4a977e39f5db65bfd72e4d2188c3f08bd4a00481fd5ddba9aec2b9",
+    "benchmarks/tb2-hld-recuris50-20261020/storage.py": "4b8e10c22e26273a16087678fa5d26f64a8308e9a538f3ab83fe8b513e8f356a",
+    "benchmarks/tb2-hld-recuris50-20261020/lifecycle_guard.py": "4796158a6bf6f8494ba9b6f704156e39880b45604d892519623d81c79416d9c4",
+    "benchmarks/tb2-hld-recuris50-20261020/verifier_setup.py": "313adb05cad861fdeb950186a263be7b38a5d385deaeb63deb60cb3c36e6ef29",
+    "benchmarks/tb2-hld-recuris39-20261021/dependencies/network_proxy.py": "c7004ecba8da1ab6ebc34664f4f3d65de74afe7302995de9f51e6cfc4929b4b1",
+    "benchmarks/tb2-hld-recuris50-20261020/dependencies/network_proxy.py": "c7004ecba8da1ab6ebc34664f4f3d65de74afe7302995de9f51e6cfc4929b4b1"
+  },
+  "native_preflight": {
+    "verified": true,
+    "system_dependencies_verified": true,
+    "time": 1795759634.8655357,
+    "paid_calls": 0,
+    "task": "headless-terminal",
+    "result": {
+      "task": "headless-terminal",
+      "trial": "/mnt/data3/surf3/thld-tb2-full89-20261127/migration-native-preflight-05/migration-native-preflight-05-headless-terminal/headless-terminal__TdhvD87",
+      "reward": "0",
+      "tests": {
+        "tests": 7,
+        "passed": 0,
+        "failed": 7,
+        "skipped": 0,
+        "pending": 0,
+        "other": 0,
+        "start": 1795759618.9171984,
+        "stop": 1795759619.0608664
+      }
+    },
+    "lifecycle": "cleanup_succeeded"
+  },
+  "cryptography_version": "50.0.2",
+  "proxy_route": "Per-trial isolated network, original public-only handler",
+  "file_mode_count": 1269
+}

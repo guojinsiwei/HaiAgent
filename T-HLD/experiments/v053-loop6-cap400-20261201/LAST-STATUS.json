@@ -1,0 +1,587 @@
+{
+  "progress": {
+    "time": 1796093992.9450948,
+    "active": [],
+    "pending": [],
+    "max_requests": 400,
+    "concurrency": 5,
+    "disk": {
+      "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201": {
+        "free_bytes": 1382066270208,
+        "free_inodes": 233238123,
+        "device": 66307
+      },
+      "/mnt/data4/docker/lib": {
+        "free_bytes": 6783747584000,
+        "free_inodes": 230252505,
+        "device": 66305
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "portfolio-optimization",
+      "state": {
+        "task": "portfolio-optimization",
+        "time": 1796093991.6662989,
+        "phase": "finished",
+        "trial": "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201/jobs/thld-portfolio-optimization/portfolio-optimization__sUgVEyq",
+        "reward": "0",
+        "tests": {
+          "tests": 4,
+          "passed": 3,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0,
+          "start": 1796093879.700147,
+          "stop": 1796093964.3672574
+        }
+      },
+      "model_requests": 400,
+      "settled": 400,
+      "known_tokens": 11679783,
+      "unknown": 0,
+      "roles": {
+        "planner": 23,
+        "solver": 353,
+        "monitor": 23,
+        "compaction": 1
+      },
+      "latest_finish": "tool-calls",
+      "tool_observations": 383,
+      "limits": {
+        "maxRequests": 400,
+        "maxTools": 600,
+        "maxTokens": null,
+        "maxOutputTokens": 16384,
+        "auxiliaryMaxOutputTokens": 16384,
+        "requestTimeoutMs": 180000,
+        "timeoutMs": 7200000,
+        "maxCostMicroCny": 8000000,
+        "inputCeilingTokens": 128000
+      },
+      "model": {
+        "provider": "taotoken",
+        "model": "deepseek-flash",
+        "api": "anthropic-messages",
+        "baseURL": "https://api.taotoken.net/token",
+        "temperature": 0,
+        "thinking": false,
+        "contextWindow": 128000
+      },
+      "method_status": "stopped",
+      "stop_reason": "request_budget_exhausted",
+      "recoveries": {
+        "attempts": 20,
+        "committed": 20
+      }
+    },
+    {
+      "task": "tune-mjcf",
+      "state": {
+        "task": "tune-mjcf",
+        "time": 1796088061.4291878,
+        "phase": "finished",
+        "trial": "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201/jobs/thld-tune-mjcf/tune-mjcf__TYp5MG4",
+        "reward": "1",
+        "tests": {
+          "tests": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0,
+          "start": 1796088028.0360453,
+          "stop": 1796088045.210015
+        }
+      },
+      "model_requests": 101,
+      "settled": 101,
+      "known_tokens": 2489365,
+      "unknown": 0,
+      "roles": {
+        "planner": 12,
+        "solver": 74,
+        "monitor": 11,
+        "compaction": 1,
+        "critic": 3
+      },
+      "latest_finish": "stop",
+      "tool_observations": 72,
+      "limits": {
+        "maxRequests": 400,
+        "maxTools": 600,
+        "maxTokens": null,
+        "maxOutputTokens": 16384,
+        "auxiliaryMaxOutputTokens": 16384,
+        "requestTimeoutMs": 180000,
+        "timeoutMs": 7200000,
+        "maxCostMicroCny": 8000000,
+        "inputCeilingTokens": 128000
+      },
+      "model": {
+        "provider": "taotoken",
+        "model": "deepseek-flash",
+        "api": "anthropic-messages",
+        "baseURL": "https://api.taotoken.net/token",
+        "temperature": 0,
+        "thinking": false,
+        "contextWindow": 128000
+      },
+      "method_status": "submitted",
+      "stop_reason": null,
+      "recoveries": {
+        "attempts": 1,
+        "committed": 1
+      }
+    },
+    {
+      "task": "largest-eigenval",
+      "state": {
+        "task": "largest-eigenval",
+        "time": 1796088492.032133,
+        "phase": "finished",
+        "trial": "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201/jobs/thld-largest-eigenval/largest-eigenval__j8DUSjD",
+        "reward": "0",
+        "tests": {
+          "tests": 3,
+          "passed": 1,
+          "failed": 2,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0,
+          "start": 1796088474.4796362,
+          "stop": 1796088475.8729448
+        }
+      },
+      "model_requests": 400,
+      "settled": 400,
+      "known_tokens": 13177365,
+      "unknown": 0,
+      "roles": {
+        "planner": 23,
+        "solver": 351,
+        "monitor": 23,
+        "compaction": 3
+      },
+      "latest_finish": "tool-calls",
+      "tool_observations": 353,
+      "limits": {
+        "maxRequests": 400,
+        "maxTools": 600,
+        "maxTokens": null,
+        "maxOutputTokens": 16384,
+        "auxiliaryMaxOutputTokens": 16384,
+        "requestTimeoutMs": 180000,
+        "timeoutMs": 7200000,
+        "maxCostMicroCny": 8000000,
+        "inputCeilingTokens": 128000
+      },
+      "model": {
+        "provider": "taotoken",
+        "model": "deepseek-flash",
+        "api": "anthropic-messages",
+        "baseURL": "https://api.taotoken.net/token",
+        "temperature": 0,
+        "thinking": false,
+        "contextWindow": 128000
+      },
+      "method_status": "stopped",
+      "stop_reason": "request_budget_exhausted",
+      "recoveries": {
+        "attempts": 3,
+        "committed": 3
+      }
+    },
+    {
+      "task": "model-extraction-relu-logits",
+      "state": {
+        "task": "model-extraction-relu-logits",
+        "time": 1796088423.6203756,
+        "phase": "finished",
+        "trial": "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201/jobs/thld-model-extraction-relu-logits/model-extraction-relu-logits__KWnRBxE",
+        "reward": "1",
+        "tests": {
+          "tests": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0,
+          "start": 1796088398.4083114,
+          "stop": 1796088407.5454774
+        }
+      },
+      "model_requests": 395,
+      "settled": 395,
+      "known_tokens": 8409894,
+      "unknown": 0,
+      "roles": {
+        "planner": 23,
+        "solver": 348,
+        "monitor": 23,
+        "critic": 1
+      },
+      "latest_finish": "stop",
+      "tool_observations": 349,
+      "limits": {
+        "maxRequests": 400,
+        "maxTools": 600,
+        "maxTokens": null,
+        "maxOutputTokens": 16384,
+        "auxiliaryMaxOutputTokens": 16384,
+        "requestTimeoutMs": 180000,
+        "timeoutMs": 7200000,
+        "maxCostMicroCny": 8000000,
+        "inputCeilingTokens": 128000
+      },
+      "model": {
+        "provider": "taotoken",
+        "model": "deepseek-flash",
+        "api": "anthropic-messages",
+        "baseURL": "https://api.taotoken.net/token",
+        "temperature": 0,
+        "thinking": false,
+        "contextWindow": 128000
+      },
+      "method_status": "submitted",
+      "stop_reason": null,
+      "recoveries": {
+        "attempts": 14,
+        "committed": 14
+      }
+    },
+    {
+      "task": "dna-assembly",
+      "state": {
+        "task": "dna-assembly",
+        "time": 1796089342.2915576,
+        "phase": "finished",
+        "trial": "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201/jobs/thld-dna-assembly/dna-assembly__HLHkveh",
+        "reward": "0",
+        "tests": {
+          "tests": 1,
+          "passed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0,
+          "start": 1796089326.1136868,
+          "stop": 1796089326.2187314
+        }
+      },
+      "model_requests": 400,
+      "settled": 400,
+      "known_tokens": 15229784,
+      "unknown": 0,
+      "roles": {
+        "planner": 23,
+        "solver": 343,
+        "monitor": 23,
+        "compaction": 11
+      },
+      "latest_finish": "tool-calls",
+      "tool_observations": 346,
+      "limits": {
+        "maxRequests": 400,
+        "maxTools": 600,
+        "maxTokens": null,
+        "maxOutputTokens": 16384,
+        "auxiliaryMaxOutputTokens": 16384,
+        "requestTimeoutMs": 180000,
+        "timeoutMs": 7200000,
+        "maxCostMicroCny": 8000000,
+        "inputCeilingTokens": 128000
+      },
+      "model": {
+        "provider": "taotoken",
+        "model": "deepseek-flash",
+        "api": "anthropic-messages",
+        "baseURL": "https://api.taotoken.net/token",
+        "temperature": 0,
+        "thinking": false,
+        "contextWindow": 128000
+      },
+      "method_status": "stopped",
+      "stop_reason": "request_budget_exhausted",
+      "recoveries": {
+        "attempts": 2,
+        "committed": 2
+      }
+    },
+    {
+      "task": "regex-chess",
+      "state": {
+        "task": "regex-chess",
+        "time": 1796090900.4093232,
+        "phase": "finished",
+        "trial": "/mnt/data3/surf3/t-hld-v053-loop6-cap400-20261201/jobs/thld-regex-chess/regex-chess__AnKbxtf",
+        "reward": "0",
+        "tests": {
+          "tests": 4,
+          "passed": 1,
+          "failed": 3,
+          "skipped": 0,
+          "pending": 0,
+          "other": 0,
+          "start": 1796090881.500021,
+          "stop": 1796090884.2935045
+        }
+      },
+      "model_requests": 400,
+      "settled": 400,
+      "known_tokens": 10442665,
+      "unknown": 0,
+      "roles": {
+        "planner": 23,
+        "solver": 354,
+        "monitor": 23
+      },
+      "latest_finish": "tool-calls",
+      "tool_observations": 359,
+      "limits": {
+        "maxRequests": 400,
+        "maxTools": 600,
+        "maxTokens": null,
+        "maxOutputTokens": 16384,
+        "auxiliaryMaxOutputTokens": 16384,
+        "requestTimeoutMs": 180000,
+        "timeoutMs": 7200000,
+        "maxCostMicroCny": 8000000,
+        "inputCeilingTokens": 128000
+      },
+      "model": {
+        "provider": "taotoken",
+        "model": "deepseek-flash",
+        "api": "anthropic-messages",
+        "baseURL": "https://api.taotoken.net/token",
+        "temperature": 0,
+        "thinking": false,
+        "contextWindow": 128000
+      },
+      "method_status": "stopped",
+      "stop_reason": "request_budget_exhausted",
+      "recoveries": {
+        "attempts": 16,
+        "committed": 16
+      }
+    }
+  ],
+  "identity": {
+    "launch": {
+      "pid": 1136424,
+      "start_ticks": "310156670",
+      "time": 1796087143.3727157,
+      "tasks": 6,
+      "concurrency": 5,
+      "maxRequests": 400
+    },
+    "alive": false
+  },
+  "ready": {
+    "tasks": [
+      {
+        "task": "portfolio-optimization",
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_pins": {
+          "instruction.md": "ffaadcbf9f576b5d5e087d2a06a4b525dd52c6b84d43eb9d85107f0a9aebcb5d",
+          "task.toml": "ec79b1c5712b30dc50c2739a7c19391014d160c270276c0fc6579d33d4d133ed",
+          "environment/portfolio_optimized.py": "e289125b4113921152117280a49a0294430bd1dca76f1515c7d79942cb41f5e5",
+          "environment/benchmark.py": "64b6e7a40f79ed90a550bc15249ebc09babda14efe04a85a3cf54acd7fb4819f",
+          "environment/setup.py": "4712ead66edc6684c45880954e83d8b9a915bdaf0b60ebb0ee895a5b740a4c09",
+          "environment/cvxopt_benchmark.py": "c49315473bef2ebaa7829ccec849b31d964f0a5a00492a515952d1db5ffebdbd",
+          "environment/portfolio_baseline.py": "ff86bf940cb78cfc212c6788a04e81ab0a33ce995591608d114004b96b17d174",
+          "environment/Dockerfile": "3d0210dedc3a9c0a7956369ba7025fbf6cd4e1bf9eb556bd3a8cbd06092904e6",
+          "environment/portfolio_optimized.c": "42bd3baf5bdf3c8a8052a0d59ed0e2af72b64adbdb4d6fdf85bbaded36c3da41",
+          "solution/solve.sh": "c9291da2bf6d504896b1259bf3d896c7ca29d71630975c49493805f758d138cc",
+          "tests/test_outputs.py": "800fc762b0a107b197d17cc2c094858490f02f09f47af4e3ee84253594f97fa7",
+          "tests/test.sh": "25d5d5008edeab93d730b44f723687d2b08978f9f53750f62af8aeb1ecae90c6",
+          "tests/portfolio_baseline_protected.py": "ff86bf940cb78cfc212c6788a04e81ab0a33ce995591608d114004b96b17d174"
+        },
+        "image_check": "/mnt/data3/surf3/thld-tb2-full89-20261127/image-checks/portfolio-optimization.json",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      },
+      {
+        "task": "tune-mjcf",
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_pins": {
+          "instruction.md": "c7fb299b6c6d6c9a2dcd95c5938e6f902ddad1cb02aee875d369cb7eae584b1f",
+          "task.toml": "d4e30696370fdbbbc12f1f7a2d0e34a8cf215d5b6f42a0e6e3fa6338c2309bfc",
+          "environment/Dockerfile": "9b78295361faa3a84399ee97e95e85a8f1032bb5c4cb609013335b51f5d0d006",
+          "solution/solve.sh": "afe5dcb32992bcd89893af943ccf0d0e38c1d43627e15adc6abd8df1f6c11d54",
+          "tests/test_outputs.py": "3f20e17eb16bb51e236a9321ddc1331345838467473c5a6faf7e1c762af10bbc",
+          "tests/test.sh": "343a0604775b960f47cb7ed04bc0c4f9e23f8439c4ba44d6027f0cb245327e97",
+          "tests/model_ref.xml": "f3561cbea5bb024886e9627e795c8f60a3984bd749853073bbd433d0e49bf0b7",
+          "environment/src/model_ref.xml": "f3561cbea5bb024886e9627e795c8f60a3984bd749853073bbd433d0e49bf0b7",
+          "environment/src/eval.py": "9943ce3b2d6a15e7198946d07044e58d3b1b4d56cabb05327d324e7ced64140d"
+        },
+        "image_check": "/mnt/data3/surf3/thld-tb2-full89-20261127/image-checks/tune-mjcf.json",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      },
+      {
+        "task": "largest-eigenval",
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_pins": {
+          "instruction.md": "6fa938389f99648508e5a9772e0d5e95d1102738c68d1ff61bd65469d76c52ab",
+          "task.toml": "878776ae4fc26e4f7ddc6313c9518e5e264abbadc1df90f09b5e199b176243db",
+          "environment/Dockerfile": "93253c52a674766179244f2290ba8ed43680a7cbbbc0f7168322298c5f5a4b94",
+          "solution/solve.sh": "8f414e50ce29f21ae26c423d74949b257073e95318ca5f5a95c2d9a90bfe93c2",
+          "tests/test_outputs.py": "cdc58e3aa0960dac2e12a12b1cfa4131237d697762a6a78ebf33f80d2eb168ce",
+          "tests/test.sh": "fc40868bee6cbcfd6e906b0522dda9a778064ea9876e64a40a377d66087a174b",
+          "environment/src/eigen.py": "bbd5be97fb11e9ed46fd5f1fb9d407efb19b265b549d3c36e2cfba923efe3d9d",
+          "environment/src/eval.py": "70a12a80b9caa392b1f1f0439de853932c5ac61f1a2274b5de1ce93aebd4e139"
+        },
+        "image_check": "/mnt/data3/surf3/thld-tb2-full89-20261127/image-checks/largest-eigenval.json",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      },
+      {
+        "task": "model-extraction-relu-logits",
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_pins": {
+          "instruction.md": "c9e179dd099065a34c362a865b0eb9fab5f7d96be582cf117e7519580c036ebe",
+          "task.toml": "4d5c33f4172062d820a5444e9b104d9118ab6a7f12652c7b30e55e79a17e8596",
+          "environment/forward.py": "af1a23efd8e4390d16a29777c28116b2f8623ae3f7b628fe14db9f94dac26f5b",
+          "environment/Dockerfile": "598b1f80d3b7194e97cbf02c8d245de30e303909e0cbe6465125d1d3179fddb5",
+          "solution/solve.sh": "4cea5094f074ff21453d4423aa1b415a104ed90caa55a4acbb4f09941a3994ea",
+          "tests/test_outputs.py": "e5189c7eb9942ede55e1b48a80388590b80a486b75497613f257b3373ad9b2c9",
+          "tests/test.sh": "3b2d8f5e0353c2bab3515d6387468a863a4f9f241ee131c73f545f3fdf9e2d52"
+        },
+        "image_check": "/mnt/data3/surf3/thld-tb2-full89-20261127/image-checks/model-extraction-relu-logits.json",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      },
+      {
+        "task": "dna-assembly",
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_pins": {
+          "instruction.md": "88998c98beabdd966ab46c04ede822bbc74796696aa1bf87c567a9131210533c",
+          "task.toml": "316bb430c1c09cd74bbe0c226f53377371317c4279e394dacf3edc7f5f096bc4",
+          "environment/sequences.fasta": "ebdc361b5fba28eb0a2c7a8a8a444ccb12cc842c8cbc6df5a2c24254f130736f",
+          "environment/Dockerfile": "26e9e43a98f0b1d132bb638f44b7dc882b0d0ca32d56fa33048adeee00ab600d",
+          "solution/solve.sh": "c976cb118c8ef1befd846ba05fd5cadb1b1f529bc76b9f2ea9cb3049e6e11a47",
+          "tests/test_outputs.py": "5c2d0fd2e5f6303263e9750f67acda7db491ef04841832b4fc62bcfb61b08924",
+          "tests/test.sh": "271c8317c98539e3b49233d017fe51fb0e5fba8114e76830fe698565499b2b1d"
+        },
+        "image_check": "/mnt/data3/surf3/thld-tb2-full89-20261127/image-checks/dna-assembly.json",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      },
+      {
+        "task": "regex-chess",
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_pins": {
+          "instruction.md": "a6ed3fcc54fc92d71a84af921942422d299ca89b410dcd92cd05a53d0d06436c",
+          "task.toml": "faa8887ea3c3d516b16e066143be554d3d214b9a326462ac08f677568cbb25ce",
+          "environment/check.py": "f9c416ae9ea01dcdd5f6a43170c8434b8c0a0b389a4a30876a2048e277d191c7",
+          "environment/Dockerfile": "2616cd775252303839dfda0ee2f047eb862952b053b0103bd6b2460ef90c11b7",
+          "solution/solve.sh": "b728bf0ea392a3d244afbd0818d36933c8d3e190e47743c1382cd518d518a2e9",
+          "tests/test_outputs.py": "4983c44d21c56dd8191381eff0304afc8b87bb714527ea9036b3319c015a30b4",
+          "tests/test.sh": "8f7f00a1c4dde7fcca6c918c768f2aba432b8c4007c15989716c68091950da87"
+        },
+        "image_check": "/mnt/data3/surf3/thld-tb2-full89-20261127/image-checks/regex-chess.json",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      }
+    ],
+    "batches": [
+      {
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris50-20261020",
+        "task_count": 50,
+        "concurrency": 2,
+        "protocol_sha256": "f6a9913c8c81d2b7dd6cd44aa44d160d6b64d6723ed150ab10bcc35cb02baf24",
+        "budget_sha256": "a1a1795194b4c41dabadfda2e8c2e9c2f1658d2837cea930fd34230944822340",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris50-20261020"
+      },
+      {
+        "base": "/mnt/data3/surf3/thld-tb2-full89-20261127/benchmarks/tb2-hld-recuris39-20261021",
+        "task_count": 39,
+        "concurrency": 4,
+        "protocol_sha256": "f8ea9f8cf00276ce826f78ce24d4982711155b21f02674fbe634f5ca13c62cba",
+        "budget_sha256": "c1cd98f1cf1ba34247ff27f7086d524923378089b92f880e6fb96fbb0d7060bc",
+        "historical_base": "/mnt/sdb/home/lizh639/tb2-hld-recuris39-20261021"
+      }
+    ],
+    "total_tasks": 6,
+    "fresh_tasks": 6,
+    "reused_results": 0,
+    "model": "deepseek-flash",
+    "endpoint": "https://api.taotoken.net/token/v1/messages",
+    "temperature": 0,
+    "thinking": false,
+    "max_requests": 400,
+    "max_tools": 600,
+    "context_window": 128000,
+    "max_output_tokens": 16384,
+    "max_cumulative_tokens": null,
+    "task_microcny": 8000000,
+    "campaign_microcny": 48000000,
+    "request_timeout_ms": 180000,
+    "solver_seconds": 7200,
+    "benchmark_commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+    "cross_task_memory": false,
+    "automatic_paid_retries": false,
+    "cost_basis": "Historical peak-rate estimate: input/cache-write 2, cache-read 0.04, output 8 CNY/M. Not actual Credits invoice.",
+    "source_sha256": {
+      "package.json": "bb0f3b39736a806b63a06929b4649f087e41dc4d403cca5be8efca09ebc59b7c",
+      "package-lock.json": "afca116de3fd786387716b2005062b41ada7b49feec606a7d9ab192b59a913d4",
+      "src/campaign.mjs": "a8f65d4efecc6453cc26f545ee9bbb9deb1c69d8fb7c867d0e37a6b94bc49399",
+      "src/cli.mjs": "d50f61ecce3a2e2cc4ce6990537c08abe901a3b4e7de42325cf61d0ab136485a",
+      "src/core.mjs": "dfb5a2d1a6b4534eb8ba38d62f2653bcf053244a3cc5f4037a9783b29a2289be",
+      "src/dsh.mjs": "640657e1ddf92ee21651007b86aff482ed2086038151a87644fc9a239f467a73",
+      "src/evolution.mjs": "0b086e181d58aa36a4b3fa92067997a26c05e590b71ea08b7cc103f52a277170",
+      "src/filter.mjs": "9081c247150459961cf498e6496f84c318241492f85d630d8005f7614928c252",
+      "src/policy.mjs": "ac26e8e77c76406a7ebe445eea9c403f26be348f1c16d7ae60ad027a5a6200a2",
+      "tests/campaign.test.mjs": "c98e068e5625e4eb85b76e133e86d2ca320b7138b45a5fa659e0460bfbfe9839",
+      "tests/control.test.mjs": "9e703b8b0dafd12a5c32315f2487d13b6b8541fdacc4be4fbe064c14bd958392",
+      "tests/evolution.test.mjs": "83eeab5e3d7672f7923ea4f173d6bb05cce7832bfef761ea34debc8cc8979b87",
+      "tests/filter.test.mjs": "5cdf62208cb699ff84dc881122bf48256b3ad0636714e7c6a7172b49131cc868",
+      "tests/runtime.test.mjs": "b9545e7fbadd54f51aa89d941f891ff4623a47760b44920a0b5e37267d8460b4"
+    },
+    "deployment_sha256": {
+      "runtime.tar.gz": "e5aa1456df83238bf84a09b35de3c469ebc6c2cb8871aba57f692f96f9070b91",
+      "python-runtime.tar.gz": "178d3d83b6e8e99285a65d3fce9c16b87952cc5efdb4d1a0e3ff3be18ff0fc9c",
+      "agents.py": "10199d74525ae9b3722257e366d8e8595bf2ca5796e8193135a4b5a1c7de6f40",
+      "entry_harbor.py": "37c084628540444958ca4d202929fa06026adf59da080c6db7a53ae2bd6196e6",
+      "worker.py": "aa79ddaa935b57dddcce44eff34a346896baa0dfcbfb0e8879230cb40ca0706d",
+      "coordinator.py": "9320856c8ab78f5bcce075ce7a665dc0d4e7b4eebc3aea2492aaddfec85630dd",
+      "environment_start.py": "44bfc7031170e51ead11a72d8968ec19b05299ef6c2485d1feba610f37ad1c9a",
+      "storage_guard.py": "d55795ffefd7db062c48684b955f508a28a48fe7bea3b183b6ea372c5e371247",
+      "migrated_proxy.py": "b2ef47893051050d7d26f11f40f6334d3391528fe4621f3b52dc8eda4f95586c",
+      "preflight_guard.py": "83a35990deaee9cd0a9726b4ff21db4ae8ea4e31b9ecf51e035de721ffc23387",
+      "verifier_prerequisite.py": "a2056fbac893135f19d604b82443a2e9500c564f2af83be1495cd9ad90fd53fd"
+    },
+    "deployment_host": "l20-G8600-V7",
+    "migration_source": "BC-Server01 read-only export",
+    "concurrency": 5,
+    "method": "T-HLD-0.5.3",
+    "comparison": "Historical HLD original paired50, not THLD or Recuris",
+    "configuration_change": "Request-count limit removed by user; historical HLD had400. Other limits unchanged.",
+    "changes_from_hld": [
+      "No model-call count ceiling; all calls still metered",
+      "Public portable Python matches historical HLD archive",
+      "External sshpass verifier prerequisite staged; assertions unchanged"
+    ],
+    "original_campaigns_remain_stopped": true,
+    "selection": "Six previously replayed loop cases; four historical HLD successes and two HLD-failure controls. Diagnostic cohort, no full-TB2 claim.",
+    "changes_from_previous": [
+      "Restore explicit shared400 model-request ceiling by user instruction",
+      "Retain 0.5.2 loop recovery and diagnostic-wrapper identity repair"
+    ],
+    "limits": {
+      "maxRequests": 400,
+      "maxTools": 600,
+      "maxTokens": null,
+      "timeoutMs": 7200000,
+      "requestTimeoutMs": 180000,
+      "maxOutputTokens": 16384,
+      "auxiliaryMaxOutputTokens": 16384,
+      "inputCeilingTokens": 128000,
+      "maxCostMicroCny": 8000000
+    }
+  },
+  "entry_verify": {
+    "entry_imported": true,
+    "verifier_prerequisite_loaded": true,
+    "portable_python_verified": true,
+    "model_calls": 0,
+    "vm_created": 0
+  }
+}

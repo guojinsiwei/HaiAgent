@@ -1,0 +1,146 @@
+{
+  "at": 1794319374.2606316,
+  "root": "/data/share/lizh639/zh-no-memory-batch-20261110",
+  "VERIFY": {
+    "at": 1794318941.8881712,
+    "passed": true,
+    "checks": [
+      {
+        "benchmark": "osworld_verified",
+        "counts": {
+          "test": 276,
+          "evolution": 93
+        },
+        "initial_graph_only_solver": true,
+        "test_disjoint": true,
+        "cross_task_memory_disabled": true,
+        "task_local_exploration_and_evolution_retained": true,
+        "dependency_waits": 9,
+        "config_valid": true
+      },
+      {
+        "benchmark": "webarena_verified",
+        "counts": {
+          "evolution": 198,
+          "test": 614
+        },
+        "initial_graph_only_solver": true,
+        "test_disjoint": true,
+        "cross_task_memory_disabled": true,
+        "task_local_exploration_and_evolution_retained": true,
+        "dependency_waits": 134,
+        "config_valid": true
+      }
+    ],
+    "model_calls": 0,
+    "agent_GUI_actions": 0,
+    "batch_sha256": "6614ed0502661c48a634fb9ef459606db3989ba31324c6ccbcc4206f25d58dc1",
+    "loader": "/data/share/lizh639/cm-live-validation-20261103/run_with_credential.py",
+    "loader_sha256": "47d357fc7e5813c30c55abcbe285bb5a958f2a6293cc0e10a556fbefde92c0c6"
+  },
+  "launch": {
+    "at": 1794319004.703596,
+    "children": {
+      "osworld_verified": {
+        "pid": 2918426
+      },
+      "webarena_verified": {
+        "pid": 2918438
+      }
+    },
+    "protocol": "Separate fresh single-Solver graphs; 93/276 OS, 198/614 Web; no cross-task memory; final frozen heldout; no test learning",
+    "capacity": {
+      "OS": 16,
+      "Web": 20,
+      "cold_each": 4,
+      "models": 32
+    },
+    "priority": "ZH solve; shared pool, no per-method platform quota",
+    "pilot50": "unchanged and independent",
+    "VERIFY_sha256": "86ad9a9cb949f0446aa492abedf1eca5fa7d79ef0bf8b44a64e74c6f1c9e14bd"
+  },
+  "Web_r2": {
+    "at": 1794319265.547725,
+    "official_parser_tests": 2,
+    "zero_model_zero_Agent_verified": true,
+    "private_cleanup_verified": true,
+    "archived": "/data/share/lizh639/zh-no-memory-batch-20261110/webarena_verified/maintenance-web-envelope-zero-start",
+    "runtime_sha256": "1d06091cff2b11f48f072b74b9bb10410bd71f4aef2dcb3542b0785fcb266d6c",
+    "new_pid": 2952535,
+    "zero_start_bootstrap_pid": 2946126,
+    "fragment_directory_empty_archived": true,
+    "restarted_at": 1794319340.3990378
+  },
+  "benchmarks": {
+    "osworld_verified": {
+      "at": 1794319371.2916567,
+      "pid": 2918426,
+      "state": "running",
+      "phase": "evolution",
+      "benchmark": "osworld_verified",
+      "valid": 0,
+      "successes": 0,
+      "remaining": 90,
+      "active": [
+        {
+          "pid": 2918618,
+          "task": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+          "case": "/data/share/lizh639/zh-no-memory-batch-20261110/osworld_verified/cases/evolution/2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+          "frames": 0,
+          "responses": 0,
+          "status": {
+            "phase": "initializing",
+            "at": 1794319005.969064
+          }
+        },
+        {
+          "pid": 2919217,
+          "task": "35253b65-1c19-4304-8aa4-6884b8218fc0",
+          "case": "/data/share/lizh639/zh-no-memory-batch-20261110/osworld_verified/cases/evolution/35253b65-1c19-4304-8aa4-6884b8218fc0",
+          "frames": 0,
+          "responses": 0,
+          "status": {
+            "phase": "initializing",
+            "at": 1794319009.4044802
+          }
+        },
+        {
+          "pid": 2931614,
+          "task": "3720f614-37fd-4d04-8a6b-76f54f8c222d",
+          "case": "/data/share/lizh639/zh-no-memory-batch-20261110/osworld_verified/cases/evolution/3720f614-37fd-4d04-8a6b-76f54f8c222d",
+          "frames": 0,
+          "responses": 0,
+          "status": {
+            "phase": "initializing",
+            "at": 1794319104.0266616
+          }
+        }
+      ],
+      "pending_learning": [],
+      "updates": [],
+      "version_id": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+      "blocked": null,
+      "frozen_version": null,
+      "waiting_dependency_count": 3,
+      "coordinator_alive": true
+    },
+    "webarena_verified": {
+      "at": 1794319366.9526498,
+      "pid": 2952535,
+      "state": "waiting_capacity",
+      "phase": "evolution",
+      "benchmark": "webarena_verified",
+      "valid": 0,
+      "successes": 0,
+      "remaining": 198,
+      "active": [],
+      "pending_learning": [],
+      "updates": [],
+      "version_id": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+      "blocked": null,
+      "frozen_version": null,
+      "waiting_dependency_count": 31,
+      "coordinator_alive": true
+    }
+  }
+}

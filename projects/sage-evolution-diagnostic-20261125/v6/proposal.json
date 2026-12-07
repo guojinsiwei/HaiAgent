@@ -1,0 +1,201 @@
+{
+  "workflow": {
+    "version": 2,
+    "procedures": {
+      "converter": [
+        {
+          "op": "reason",
+          "when": "always",
+          "yes": 1,
+          "no": 1,
+          "error": 1
+        },
+        {
+          "op": "invoke",
+          "when": "always",
+          "yes": null,
+          "no": null,
+          "error": null
+        }
+      ],
+      "planner": [
+        {
+          "op": "reason",
+          "when": "no_progress",
+          "yes": 1,
+          "no": 2,
+          "error": 2
+        },
+        {
+          "op": "revise_goals",
+          "when": "has_diagnosis",
+          "yes": 2,
+          "no": 2,
+          "error": 2
+        },
+        {
+          "op": "invoke",
+          "when": "always",
+          "yes": null,
+          "no": null,
+          "error": null
+        }
+      ],
+      "monitor": [
+        {
+          "op": "select_evidence",
+          "when": "evidence_missing",
+          "yes": 1,
+          "no": 1,
+          "error": 1
+        },
+        {
+          "op": "invoke",
+          "when": "always",
+          "yes": null,
+          "no": null,
+          "error": null
+        }
+      ],
+      "solver": [
+        {
+          "op": "invoke",
+          "when": "always",
+          "yes": null,
+          "no": null,
+          "error": null
+        }
+      ],
+      "critic": [
+        {
+          "op": "select_evidence",
+          "when": "evidence_missing",
+          "yes": 1,
+          "no": 1,
+          "error": 1
+        },
+        {
+          "op": "invoke",
+          "when": "always",
+          "yes": null,
+          "no": null,
+          "error": null
+        }
+      ]
+    },
+    "signals": {
+      "idle_threshold": 3,
+      "visual_threshold": 2
+    },
+    "routes": {
+      "begin": [
+        {
+          "role": "converter",
+          "when": "always",
+          "yes": 1,
+          "no": 1
+        },
+        {
+          "role": "planner",
+          "when": "always",
+          "yes": 2,
+          "no": 2
+        },
+        {
+          "role": "solver",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ],
+      "advance": [
+        {
+          "role": "monitor",
+          "when": "always",
+          "yes": 1,
+          "no": 1
+        },
+        {
+          "role": "planner",
+          "when": "replan",
+          "yes": 2,
+          "no": 2
+        },
+        {
+          "role": "solver",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ],
+      "recover": [
+        {
+          "role": "monitor",
+          "when": "always",
+          "yes": 1,
+          "no": 1
+        },
+        {
+          "role": "planner",
+          "when": "always",
+          "yes": 2,
+          "no": 2
+        },
+        {
+          "role": "solver",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ],
+      "finish": [
+        {
+          "role": "critic",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ]
+    },
+    "strategies": {
+      "converter": "Emit exactly one JSON action object per reply; never include prose, explanation, or multiple code blocks.",
+      "planner": "Keep subgoals minimal and evidence-referenced; only revise goals when diagnosis shows a real gap or wrong decomposition.",
+      "solver": "Return exactly ONE current action sequence in a single code block per reply. Never emit two fenced blocks, commentary between blocks, or 'actually, here is the real block' corrections �� these are protocol errors. Prefer one complete deterministic sequence (e.g., click target, shift-click end, write formula, hotkey fill) over piecemeal clicks.",
+      "monitor": "Report only observed screen facts with frame references; idle stalls (e.g., repeated enter presses with no screen change) are signals to flag, not to retry blindly.",
+      "critic": "Verify each goal against actual visible screen evidence; if archived frames are missing, request up to 4 before concluding."
+    },
+    "memory": {
+      "recent_frames": 4,
+      "evidence_frames": 8,
+      "context": {
+        "planner": [
+          "task",
+          "plan",
+          "subgoals",
+          "failures",
+          "monitor"
+        ],
+        "solver": [
+          "task",
+          "plan",
+          "subgoals",
+          "failures"
+        ],
+        "monitor": [
+          "task",
+          "plan",
+          "failures"
+        ],
+        "converter": [
+          "task"
+        ],
+        "critic": [
+          "task",
+          "plan",
+          "subgoals"
+        ]
+      }
+    }
+  },
+  "hypothesis": "Observed failure: in the failed spreadsheet trace the solver twice returned replies containing two fenced code blocks (plan narration plus a 'proper sequence'), triggering 'ambiguous multiple action blocks' protocol errors that consumed 4 repair calls and 178k total tokens before termination. Root causes: (1) solver lacked a strict one-block output constraint; (2) monitor/planner were called reflexively (11 planner, 10 monitor calls) without gates, burning tokens on unchanged screens (idle 10-17 stalls ignored); (3) context lists included 'recent' for all roles, inflating every prompt. Expected improvements: solver strategy plus converter strategy enforce a single unambiguous action block, eliminating repair-cycle failures; monitor/critic select_evidence nodes activate only when archived evidence is actually missing, grounding benchmark verification without extra calls otherwise; planner reason->revise_goals only fires on no_progress with a diagnosis, avoiding redundant replans; trimmed context (recent_frames 4, evidence_frames 8, narrower per-role context) cuts per-call tokens across all roles. Added cost is bounded: at most one conditional op per role invocation, and zero in the common verified-success path seen in the second trace."
+}

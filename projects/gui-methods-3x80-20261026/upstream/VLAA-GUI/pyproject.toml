@@ -1,0 +1,42 @@
+[project]
+name = "vlaa_gui"
+version = "1.1.1"
+description = "A collection of GUI agents for various tasks."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "UCSC-VLAA", email = "tbd@email.com" }]
+
+dependencies = [
+    "anthropic>=0.97.0",
+    "backoff>=2.2.1",
+    "boto3>=1.42.94",
+    "dashscope>=1.25.14",
+    "google-genai>=1.73.1",
+    "numpy>=2.4.3",
+    "openai>=2.32.0",
+    "pillow>=12.1.1",
+    "pyautogui>=0.9.54",
+    "pyobjc>=12.1; sys_platform == 'darwin'",
+    "scikit-learn>=1.8.0",
+    "tiktoken>=0.12.0",
+    "volcengine-python-sdk>=5.0.17",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0.0"]
+
+[build-system]
+requires = ["uv_build<0.12"]
+build-backend = "uv_build"
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.setuptools]
+packages = ["vlaa_gui"]
+
+[project.scripts]
+agent = "vlaa_gui.run_agent:main"

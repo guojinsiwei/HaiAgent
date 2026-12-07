@@ -1,0 +1,107 @@
+{
+  "model_calls": 0,
+  "gui_actions": 0,
+  "cases": [
+    {
+      "fixture": "webarena_verified-455-030ba8-23",
+      "task_id": "455",
+      "role": "monitor",
+      "kind": "normal",
+      "source": "C:\\Users\\54177\\Documents\\ChatGPT\\mcts\\projects\\yz-harness-evolution-v02-20261103\\real-test-20261103\\fixtures\\webarena_verified-455-030ba8-23",
+      "source_request_sha256": "e1b907fb974185cd0376d976238847d088c4b46ddd81a3ccdfa3ad9ad89c0b85",
+      "source_freeze_sha256": "cf5672ccd2da7f54f6e2152660acd10a2e3911aab6b9c9274ef1618a63acb9bb",
+      "capture_state": "actual pre-call after original context",
+      "source_gate_rejected": false,
+      "source_gate_reason": null,
+      "original_observation_sync": null,
+      "runtime_sha256": "0c3745b8aba87a8ed612f2bbbee38b963a7ea1993a10899036b654bc984568ee",
+      "exact_request_diff": [],
+      "semantic_request_diff": [],
+      "native_historical_output_check": {
+        "accepted": true,
+        "expectations_matched": true,
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "matched": true
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "matched": true
+          },
+          {
+            "path": "answer.completion_candidate",
+            "matched": true
+          }
+        ]
+      },
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "equals": "E11"
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "equals": "pending"
+          },
+          {
+            "path": "answer.completion_candidate",
+            "equals": false
+          }
+        ]
+      }
+    },
+    {
+      "fixture": "webarena_verified-376-016fe3-14",
+      "task_id": "376",
+      "role": "monitor",
+      "kind": "failure",
+      "source": "C:\\Users\\54177\\Documents\\ChatGPT\\mcts\\projects\\yz-harness-evolution-v02-20261103\\real-test-20261103\\fixtures\\webarena_verified-376-016fe3-14",
+      "source_request_sha256": "e91fa308da1b05e86e8006fff5f3bc48f567d16a629df368ecc58f2f11e8dbc5",
+      "source_freeze_sha256": "8536424bf1f7558791d6e28d9190881323145b3674bf8cad1b654870aababc84",
+      "capture_state": "actual pre-call after original context",
+      "source_gate_rejected": true,
+      "source_gate_reason": "GUI control: invalid GUI object",
+      "original_observation_sync": null,
+      "runtime_sha256": "0c3745b8aba87a8ed612f2bbbee38b963a7ea1993a10899036b654bc984568ee",
+      "exact_request_diff": [],
+      "semantic_request_diff": [],
+      "native_historical_output_check": {
+        "accepted": false,
+        "error": "GUI control: invalid GUI object",
+        "expectations_matched": true,
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "matched": true
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "matched": true
+          },
+          {
+            "path": "answer.completion_candidate",
+            "matched": true
+          }
+        ]
+      },
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "equals": "E5"
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "equals": "ineffective"
+          },
+          {
+            "path": "answer.completion_candidate",
+            "equals": false
+          }
+        ]
+      }
+    }
+  ]
+}

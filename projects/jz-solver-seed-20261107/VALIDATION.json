@@ -1,0 +1,92 @@
+{
+  "status": "local_only_not_deployed",
+  "design": "solver_seed_v1",
+  "source_sha256": "0d577b0397e9d3c0a5801160968b514b27f6b6005011b6f0b09a0b2dd8046d25",
+  "tests": {
+    "legacy_additive": 78,
+    "solver_seed": 11,
+    "webarena_adapter": 7,
+    "protocol": 8,
+    "total": 104
+  },
+  "api_calls": 0,
+  "real_gui_actions": 0,
+  "server_operations": 0,
+  "arms": [
+    {
+      "arm": "baseline",
+      "features": {
+        "exploration": false,
+        "local_memory": false,
+        "task_memory": false,
+        "workflow_evolution": false
+      },
+      "roles": [
+        "solver"
+      ]
+    },
+    {
+      "arm": "exploration",
+      "features": {
+        "exploration": true,
+        "local_memory": false,
+        "task_memory": false,
+        "workflow_evolution": false
+      },
+      "roles": [
+        "solver"
+      ]
+    },
+    {
+      "arm": "local_memory",
+      "features": {
+        "exploration": false,
+        "local_memory": true,
+        "task_memory": false,
+        "workflow_evolution": false
+      },
+      "roles": [
+        "solver"
+      ]
+    },
+    {
+      "arm": "exploration_local",
+      "features": {
+        "exploration": true,
+        "local_memory": true,
+        "task_memory": false,
+        "workflow_evolution": false
+      },
+      "roles": [
+        "solver"
+      ]
+    },
+    {
+      "arm": "task_memory",
+      "features": {
+        "exploration": true,
+        "local_memory": true,
+        "task_memory": true,
+        "workflow_evolution": false
+      },
+      "roles": [
+        "solver"
+      ]
+    },
+    {
+      "arm": "full",
+      "features": {
+        "exploration": true,
+        "local_memory": true,
+        "task_memory": true,
+        "workflow_evolution": true
+      },
+      "roles": [
+        "solver"
+      ]
+    }
+  ],
+  "live_configs_enabled": false,
+  "formal_cohort_frozen": false,
+  "result_note": "Synthetic model/evaluator tests prove plumbing and isolation, not real learning or task gains."
+}

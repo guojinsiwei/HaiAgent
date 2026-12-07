@@ -1,0 +1,87 @@
+```json
+{
+  "experiences": [
+    {
+      "kind": "task",
+      "condition": "Configuring automatic screen lock on an Ubuntu GNOME desktop via the Settings application, when the Privacy section is open and the lock controls must be located and enabled.",
+      "avoid_when": "Non-GNOME desktops, headless configuration via command line, or tasks where the lock panel layout is already known to differ; on some GNOME versions the controls may appear on a differently named panel, so verify the visible heading before writing.",
+      "lesson": "On this GNOME build, the screen-lock controls were not a standalone 'Screen Lock' sidebar entry; they were reached by opening Settings > Privacy and then selecting the 'Screen' item, which exposes a 'Screen Lock' group. The group contains the Automatic Screen Lock toggle, an automatic lock delay that may default to a screen-off-inheriting value, and a Blank Screen Delay dropdown that may read 'Never'. Enabling the automatic lock alone does not guarantee the lock engages: if the blank/idle delay is 'Never', set it to a finite duration unless the user imposed no duration and a finite chain already exists. Verify the toggle's current state before clicking, and leave the panel open and settled for final evidence.",
+      "roles": {
+        "planner": "Plan for a version-dependent panel location: target Privacy, expect the lock group under a Screen-named panel, and include a fallback for a separate Power panel hosting the idle delay.",
+        "solver": "Inspect the toggle state before writing; enable the automatic lock only if it is OFF; if the blank/idle delay reads 'Never', select a finite duration; do not touch delay dropdowns that already show acceptable values; leave the panel open and settled.",
+        "monitor": "Treat a localized small-pixel toggle color/knob change as the effect of a toggle click while noting receipts are unverified; explicitly report whether the blank/idle delay still reads 'Never' so the finite lock chain is not falsely declared complete."
+      },
+      "signals": [
+        "GNOME Settings Privacy Screen Lock panel",
+        "Automatic Screen Lock toggle state",
+        "Blank Screen Delay Never value",
+        "finite idle delay for automatic lock",
+        "leave settings panel open final capture"
+      ],
+      "sources": [
+        {
+          "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+          "snapshot_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+          "evidence_ids": ["E6", "E7", "E8"],
+          "event_indices": [124, 125, 201, 202, 213],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "condition": "Launching a desktop application (here GNOME Settings) from the Activities overview search results, when the immediately following screenshot does not yet show the application window.",
+      "avoid_when": "The top bar shows no launch indicator at all after a result click (suggesting a missed click), or the window has been visibly open and stable across observations; in those cases a wait is not the appropriate next step.",
+      "lesson": "Clicking an application result in the GNOME overview can show a top-bar app name with a loading spinner and a busy cursor while no window is rendered yet. This is a transient launch-pending state, not a failed click or verified success. The correct handling was a bounded wait with no further input, after which the window appeared (opened on a remembered panel). Apply the same pattern to other slow-launching desktop apps: re-observe the settled screen before retrying the click or navigating.",
+      "roles": {
+        "planner": "Include an explicit re-observe/settle step between launching an application and navigating inside it, rather than assuming the window is present in the next frame.",
+        "solver": "When the window is absent but a launch indicator is visible, wait a bounded interval and re-observe instead of clicking again; retry the launch only after the settled view confirms no window appeared.",
+        "monitor": "Classify launch indicator plus missing window as a transient pending state with outcome pending, and instruct a wait-and-re-observe rather than an immediate retry or success claim."
+      },
+      "signals": [
+        "application window not yet visible after launch",
+        "top bar loading spinner busy cursor",
+        "Activities overview app search launch",
+        "wait for window to settle before next click"
+      ],
+      "sources": [
+        {
+          "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+          "snapshot_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+          "evidence_ids": ["E3", "E4"],
+          "event_indices": [99, 100, 112],
+          "outcome": "unknown"
+        }
+      ]
+    },
+    {
+      "kind": "collaboration",
+      "condition": "Solver dispatches an action whose environment receipt is unverified and the next screenshot shows a transient or ambiguous intermediate state.",
+      "avoid_when": "The Monitor already returned a definitive success/failure verdict, or the observation shows a clear regression requiring re-planning rather than a wait.",
+      "lesson": "Observed information-gap and handoff handling: when the Settings launch click produced a launch-pending frame with an unknown receipt, the Monitor explicitly classified the state as transient (outcome pending), recorded a launch-pending finding in memory, and directed the Solver to wait and re-observe before further clicks. The next Solver call followed that guidance with a bounded wait and no input, and the subsequent frame showed the window open. Conditional improvement: preserve such 'pending/transient, do-not-act' Monitor conclusions in the handoff to the Solver so a transient frame is not mistaken for a failed action; conversely, this routing does not apply when a Monitor verdict is already decisive.",
+      "roles": {
+        "planner": "No change observed needed.",
+        "solver": "Consume Monitor's pending/transient classification verbatim: when told a state is launch-pending, emit a bounded wait or pure re-observation instead of another click.",
+        "monitor": "Continue labeling ambiguous intermediate frames with an explicit outcome (pending vs effective), a reason grounded in visible state change, and a concrete wait-or-retry instruction for the Solver."
+      },
+      "signals": [
+        "monitor pending outcome transient frame",
+        "unknown receipt visual only",
+        "wait and re-observe handoff",
+        "launch pending do not retry click"
+      ],
+      "sources": [
+        {
+          "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+          "snapshot_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+          "evidence_ids": ["E3", "E4"],
+          "event_indices": [99, 100, 106, 107, 112, 137],
+          "outcome": "effective"
+        }
+      ]
+    }
+  ],
+  "retire_ids": [],
+  "reason": "The trajectory shows a coherent GNOME screen-lock configuration run: activities search, app launch, navigation through Privacy to the Screen-named panel containing the Screen Lock group, enabling the Automatic Screen Lock toggle, opening the Blank Screen Delay dropdown (which read 'Never'), and selecting a finite delay. Three observations justify new experiences. First, the lock controls' location (Privacy > 'Screen', not a 'Screen Lock' sidebar entry) and the requirement that Blank Screen Delay not be 'Never' for the lock to engage are reusable task prerequisites, supported by accepted Monitor and Converter outputs plus the executed toggle transition. Second, the app launch produced a launch-pending frame with a loading indicator and no window; the bounded wait resolved it, a reusable launch-settling prerequisite. Third, as a collaboration observation, the Monitor's explicit 'pending/transient' classification was carried into the Solver context and the Solver responded with a wait rather than a duplicate click — an information handoff pattern worth retaining, though it remains a hypothesis rather than proven benefit. The run's halt at the final step was a model transport failure ('model transport failed: ValueError; recovery attempt limit reached'), not a workflow or role defect, so no workflow, graph or execution-policy changes are proposed, and no task success is inferred from the halt. No existing experiences were supplied, so retire_ids is empty and no contradiction-based retirement applies. All outcomes are grounded in accepted role events at the same steps; claims about unverified receipts are preserved as 'unknown' where the Monitor did not assert an effective transition."
+}
+```

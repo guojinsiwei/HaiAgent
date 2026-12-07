@@ -1,0 +1,43 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 397,
+  "intent_template_id": 352,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Fork MetaSeq.",
+  "intent_template": "Fork {{repo}}.",
+  "instantiation_dict": {
+    "repo": "MetaSeq"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__GITLAB__/api/v4/projects/33/fork",
+        "http_method": "POST",
+        "post_data": {
+          "id": "33",
+          "name": "metaseq",
+          "namespace_id": 2505,
+          "path": "metaseq"
+        },
+        "response_status": 201
+      }
+    }
+  ],
+  "revision": 2
+}

@@ -1,0 +1,44 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 492,
+  "intent_template_id": 280,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Notify Jane Doe in their most recent pending order with message \"sorry we are out of stock, please reorder\"",
+  "intent_template": "Notify {{name}} in their most recent pending order with message \"{{message}}\"",
+  "instantiation_dict": {
+    "name": "Jane Doe",
+    "message": "sorry we are out of stock, please reorder"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        "isAjax"
+      ],
+      "expected": {
+        "url": "__SHOPPING_ADMIN__/sales/order/addComment/order_id/302",
+        "http_method": "POST",
+        "post_data": {
+          "history[comment]": "sorry we are out of stock, please reorder",
+          "history[is_customer_notified]": "1"
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

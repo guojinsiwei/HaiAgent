@@ -1,0 +1,10 @@
+2026-11-05 本地验证
+
+运行：python -B projects/JZ/yz_source/scripts/test_offline_windows.py test_repairs test_repair5 test_structured_input
+环境：PYTHONPATH 指向既有离线测试依赖；TEMP/TMP 指向 JZ/.test-tmp。
+结果：17 tests，8.434s，OK。
+
+新增检查通过 SUZAgent.call_llm 到 MeteredClient 的离线 sender 核实 low 出现在最终请求，未设置时保留原默认行为，原始历史输入未被修改，请求计费入口未绕开。原有截断修复、结构化输入和原生 Node 桥接相关检查通过。
+真实模型调用 0；GUI 动作 0；部署 0。未重新执行全量测试，不将这 17 项检查称为全量通过；旧实验与旧验证记录保持不变。
+manifest 固定 12 个唯一题目，8 个 train、4 个 validation，跨 os/chrome/vlc 三类；题目与原文件哈希来自服务器现有任务目录的只读检查。
+多任务批次学习设计尚未接入，真实运行时间和本轮收益尚未测量。

@@ -1,0 +1,39 @@
+KM Critic与关键帧可靠性修复 — 本地验证
+日期：2026-10-29
+
+工作目录是 SUZ-planner-evidence-20261028 的独立副本。本次未部署服务器、未启动实验、未调用付费模型、未使用GPU。既有发布目录、实验结果与预算没有被修改。
+
+已修复的链路
+
+WebArena运行入口原先在执行动作后重建只有screenshot的obs，丢弃同步器捕获的瞬态图。本版统一使用agent_observation保留截图、同步记录和transient_keyframes；OSWorld入口也保留这些字段。新增发布脚本复制经过测试的完整worker并校验字节一致性，目标目录必须不存在，避免靠字符串替换静默漏改或覆盖活跃目录。
+
+关键帧和普通历史帧均可检索。Critic收到当前原图、按目标选取的历史原图、实际动作引用和可请求的历史图片索引；主动取回图片不执行GUI操作。取回图片时会把符合条件的旧动作证据纳入当前检查，随后仍需逐目标验收。已验收目标保存引用，未解决目标继续保持开放。当前状态证据在潜在写操作后失效；历史事件证据不能替代当前持久状态。
+
+点击后等待才出现的结果能够关联到之前真实执行的动作。单纯WAIT、执行失败的动作、伪造引用不会自动成为完成依据。验收缺证据时释放控制权供Planner重新规划。经过两次明确反馈仍只输出无效完成声明时，记录critic_recovery_protocol故障并保存现场，避免程序无限生成WAIT；该故障不会被当成正常完成，也不会自动重放GUI操作。这是无效协议修复次数，未新增任务步数或任务总时长上限。
+
+查询答案有独立的proposed_answer通道，仅保留task_type、status、retrieved_data；Solver的主观完成总结和工具回执中的成功措辞不进入验收输入。答案修订会使旧验收输入和结论失效。WebArena要求有效FINAL_ANSWER_JSON后才能提交；验收不再要求网页显示“回答用户”的内容。旧日志中terminate(answer=...)仅在答案与显式输出对象完全一致时安全转换；混合computer.wait()转换为GUI等待，不重复前面的动作。
+
+检查仍保留原始任务G0、逐目标支持/未知/不满足、截图和动作引用以及原任务遗漏审查。全局accept不能掩盖缺失目标；检索命中和执行成功都不直接赋予任务成功。截图数据的基本格式和关键帧hash在状态变更前检查，坏输入不会消耗step或破坏pendingAction。
+
+实际执行的离线测试
+
+Node完整测试：89/89通过。包括17项新可靠性测试，覆盖延迟结果、WAIT链、历史图与当前图联合验收、潜在写操作使证据过期、只读滚动、关键帧动作绑定、错误引用、主动取证、取证后的完整验收、部分目标保存、答案修订、坏hash原子拒绝、检查点恢复和跨题隔离。
+
+Python选择套件：57/57通过。包含8项新集成测试。实际生产WebArena循环连续10步保留keyframe sidecar；另一项贯通真实ObservationGate、生产循环、SUZAgent和Node控制器，使短暂出现后消失的提示原图进入Critic请求并保存在frames目录。脚本模型接受测试中只执行一次GUI动作、一次verdict，账本包含所有脚本角色调用。另覆盖无效完成退出、缺失最终答案禁止提交、原生OpenCUA解析、单题费用预留和检查点异常。
+
+复现命令（在本目录）
+node --test tests/*.test.mjs
+python -X utf8 scripts/test_offline_windows.py test_reliable_execution test_hld_critic test_planner_evidence test_gui_sync test_sync_agent test_repairs test_visual test_runtime test_checkpoint test_osworld_runner test_wait_evidence
+
+Windows测试条件：官方OpenCUA依赖放在.test-deps，仅用于本地测试。fcntl使用禁止实际加锁的测试桩；本轮未验证Linux共享账本锁。OSWorld runner的假评分器测试显式绕过Linux专用SIGALRM包装，生产deadline_guard未改。此前因Windows缺少SIGALRM造成的失败日志保留为offline-python-platform-failure.log。生产截图同步、Python/Node桥接和验收代码均为真实代码，模型输出与GUI环境为脚本夹具。
+
+这些测试证明程序链路与拒绝规则按设计执行，不提供GLM实际看图误报率、成功率或对真实WebArena/OSWorld的提升结论。对现有439、635、14、188、214等故障路径做了结构化回归；未把官方评分器、隐藏答案或后台状态接入Agent。本版没有自动恢复现有实验；未来部署须继承已授权的传输、预算、步数政策与运行环境，config/example.json仅为allow_live=false的离线模板。
+
+现成Critic的选择
+
+优先候选：Agent-Eval-Refine（Autonomous Evaluation and Refinement of Digital Agents，COLM 2024）。官方提供网页/移动Agent轨迹验收代码、统一轨迹表示和GPT-4V评估路径。它与当前“验收是否完成”的需求贴合。保留我们的截图保全、证据选择、引用校验与提交门控，将其判断模块作为可替换内核，是适合后续比较的接法。
+官方仓库：https://github.com/Berkeley-NLP/Agent-Eval-Refine
+论文：https://arxiv.org/abs/2404.06474
+仓库显示BSD-3-Clause许可；采用其代码需保留许可/版权并在论文引用。此副本没有复制或部署该外部Critic；改用GLM后的判断性能尚未验证。用户提供的27.3%等数字没有本项目实测支持，不能写成实验结果。
+
+新验证以VALIDATION.json、offline-node.log、offline-python.log为准。复制源自带的历史验证材料移入inherited-validation，不能作为本次测试结果。REPAIR_MANIFEST.json列出相对冻结副本的文件变化及hash。

@@ -1,0 +1,50 @@
+{
+  "model_calls": 0,
+  "normalizer": [
+    {
+      "input": "computer.terminate(status=\"success\", answer=\"365.42\")",
+      "error": "Invalid terminal sentinel"
+    },
+    {
+      "input": "computer.terminate(status=\"success\")",
+      "output": "computer.terminate(status=\"success\")"
+    },
+    {
+      "input": "pyautogui.press('enter')\ncomputer.wait()",
+      "error": "Non-GUI call unavailable"
+    }
+  ],
+  "verification_deadlock": [
+    {
+      "task": "635",
+      "first_verification_step": 15,
+      "current_frame": "F15",
+      "eligible_inspections": [],
+      "final_check_evidence": [
+        []
+      ],
+      "forced_WAIT_count": 69,
+      "verdict_calls": 0
+    },
+    {
+      "task": "638",
+      "first_verification_step": 15,
+      "current_frame": "F15",
+      "eligible_inspections": [],
+      "final_check_evidence": [
+        [],
+        []
+      ],
+      "forced_WAIT_count": 65,
+      "verdict_calls": 0
+    }
+  ],
+  "deployed_observation_overwrite": {
+    "line": 124,
+    "remaining_keys": [
+      "screenshot"
+    ],
+    "lost_transients": true,
+    "lost_synchronization_metadata": true
+  }
+}

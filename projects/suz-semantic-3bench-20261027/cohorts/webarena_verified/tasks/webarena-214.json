@@ -1,0 +1,50 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 214,
+  "intent_template_id": 249,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Get the title and rating for all reviews with 3 stars or below for Erica Sports Bra. Return a list of objects with keys \"title\" and \"rating\".",
+  "intent_template": "Get the title and rating for all reviews with 3 stars or below for {{product}}. {{retrieved_data_format_spec}}.",
+  "instantiation_dict": {
+    "product": "Erica Sports Bra",
+    "retrieved_data_format_spec": "Return a list of objects with keys \"title\" and \"rating\""
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "rating": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          {
+            "title": "Doesn't fit me. Luma fail.",
+            "rating": "2"
+          },
+          {
+            "title": "does not fit. worthless.",
+            "rating": "1"
+          }
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

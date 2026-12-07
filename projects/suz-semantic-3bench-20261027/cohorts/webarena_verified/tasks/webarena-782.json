@@ -1,0 +1,100 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 782,
+  "intent_template_id": 742,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Increase the price of all blue running tshirts in extra small and small sizes by 23%",
+  "intent_template": "{{action}} the price of {{config}} by {{amount}}",
+  "instantiation_dict": {
+    "amount": "23%",
+    "action": "Increase",
+    "config": "all blue running tshirts in extra small and small sizes"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "post_data_schema": {
+        "type": "object",
+        "properties": {
+          "product[price]": {
+            "type": "number",
+            "format": "currency"
+          }
+        }
+      },
+      "expected": {
+        "url": "^__SHOPPING_ADMIN__/catalog/product/save/id/499/type/simple/store/0/set/\\d+/back/edit$",
+        "response_status": 302,
+        "http_method": "POST",
+        "post_data": {
+          "product[price]": 35.67
+        }
+      },
+      "ignored_query_params_patterns": [
+        "isAjax"
+      ]
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "post_data_schema": {
+        "type": "object",
+        "properties": {
+          "product[price]": {
+            "type": "number",
+            "format": "currency"
+          }
+        }
+      },
+      "expected": {
+        "url": "^__SHOPPING_ADMIN__/catalog/product/save/id/479/type/simple/store/0/set/\\d+/back/edit$",
+        "response_status": 302,
+        "http_method": "POST",
+        "post_data": {
+          "product[price]": 34.44
+        }
+      },
+      "ignored_query_params_patterns": [
+        "isAjax"
+      ]
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "post_data_schema": {
+        "type": "object",
+        "properties": {
+          "product[price]": {
+            "type": "number",
+            "format": "currency"
+          }
+        }
+      },
+      "expected": {
+        "url": "^__SHOPPING_ADMIN__/catalog/product/save/id/482/type/simple/store/0/set/\\d+/back/edit$",
+        "response_status": 302,
+        "http_method": "POST",
+        "post_data": {
+          "product[price]": 34.44
+        }
+      },
+      "ignored_query_params_patterns": [
+        "isAjax"
+      ]
+    }
+  ],
+  "revision": 2
+}

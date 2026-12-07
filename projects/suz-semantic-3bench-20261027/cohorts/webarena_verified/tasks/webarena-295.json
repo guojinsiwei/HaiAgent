@@ -1,0 +1,36 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 295,
+  "intent_template_id": 329,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Get the URL to clone metaseq with SSH. Return the URL only, without any additional details.",
+  "intent_template": "Get the URL to clone {{repo}} with SSH. {{retrieved_data_format_spec}}.",
+  "instantiation_dict": {
+    "repo": "metaseq",
+    "retrieved_data_format_spec": "Return the URL only, without any additional details"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "url"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          "git@__SSH_HOST__:root/metaseq.git"
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

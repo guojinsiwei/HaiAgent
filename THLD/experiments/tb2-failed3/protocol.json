@@ -1,0 +1,170 @@
+{
+  "benchmark": "Terminal-Bench 2.0",
+  "commit": "69671fbaac6d67a7ef0dfec016cc38a64ef7a77c",
+  "tasks": [
+    "chess-best-move",
+    "gcode-to-text",
+    "polyglot-c-py"
+  ],
+  "method": "THLD",
+  "model": "deepseek-flash",
+  "selection": "HLD v8 and v9 original verifier reward zero, no verifier exception",
+  "limits": {
+    "maxTokens": 2000000,
+    "maxRequests": 400,
+    "solverSeconds": 7200
+  },
+  "concurrency": 1,
+  "paidAttemptsPerTask": 1,
+  "automaticPaidRetry": false,
+  "policy": "frozen default, no test-time learning",
+  "historicalComparison": "Exploratory; budgets, sampling and dates differ. HLD v9 has one unknown-usage request per task.",
+  "source_sha256": {
+    "src\\cli.mjs": "eb25311547a228ea91cc228887f29ed71455d63b6643dbc2b4d4128adbdcab33",
+    "src\\core.mjs": "8537af2db7b3593251d0639f43977a8df364ca949b974512e174aebb254033ed",
+    "src\\dsh.mjs": "d061ce0be6e01486e31dca061ef38bef7b108f8ed66e5969b4c7498572e261ac",
+    "src\\evolution.mjs": "8575a53d00716a01d87aa452ca2b70e625ecc0812826058b48c4fb0e52d85760",
+    "src\\filter.mjs": "29bb5455a8d4896b6293f1f465ea5a0a6fbe6dd5cfcd6ca89ddf5385aa458aaf",
+    "src\\policy.mjs": "23c217cb6c8568166d3677f2d578874ed67031f29669d20d2adf6ed27322dede"
+  },
+  "historical_v8": [
+    {
+      "task": "gcode-to-text",
+      "job": "tb2hm10-03-hld-new-gcode-to-text",
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/tb2-hld-mechanism-ab10-20261022/jobs/tb2hm10-03-hld-new-gcode-to-text/gcode-to-text__rntEkjF",
+        "reward": 0.0,
+        "exception_type": null,
+        "engineering_clean": true,
+        "result_status": "present",
+        "lifecycle_status": "succeeded",
+        "collection_failures": [],
+        "solver_exit": 1,
+        "timed_out": false,
+        "exit_receipt_status": "present",
+        "requests": 207,
+        "actual_http_attempts": 206,
+        "tools": 157,
+        "usage": {
+          "requests": 207,
+          "tools": 157,
+          "inputTokens": 2995238,
+          "outputTokens": 156848,
+          "cacheReadTokens": 10132480,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T04:07:08.110Z"
+        },
+        "usage_status": "present",
+        "http_status_counts": {
+          "200": 206
+        },
+        "malformed_route_records": 0,
+        "auth_failure": false,
+        "budget_exhausted": true,
+        "provider": {
+          "kind": "available"
+        },
+        "budget_stop": {
+          "reason": "per_task_budget_exhausted",
+          "source": "hld_structured_turn_end"
+        },
+        "completion": "budget_exhausted",
+        "harbor_exit": 0
+      }
+    },
+    {
+      "task": "chess-best-move",
+      "job": "tb2hm10-04-hld-new-chess-best-move",
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/tb2-hld-mechanism-ab10-20261022/jobs/tb2hm10-04-hld-new-chess-best-move/chess-best-move__DwgFYm4",
+        "reward": 0.0,
+        "exception_type": null,
+        "engineering_clean": true,
+        "result_status": "present",
+        "lifecycle_status": "succeeded",
+        "collection_failures": [],
+        "solver_exit": 0,
+        "timed_out": false,
+        "exit_receipt_status": "present",
+        "requests": 96,
+        "actual_http_attempts": 96,
+        "tools": 72,
+        "usage": {
+          "requests": 96,
+          "tools": 72,
+          "inputTokens": 1431987,
+          "outputTokens": 79123,
+          "cacheReadTokens": 4387072,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 0,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T03:53:27.253Z"
+        },
+        "usage_status": "present",
+        "http_status_counts": {
+          "200": 96
+        },
+        "malformed_route_records": 0,
+        "auth_failure": false,
+        "budget_exhausted": false,
+        "provider": {
+          "kind": "available"
+        },
+        "budget_stop": {},
+        "harbor_exit": 0
+      }
+    },
+    {
+      "task": "polyglot-c-py",
+      "job": "tb2hm10-10-hld-new-polyglot-c-py",
+      "result": {
+        "trial": "/mnt/sdb/home/lizh639/tb2-hld-mechanism-ab10-20261022/jobs/tb2hm10-10-hld-new-polyglot-c-py/polyglot-c-py__at4yZEF",
+        "reward": 0.0,
+        "exception_type": null,
+        "engineering_clean": true,
+        "result_status": "present",
+        "lifecycle_status": "succeeded",
+        "collection_failures": [],
+        "solver_exit": 0,
+        "timed_out": false,
+        "exit_receipt_status": "present",
+        "requests": 192,
+        "actual_http_attempts": 192,
+        "tools": 140,
+        "usage": {
+          "requests": 192,
+          "tools": 140,
+          "inputTokens": 3028194,
+          "outputTokens": 140479,
+          "cacheReadTokens": 9533696,
+          "cacheWriteTokens": 0,
+          "unknownUsageRequests": 1,
+          "stopped": null,
+          "budgetMode": "bounded_peak_price_estimate",
+          "updated_utc": "2026-10-22T04:53:33.453Z"
+        },
+        "usage_status": "present",
+        "http_status_counts": {
+          "200": 191
+        },
+        "malformed_route_records": 0,
+        "auth_failure": false,
+        "budget_exhausted": true,
+        "provider": {
+          "kind": "budget",
+          "reason": "per_task_budget_exhausted",
+          "updated_utc": "2026-10-22T04:53:33.372Z"
+        },
+        "budget_stop": {
+          "reason": "per_task_budget_exhausted"
+        },
+        "completion": "budget_exhausted",
+        "harbor_exit": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "checked_at": "2026-11-04T00:30:02.057393+08:00",
+  "tasks": [
+    {
+      "task": "537",
+      "requests_recorded": 1045,
+      "settled_requests": 1033,
+      "settled_cny": 58.0411384,
+      "unsettled_count": 12,
+      "unsettled_reserved_cny": 14.0040192,
+      "last_hour_settled_cny": 1.0467556,
+      "pending_roles": [
+        "monitor",
+        "planner",
+        "critic",
+        "planner",
+        "planner",
+        "planner",
+        "planner",
+        "solver",
+        "planner",
+        "planner",
+        "planner",
+        "solver"
+      ],
+      "last_update_age_seconds": 30
+    },
+    {
+      "task": "305",
+      "requests_recorded": 898,
+      "settled_requests": 889,
+      "settled_cny": 47.97652,
+      "unsettled_count": 9,
+      "unsettled_reserved_cny": 10.5030144,
+      "last_hour_settled_cny": 0.4399076,
+      "pending_roles": [
+        "planner",
+        "planner",
+        "planner",
+        "solver",
+        "monitor",
+        "monitor",
+        "critic",
+        "planner",
+        "planner"
+      ],
+      "last_update_age_seconds": 289
+    },
+    {
+      "task": "668",
+      "requests_recorded": 991,
+      "settled_requests": 974,
+      "settled_cny": 45.5887828,
+      "unsettled_count": 17,
+      "unsettled_reserved_cny": 19.8390272,
+      "last_hour_settled_cny": 0.9620232,
+      "pending_roles": [
+        "converter",
+        "solver",
+        "planner",
+        "solver",
+        "planner",
+        "solver",
+        "solver",
+        "planner",
+        "solver",
+        "planner",
+        "planner",
+        "solver",
+        "planner",
+        "planner",
+        "solver",
+        "critic",
+        "solver"
+      ],
+      "last_update_age_seconds": 54
+    }
+  ],
+  "control/formal/cube/status.json": {
+    "time": 1793723399.0839775,
+    "pid": 1529942
+  },
+  "control/formal/minimal-closure-round100-20261102/status.json": {
+    "time": 1793723401.1983373,
+    "counts": {
+      "completed": 272,
+      "engineering_failure": 12,
+      "running": 3,
+      "resource_limit": 1
+    }
+  },
+  "formal-runtime-yz-v061/method_service.py": [
+    "cfg.update(task_id=request['task_id'],max_steps=min(request['max_steps'],cfg.get('max_steps',100)))",
+    "assert 0<cfg['max_steps']<=9007199254740991",
+    "value=dict(max_steps=agent.max_steps,system_prompt=agent.system_prompt)"
+  ],
+  "formal_queue.py": []
+}

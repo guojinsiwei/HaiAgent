@@ -1,0 +1,17 @@
+{
+  "provenance": "hand_authored_synthetic",
+  "experience": {
+    "kind": "collaboration",
+    "condition": "Synthetic smoke only: periodic Monitor appears redundant when Converter succeeds and final Critic still verifies the result.",
+    "avoid_when": "Do not generalize outside this scripted fixture; retain all native goal, evidence, action, budget and verification gates.",
+    "lesson": "Test the wiring hypothesis by making the periodic Monitor branch depend on Converter failure. Keep the existing final verification path unchanged.",
+    "roles": {
+      "planner": "Retain the native plan and route obligations.",
+      "solver": "Use the native Solver and action admission paths.",
+      "monitor": "Run the optional periodic check only when Converter failed in this fixture."
+    },
+    "signals": [
+      "synthetic periodic monitor redundancy"
+    ]
+  }
+}

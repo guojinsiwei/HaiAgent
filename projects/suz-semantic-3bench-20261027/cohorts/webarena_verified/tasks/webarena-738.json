@@ -1,0 +1,42 @@
+{
+  "sites": [
+    "wikipedia",
+    "map"
+  ],
+  "task_id": 738,
+  "intent_template_id": 94,
+  "start_urls": [
+    "__MAP__",
+    "__WIKIPEDIA__"
+  ],
+  "intent": "View the route on the map from Carnegie Mellon University to the home stadium of Philadelphia 76ers in the 70s. (Use the OSRM direction service and the provided wiki to look up any needed information and search both source and destination by coordinates from the place official page on the wiki.)",
+  "intent_template": "View the route on the map from {{location}} to the home stadium of {{sport_team}}{{time_phrase}}. (Use the OSRM direction service and the provided wiki to look up any needed information and search both source and destination by coordinates from the place official page on the wiki.)",
+  "instantiation_dict": {
+    "location": "Carnegie Mellon University",
+    "sport_team": "Philadelphia 76ers",
+    "time_phrase": " in the 70s"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        ".*"
+      ],
+      "expected": {
+        "url": "^.*/route/v1/.*/-75.1712951,39.9042046;-79.9427192,40.4441897.*$"
+      }
+    }
+  ],
+  "revision": 2
+}

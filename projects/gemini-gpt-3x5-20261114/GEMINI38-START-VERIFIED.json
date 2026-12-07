@@ -1,0 +1,161 @@
+{
+  "model": "gemini-3.8-flash",
+  "provider": "RelayCore",
+  "thinking": "service default",
+  "methods": [
+    "vlaa-gui",
+    "agent-s3",
+    "aflow",
+    "adas",
+    "zh-b"
+  ],
+  "benchmarks": [
+    "webgames",
+    "vab",
+    "os2"
+  ],
+  "root_by_host": [
+    "/mnt/data3/surf3/gemini-gpt-3x5-20261114/gemini38-20261115",
+    "/data/share/lizh639/gemini-gpt-3x5-20261114/gemini38-20261115"
+  ],
+  "max_new_workers_per_host": 3,
+  "snapshots": [
+    {
+      "host": "l20-G8600-V7",
+      "at": 1794729102.7027943,
+      "queue": 645,
+      "cases": [
+        {
+          "case": "webgames/adas/date",
+          "responses": 2,
+          "gui": 0,
+          "score": null,
+          "end": true,
+          "error": "Invalid GUI action after one format correction"
+        },
+        {
+          "case": "webgames/zh-b/date",
+          "responses": 0,
+          "gui": 0,
+          "score": null,
+          "end": true,
+          "error": "The read operation timed out"
+        },
+        {
+          "case": "vab/zh-b/004",
+          "responses": 6,
+          "gui": 1,
+          "score": null,
+          "end": false,
+          "error": ""
+        },
+        {
+          "case": "os2/adas/001",
+          "responses": 1,
+          "gui": 1,
+          "score": null,
+          "end": false,
+          "error": ""
+        },
+        {
+          "case": "os2/zh-b/001",
+          "responses": 5,
+          "gui": 1,
+          "score": null,
+          "end": false,
+          "error": ""
+        }
+      ],
+      "school_meter": {
+        "gemini-3.8-flash": 20
+      },
+      "dispatcher_live": true,
+      "dispatcher_sha256": "92493a30e9ce0509b27ae037882032d2a9cee1d049f756ddceeb30b8d54dc6e7",
+      "retired_claude": [
+        "relay_before",
+        "relay_after",
+        "claude_dispatch.py",
+        "claude_dispatch_v2.py",
+        "claude_meter_hub.py",
+        "claude-os2.py",
+        "claude-vab.py",
+        "claude-webgames.py"
+      ],
+      "direct_claude_cron": 0,
+      "claude_stop": true,
+      "preflight": [
+        {
+          "model": "gemini-3.8-flash",
+          "returned_model": "gemini-3.8-flash",
+          "state": "responded",
+          "role": "image_preflight"
+        }
+      ]
+    },
+    {
+      "host": "WZ7",
+      "at": 1794729102.8036206,
+      "queue": 345,
+      "cases": [
+        {
+          "case": "webgames/aflow/scroll-vertical",
+          "responses": 3,
+          "gui": 2,
+          "score": 1,
+          "end": true,
+          "error": ""
+        },
+        {
+          "case": "webgames/zh-b/scroll-vertical",
+          "responses": 8,
+          "gui": 2,
+          "score": null,
+          "end": false,
+          "error": ""
+        },
+        {
+          "case": "webgames/agent-s3/scroll-vertical",
+          "responses": 0,
+          "gui": 0,
+          "score": null,
+          "end": false,
+          "error": ""
+        },
+        {
+          "case": "webgames/adas/scroll-vertical",
+          "responses": 0,
+          "gui": 0,
+          "score": null,
+          "end": true,
+          "error": "Invalid GUI action after one format correction"
+        },
+        {
+          "case": "vab/zh-b/000",
+          "responses": 2,
+          "gui": 0,
+          "score": null,
+          "end": true,
+          "error": "Remote end closed connection without response"
+        },
+        {
+          "case": "vab/adas/000",
+          "responses": 3,
+          "gui": 3,
+          "score": null,
+          "end": false,
+          "error": ""
+        }
+      ],
+      "school_meter": {},
+      "dispatcher_live": true,
+      "dispatcher_sha256": "92493a30e9ce0509b27ae037882032d2a9cee1d049f756ddceeb30b8d54dc6e7",
+      "retired_claude": [
+        "claude_dispatch.py",
+        "claude-vab.py",
+        "claude-webgames.py"
+      ],
+      "direct_claude_cron": 0,
+      "claude_stop": true
+    }
+  ]
+}

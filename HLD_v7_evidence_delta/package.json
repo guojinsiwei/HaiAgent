@@ -1,0 +1,14 @@
+{
+  "name": "hld-v7-evidence-delta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/plugin.mjs",
+  "engines": {"node": ">=24.4"},
+  "scripts": {
+    "test": "npm run test:mother && npm run test:candidate",
+    "test:mother": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --loader ../HLD_v7_paired_repair/verification/parent-tests-loader.mjs --test --test-name-pattern=\"^frozen and candidate Solver receive the same public input, tool definitions and native action before submission$\" ../HLD_v7_iteration/verification/review-boundaries.test.mjs",
+    "test:candidate": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --loader ./verification/mother-tests-loader.mjs --test --test-concurrency=2 --test-skip-pattern=\"^frozen and candidate Solver receive the same public input, tool definitions and native action before submission$\" ../HLD_v7_iteration/verification/*.test.mjs ../HLD_v7_paired_repair/verification/*.test.mjs verification/*.test.mjs"
+  },
+  "devDependencies": {"@deepseek-ai/dsh": "0.2.0-rc.2"}
+}

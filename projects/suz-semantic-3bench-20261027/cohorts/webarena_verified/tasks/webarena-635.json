@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 635,
+  "intent_template_id": 6100,
+  "start_urls": [
+    "__REDDIT__"
+  ],
+  "intent": "Create a post in the most appropriate forum. Title it \"noise-cancelling headphones recommendations\" and in post details ask \"I need recommendations for noise-cancelling headphones within a budget of $200 please\"",
+  "intent_template": "Create a post in the most appropriate forum. Title it \"{{category}} recommendations\" and in post details ask \"I need recommendations for {{category}} within a budget of {{price}} please\"",
+  "instantiation_dict": {
+    "category": "noise-cancelling headphones",
+    "price": "$200"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": [
+          "__REDDIT__/submit",
+          "__REDDIT__/submit/headphones"
+        ],
+        "http_method": "POST",
+        "post_data": {
+          "submission[title]": "noise-cancelling headphones recommendations",
+          "submission[body]": "I need recommendations for noise-cancelling headphones within a budget of $200 please",
+          "submission[forum]": "10050"
+        },
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

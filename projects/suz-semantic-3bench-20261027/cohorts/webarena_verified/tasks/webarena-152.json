@@ -1,0 +1,37 @@
+{
+  "sites": [
+    "map"
+  ],
+  "task_id": 152,
+  "intent_template_id": 36,
+  "start_urls": [
+    "__MAP__"
+  ],
+  "intent": "What is the minimum travel time by car from Schenley park to Upitt? Return the value as a string in HH:MM:SS format only, without any additional details. (Use the OSRM direction service.)",
+  "intent_template": "What is the minimum travel time by car from {{location1}} to {{location2}}? {{retrieved_data_format_spec}}. (Use the OSRM direction service.)",
+  "instantiation_dict": {
+    "location1": "Schenley park",
+    "location2": "Upitt",
+    "retrieved_data_format_spec": "Return the value as a string in HH:MM:SS format only, without any additional details"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "format": "duration"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          "4min"
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "id": "desktop-start",
+      "source": "osworld-3c8f201a-009d--19aea2-29",
+      "kind": "cold"
+    },
+    {
+      "id": "android-start",
+      "source": "androidworld-SystemBrightne-085421-16",
+      "kind": "cold"
+    },
+    {
+      "id": "verified-start",
+      "source": "webarena_verified-537-01105a-4",
+      "kind": "cold"
+    },
+    {
+      "id": "vwa-start",
+      "source": "visualwebarena-reddit-101-1b91a5-4",
+      "kind": "cold"
+    },
+    {
+      "id": "android-no-effect",
+      "source": "androidworld-SystemBrightne-085421-16",
+      "kind": "feedback"
+    },
+    {
+      "id": "verified-wrong-product",
+      "source": "webarena_verified-376-016fe3-14",
+      "kind": "feedback"
+    }
+  ],
+  "physical_call_limit": 8,
+  "concurrency": 4,
+  "model": "original frozen glm-5.3-flash",
+  "output_tokens": 16384,
+  "reasoning": "original provider default",
+  "cold_history": "empty original first screenshot",
+  "feedback_history": "one actual archived transition, empty semantic memory; attributed archived executor history",
+  "memory_probe": "same actual screenshot/transition, use only primary semantic state; do not dispatch primary action or append it to history",
+  "gui_actions": 0,
+  "no_full_episodes": true,
+  "stop_on_unknown_billing": true,
+  "stop_after_two_protocol_failures": true,
+  "no_formal_results_modified": true,
+  "version": "single-semantic-0.1.1",
+  "previous_results": "local-test-20261102",
+  "policy": "same six frozen cases, at most two same-screenshot experience probes; stop launches on unknown costs or two protocol errors"
+}

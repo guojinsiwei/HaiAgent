@@ -1,0 +1,30 @@
+{
+  "id": "androidworld-ExpenseDeleteSingle",
+  "benchmark": "androidworld",
+  "class": "ExpenseDeleteSingle",
+  "params": {
+    "row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Dining Out",
+          "amount": 36930,
+          "category": 3,
+          "note": "Remember to transfer funds",
+          "created_date": 1696262400000,
+          "modified_date": 1696262400000,
+          "expense_id": -1
+        }
+      }
+    ],
+    "seed": 20261046
+  },
+  "instruction": "Delete the following expenses from pro expense: Dining Out.",
+  "max_steps": 10,
+  "apps": [
+    "pro expense"
+  ],
+  "instance_sha256": "3186bb58176aabb039837178beedc2c2f8aa1feb5430d59896d6fc0b9e726341"
+}

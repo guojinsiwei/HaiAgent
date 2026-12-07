@@ -1,0 +1,173 @@
+{
+  "school": {
+    "at": "2026-11-07T13:15:07.022447+00:00",
+    "migration-school.json": {
+      "pid": 1153241,
+      "at": 1794056995.0047677,
+      "status": "deploying",
+      "arms": {
+        "full": {
+          "old_pid": 532107,
+          "phase": "waiting_next_zero_start_boundary"
+        }
+      }
+    },
+    "migration-launch-school.json": {
+      "pid": 1153241,
+      "at": 1794056994.909257,
+      "arms": [
+        "full",
+        "task_memory",
+        "exploration_local",
+        "exploration",
+        "local_memory",
+        "baseline"
+      ],
+      "new_source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+      "budget": "existing OS cumulative1000CNY; all reservations retained",
+      "scope": "sequential per-arm drain; protocol-only retries plus invalidated descendants; good G0 evidence reused",
+      "cube_upload": "pending user authorization after auto-review rejection"
+    },
+    "driver_alive": true,
+    "migration_log_tail": "",
+    "arms": {
+      "baseline": {
+        "alive": true,
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 28,
+        "valid": 14,
+        "success": 5
+      },
+      "exploration": {
+        "alive": true,
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 24,
+        "valid": 13,
+        "success": 4
+      },
+      "local_memory": {
+        "alive": true,
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 24,
+        "valid": 11,
+        "success": 5
+      },
+      "exploration_local": {
+        "alive": true,
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 24,
+        "valid": 14,
+        "success": 9
+      },
+      "task_memory": {
+        "alive": true,
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 20,
+        "valid": 8,
+        "success": 3
+      },
+      "full": {
+        "alive": true,
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 22,
+        "valid": 8,
+        "success": 3
+      }
+    },
+    "lite-osworld-solver-glm-20261107": [
+      [
+        "reserved",
+        22,
+        25.674035200000002
+      ],
+      [
+        "settled",
+        2391,
+        7.870078
+      ]
+    ],
+    "webarena-lite-solver-glm-20261107": [
+      [
+        "reserved",
+        6,
+        7.002009600000001
+      ],
+      [
+        "settled",
+        1676,
+        3.2924996
+      ]
+    ]
+  },
+  "cube1": {
+    "host": "cubestudio_container",
+    "arms": {
+      "baseline": {
+        "alive": true,
+        "attempts": 38,
+        "valid": 12,
+        "success": 4,
+        "candidate_count": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "latest_error": []
+      },
+      "exploration_local": {
+        "alive": true,
+        "attempts": 40,
+        "valid": 13,
+        "success": 3,
+        "candidate_count": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "latest_error": [
+          "RuntimeError: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        ]
+      },
+      "task_memory": {
+        "alive": true,
+        "attempts": 37,
+        "valid": 9,
+        "success": 3,
+        "candidate_count": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "latest_error": [
+          "RuntimeError: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        ]
+      }
+    }
+  },
+  "cube2": {
+    "host": "cubestudio_container2",
+    "arms": {
+      "exploration": {
+        "alive": true,
+        "attempts": 34,
+        "valid": 9,
+        "success": 2,
+        "candidate_count": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "latest_error": []
+      },
+      "local_memory": {
+        "alive": true,
+        "attempts": 26,
+        "valid": 8,
+        "success": 1,
+        "candidate_count": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "latest_error": [
+          "RuntimeError: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        ]
+      },
+      "full": {
+        "alive": true,
+        "attempts": 39,
+        "valid": 10,
+        "success": 4,
+        "candidate_count": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "latest_error": []
+      }
+    }
+  },
+  "assessment": "Planned handover wait: full has one existing paid evaluation episode case-00002 started13:04:30UTC, before the13:09 protocol hold. No guarded future episode yet. Driver healthy, other groups progressing. No competing recovery or request replay. Cube private-code upload authorization still pending; not repeated."
+}

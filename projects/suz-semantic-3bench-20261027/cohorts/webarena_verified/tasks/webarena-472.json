@@ -1,0 +1,37 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 472,
+  "intent_template_id": 257,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Cancel order 299",
+  "intent_template": "Cancel order {{id}}",
+  "instantiation_dict": {
+    "id": "299"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__SHOPPING_ADMIN__/sales/order/cancel/order_id/299/",
+        "http_method": "POST",
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

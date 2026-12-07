@@ -1,0 +1,37 @@
+OSWorld 历史适配审计与修复（2026-11-07）
+
+结论与状态
+已把共享协议转换、严格动作校验和原生响应格式修复合入 projects/JZ，六组均使用同一共享入口。142项离线测试通过。服务器独立暂存目录已验证，全部候选 prepared 配置 allow_live=false；当前实验仍使用 ade767593b9c9cdfe617505449b8f765eb978014210d0ec5762bb023986290ff，本次没有替换冻结 runtime、重启任何实验、作废成绩、发布经验或 Graph。原生 JZ 实验没有恢复。
+最终候选源码锁：009682dd26db736eead54153337ad059efea6b3b34b226743537b7ece6e9d90f。
+暂存目录：/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/history-adapter-candidate
+最终禁用配置：该目录 prepared-final；prepared 是中间候选，仅存档。
+最终本地包：candidate-final.tar.gz，哈希见 final-artifact.json；candidate.tar.gz 是早期候选包，禁止用于后续部署。
+
+扫描范围
+遍历 /data/share/lizh639 下实验数据，按最近 run-config 的 benchmark 或 OSWorld 路径识别来源。发现6543份响应日志，其中5625份可识别为OSWorld，来自9个历史实验根；另918份属于其他benchmark或无法归属，未冒充已审计OSWorld。排除依赖、环境、缓存、数据素材、运行源码目录，不读取凭据或截图。
+OSWorld日志共101155行；按请求ID、角色、输出内容去除重复归档后，24688条模型输出。抽取7889个不同样本，保留来源文件、行号、请求ID。inventory.json 与 cases.jsonl 可复查。
+
+已修复的明确格式
+key/value、hotkey/codes、动作名加参数数组、moveTo/click坐标数组、按键名称别名、computer_13明确动作与parameters、鼠标按钮别名、整数值浮点像素坐标、明确方向及数值的滚动均归一化。文本内容保留原样，按键序列与组合键保持区别；冲突字段、归一化坐标猜测、未知命令和多动作字符串继续拒绝。
+原生JZ增加code围栏、末尾无围栏Code段、明确wait对象、有限循环的元组解包/字符迭代，以及failure到fail的终止别名。六组的单动作接口仍拒绝循环。done/fail仅进入原有终止验收，解析通过不等于任务成功。
+代码位于 yz_source/python/protocol_normalization.py、gui_action_schema.py、gui_normalize.py；additive/actions.py复用共享动作校验。六组机制开关、角色职责、学习频率、图发布门槛均未改动。
+
+历史回归结果
+1. 7143个不同动作/代码片段：7058个原生代码片段中6699→6716通过；85个typed动作中72→79通过。新增24个可处理样本，原通过样本新增拒绝0。详见 replay-summary.json/replay-results.json。
+2. 另外579份完整Solver响应使用原生normalizer、冻结官方解析器和动作gate回放：原来440份可解析，新版397份可解析；新增通过9份，新增拒绝52份。52份全部是在code围栏内携带answer、却缺少FINAL_ANSWER_JSON的终止输出。原有Python围栏已要求答案交付核验，code围栏曾绕过这一步；现统一执行原校验，避免终止时丢弃答案。此项是已记录的行为收紧，不描述成全局零拒绝回归。详见 full-response-summary.json/full-response-results.json。
+3. 未通过片段包含截断Python、混入说明文字、冲突参数、多动作链和缺少交付数据等；保留模型修复入口，不静默删除、猜测或补造。单独代码片段缺少完整响应上下文时也可能被拒绝，不能据此认定对应题目失败。
+4. 单元及集成验证：六组70项、已有协议8项、新适配9项、JZ原生55项，共142项通过。原生真实解析器另核验key/value、hotkey/codes和done三个输入，均产生预期动作/终止标记。见 validation-final.json 与 native-parser-smoke.json。
+初次暂存包漏带THIRD_PARTY_NOTICES.txt，补齐后打包测试和最终55项回归通过；中间两次原生测试命令工作目录/PYTHONPATH不正确，校正测试启动环境后运行通过，未改变生产行为来通过测试。
+
+现成适配器调查
+官方OSWorld支持pyautogui代码和computer_13结构化动作。现有结构化动作与控制器适合参考明确字段映射，本次对齐六组已允许的动作子集，未宣称支持全部computer_13动作。
+https://github.com/xlang-ai/OSWorld/blob/main/mm_agents/README.md
+https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/actions.py
+https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/controllers/python.py
+官方普通Agent已有JSON/代码围栏解析；Gemini、UI-TARS另有坐标与动作格式转换。不同接口带有自己的坐标和执行约定，直接整体替换会改变当前消融动作空间。本次保留像素坐标和单动作约束，没有引入eval、随机移动、隐式剪贴板多动作或截断代码补救。
+https://github.com/xlang-ai/OSWorld/blob/main/mm_agents/agent.py
+https://github.com/xlang-ai/OSWorld/blob/main/gemini_action_parser.py
+https://github.com/xlang-ai/OSWorld/blob/main/mm_agents/uitars_agent.py
+
+范围边界
+本轮验证的是历史响应的协议转换和执行入口；模型调用0、GUI动作0，不能用静态通过数替代端到端成功率。VM启动、素材下载、模型传输及应用本身故障属于另外的基础设施层，现成动作适配器无法消除这类故障。本轮没有重新评测这些环境层，也没有宣称解决全部OSWorld不稳定性。

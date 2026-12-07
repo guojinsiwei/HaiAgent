@@ -1,0 +1,73 @@
+ZHv2：第二轮 Token 效率迭代
+完成日期：2026-11-09（北京时间）
+
+一、基线和代码位置
+本版在当前 ZHv1 基础上生成，保留原 ZH、ZH.zip 和 ZHv1。
+父版源锁：6e127a46514bf4ecd54a9f0df43596f5ea9a780a0335f095cba034d7375bfbd9
+本版源锁：33b8ac6a09c1486d63166169fb0dc9a55d7a733284f732a0f50a6aca61b7cfab
+本地目录：F:\软工科研-cvpr\ZHv2
+当前源码及支持文件的校验信息见 source-lock.json 和 SOURCE_MANIFEST.json。
+provenance/ 保留 ZH 与 ZHv1 的原始来源、父版代码锁和说明。
+
+本次核心增量在 additive/prompting.py。Agent、模型、角色调用、Graph、学习/验证、
+原始轨迹、Registry、评分和预算逻辑继续沿用 ZHv1。未连接、部署或修改服务器，
+未调用真实模型、GUI或付费测试。本目录仍是源码快照，不含完整Linux/容器运行环境。
+
+二、相比 ZHv1 的改动
+ZHv1 主要合并重复的长字符串，重复的JSON对象与数组仍需多次发送。
+ZHv2 增加 identity-safe 结构引用表：完全相同的计划、状态、行动描述等对象或数组
+可保存一次，并在模型输入副本中用 {$value_ref:...} 引用；v1文字表继续兼容。
+
+结构表定义不互相引用，降低展开负担；定义可以使用v1文字引用。
+系统提示明确引用仅属于当前user JSON消息，不是新观察或额外证据。
+来源ID、hash、整数step、来源步骤清单与带来源的父结构保持可见，不整块隐藏。
+字符串描述仍按v1逐字段处理，避免因保护范围过宽失去原有文字节省。
+
+选择时比较原格式、v1文字压缩、v2结构压缩的整次请求文本大小，并包含解码说明。
+结构候选需有额外收益门槛；短输入、无重复输入或规则抵消收益时沿用更省的格式。
+保留标记碰撞时优先安全回退；此特殊情况不承诺比原v1更小。
+任一原始user JSON根已有text_refs_v1/context_refs_v2保留标签时，整次请求保持原样，
+不插入新规则，以免将用户字面数据重新解释成引用编码。
+解码器拒绝悬空、循环、错误类型引用；expand_context可精确复原原输入。
+
+三、相对 ZHv1 的离线对照
+validation/prompt-efficiency.json 记录10个合成场景的原/新请求、逐角色文本大小、
+单次最大文本大小、图片块、完整user内容与解码后JSON摘要、原始轨迹摘要、
+实算源码哈希、harness哈希和Python版本。
+
+场景                       ZHv1文本bytes   ZHv2文本bytes   进一步减少
+常规四任务学习批次            526,814        443,062          15.90%
+学习中连续四次格式修复      1,317,906      1,108,526          15.89%
+计划/状态结构重复较多          671,254        440,136          34.43%
+
+普通Agent、相同/不同截图、Solver修复三个场景继续使用v1行为，本轮没有额外减少。
+短输入、全部不同的短/长内容、长来源说明保护样例均无文本增长。
+所有10场景的请求次数、角色序列、原始轨迹、完整user内容经必要展开后均一致。
+测试模型是离线假Client；这些相等性验证的是数据传输，没有证明真实模型的理解能力。
+
+这里的减少是模型可见文本UTF-8字节，不是实际供应商Token、推理Token、费用或成功率。
+无损解码与保留流程也不能保证模型面对引用格式时表现完全相同，后续仍需真实模型A/B。
+
+四、验证结果与范围
+184项核心离线测试：183通过、1跳过、0失败/错误。
+跳过项仍为原包缺少外部 protocol-failure-fixtures.json，不补造样例。
+42项prompt专项测试覆盖字符串/对象/数组、Unicode、精确类型与字典次序、来源字段、
+跨消息表作用域、标记冲突、悬空/循环、错误定义、候选选择、修复与检索交错、
+以及真实LearningFunction边界处的完整输入和Registry不变性。
+独立复核确认来源描述与v1 wire相等、已知保留根标签前/后四种情形均安全回退。
+未宣称Linux真实账本锁、provider、GUI或Node/controller完整集成测试通过。
+详见 validation/offline-tests.json 中 unsupported/not_selected 的明细与原因。
+
+五、离线复现
+在PowerShell中：
+  cd F:\软工科研-cvpr\ZHv2
+  $env:PYTHONUTF8='1'
+  $env:PYTHONDONTWRITEBYTECODE='1'
+  python -B tools/run_offline_tests.py --report validation/offline-tests.json
+  python -B tools/measure_prompt_efficiency.py --baseline ../ZHv1 --report validation/prompt-efficiency.json
+
+对照工具会实算两版冻结源码哈希，锁不匹配则拒绝测量，不能用旧锁标记修改后的代码。
+只需本地Python标准库，无需API Key、学校VPN或连接服务器。
+LearningFunction(..., compact_context=False) 可关闭学习上下文引用压缩作比较，
+其余继承的v1优化保留。后续实测应重新prepare、使用独立结果目录和新源锁，
+避免把新旧版本的实验成绩或原有复用结果混在一起。

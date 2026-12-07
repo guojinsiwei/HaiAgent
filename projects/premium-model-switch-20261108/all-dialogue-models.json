@@ -1,0 +1,4067 @@
+[
+  {
+    "id": "deepseek-v4.1-flash-1017",
+    "name": "DeepSeek-v4.1-Flash-1017",
+    "desc": "DeepSeek V4.1 Flash 1017 通过基于自反馈的强化学习（RL）训练技术，提升了在游戏开发、3D 建模等方面从零开始构建完整项目的能力，能够支持实现更多“许愿式”编程任务及项目开发请求。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-09-14",
+      "displayName": "deepseek-v4.1-flash-1017",
+      "icon": "https://i-operation.csdnimg.cn/images/bab84e7b09cd406e9532ca17a296fa1b.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "DeepSeek",
+      "model": "deepseek-v4.1-flash-1017",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 384000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "4",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "timeWindows": [
+              {
+                "outputPrice": "8",
+                "ranges": [
+                  {
+                    "start": "09:00",
+                    "end": "12:00"
+                  },
+                  {
+                    "start": "14:00",
+                    "end": "18:00"
+                  }
+                ],
+                "name": "peak",
+                "inputCachePrice": "0.04",
+                "daysOfWeek": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "inputPrice": "2"
+              },
+              {
+                "outputPrice": "4",
+                "isDefault": true,
+                "ranges": [],
+                "name": "offpeak",
+                "inputCachePrice": "0.02",
+                "inputPrice": "1"
+              }
+            ],
+            "timeZone": "Asia/Shanghai",
+            "inputCachePrice": "0.02",
+            "inputPrice": "1"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "high",
+            "max"
+          ],
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        },
+        "anthropic": {
+          "output_config": {
+            "effort": [
+              "high",
+              "max"
+            ]
+          },
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": -400,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic",
+      "responses"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url"
+    ]
+  },
+  {
+    "id": "deepseek-flash",
+    "name": "DeepSeek-Flash",
+    "desc": "DeepSeek Flash 为 552B 参数的 MoE 模型，采用了全新的 Causal-Encoder-Decoder 结构，输入和输出不对称，输入激活只有 8B，输出激活 16B，成本显著低于已知的同尺寸模型。同时，V4.1 Flash 还采用了新的预训练方式、经过了更大规模的强化学习后训练，在基准测试中，成功超越了包括 DeepSeek V4 Pro 在内的一众旗舰模型的智能水平。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-09-14",
+      "displayName": "deepseek-flash",
+      "icon": "https://i-operation.csdnimg.cn/images/bab84e7b09cd406e9532ca17a296fa1b.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "图片理解"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "DeepSeek",
+      "model": "deepseek-flash",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 384000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "4",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "timeWindows": [
+              {
+                "outputPrice": "8",
+                "ranges": [
+                  {
+                    "start": "09:00",
+                    "end": "12:00"
+                  },
+                  {
+                    "start": "14:00",
+                    "end": "18:00"
+                  }
+                ],
+                "name": "peak",
+                "inputCachePrice": "0.04",
+                "daysOfWeek": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "inputPrice": "2"
+              },
+              {
+                "outputPrice": "4",
+                "isDefault": true,
+                "ranges": [],
+                "name": "offpeak",
+                "inputCachePrice": "0.02",
+                "inputPrice": "1"
+              }
+            ],
+            "timeZone": "Asia/Shanghai",
+            "inputCachePrice": "0.02",
+            "inputPrice": "1"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "high",
+            "max"
+          ],
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        },
+        "anthropic": {
+          "output_config": {
+            "effort": [
+              "high",
+              "max"
+            ]
+          },
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": -300,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url"
+    ]
+  },
+  {
+    "id": "glm-5.3-flash",
+    "name": "GLM-5.3-Flash",
+    "desc": "GLM-5.3-Flash 是 GLM-5 系列首个原生多模态模型，以极致低成本架构实现超越 GLM-5.2 的更强智能：\n极致高效的混合架构\nGLM-5.3-Flash 总参数量 320B、激活参数量 18B，是首个采用稀疏注意力与线性注意力混合架构的开源前沿模型。在保持精准长上下文能力的同时，显著降低计算与服务成本。相比 GLM-5.3，其注意力计算量和 KV 缓存大小分别降低 3.01 倍和 4.44 倍。\n原生多模态的视觉 Coding\n视觉能力被原生融入 Coding 循环，使模型能够主动观察界面、渲染结果与交互反馈，并据此持续测试和改进。无论是前端开发、游戏构建、Blender 3D 场景，还是 BUA、CUA 驱动的真实环境操作，模型都能在代码、浏览器和图形界面之间协同完成任务。\n超越 Coding 的专业工作伙伴\nGLM-5.3-Flash 进一步拓展至 Office、金融研究和专业文档等工作场景。它能够自主拆解复杂目标、调用合适工具、检查并优化输出，完成从研究分析、模型构建到 PPTX、PDF、DOCX、XLSX 成品交付的完整工作流。\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-08-26",
+      "displayName": "GLM-5.3-Flash",
+      "icon": "https://i-operation.csdnimg.cn/images/d8963958c1a041048d59a5e88415289d.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成",
+        "多模态"
+      ],
+      "operationLabel": "模型上新&限时半价",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "28",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "GLM",
+      "model": "glm-5.3-flash",
+      "displayInputPrice": "8",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 1000000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "2.8",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "0.23",
+            "inputPrice": "0.8"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "low",
+            "high",
+            "max"
+          ],
+          "thinking": {
+            "type": [
+              "enabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": -200,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "glm-5.3",
+    "name": "GLM-5.3",
+    "desc": "GLM-5.3 是智谱最新旗舰模型，复杂软件工程与 Agent 任务能力全面进阶。它使用与 GLM-5.2 相同的基础模型——所有提升均来自后训练。与 GLM-5.2 相比，它在复杂编程和长程任务方面表现更加出色：\n更强的编程能力\nGLM-5.3 的编程能力大幅提升，在智谱内部 Z.ai Code Bench 上较 GLM-5.2 提升了 50%，在包括 Terminal Bench 3.0、Agents’ Last Exam (CLI) 在内的公开基准测试中达到开源模型 SOTA 水平。\n涌现的网络安全能力\n随着后训练规模持续扩大，模型的网络安全能力以超出预期的速度提升。GLM-5.3 在漏洞发现基准 CyberGym 上取得当前最佳成绩；越深入漏洞利用链，其相较 GLM-5.2 的提升越显著，在漏洞利用类基准测试中的得分达到 GLM-5.2 的两倍以上。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-08-26",
+      "displayName": "GLM-5.3",
+      "icon": "https://i-operation.csdnimg.cn/images/d8963958c1a041048d59a5e88415289d.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "28",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "GLM",
+      "model": "glm-5.3",
+      "displayInputPrice": "8",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 1000000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "28",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "2",
+            "inputPrice": "8"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "low",
+            "high",
+            "max"
+          ],
+          "thinking": {
+            "type": [
+              "enabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": -100,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "qwen3.8-27b",
+    "name": "Qwen3.8-27B",
+    "desc": "Qwen3.8系列27B原生视觉语言Dense模型，模型效果相较3.6-27B重点提升了文本和视觉模态下的编程和办公场景能力，能更可靠地端到端完成复杂任务，输出值得信赖的成果。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-08-14",
+      "displayName": "qwen3.8-27b",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "视觉理解",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000008",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "Qwen",
+      "model": "qwen3.8-27b",
+      "displayInputPrice": "2",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": true,
+      "free": 10000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "12",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "0.6",
+            "inputPrice": "3",
+            "inputCacheWritePrice": "3.75"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": -1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "qwen3.7-plus",
+    "name": "Qwen3.7-Plus",
+    "desc": "Qwen3.7系列中高性价比Plus模型，在强大文本能力的基础上全面升级了视觉-语言能力，同时保持了在编码、工具使用和生产力工作流方面的完整智能体能力。其核心特色为多模态交互混合智能体能力，能够感知真实世界场景、读取屏幕并操作 GUI、基于视觉参考生成代码、端到端导航移动应用。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-08-14",
+      "displayName": "qwen3.7-plus",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "视觉理解",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000008",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "Qwen",
+      "model": "qwen3.7-plus",
+      "displayInputPrice": "2",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "8",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "0.4",
+            "inputPrice": "2",
+            "inputCacheWritePrice": "2.5"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": -1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "qwen3.7-flash",
+    "name": "Qwen3.7-Flash",
+    "desc": "Qwen3.7原生视觉语言系列Flash模型，相较3.6-Flash全面提升多模态理解与Agent执行能力。重点强化多模态基础能力、万物识别能力更强，真实世界感知与空间智能进一步提升，Search Agent、CI Agent等多模态Agent场景能力显著升级、端到端任务执行更稳定，多模态Coding能力优化、vibe coding 体验更加流畅。  ",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-08-14",
+      "displayName": "qwen3.7-flash",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "视觉理解",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.0000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.0000008",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "Qwen",
+      "model": "qwen3.7-flash",
+      "displayInputPrice": "0.2",
+      "durationName": " Tokens",
+      "maxTokens": 64000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "0.8",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "0.04",
+            "inputPrice": "0.2",
+            "inputCacheWritePrice": "0.25"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": -1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "deepseek-v4-pro",
+    "name": "DeepSeek-V4-Pro",
+    "desc": "DeepSeek-V4-Pro-0813 是面向复杂推理与智能体的大规模 MoE 模型，总参数量 1.6 万亿，活跃参数量 490 亿。支持通过 thinking 布尔参数切换思考/非思考模式，上下文长度达 100 万 token（采用 DSA 稀疏注意力 + FP8）。在工具使用、代码生成、数学推理上 Agentic 能力与 Claude Opus 4.6（非思考模式）持平，响应速度快于 Opus 4.6。适用于研究、高难度编程与深度推理 Agent 工作流。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-08-13",
+      "displayName": "deepseek-v4-pro",
+      "icon": "https://i-operation.csdnimg.cn/images/bab84e7b09cd406e9532ca17a296fa1b.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "0813",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "DeepSeek",
+      "model": "deepseek-v4-pro",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 384000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "6",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "timeWindows": [
+              {
+                "outputPrice": "27",
+                "ranges": [
+                  {
+                    "start": "09:00",
+                    "end": "12:00"
+                  },
+                  {
+                    "start": "14:00",
+                    "end": "18:00"
+                  }
+                ],
+                "name": "peak",
+                "inputCachePrice": "0.3",
+                "daysOfWeek": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "inputPrice": "9"
+              },
+              {
+                "outputPrice": "13.5",
+                "isDefault": true,
+                "ranges": [],
+                "name": "offpeak",
+                "inputCachePrice": "0.15",
+                "inputPrice": "4.5"
+              }
+            ],
+            "timeZone": "Asia/Shanghai",
+            "inputCachePrice": "0.025",
+            "inputPrice": "3"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "high",
+            "max"
+          ],
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        },
+        "anthropic": {
+          "output_config": {
+            "effort": [
+              "high",
+              "max"
+            ]
+          },
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "presence_penaltym",
+        "modelValue": 0,
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Presence Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 384000,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 384000,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "qwen3.7-max",
+    "name": "Qwen3.7-Max",
+    "desc": "Qwen3.7 系列规模最大的 Max 模型，面向智能体时代的旗舰，编程与长程自主执行能力突出。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-05-20",
+      "displayName": "qwen3.7-max",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新&限时半价",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000008",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "Qwen",
+      "model": "qwen3.7-max",
+      "displayInputPrice": "2",
+      "durationName": " Tokens",
+      "maxTokens": 64000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "36",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "2.4",
+            "inputCachePrice": "0",
+            "inputPrice": "12",
+            "inputCacheWritePrice": "15"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "glm-5.2",
+    "name": "GLM-5.2",
+    "desc": "GLM-5.2 是面向长任务时代的旗舰模型。支持真正可用的 1M 上下文，可承载项目级工程上下文，长程任务执行更稳定、工程规范遵循更可靠，一次任务即可完成从需求到多端部署的完整开发链路。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-06-17",
+      "displayName": "GLM-5.2",
+      "icon": "https://i-operation.csdnimg.cn/images/d8963958c1a041048d59a5e88415289d.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "28",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "GLM",
+      "model": "glm-5.2",
+      "displayInputPrice": "8",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 1000000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "28",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "2",
+            "inputPrice": "8"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "max",
+            "xhigh",
+            "high",
+            "medium",
+            "low",
+            "minimal",
+            "none"
+          ],
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "ernie-5.1",
+    "name": "ERNIE 5.1",
+    "desc": "ERNIE 5.1是文心系列最新模型，基础能力全面升级，在智能体、知识、推理、深度搜索等方面均有显著提升。此次升级发布，采用分离式全异步强化学习技术，针对性解决大模型向智能体自主决策演进中面临的训推数值偏差、异构资源利用率低及长尾效应导致的全局等挑战。配套采用规模化智能体后训练技术来提升模型能力与泛化表现，让环境、专家、融合三步协同 ，既保证了训练效率，也显著提升模型在复杂任务中的稳定性与表现。\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-06-17",
+      "displayName": "ERNIE 5.1",
+      "icon": "https://i-operation.csdnimg.cn/images/3697d0d049ac4d70af9be512d7de6d10.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "28",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 128000,
+      "name": "文本对话",
+      "mf": "Yiyan",
+      "model": "ernie-5.1",
+      "displayInputPrice": "8",
+      "durationName": " Tokens",
+      "maxTokens": 65000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 150000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "14.4",
+            "priceUnit": "1000000",
+            "searchPriceUnit": "per_call",
+            "unitDesc": "元/每百万tokens",
+            "inputMax": 32000,
+            "inputMin": 0,
+            "searchPrice": "0.004",
+            "inputPrice": "3.2"
+          },
+          {
+            "outputPrice": "17.6",
+            "priceUnit": "1000000",
+            "searchPriceUnit": "per_call",
+            "unitDesc": "元/每百万tokens",
+            "inputMin": 32000,
+            "searchPrice": "0.004",
+            "inputPrice": "4.8"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "ernie-5.0",
+    "name": "ERNIE 5.0",
+    "desc": "文心新一代模型文心5.0是原生全模态大模型，采用原生的全模态统一建模技术，将文本、图像、音频、视频联合建模，具备综合的全模态能力。文心5.0基础能力全面升级，基准测试集表现出色，多模态理解、指令遵循、创意写作、事实性、智能体规划与工具应用等表现尤其出色。\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-06-17",
+      "displayName": "ERNIE 5.0",
+      "icon": "https://i-operation.csdnimg.cn/images/3697d0d049ac4d70af9be512d7de6d10.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "模型上新",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "28",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 128000,
+      "name": "文本对话",
+      "mf": "Yiyan",
+      "model": "ernie-5.0",
+      "displayInputPrice": "8",
+      "durationName": " Tokens",
+      "maxTokens": 65000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 150000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "19.2",
+            "priceUnit": "1000000",
+            "searchPriceUnit": "per_call",
+            "unitDesc": "元/每百万tokens",
+            "inputMax": 32000,
+            "inputMin": 0,
+            "searchPrice": "0.004",
+            "inputPrice": "4.8"
+          },
+          {
+            "outputPrice": "32",
+            "priceUnit": "1000000",
+            "searchPriceUnit": "per_call",
+            "unitDesc": "元/每百万tokens",
+            "inputMin": 32000,
+            "searchPrice": "0.004",
+            "inputPrice": "8"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "kimi-k3",
+    "name": "Kimi-K3",
+    "desc": "Kimi K3 是 Kimi 迄今能力最强的旗舰模型，拥有 2.8 万亿参数，基于 KDA 混合线性注意力机制（Kimi Delta Attention）和注意力残差（Attention Residuals）技术构建，原生支持视觉理解，并拥有 100 万 token 上下文窗口。它是全球首个开源的 3 万亿级别模型，面向长程编程、知识工作和推理等前沿智能场景而设计。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-21",
+      "displayName": "Kimi-K3",
+      "icon": "https://i-operation.csdnimg.cn/images/a140e8d688234fe683a4153d20877e6f.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1048576,
+      "name": "文本对话",
+      "mf": "Kimi",
+      "model": "Kimi-K3",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 96000,
+      "status": 0,
+      "isClaude": false,
+      "free": 20000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "100",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCachePrice": "2",
+            "inputPrice": "20"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "reasoning_effort": [
+            "low",
+            "high",
+            "max"
+          ]
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "doubao-seed-evolving",
+    "name": "Doubao-Seed-Evolving\n",
+    "desc": "Doubao-Seed-Evolving 面向 Coding 与 Agent 场景，持续周级升级，以统一模型 ID 提供最新能力，助力复杂任务高效落地。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-06-23",
+      "displayName": "doubao-seed-evolving",
+      "icon": "https://i-operation.csdnimg.cn/images/f1ff992f73d04f1089070efedbfa441a.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 60,
+      "tags": [
+        "多模态模型",
+        "深度思考",
+        "视觉理解"
+      ],
+      "operationLabel": "模型上新",
+      "tpm": 100000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 256000,
+      "name": "文本对话",
+      "mf": "HuoShan",
+      "model": "doubao-seed-evolving",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 256000,
+      "status": 0,
+      "isClaude": true,
+      "free": 10000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "30",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "1.2",
+            "inputCachePrice": "0",
+            "inputPrice": "6"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "minimax-m3",
+    "name": "MiniMax-M3",
+    "desc": "MiniMax M3 凭借业界领先的 Coding 与 Agentic 能力、1M 超长上下文窗口以及原生多模态特性，可出色胜任企业级长文档理解、高质量内容生成、代码编写、Bug 修复及原生应用构建等任务；强大的 Agentic 能力端到端贯通工作流，原生多模态更带来流畅自然的图文混合交互体验。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-24",
+      "displayName": "minimax-m3",
+      "icon": "https://i-operation.csdnimg.cn/images/df09b1ac14594fc1b829eca2d81281e6.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "多模态模型",
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "模型上新&限时半价",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "文本对话",
+      "mf": "MiniMax",
+      "model": "minimax-m3",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "8.40",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputMax": 512000,
+            "inputMin": 0,
+            "inputCachePrice": "0.42",
+            "inputPrice": "2.10"
+          },
+          {
+            "outputPrice": "16.80",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputMin": 512000,
+            "inputCachePrice": "0.84",
+            "inputPrice": "4.20"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "thinking": {
+            "type": [
+              "adaptive",
+              "disabled"
+            ]
+          }
+        },
+        "anthropic": {
+          "thinking": {
+            "type": [
+              "adaptive",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 3,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "kimi-k2.6",
+    "name": "Kimi-K2.6",
+    "desc": "Moonshot AI 下一代多模态模型，支持长程编码、UI 生成与多智能体并行协作。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-21",
+      "displayName": "Kimi-K2.6",
+      "icon": "https://i-operation.csdnimg.cn/images/a140e8d688234fe683a4153d20877e6f.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 256000,
+      "name": "文本对话",
+      "mf": "Kimi",
+      "model": "Kimi-K2.6",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 96000,
+      "status": 0,
+      "isClaude": false,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "27",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "1.1",
+            "inputPrice": "6.5"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": 6,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "presence_penaltym",
+        "modelValue": 0,
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Presence Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32000,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 96000,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "glm-5.1",
+    "name": "GLM-5.1",
+    "desc": "编程能力大幅提升，可持续自主专注任务 8 小时以上并产出工程级成果。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2025-12-22",
+      "displayName": "GLM-5.1",
+      "icon": "https://i-operation.csdnimg.cn/images/d8963958c1a041048d59a5e88415289d.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 198000,
+      "name": "文本对话",
+      "mf": "GLM",
+      "model": "GLM-5.1",
+      "displayInputPrice": "2",
+      "durationName": " Tokens",
+      "maxTokens": 64000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "24",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputMax": 32000,
+            "inputCacheReadPrice": "1.3",
+            "inputMin": 0,
+            "inputPrice": "6"
+          },
+          {
+            "outputPrice": "28",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "2",
+            "inputMin": 32000,
+            "inputPrice": "8"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 7,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "presence_penaltym",
+        "modelValue": 0,
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Presence Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 128000,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 128000,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "minimax-m2.7",
+    "name": "MiniMax-M2.7",
+    "desc": "MiniMax M2.7 凭借业界首创的自进化 Agent 能力、MoE 混合专家架构的高效计算与 200K 超长上下文窗口，可出色胜任端到端项目交付、复杂日志分析、深度 Bug 修复及专业文档处理等任务；其独特的自我进化机制使模型能够自主运行强化学习迭代，持续提升在编程与推理等复杂场景下的表现，显著降低人工调优成本。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-24",
+      "displayName": "minimax-m2.7",
+      "icon": "https://i-operation.csdnimg.cn/images/df09b1ac14594fc1b829eca2d81281e6.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 60,
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "模型上新",
+      "tpm": 1000000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 200000,
+      "name": "文本对话",
+      "mf": "MiniMax",
+      "model": "minimax-m2.7",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 16000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "8.40",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "0.42",
+            "inputCachePrice": "0",
+            "inputPrice": "2.10",
+            "inputCacheWritePrice": "2.625"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "thinking": {
+            "type": [
+              "enabled"
+            ]
+          }
+        },
+        "anthropic": {
+          "thinking": {
+            "type": [
+              "enabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 13,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "minimax-m2.5",
+    "name": "MiniMax-M2.5",
+    "desc": "MiniMax M2.5 凭借极致性价比、超高推理速度与领先的编程能力，可出色胜任高效代码生成、架构规划设计、大规模自动化任务及企业级应用快速部署等需求；其低成本与高吞吐特性，为企业大规模应用提供坚实支撑，实现性能与成本的完美平衡。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-24",
+      "displayName": "minimax-m2.5",
+      "icon": "https://i-operation.csdnimg.cn/images/df09b1ac14594fc1b829eca2d81281e6.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 60,
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "模型上新",
+      "tpm": 1000000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 200000,
+      "name": "文本对话",
+      "mf": "MiniMax",
+      "model": "minimax-m2.5",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 16000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "8.40",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCacheReadPrice": "0.21",
+            "inputCachePrice": "0",
+            "inputPrice": "2.10",
+            "inputCacheWritePrice": "2.625"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "thinking": {
+            "type": [
+              "enabled"
+            ]
+          }
+        },
+        "anthropic": {
+          "thinking": {
+            "type": [
+              "enabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 13,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "doubao-seed-2.1-pro",
+    "name": "Doubao-Seed-2.1-Pro",
+    "desc": "迈向生产级智能的新一代大模型，全面升级 Coding、Agent 与多模态能力，以更强的自主规划、长链路执行和动态修复能力，胜任企业真实复杂任务。\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-24",
+      "displayName": "doubao-seed-2.1-pro",
+      "icon": "https://i-operation.csdnimg.cn/images/f1ff992f73d04f1089070efedbfa441a.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 60,
+      "tags": [
+        "多模态模型",
+        "深度思考",
+        "视觉理解"
+      ],
+      "operationLabel": "模型上新",
+      "tpm": 1000000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 256000,
+      "name": "文本对话",
+      "mf": "HuoShan",
+      "model": "doubao-seed-2.1-pro",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 256000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "30",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCachePrice": "1.2",
+            "inputPrice": "6"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 13,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "doubao-seed-2.1-turbo",
+    "name": "Doubao-Seed-2.1-Turbo",
+    "desc": "效果与成本均衡，全面升级 Coding、Agent 与多模态能力，以更强的自主规划、长链路执行和动态修复能力，胜任企业真实复杂任务。\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-04-24",
+      "displayName": "doubao-seed-2.1-turbo",
+      "icon": "https://i-operation.csdnimg.cn/images/f1ff992f73d04f1089070efedbfa441a.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 60,
+      "tags": [
+        "多模态模型",
+        "深度思考",
+        "视觉理解"
+      ],
+      "operationLabel": "模型上新",
+      "tpm": 1000000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 256000,
+      "name": "文本对话",
+      "mf": "HuoShan",
+      "model": "doubao-seed-2.1-turbo",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 256000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "15",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputCachePrice": "0.6",
+            "inputPrice": "3"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 13,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 32766,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 32766,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url"
+    ]
+  },
+  {
+    "id": "glm-5",
+    "name": "GLM-5",
+    "desc": "Z.ai 旗舰开源基础模型，面向复杂系统设计与长程智能体工作流。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2025-12-22",
+      "displayName": "GLM-5",
+      "icon": "https://i-operation.csdnimg.cn/images/d8963958c1a041048d59a5e88415289d.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "tags": [
+        "文本模型",
+        "深度思考",
+        "文本生成"
+      ],
+      "operationLabel": "限时半价",
+      "displayPriceUnit": "Tokens",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 198000,
+      "name": "文本对话",
+      "mf": "GLM",
+      "model": "GLM-5",
+      "displayInputPrice": "2",
+      "durationName": " Tokens",
+      "maxTokens": 64000,
+      "status": 0,
+      "isClaude": true,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "9",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputMax": 32000,
+            "inputMin": 0,
+            "inputPrice": "2"
+          },
+          {
+            "outputPrice": "11",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputMin": 32000,
+            "inputPrice": "3"
+          }
+        ]
+      },
+      "control_parameters": {
+        "openai": {
+          "thinking": {
+            "type": [
+              "enabled",
+              "disabled"
+            ]
+          }
+        }
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 14,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "presence_penaltym",
+        "modelValue": 0,
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Presence Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 64000,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 64000,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai",
+      "anthropic"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "qwen3-30b-A3b",
+    "name": "Qwen3-30B-A3B",
+    "desc": "Qwen3 系列 30B MoE 模型（激活 3B），支持思考/非思考切换与 131K 上下文。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2025-12-01",
+      "displayName": "Qwen3-30B-A3B",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 100,
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "限时半价",
+      "tpm": 1000000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 128000,
+      "name": "文本对话",
+      "mf": "Qwen",
+      "model": "Qwen3-30B-A3B",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": false,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "3.75",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputPrice": "0.38"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": 25,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "presence_penaltym",
+        "modelValue": 0,
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Presence Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 128000,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 128000,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "qwen3-32b",
+    "name": "Qwen3-32B",
+    "desc": "Qwen3 系列 32B 稠密模型，支持思考/非思考双模式，覆盖百种语言任务。",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2025-12-01",
+      "displayName": "Qwen3-32B",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "chat",
+      "feeType": "input_output",
+      "rpm": 100,
+      "tags": [
+        "文本模型",
+        "深度思考"
+      ],
+      "operationLabel": "限时半价",
+      "tpm": 1000000,
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000003",
+      "func": [],
+      "displayPrice": "3",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 128000,
+      "name": "文本对话",
+      "mf": "Qwen",
+      "model": "Qwen3-32B",
+      "displayInputPrice": "0.6",
+      "durationName": " Tokens",
+      "maxTokens": 128000,
+      "status": 0,
+      "isClaude": false,
+      "free": 100000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "outputPrice": "10",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "inputPrice": "1"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes"
+      ]
+    },
+    "sort": 26,
+    "options": [
+      {
+        "component": "textarea",
+        "field": "system_prompt",
+        "modelValue": "",
+        "description": "系统提示词，会作为 system 消息拼到最前面",
+        "componentProps": {
+          "placeholder": "请输入 System Prompt",
+          "autosize": {
+            "minRows": 2,
+            "maxRows": 6
+          }
+        },
+        "label": "System Prompt"
+      },
+      {
+        "component": "slider",
+        "field": "temperature",
+        "modelValue": 1,
+        "description": "采样温度，控制了生成文本时对每个候选词的概率分布进行平滑的程度。",
+        "componentProps": {
+          "min": 0,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Temperature"
+      },
+      {
+        "component": "slider",
+        "field": "top_p",
+        "modelValue": 0.7,
+        "description": "核采样概率阈值，模型会考虑概率质量在 top_p 内的 token 结果。",
+        "componentProps": {
+          "min": 0,
+          "max": 1,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Top-P"
+      },
+      {
+        "component": "slider",
+        "field": "frequency_penalty",
+        "modelValue": 0,
+        "description": "频率惩罚系数，如果值为正，会根据新 token 在文本中的出现频率对其进行惩罚，从而降低模型逐字重复的可能性。",
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Frequency Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "presence_penaltym",
+        "modelValue": 0,
+        "componentProps": {
+          "min": -2,
+          "max": 2,
+          "showInput": true,
+          "step": 0.1,
+          "showInputControls": false
+        },
+        "label": "Presence Penalty"
+      },
+      {
+        "component": "slider",
+        "field": "max_tokens",
+        "modelValue": 128000,
+        "description": "模型可以生成的最大 token 数量，输入 token 和输出 token 的总长度还受模型的上下文长度限制。",
+        "componentProps": {
+          "min": 0,
+          "max": 128000,
+          "showInput": true,
+          "step": 1,
+          "showInputControls": false
+        },
+        "label": "Max Tokens"
+      }
+    ],
+    "supportedEndpointTypes": [
+      "openai"
+    ],
+    "supportedModalities": [
+      "text"
+    ]
+  },
+  {
+    "id": "qwen3.5-omni-flash",
+    "name": "Qwen3.5-Omni-Flash",
+    "desc": "Qwen3.5-Omni是Qwen最新一代全模态大模型，支持文本，图片，音频，音视频理解与交互。作为 Qwen3-Omni 的全面进化版本， 支持超过 10 小时的音频理解及超过 400 秒的 720P（1 FPS）音视频理解与对话，并进一步拓展语言范围，支持60+种语言音频输入，30+语言语音输出，并且具备强大的结构化音视频理解能力，广泛应用于文本创作、语音助手、多媒体分析等场景，提供自然流畅的多模态理解与交互体验。\n\n",
+    "type": "modelv2",
+    "ext": {
+      "publishTime": "2026-05-20",
+      "displayName": "qwen3.5-omni-flash",
+      "icon": "https://i-operation.csdnimg.cn/images/85f9e89917b54da8a305f36b5dbf3bf4.png",
+      "type": "omni",
+      "feeType": "multimodal_input_output",
+      "tags": [
+        "全模态",
+        "文本",
+        "图片",
+        "音频",
+        "音视频"
+      ],
+      "operationLabel": "模型上新",
+      "inputUnit": "0.000002",
+      "displayPriceUnit": "Tokens",
+      "unit": "0.000008",
+      "func": [],
+      "displayPrice": "8",
+      "displayInputPriceUnit": "/Tokens",
+      "contextLen": 1000000,
+      "name": "全模态",
+      "mf": "Qwen",
+      "model": "qwen3.5-omni-flash",
+      "displayInputPrice": "2",
+      "durationName": " Tokens",
+      "maxTokens": 64000,
+      "status": 0,
+      "isClaude": true,
+      "free": 1000,
+      "freeExpireType": "compute",
+      "freeExpireUnit": "month",
+      "freeExpireDuration": "2",
+      "ratelimits": [
+        {
+          "type": "RPM",
+          "value": 60
+        },
+        {
+          "type": "TPM",
+          "value": 100000
+        }
+      ],
+      "displayPrices": {
+        "default": [
+          {
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "type": "input_audio",
+            "inputPrice": "18"
+          },
+          {
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "type": "input_text_image_video",
+            "inputPrice": "2.2"
+          },
+          {
+            "outputPrice": "72",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "type": "output_audio"
+          },
+          {
+            "outputPrice": "13.3",
+            "priceUnit": "1000000",
+            "unitDesc": "元/每百万tokens",
+            "type": "output_text"
+          }
+        ]
+      },
+      "access_methods": [
+        "http_api",
+        "opencode",
+        "openclaw",
+        "hermes",
+        "claude_code"
+      ]
+    },
+    "sort": 1,
+    "options": [],
+    "supportedEndpointTypes": [
+      "openai"
+    ],
+    "supportedModalities": [
+      "text",
+      "image_url",
+      "video_url",
+      "audio_url"
+    ]
+  }
+]

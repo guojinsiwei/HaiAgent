@@ -1,0 +1,68 @@
+SAGE v4/v5/v6 真实轨迹进化闭环诊断（2026-11-25）
+
+结论：三版工程闭环均完成。v4真实接纳，v5/v6真实拒绝。每版仅一题父子配对，结果不足以推出方法效果提升。
+服务器诊断根：/data/share/lizh639/sage-evolution-diagnostic-20261125
+冻结validation题：12086550-11c0-466b-b367-1d9e75b3910e；环境seed=0，抽样seed=2302。
+提案使用各版已评分、清理通过的两条train轨迹。未读取test轨迹做提案。
+正式93题训练保持运行；正式方法源码未改。独立副本源码逐文件哈希一致。
+
+逐版真实结果
+
+v4：接纳候选
+父子官方评分：[1.0, 1.0]；项目Token：[116235, 85051]
+选中身份：6eef019e1eb12ddc9bbb3fff411cc1fbb6561454af11ea7fbf9600d6e14f801a
+总请求数（含提案/维护）：52；总已结算Token：205812；未结算：[]
+提案使用量：{'input_tokens': 3705, 'output_tokens': 420, 'finish': 'stop', 'model': 'glm-5.3-flash'}
+训练输入：['/data/share/lizh639/sage-v4-v5-matched93-envfix-20261125/learning/v4/round-00/train/045bf3ff-9077-4b86-b483-a1040a949cff', '/data/share/lizh639/sage-v4-v5-matched93-envfix-20261125/learning/v4/round-00/train/2b9493d7-49b8-493a-a71b-56cd1f4d6908']
+  parent：项目调用=28，GUI=11，官方评分=1.0，清理=True，运行终态=protocol_error，维护调用=0
+  策略角色激活：{'converter': {'True': 0, 'False': 0}, 'planner': {'True': 0, 'False': 0}, 'monitor': {'True': 0, 'False': 0}, 'solver': {'True': 0, 'False': 0}, 'critic': {'True': 0, 'False': 0}}
+  candidate：项目调用=22，GUI=6，官方评分=1.0，清理=True，运行终态=protocol_error，维护调用=1
+  策略角色激活：{'converter': {'True': 0, 'False': 0}, 'planner': {'True': 0, 'False': 0}, 'monitor': {'True': 0, 'False': 0}, 'solver': {'True': 0, 'False': 0}, 'critic': {'True': 0, 'False': 0}}
+
+v5：拒绝候选、保留父策略
+父子官方评分：[1.0, 1.0]；项目Token：[76526, 84555]
+选中身份：22110012814b78236a8083fe5fccd0f0d21e0169050d9078c50fa3ed2f8d5358
+总请求数（含提案/维护）：40；总已结算Token：168383；未结算：[]
+提案使用量：{'input_tokens': 6257, 'output_tokens': 1045, 'finish': 'stop', 'model': 'glm-5.3-flash'}
+训练输入：['/data/share/lizh639/sage-v4-v5-matched93-envfix-20261125/learning/v5/round-00/train/0bf05a7d-b28b-44d2-955a-50b41e24012a', '/data/share/lizh639/sage-v4-v5-matched93-envfix-20261125/learning/v5/round-00/train/0ed39f63-6049-43d4-ba4d-5fa2fe04a951']
+  parent：项目调用=18，GUI=5，官方评分=1.0，清理=True，运行终态=protocol_error，维护调用=0
+  策略角色激活：{'converter': {'True': 1, 'False': 0}, 'planner': {'True': 4, 'False': 1}, 'monitor': {'True': 4, 'False': 0}, 'solver': {'True': 5, 'False': 0}, 'critic': {'True': 1, 'False': 0}}
+  candidate：项目调用=21，GUI=8，官方评分=1.0，清理=True，运行终态=blocked，维护调用=0
+  策略角色激活：{'converter': {'True': 1, 'False': 0}, 'planner': {'True': 5, 'False': 2}, 'monitor': {'True': 6, 'False': 0}, 'solver': {'True': 7, 'False': 0}, 'critic': {'True': 1, 'False': 0}}
+
+v6：拒绝候选、保留父策略
+父子官方评分：[1.0, 1.0]；项目Token：[85367, 161990]
+选中身份：d26ee3bc9f22acc8882555279247597cdf563160432e035b695acf4c1236bd14
+总请求数（含提案/维护）：49；总已结算Token：255199；未结算：[]
+提案使用量：{'input_tokens': 6143, 'output_tokens': 1699, 'finish': 'stop', 'model': 'glm-5.3-flash'}
+训练输入：['/data/share/lizh639/sage-v6-learning93-20261125/learning/v6/round-00/train/045bf3ff-9077-4b86-b483-a1040a949cff', '/data/share/lizh639/sage-v6-learning93-20261125/learning/v6/round-00/train/0bf05a7d-b28b-44d2-955a-50b41e24012a']
+  parent：项目调用=18，GUI=8，官方评分=1.0，清理=True，运行终态=protocol_error，维护调用=0
+  策略角色激活：{'converter': {'True': 1, 'False': 0}, 'planner': {'True': 3, 'False': 2}, 'monitor': {'True': 4, 'False': 0}, 'solver': {'True': 5, 'False': 0}, 'critic': {'True': 1, 'False': 0}}
+  candidate：项目调用=30，GUI=12，官方评分=1.0，清理=True，运行终态=protocol_error，维护调用=0
+  策略角色激活：{'converter': {'True': 1, 'False': 0}, 'planner': {'True': 6, 'False': 0}, 'monitor': {'True': 5, 'False': 0}, 'solver': {'True': 6, 'False': 0}, 'critic': {'True': 1, 'False': 0}}
+
+v6局部角色流程核查
+自然提案增加Converter reason、Planner条件reason→revise_goals、Monitor/Critic条件select_evidence。
+候选local_node=34；成功local_operation=8；局部API请求=9；goal_revision=0。
+局部步骤Token合计=38750，已包含在30次项目调用与161990项目Token中。
+Planner reason回复引用无效证据，触发local_operation_error并沿error分支回退invoke；revise_goals未执行，真实目标拆分/合并未验证。
+逐次局部请求：
+{'number': 1, 'role': 'converter', 'operation': 'reason', 'input_tokens': 3079, 'output_tokens': 139}
+{'number': 5, 'role': 'monitor', 'operation': 'select_evidence', 'input_tokens': 3757, 'output_tokens': 155}
+{'number': 9, 'role': 'monitor', 'operation': 'select_evidence', 'input_tokens': 3877, 'output_tokens': 139}
+{'number': 13, 'role': 'monitor', 'operation': 'select_evidence', 'input_tokens': 3917, 'output_tokens': 198}
+{'number': 17, 'role': 'monitor', 'operation': 'select_evidence', 'input_tokens': 3932, 'output_tokens': 216}
+{'number': 19, 'role': 'planner', 'operation': 'reason', 'input_tokens': 4054, 'output_tokens': 285}
+{'number': 22, 'role': 'monitor', 'operation': 'select_evidence', 'input_tokens': 3939, 'output_tokens': 211}
+{'number': 27, 'role': 'critic', 'operation': 'select_evidence', 'input_tokens': 5204, 'output_tokens': 212}
+{'number': 29, 'role': 'critic', 'operation': 'select_evidence', 'input_tokens': 5225, 'output_tokens': 211}
+
+离线分支检查
+三版确定性合成fixture均覆盖接纳与拒绝、身份重载和未知字段拒绝；v6额外验证Converter越权revise_goals被拒绝。这些结果与真实配对分开保存。
+
+缺陷与边界
+六次真实运行均以Critic协议错误结束，官方评分均为1，原生清理均通过。工程选择仍按官方分数与项目Token进行。原始运行状态完整保留，没有改写成正常完成。
+本次未修补正在运行的正式方法，未把诊断候选并入正式训练。
+自动审批拒绝过并行启动v5/v6，理由是既有协调器可能重复启动引发GUI/计费冲突；该动作未执行，整个GUI诊断沿原单并发队列完成。
+
+证据：SUMMARY.json是逐版摘要；evidence.json包含真实候选、评分、结果及筛选后的局部/策略事件；v4/v5/v6子目录各有提案、review及冻结选中产物。

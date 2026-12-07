@@ -1,0 +1,103 @@
+- id: tools
+  config:
+    mode: native
+- id: agent-loop
+  config:
+    agents: []
+    maxParallelToolCalls: 1
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: session-title-llm
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: llm-deepseek
+  config:
+    thinking: disabled
+    reasoningEffort: off
+    maxTokens: 16384
+    defaultContextWindow: 128000
+    models:
+      - id: deepseek-flash
+        name: DeepSeek Flash
+        contextWindow: 128000
+        maxTokens: 16384
+        inputModalities: [text]
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+- id: compaction-basic
+  config:
+    headroomTokens: 16384
+    maxTokens: 4096
+- insert:
+    - id: hld-request-options
+      name: __HLD_OPTIONS_URL__
+    - id: tool-json-recovery
+      name: __HLD_TRANSPORT_URL__
+      config:
+        auditFile: !!js process.env.KZ_TRANSPORT_AUDIT_PATH
+- insert:
+    - id: kz-policy
+      name: __HLD_PLUGIN_URL__
+      config:
+        workspace: !!js process.env.KZ_WORKSPACE
+        auditDir: !!js process.env.KZ_AUDIT_DIR
+        # LongCLI deployments must explicitly set this to INSTRUCTION.md.
+        # Unset for other benchmarks; never guess a task file or read graders.
+        taskInstructionPath: !!js process.env.KZ_TASK_INSTRUCTION_PATH
+        enabled: true
+        full: true
+        # Frozen by user decision; no automatic snapshot creation or restore.
+        backtracking: false
+        localCorrection: true
+        reconnaissanceEnabled: true
+        criticEnabled: true
+        monitorEnabled: true
+        explorationEnabled: true
+        semanticPlannerEnabled: true
+        semanticReconnaissanceSteps: 3
+        semanticRouteWindow: 12
+        semanticPlannerCooldown: 4
+        # Sliding window capacity, not a lifetime generation limit.
+        semanticMaxRoutes: 12
+        explorationMaxExecutions: 8
+        explorationRejectLimit: 2
+        explorationCooldownSteps: 4
+        # Enable only in deployments that attest native POSIX Bash execution.
+        shellReceipts: true
+        fullContextChars: 24000
+        memoryReserveChars: 8000
+        monitorCooldown: 8
+        repeatedFailureThreshold: 3
+        diagnosticAdvisorThreshold: 14
+        maxAdvisorCalls: 6
+        advisorCooldownTools: 5
+        maxRequests: 400
+        maxTools: 600
+        wallSeconds: 7200
+        # Frozen historical upper-bound rates, NOT a claim about current prices.
+        # Verify this route/bound in deployment; no generic-provider fallback.
+        costPolicy:
+          provider: deepseek-official
+          model: deepseek-flash
+          limitCny: 20
+          inputPerMillion: 2
+          cacheReadPerMillion: 0.04
+          outputPerMillion: 8
+          maxInputTokens: 128000
+          maxOutputTokens: 16384
+          priceBasis: TaoToken-20261018-shared-ledger-cache-aware
+        memoryCapacity: 24
+        recallLimit: 4
+        anchorLimit: 3
+        triggerFailures: 2
+        similarityThreshold: 0.8
+        maxConsecutiveRejections: 7
+        contextChars: 12000
+        excerptChars: 1200

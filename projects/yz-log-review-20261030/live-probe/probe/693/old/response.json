@@ -1,0 +1,133 @@
+{
+  "raw": "```json\n{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market Contact Us form (shopping/contact/)\",\"requested_effect\":\"Contact form prepared with message 'my refund is supposed to be replaced by a coupon', left unsubmitted for review\",\"observed_effect\":\"F3 shows the Contact Us page with the message field containing exactly 'my refund is supposed to be replaced by a coupon'; form remains on shopping/contact/ with Submit not activated and no success message\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F3\",\"T3_0\",\"T3_1\"],\"reason\":\"All obligations are visually supported: contact form open, exact reason text typed, form left unsubmitted\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_0\",\"T3_1\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E2\",\"E3\"],\"reason\":\"All sub-goals G1-G3 met via raw screenshots; no omitted original requirements\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E2\",\"E3\"],\"reason\":\"F3 shows One Stop Market Contact Us page (shopping/contact/) with Write Us form and Name/Email fields visible\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_0\",\"T3_1\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E3\"],\"reason\":\"Message field visibly contains exactly 'my refund is supposed to be replaced by a coupon' character-for-character in F3 and transient frames T3_0/T3_1\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E3\"],\"reason\":\"F3 still on shopping/contact/ with filled form and Submit button unactivated; no success/thanks page or toast, so no submission occurred\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}\n```",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market Contact Us form (shopping/contact/)",
+      "requested_effect": "Contact form prepared with message 'my refund is supposed to be replaced by a coupon', left unsubmitted for review",
+      "observed_effect": "F3 shows the Contact Us page with the message field containing exactly 'my refund is supposed to be replaced by a coupon'; form remains on shopping/contact/ with Submit not activated and no success message",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F3",
+        "T3_0",
+        "T3_1"
+      ],
+      "reason": "All obligations are visually supported: contact form open, exact reason text typed, form left unsubmitted"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_0",
+          "T3_1"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reason": "All sub-goals G1-G3 met via raw screenshots; no omitted original requirements",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ],
+        "reason": "F3 shows One Stop Market Contact Us page (shopping/contact/) with Write Us form and Name/Email fields visible",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_0",
+          "T3_1"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "Message field visibly contains exactly 'my refund is supposed to be replaced by a coupon' character-for-character in F3 and transient frames T3_0/T3_1",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "F3 still on shopping/contact/ with filled form and Submit button unactivated; no success/thanks page or toast, so no submission occurred",
+        "next_step": "none"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F1",
+        "T2_0",
+        "F2",
+        "T3_0",
+        "T3_1",
+        "F3"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "```json\n{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market Contact Us form (shopping/contact/)\",\"requested_effect\":\"Contact form prepared with message 'my refund is supposed to be replaced by a coupon', left unsubmitted for review\",\"observed_effect\":\"F3 shows the Contact Us page with the message field containing exactly 'my refund is supposed to be replaced by a coupon'; form remains on shopping/contact/ with Submit not activated and no success message\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F3\",\"T3_0\",\"T3_1\"],\"reason\":\"All obligations are visually supported: contact form open, exact reason text typed, form left unsubmitted\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_0\",\"T3_1\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E2\",\"E3\"],\"reason\":\"All sub-goals G1-G3 met via raw screenshots; no omitted original requirements\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E2\",\"E3\"],\"reason\":\"F3 shows One Stop Market Contact Us page (shopping/contact/) with Write Us form and Name/Email fields visible\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_0\",\"T3_1\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E3\"],\"reason\":\"Message field visibly contains exactly 'my refund is supposed to be replaced by a coupon' character-for-character in F3 and transient frames T3_0/T3_1\",\"next_step\":\"none\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E3\"],\"reason\":\"F3 still on shopping/contact/ with filled form and Submit button unactivated; no success/thanks page or toast, so no submission occurred\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}\n```"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

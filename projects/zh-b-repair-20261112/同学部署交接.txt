@@ -1,0 +1,27 @@
+ZH_B修复版交接，2026-11-12
+
+用户最后选择：仅交付修复版，由同学部署。本对话未修改生产维护入口、授权配置或校验哈希，未恢复B。A三个根均保持USER-STOP，不得顺带恢复。
+
+可用内容
+学校完整独立release：/data/share/lizh639/zh-fullgraph-paired-20261111/releases/v5-b-audit-20261112
+source-lock.json SHA256：4fdf3d77f3039f2836ae1bf2b636207cf3472acfc7eea9221be352af4c31209f
+该目录由原v4完整复制并覆盖已验证补丁，包含原vendor、许可证与依赖。不要把本地candidate目录当作完整生产分发，下载时只保存了部分扩展名，学校完整release才是交付主体。
+
+维护入口候选：
+/data/share/lizh639/server-experiment-patrol-20261110/zh-b-repair-20261112-test2/zh_pair_maintenance.candidate.py
+本地同名内容：zh_pair_maintenance.py
+候选只将B未来worker选到新release，A仍选原v4且受原停止门控。保留既有容器初始化、初帧、Web xvfb修复和共享队列。增加的终态接纳仅接受B Web、Critic verdict真实retrieve及同帧原生补证事件一致的已结算故障；保留原结果，只继续未开始题。
+
+验证：9项新回归、8项原配对集成/发布、20项原生工作流及回放、26项Node，共63项通过；两平台真实历史前缀核验通过，零模型零GUI。测试日志与预检见本目录。
+
+部署前重新核对
+1. 本轮最终只读快照中无ZH A/B协调器或worker，新release未登记。实时状态可能被同学后续操作改变；重新读PID/start/argv和原batch.lock、patrol.lock，不依据旧PID操作，不竞争启动。
+2. 核对原入口哈希。准备交付时zh_pair_maintenance.py为32e16f88e695c4b4a485a77eff7455e8deadebd8d81c4c6f765ebfa30b5b9ff6，maintenance_cycle.py为0ea2dbfce5b3ae29c56c7a89bfce2fd3f1b70beea4853e51f8e0395b960d20d4。若有变化，应重基于最新代码合并；不要直接覆盖同学的新修复。
+3. 核验新release全部source-lock文件。保持原配置、题单、累计账本、活动Graph、原结果、共享队列及用户停止标记。
+4. 只有完成维护接管后，才将候选入口登记到原路径，并在zh-pair-maintenance/authorization.json增加新release的source-lock.json与batch.py精确哈希，同步maintenance_cycle.py中该入口和authorization的校验值。原pins须保留，不关闭校验。修改前备份，持有原维护锁，以原子替换写入。禁止直接运行新batch.py创建另一套独立进度。
+5. Web原预检ready，243为全结算工程故障，不能删目录后重跑。保留它，使用原维护入口及batch.lock接续未开始题；启动后核实真实新worker的execution.json引用新release、源码锁一致。初始化或派发不等于成功评分。
+6. OS原预检held：update-0014未提交，HTTP400的学习请求仍reserved，金额1.1670016元。保留账本和wire-audit，不能删update目录、补造summary、清除预留后重试或跳过该审计。需另行对账与决定检查点处理。此次修复交付没有解决这笔未知请求，也不允许自动重放。
+7. 不新增长期维护或自动化；按用户要求由同学管理。完成切换后留回执，记录release、源锁、实时进程、Graph版本及尚未解除的工程停驻。
+
+修复边界
+Critic语义判断策略保持；静态Graph检查只筛除确定的前置条件/完成路径故障，不保证任务收益。片段试用沿11月8日原政策，一段可执行即试用，quality_gain_proven=false。当前B的误接受、特定核验路径低效和高Token成本仍需真实实验检验，不能把63项工程回归表述为成功率提升。

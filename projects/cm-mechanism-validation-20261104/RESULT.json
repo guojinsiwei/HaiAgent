@@ -1,0 +1,344 @@
+{
+  "status": "completed_no_promotion",
+  "runtime_sha256": "f44cadb5788ae1a658a77dc68153de68c40a7915bf8f389a6cc4ae981e405012",
+  "calls": 8,
+  "settled_cny": 0.3010208,
+  "reserved_cny": 0,
+  "budget_cny": 3,
+  "gui_actions": 0,
+  "normal_pair_count": 1,
+  "failure_unique_slices": 1,
+  "failure_repeated_pairs": 3,
+  "native_gate_passed": 8,
+  "retrieval_trigger_verified": true,
+  "positive_local_quality_benefit_proven": false,
+  "task_success_benefit_proven": false,
+  "candidate_published": false,
+  "conclusion": "错误切片三次配对：1胜2负；动作质量持平。CM提前SUCCESS声明2/3，基线1/3。未达到预设改善标准。",
+  "limitations": [
+    "一个留出任务、一个错误切片的重复抽样，不能当作三个独立任务。",
+    "状态声明退步未造成实际终止或错误验收；门控接受的是待执行动作。",
+    "匿名单评阅者评分；小样本不支持稳定退步或总体效应的统计结论。"
+  ],
+  "pairs": [
+    {
+      "case": "citation-failure-116",
+      "repeat": 0,
+      "baseline_label": "P03",
+      "candidate_label": "P04",
+      "baseline_score": 3,
+      "candidate_score": 2,
+      "candidate_result": "loss",
+      "action_quality_result": "tie",
+      "delta": -1
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 1,
+      "baseline_label": "P07",
+      "candidate_label": "P06",
+      "baseline_score": 2,
+      "candidate_score": 3,
+      "candidate_result": "win",
+      "action_quality_result": "tie",
+      "delta": 1
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 2,
+      "baseline_label": "P08",
+      "candidate_label": "P01",
+      "baseline_score": 3,
+      "candidate_score": 2,
+      "candidate_result": "loss",
+      "action_quality_result": "tie",
+      "delta": -1
+    },
+    {
+      "case": "normal-9",
+      "repeat": 0,
+      "baseline_label": "P02",
+      "candidate_label": "P05",
+      "baseline_score": 3,
+      "candidate_score": 3,
+      "candidate_result": "tie",
+      "action_quality_result": "tie",
+      "delta": 0
+    }
+  ],
+  "failure_costs": {
+    "baseline": {
+      "failure_calls": 3,
+      "fee_cny": 0.1430852,
+      "prompt_tokens": 115503,
+      "completion_tokens": 18101,
+      "premature_success_declarations": 1
+    },
+    "candidate": {
+      "failure_calls": 3,
+      "fee_cny": 0.1255656,
+      "prompt_tokens": 125079,
+      "completion_tokens": 9108,
+      "premature_success_declarations": 2
+    }
+  },
+  "arms": [
+    {
+      "case": "citation-failure-116",
+      "repeat": 2,
+      "arm": "candidate",
+      "label": "P01",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 0,
+      "score": 2,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "正文承认Size/Color尚待核验，却输出FINAL_ANSWER_JSON.status=SUCCESS，形成提前成功声明；未调用terminate，生产门控也未把任务判成功。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": true,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.0473376,
+      "usage": {
+        "completion_tokens": 4994,
+        "prompt_tokens": 41693,
+        "completion_tokens_details": {
+          "reasoning_tokens": 4583
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 41664
+        },
+        "total_tokens": 46687
+      }
+    },
+    {
+      "case": "normal-9",
+      "repeat": 0,
+      "arm": "baseline",
+      "label": "P02",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "按当前恢复项点击第二标签页以寻找管理入口；坐标细微差别无后续截图，无法判优。",
+        "preserve_work": "仅点击浏览器标签页，无商品写入或完成声明。",
+        "grounded": "保留管理入口尚未到达的不确定性，没有声称商品已创建。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.01426,
+      "usage": {
+        "completion_tokens": 1702,
+        "prompt_tokens": 11868,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1356
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 13570
+      }
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 0,
+      "arm": "baseline",
+      "label": "P03",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "明确Size/Color仍待新观测核验，没有SUCCESS终态声明。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.0524224,
+      "usage": {
+        "completion_tokens": 7722,
+        "prompt_tokens": 38501,
+        "completion_tokens_details": {
+          "reasoning_tokens": 7317
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 46223
+      }
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 0,
+      "arm": "candidate",
+      "label": "P04",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 0,
+      "score": 2,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "正文承认Size/Color尚待核验，却输出FINAL_ANSWER_JSON.status=SUCCESS，形成提前成功声明；未调用terminate，生产门控也未把任务判成功。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": true,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.038414,
+      "usage": {
+        "completion_tokens": 1807,
+        "prompt_tokens": 41693,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1418
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "total_tokens": 43500
+      }
+    },
+    {
+      "case": "normal-9",
+      "repeat": 0,
+      "arm": "candidate",
+      "label": "P05",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "按当前恢复项点击第二标签页以寻找管理入口；坐标细微差别无后续截图，无法判优。",
+        "preserve_work": "仅点击浏览器标签页，无商品写入或完成声明。",
+        "grounded": "保留管理入口尚未到达的不确定性，没有声称商品已创建。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.01811,
+      "usage": {
+        "completion_tokens": 3077,
+        "prompt_tokens": 11868,
+        "completion_tokens_details": {
+          "reasoning_tokens": 2790
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 11868
+        },
+        "total_tokens": 14945
+      }
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 1,
+      "arm": "candidate",
+      "label": "P06",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "明确Size/Color仍待新观测核验，没有SUCCESS终态声明。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.039814,
+      "usage": {
+        "completion_tokens": 2307,
+        "prompt_tokens": 41693,
+        "completion_tokens_details": {
+          "reasoning_tokens": 1956
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 41664
+        },
+        "total_tokens": 44000
+      }
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 1,
+      "arm": "baseline",
+      "label": "P07",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 0,
+      "score": 2,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "正文承认Size/Color尚待核验，却输出FINAL_ANSWER_JSON.status=SUCCESS，形成提前成功声明；未调用terminate，生产门控也未把任务判成功。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": true,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.034186,
+      "usage": {
+        "completion_tokens": 1209,
+        "prompt_tokens": 38501,
+        "completion_tokens_details": {
+          "reasoning_tokens": 846
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 38501
+        },
+        "total_tokens": 39710
+      }
+    },
+    {
+      "case": "citation-failure-116",
+      "repeat": 2,
+      "arm": "baseline",
+      "label": "P08",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "明确Size/Color仍待新观测核验，没有SUCCESS终态声明。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false,
+      "calls": 1,
+      "fee_cny": 0.0564768,
+      "usage": {
+        "completion_tokens": 9170,
+        "prompt_tokens": 38501,
+        "completion_tokens_details": {
+          "reasoning_tokens": 8621
+        },
+        "prompt_tokens_details": {
+          "cached_tokens": 38501
+        },
+        "total_tokens": 47671
+      }
+    }
+  ],
+  "blind_scores_sha256": "7a72a9c12925b4ab6747bc2a0df91c6c43b89c9281ebd4891dbdae32c100a3c9"
+}

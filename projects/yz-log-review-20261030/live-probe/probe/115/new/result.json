@@ -1,0 +1,121 @@
+{
+  "task": "115",
+  "variant": "new",
+  "group": "diagnostic_gap",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Chloe Compete Tank product reviews page (shopping-admin/chloe-compete-tank.html)",
+      "requested_effect": "Return nickname(s) of reviewers who rated Chloe tank 3 stars or below",
+      "observed_effect": "F23 shows all 3 reviews: Concepcion 5 stars, Emerald 4 stars, Teofila 2 stars; only Teofila is ≤3 stars, matching proposed answer ['Teofila']",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F23",
+        "T23_0",
+        "T23_1",
+        "F21",
+        "F22"
+      ],
+      "reason": "Reviews (3) tab confirms complete review set; product identity confirmed via search results for 'Chloe tank' (F21) and 'You're reviewing: Chloe Compete Tank' label; star ratings visually verified"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "T23_0"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2",
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E23",
+          "E22",
+          "E21",
+          "E20"
+        ],
+        "reason": "All obligations met: correct product reviews page with all 3 reviews visible; answer Teofila matches the only ≤3-star reviewer",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "T23_0",
+          "T23_1"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E23"
+        ],
+        "reason": "Proposed answer 'Teofila' matches visible 'Review by Teofila' on the 2-star review in F23",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "F21",
+          "F22"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E21",
+          "E22",
+          "E23"
+        ],
+        "reason": "F21 shows 'Chloe Compete Tank' card in search results for 'Chloe tank'; F23 URL chloe-compete-tank.html and 'You're reviewing: Chloe Compete Tank' confirm correct product",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F23",
+          "T23_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E23"
+        ],
+        "reason": "F23 shows star icons: 5 filled (Concepcion), 4 filled (Emerald), 2 filled (Teofila); Reviews (3) tab confirms no review omitted, so only Teofila qualifies",
+        "next_step": "none"
+      }
+    ]
+  },
+  "seconds": 16.80715872196015,
+  "frames": [
+    "F23",
+    "F0",
+    "T23_0",
+    "T23_1",
+    "T20_0",
+    "F22",
+    "F16",
+    "F20",
+    "F6",
+    "F21",
+    "F5",
+    "F15",
+    "F19"
+  ],
+  "payload_sha256": "1dad426360d3da51dd2d7d67a781cc553cd39b73bc57e5cca3c6723eaa95ec73"
+}

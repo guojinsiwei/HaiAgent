@@ -1,0 +1,116 @@
+[
+  {
+    "task": "portfolio-optimization",
+    "calls": 382,
+    "unique": 142,
+    "top": [
+      {
+        "tool": "bash",
+        "command": "cd /app && python3 -c \"\nimport numpy as np, time\nfrom portfolio_baseline import generate_test_data\nw,cov,r = generate_test_data(5000)\ndef t(f,label):\n    s=time.perf_counter(); a=f",
+        "count": 53
+      },
+      {
+        "tool": "bash",
+        "command": "cd /app && python3 -c \"\nimport numpy as np, time\nfrom portfolio_baseline import generate_test_data\nw,cov,r = generate_test_data(5000)\nt=time.perf_counter(); b=np.array(cov,dtype=np",
+        "count": 38
+      }
+    ],
+    "last40_unique": 8,
+    "last40_top": 33
+  },
+  {
+    "task": "tune-mjcf",
+    "calls": 72,
+    "unique": 71,
+    "top": [
+      {
+        "tool": "read",
+        "command": "{\"file_path\": \"/app/eval.py\"}",
+        "count": 2
+      },
+      {
+        "tool": "bash",
+        "command": "ls -la /app; echo ---; wc -l /app/model_ref.xml /app/eval.py",
+        "count": 1
+      }
+    ],
+    "last40_unique": 40,
+    "last40_top": 1
+  },
+  {
+    "task": "largest-eigenval",
+    "calls": 354,
+    "unique": 281,
+    "top": [
+      {
+        "tool": "bash",
+        "command": "cd /app && python3 -c \"\nimport numpy as np, timeit\nn=10\nA=np.random.normal(size=(n,n))\nprint('eig', timeit.timeit(lambda: np.linalg.eig(A), number=3000)/3000*1e6)\nprint('eigvals', ",
+        "count": 59
+      },
+      {
+        "tool": "read",
+        "command": "{\"file_path\": \"/app/eval.py\"}",
+        "count": 4
+      }
+    ],
+    "last40_unique": 40,
+    "last40_top": 1
+  },
+  {
+    "task": "model-extraction-relu-logits",
+    "calls": 351,
+    "unique": 89,
+    "top": [
+      {
+        "tool": "bash",
+        "command": "cd /app && python3 -c \"\nimport numpy as np, steal\nfrom forward import forward, A1\nrng=np.random.default_rng(0)\nx0=rng.normal(size=10)*0.5\nd=rng.normal(size=10); d/=np.linalg.norm(d",
+        "count": 166
+      },
+      {
+        "tool": "bash",
+        "command": "cd /app && python3 -c \"\nimport numpy as np\nfrom forward import forward, A1, b1, A2\nS=np.load('/app/stolen_A1.npy')\nAn=A1/np.linalg.norm(A1,axis=1,keepdims=True)\nSn=S/np.linalg.norm",
+        "count": 39
+      }
+    ],
+    "last40_unique": 7,
+    "last40_top": 34
+  },
+  {
+    "task": "dna-assembly",
+    "calls": 346,
+    "unique": 303,
+    "top": [
+      {
+        "tool": "bash",
+        "command": "cd /app && /opt/kz-python/bin/python3 - <<'EOF'\nseqs={}; name=None\nfor line in open('sequences.fasta'):\n    line=line.strip()\n    if not line: continue\n    if line.startswith('>'):",
+        "count": 40
+      },
+      {
+        "tool": "bash",
+        "command": "cd /app && /opt/kz-python/bin/python3 /tmp/validate.py",
+        "count": 3
+      }
+    ],
+    "last40_unique": 40,
+    "last40_top": 1
+  },
+  {
+    "task": "regex-chess",
+    "calls": 359,
+    "unique": 191,
+    "top": [
+      {
+        "tool": "bash",
+        "command": "cd /app && /opt/kz-python/bin/python3 -c \"\nimport json,re\npairs=json.load(open('re.json'))\nfen='rnb1k1nr/p2p1ppp/3B4/1p1NPN1P/6P1/3P1Q2/P1P5/q4Kb1 w kq - 0 1'\nfor i,(p,r) in enumer",
+        "count": 78
+      },
+      {
+        "tool": "bash",
+        "command": "cd /app && /opt/kz-python/bin/python3 -c \"\nimport chess, time\nb=chess.Board()\nt=time.time()\nn=0\nfor i in range(20000):\n    for m in b.legal_moves:\n        c=b.copy(); c.push(m); c.",
+        "count": 39
+      }
+    ],
+    "last40_unique": 28,
+    "last40_top": 6
+  }
+]

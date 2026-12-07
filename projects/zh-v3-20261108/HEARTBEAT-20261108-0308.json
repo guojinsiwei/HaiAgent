@@ -1,0 +1,223 @@
+{
+  "at_utc": "2026-11-08T03:08:19.933Z",
+  "decision": "DONT_NOTIFY",
+  "action": "finite read-only inspection; no repair or restart required",
+  "new_ZH": "both live, OS11 frames; Web23/5 frames, no pending engineering failure; original G0, no Graph publication yet",
+  "old_ZH": "invalidated coordinators remain suspended; one existing episode per benchmark finishing under drainer",
+  "observations": [
+    {
+      "host": "cube1",
+      "at": 1794107348.8455315,
+      "groups": {
+        "baseline": {
+          "pid": 1462821,
+          "alive": false,
+          "status": "completed",
+          "train": 48,
+          "valid": 12,
+          "success": 4,
+          "heldout": 32,
+          "versions": 1,
+          "candidates": 0,
+          "pending": []
+        },
+        "exploration_local": {
+          "pid": 1468992,
+          "alive": true,
+          "status": "running",
+          "train": 3,
+          "valid": 2,
+          "success": 1,
+          "heldout": 12,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1470403,
+              "case": "train/task-0004",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            },
+            {
+              "pid": 1470404,
+              "case": "train/task-0005",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        },
+        "task_memory": {
+          "pid": 1468994,
+          "alive": true,
+          "status": "running",
+          "train": 9,
+          "valid": 8,
+          "success": 1,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 1,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1470407,
+              "case": "evaluation-resume-1794103093289544404/case-00001",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "host": "cube2",
+      "at": 1794107347.1641738,
+      "groups": {
+        "exploration": {
+          "pid": 1225988,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 7,
+          "success": 4,
+          "heldout": 20,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1233452,
+              "case": "heldout/task-0022",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            },
+            {
+              "pid": 1233453,
+              "case": "heldout/task-0021",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        },
+        "local_memory": {
+          "pid": 1225989,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 9,
+          "success": 1,
+          "heldout": 18,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1233420,
+              "case": "heldout/task-0019",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            },
+            {
+              "pid": 1233421,
+              "case": "heldout/task-0020",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        },
+        "full": {
+          "pid": 1233490,
+          "alive": true,
+          "status": "running",
+          "train": 11,
+          "valid": 10,
+          "success": 1,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1241846,
+              "case": "train/task-0012",
+              "frames": 0,
+              "wait": "fresh isolated engineering attempt"
+            },
+            {
+              "pid": 1241847,
+              "case": "train/task-0013",
+              "frames": 0,
+              "wait": "fresh isolated engineering attempt"
+            }
+          ]
+        },
+        "ZH": {
+          "pid": 1241358,
+          "alive": true,
+          "status": "running",
+          "train": 0,
+          "valid": 0,
+          "success": 0,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1241361,
+              "case": "train/task-0001",
+              "frames": 23,
+              "wait": "fresh isolated engineering attempt"
+            },
+            {
+              "pid": 1241362,
+              "case": "train/task-0002",
+              "frames": 5,
+              "wait": "fresh isolated engineering attempt"
+            }
+          ],
+          "old_drain": {
+            "status": "draining_invalidated_episodes",
+            "at": 1794107346.6594095,
+            "pids": [
+              {
+                "pid": 1239896,
+                "state": "S",
+                "start": "938305104"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "host": "school",
+      "groups": {
+        "ZH": {
+          "alive": true,
+          "train": 0,
+          "frames": 11,
+          "old_drain": "one invalidated episode finishing"
+        },
+        "full": {
+          "train": 31,
+          "valid": 28,
+          "success": 8,
+          "versions": 1
+        }
+      },
+      "budget": {
+        "os_settled": 25.9196732,
+        "os_reserved": 29.17504,
+        "web_settled": 8.1585284,
+        "web_reserved": 12.8370176,
+        "each_limit": 1000
+      },
+      "services": {
+        "21986": 200,
+        "21987": 200
+      },
+      "note": "Full school inspection returned via session45822. Existing historical heldout files of reconstructed groups excluded from current training conclusions."
+    }
+  ]
+}

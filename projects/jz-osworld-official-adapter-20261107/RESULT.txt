@@ -1,0 +1,19 @@
+官方 OSWorld 直接接入记录（2026-11-07，Asia/Shanghai）
+
+按用户要求直接git clone官方完整仓库，并在其上保留少量项目补丁。
+仓库：https://github.com/xlang-ai/OSWorld
+提交：8903ebeb0efdf74331bd7dc37ed91ccbbff22317
+远端目录：/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-integration/OSWorld-official
+JZ运行源码锁：856246dde8971331eece61216dcc99b2119f7d8a0393a9ce890cbd7928bed97c
+
+环境构造、任务初始化、Python动作控制器、截图和官方评分沿用此仓库。官方DesktopEnv.step会忽略execute_python_command的返回值，JZ薄层现在检查执行回执和PNG完整性。没有回执、非零退出或错误截图记工程故障，不重放可能已执行的GUI动作。原生JZ和六组已共用薄层；本轮未重启原生JZ实验。
+
+官方目录仅修改Docker provider及setup中的缓存调用，新增一个缓存调用转发文件。实际差异在official-local.patch。provider保留runc、零GPU请求、只映射/dev/kvm、每容器4核6GiB、两台同时启动VM；启动检查要求可解码PNG。缓存优先访问官方固定revision URL，失败后有界尝试同revision镜像；始终核对revision和内容ID/hash，使用原子文件落盘。HTTP压缩传输时不把wire Content-Length直接当作解压文件大小，内容哈希继续强制校验。损坏缓存保留归档后重新获取，不触碰实验成绩与账本。
+
+验证：六组含断点续跑73项、基础设施7项、历史动作适配9项、协议8项、原生JZ55项，以及外部交接3项，共155项通过。原生真实CPU烟测使用冻结开发题d52d6308-ec58-42b7-a2c9-de80e4837b2b，只验证初始化、截图和一次鼠标移动回执；模型调用0、GUI动作1、未评分。烟测46秒完成。CPU证据为runc、DeviceRequests=null、仅/dev/kvm，详见official-smoke.json。
+
+部署状态：2026-11-07 14:21:27启动逐组交接PID4058185。记录时仍在waiting_for_task_boundaries，0/6完成，不能说六组已经激活新版。旧组当前题继续正常执行；交接器占用旧环境两把启动锁，下一题在零模型请求、零GUI、尚未创建episode的干净VM启动边界接管。归档这个无动作的准备目录，保留已完成结果、原注册表、未满8题的学习批次和全部账本预留。新组使用独立的两路VM启动锁继续执行，不等待其他组。
+
+当前任务/候选源码不做进程内热替换。每组从哪个题号开始使用新版会写入arms/<arm>/source-handover.json，launch.json新增worker_sources、worker_runtime、worker_environment。已迁移组以这些映射和official-integration/prepared、official-pin.json核对；尚未迁移组继续用旧root/runtime、prepared、cpu-pin。保留旧结果需要在比较中披露适配器版本差异，不声称整个历史序列使用同一版本。
+
+自动交接状态在official-integration/handover-state.json和根maintenance/protocol-migration.json，日志为handover.log。既有20分钟巡检已更新识别计划交接，避免将正常启动锁等待当成崩盘。不得重新启动旧GLM、MiniWoB或此前暂存history-adapter-candidate。预算仍使用原budget.sqlite，未清空预留、未扩额，原授权累计最高1000元保持。未改变六组机制开关、Qwen模型、题单顺序、学习频率或Graph发布门槛。

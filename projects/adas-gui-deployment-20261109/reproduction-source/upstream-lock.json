@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "repository_url": "https://github.com/ShengranHu/ADAS.git",
+  "checkout_relative_path": "upstream/ADAS",
+  "commit": "2702bee8fefda42255efc5be9f60e3bd3db96ae4",
+  "commit_timestamp": "2025-01-27T22:37:51-08:00",
+  "branch_at_audit": "main",
+  "audited_at_utc": "2026-11-09T14:09:06.394252+00:00",
+  "provenance": {
+    "method": "git_clone",
+    "command": "git -c http.proxy=http://127.0.0.1:7890 clone https://github.com/ShengranHu/ADAS.git upstream/ADAS",
+    "proxy_source": "Windows current-user Internet Settings, ProxyEnable=1, ProxyServer=127.0.0.1:7890",
+    "global_git_configuration_changed": false,
+    "checkout_existed_before_task": false,
+    "author_files_modified": false,
+    "model_api_calls": 0
+  },
+  "python": {
+    "declared_by_upstream_readme": "3.11",
+    "observed_version": "3.12.5",
+    "observed_executable": "F:\\python\\python.exe",
+    "compatibility_claim": "Source audit only; upstream runtime and dependencies were not installed or executed."
+  },
+  "dependencies": {
+    "manifest": "requirements.txt",
+    "packages": [
+      "numpy",
+      "tqdm",
+      "pandas",
+      "openai",
+      "backoff",
+      "scipy",
+      "blobfile"
+    ],
+    "versions_pinned": false
+  },
+  "git_worktree_status_porcelain": "",
+  "git_core_autocrlf": "true",
+  "hash_semantics": {
+    "sha256": "Exact checkout file bytes at audit time; Windows CRLF conversion is included.",
+    "git_blob_sha256": "Exact committed blob bytes obtained with git show <commit>:<path>; portable across checkout newline settings."
+  },
+  "files": {
+    "README.md": {
+      "sha256": "b3b510c493f0a0e8a7fef370ebda4edcf4700a9e5f371eb72e16c03e3fbdcaee",
+      "git_blob_sha256": "0e57018546d045e1452ba90e0b61c37da0c964a451ee4dcc82cbbb53fd046b96",
+      "working_tree_bytes": 4098,
+      "git_blob_bytes": 4019
+    },
+    "requirements.txt": {
+      "sha256": "21e2fe9f5bc74c89e07a41408d0ddf05b58330ff6c74d7850a7dfaf11e87e844",
+      "git_blob_sha256": "1323cb73a13db2b9b505b0e566cde16f5fb813a46d2590e6caa34a2b95f5f6e2",
+      "working_tree_bytes": 55,
+      "git_blob_bytes": 48
+    },
+    "_mgsm/search.py": {
+      "sha256": "063a0d87d5d9568ed5d2e27a1f1d0681a1129fa5201c681e69cb702ae66a4899",
+      "git_blob_sha256": "1d75318e452e1cdca455d9cd073749b9b43e3c49d2f00d85a1faa9d10585e920",
+      "working_tree_bytes": 14282,
+      "git_blob_bytes": 13922
+    },
+    "_mgsm/mgsm_prompt.py": {
+      "sha256": "7501d81e910d931ed005e581dbb1bfd1f030281b6312c4f30222bddf16d60f27",
+      "git_blob_sha256": "6512b4a3d01ca80171f749981361c19edfbc6863b4de8ca70fa9aee6a6960f2b",
+      "working_tree_bytes": 27269,
+      "git_blob_bytes": 26727
+    },
+    "_mgsm/utils.py": {
+      "sha256": "79b1ff4f266e7601d4d13e62a4c5a79c492477227c0c6491440c03ccf57b4df8",
+      "git_blob_sha256": "b294dc54f685fe14704154356da47b69bda7c254b8a1e06c4297d3169379ba2c",
+      "working_tree_bytes": 4604,
+      "git_blob_bytes": 4471
+    },
+    "LICENSE": {
+      "sha256": "e10600bb0911379a64d17e2d285718acac150c91f819b3aa80f836e46232c1ad",
+      "git_blob_sha256": "2591bb5c650dc96c48e4244d52c7bc179ff904e3129d65dcb9180bc726a4b3ad",
+      "working_tree_bytes": 11542,
+      "git_blob_bytes": 11341
+    }
+  },
+  "initial_designs": [
+    {
+      "symbol": "COT",
+      "name": "Chain-of-Thought",
+      "source_line": 12,
+      "code_sha256": "1360874e8c5802a0d4489cd2bab99151d3c154ad1a5b714c3c7a8a927f0c5361"
+    },
+    {
+      "symbol": "COT_SC",
+      "name": "Self-Consistency with Chain-of-Thought",
+      "source_line": 36,
+      "code_sha256": "deccc600331d1fc8406edaa8212394231212cb93f1a332f6dd57cf2c3eba87ca"
+    },
+    {
+      "symbol": "Reflexion",
+      "name": "Self-Refine (Reflexion)",
+      "source_line": 62,
+      "code_sha256": "798a6c6fcf6a5a20bffdfd1680cdec6d8225207bf270fc1033ebb1c17435c280"
+    },
+    {
+      "symbol": "LLM_debate",
+      "name": "LLM Debate",
+      "source_line": 98,
+      "code_sha256": "1aa4350465589fa9ad8b5116e76252347e2af1ca35afa97b2bd91a5d33909f80"
+    },
+    {
+      "symbol": "Take_a_step_back",
+      "name": "Step-back Abstraction",
+      "source_line": 136,
+      "code_sha256": "0c597b54ab6e68400d07df51e275439fb38827bdf8d5e7ae34339d6b5a5ac67f"
+    },
+    {
+      "symbol": "QD",
+      "name": "Quality-Diversity",
+      "source_line": 158,
+      "code_sha256": "368e528840bdb4cd6e53c1c30463e107a1afdcceff1cd5a5a33949b3f0693a06"
+    },
+    {
+      "symbol": "Role_Assignment",
+      "name": "Dynamic Assignment of Roles",
+      "source_line": 196,
+      "code_sha256": "79cef422238d2dc1c36351f09929453a468d0884b5b4687bdd430e456e8ef512"
+    }
+  ]
+}

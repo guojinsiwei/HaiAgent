@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "local_cases": [
+    {
+      "case_id": "main-prefix-1",
+      "task_id": "REPLACE_WITH_REAL_TASK_ID_1",
+      "kind": "normal",
+      "role": "main_workflow",
+      "intervention_scope": "main_workflow",
+      "fixture_dir": "/ABS/native-main-fixture-1",
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.actions",
+            "equals": [
+              "REPLACE_WITH_EXPECTED_NATIVE_ACTION"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "main-prefix-5",
+      "task_id": "REPLACE_WITH_REAL_TASK_ID_5",
+      "kind": "failure",
+      "role": "main_workflow",
+      "intervention_scope": "main_workflow",
+      "fixture_dir": "/ABS/native-main-fixture-5",
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.actions",
+            "equals": [
+              "REPLACE_WITH_EXPECTED_NATIVE_ACTION"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "task_cases": [
+    {
+      "case_id": "heldout-task",
+      "task_id": "REPLACE_WITH_REAL_HELDOUT_TASK_ID",
+      "adapter": "osworld",
+      "task_file": "/ABS/heldout-task.json",
+      "config_file": "/ABS/authorized-model-config.json",
+      "environment": {
+        "provider_name": "docker",
+        "path_to_vm": "/ABS/isolated-evaluation-vm"
+      },
+      "interaction_authorized": false,
+      "intervention_scope": "main_workflow"
+    }
+  ]
+}

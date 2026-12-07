@@ -1,0 +1,75 @@
+KaM：HLD 结构化上下文与任务内记忆联动迁移
+日期：2026-10-29
+状态：独立候选副本；本地离线验证完成；未部署、未启动实验。
+
+来源与实际接入
+源版本：../KaM-agent-eval-critic-20261029。
+src/gui-context.mjs 实际导入 frozen-hld-v8/src/structured-context.mjs 的
+StructuredContext，沿用有真实 E 证据引用的结构化条目入库检查。
+HLD 的 CLI buildContext 依赖终端、文件和子目标对象，GUI 版另写展示层，
+保留其“固定记忆预留区、裁剪展示、保留原始存档”的组织方式。
+没有伪造终端回执，也没有给 GUI Solver 加不存在的 kz_history 工具。
+frozen-hld-v8、OpenCUA 与 Agent-Eval-Refine 的冻结源码保持一致，见 SOURCE_AUDIT.json。
+
+现在的数据流
+1. 已验证的 Converter、Monitor、Planner 输出进入任务内结构化档案。
+   条目带来源、E 引用和时间/画面归属；保留 model claim 属性。
+   历史 unknown 不会自动升级成当前阻塞项，历史状态不能证明当前完成。
+2. 结合原始任务、当前路线、当前画面语义和最近动作检索 TaskMemory。
+   当前路线绑定的记忆优先进入召回，展示最多四条完整的条件性记忆。
+3. Solver 的控制器 JSON 以 24,000 字符为展示目标，其中 8,000 字符单独
+   留给 memory，其他工作内容的目标为 16,000 字符。空余记忆区不填充占位文本。
+   记忆条件、来源、证据与适用性整体保留。单条超过预留区时明确记录遗漏，
+   不截断条件后继续让模型当作完整经验使用。
+4. Planner 收到同样的完整记忆展示与结构化历史，保持已有 memory_review
+   和 route.memory_use 协议。Planner 的路线候选、诊断协议保持完整；
+   其整份输入未套用 Solver 的 24,000 字符裁剪器。
+5. Python 在每次 Solver 请求中保留原生系统提示、当前截图、原始任务，
+   将持续增长的原生动作聊天记录替换成上述结构化上下文与选取的图像证据。
+   OpenCUA 的动作/观察数组、控制器执行记录、截图文件保持原样。
+6. Converter 的滚动窗口之外，已经接收的结构化历史仍在新档案中。
+   按词项相关度与最近记录自动检索；Converter 不可用时，可召回相关原始
+   执行记录。TaskMemory 原有容量与入库规则未改变，未新增跨题记忆。
+7. Critic 不接收这个主观结构化档案、记忆区或其他角色完成判断，继续使用
+   既有客观证据通道。初始 Planner 验收清单也保持原有输入隔离。
+
+预算边界与可观察性
+这里的字符目标统计控制器 JSON，单位为 JavaScript UTF-16 字符；不是
+模型 token 上限。系统提示、原生任务提示、图片及同步元数据单独存在。
+原任务、验收条件、当前路线、待恢复事项与活动验证检查优先保全；这些
+必要信息本身过长时记录 soft_overflow，继续执行，不增加停止条件。
+structured_context_supplied 记录展示长度、记忆 ID、遗漏及溢出。
+structured_solver_input 记录原生历史投影前后大小和实际展示的记忆 ID。
+记忆被展示或路线绑定不能证明因果收益，原有 causal_benefit_proven=false 保留。
+
+启用方式
+此候选版的 scripts/stage_critic_release.py 在生成新发布目录时启用
+structured_context=true，默认 context_max_chars=24000、context_memory_chars=8000。
+它保留输入配置中的已有自定义区域大小、模型、传输、费用和任务限制。
+仅本地打包，不连接服务器，不改队列，不执行付费请求。
+config/structured-context-overlay.json 用于离线准备，allow_live=false、budget_cny=0；
+不应拿该离线预算覆盖一份已经授权的实验配置。
+原有 config/example.json 和历史测试协议仍可通过 structured_context=false 复现。
+
+验证结果
+Node：98/98 通过（原有 89 项 + 新增 9 项）。
+Windows 支持的 Python 离线测试：78/78 通过（原有 73 项 + 新增 5 项）。
+日志：validation/node-tests.log、validation/python-tests.log。
+验证覆盖固定记忆区压力、超长条件完整性、任务与验收条件保留、真实 E 引用、
+104 步历史存档及恢复、当前/历史语义区分、原始执行检索兜底、Python→Node→
+原生 OpenCUA 的多步调用链、无额外模型请求、Critic 隔离与发布配置继承。
+连续调用测试使用脚本化模型输出与合成截图，网络被禁止；付费模型调用为零。
+Windows 测试未执行 Linux 文件锁与真实环境评分，未用这些结果声称成功率提升。
+
+运行中实验
+没有连接远程服务器，没有修改当前 KaM 发布目录、题单、预算或队列。
+新的成功率、实际 token 消耗与效果需随后独立对照验证。
+
+后续增量：换路落实检查
+本候选目录随后加入 route_execution，发布脚本与离线 overlay 已启用。
+完整机制、兼容开关及最新 202 项离线验证见 ROUTE_EXECUTION_REPORT.txt；
+新源码/日志审计见 ROUTE_EXECUTION_VALIDATION.json。上方 176 项为迁移阶段记录。
+
+后续增量：HLD 执行控制迁移
+六项 GUI 控制机制与新开关 hld_controls 见 HLD_CONTROL_MIGRATION.txt。
+最新回归与源码审计见 HLD_CONTROL_VALIDATION.json；之前结果作为阶段记录保留。

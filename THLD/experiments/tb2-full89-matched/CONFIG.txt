@@ -1,0 +1,31 @@
+THLD 全量 Terminal-Bench 2.0，历史 HLD 配置对齐
+
+历史依据：projects/tb2-hld-recuris50-20261020/protocol.json 与
+projects/tb2-hld-recuris39-20261021/protocol.json，以及服务器同名目录的 budget-profile.json。
+官方任务提交：69671fbaac6d67a7ef0dfec016cc38a64ef7a77c。
+
+模型 deepseek-flash；TaoToken https://api.taotoken.net/token/v1/messages。
+temperature=0；thinking.type=disabled；上下文 128000；单次输出最大 16384。
+每题所有角色（含压缩）共用 400 次请求、600 次顶层工具调用、7200 秒、8 元预算。
+单次请求时限 180 秒，依据历史实际 provider-guard.mjs。
+取消临时实验的 2000 万累计 Token 限制，历史无此限制。
+费用按历史峰值价格估计：普通输入/缓存写入 2 元/M、缓存读取 0.04 元/M、输出 8 元/M。
+每次请求预留完整 128000 输入上限及该次输出上限；最终 usage 可信时结算，未知预留不释放。
+这是实验预算估计，不是供应商实际 Credits 账单。89 个独立单次尝试合计最高 712 元。
+
+50 题批次 2 并发，完成后 39 题批次 4 并发，匹配历史每方法并发。
+全量 89 题重新运行；临时高 Token 实验的成绩不合并，不向 Solver 提供历史解题产物。
+此前六题批次自然结束后自动接续。一次派发；无自动付费重跑；每题独立新环境。
+复用历史任务、镜像内容指纹、离线依赖与官方评分/清理适配器。
+原生评分时限和任务资源不改。Harbor 外层 7500 秒，仅为内层 7200 秒退出留余量。
+每题先做一次无模型原生评分预检，通过后才请求模型。
+源码、部署、任务与历史协议哈希记录于服务器 ready.json。
+DSH/pi-ai 版本属于新方法实现；上游 SDK 会附加 beta=true 查询参数，接口路径不变。
+
+服务器目录：/mnt/sdb/home/lizh639/thld-tb2-full89-matched-20261126
+启动：本地 python THLD/experiments/tb2-full89-matched/launch.py（只运行一次）
+进度：服务器 python3 <上述目录>/report.py
+逐题状态：state/*.json；原始评分：jobs/*/*/verifier；模型账本：jobs/*/*/agent/thld。
+工程失败、模型正常 0 分与预算耗尽分别保留；固定分母 89，不因失败删题。
+
+2026-11-26 环境修复接续：服务器原目录下 environment-recovery-20261126。五道零模型预检故障已优先重新入队，原在途 worker 被新调度器接管，保持总并发 2/4。原目录 CONTINUATION.json 指向当前队列，原 report.py 已转向合并统计。仅环境启动健康检查、冷启动锁和安装命令等待调整，THLD 方法包、历史配置及官方任务哈希不变。修复记录见 environment-recovery/CONFIG.txt。

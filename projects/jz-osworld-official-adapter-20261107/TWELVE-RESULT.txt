@@ -1,0 +1,24 @@
+JZ 官方 OSWorld 六组统一重跑（2026-11-07）
+
+用户授权：六组全部从官方版重新开始，十二路并发；累计原账本保留，最高1000元，CPU-only。
+
+有效根：/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107
+有效运行目录：maintenance/official-twelve
+官方提交：8903ebeb0efdf74331bd7dc37ed91ccbbff22317
+有效源码锁：9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0
+启动时间：2026-11-07 14:52:52（北京时间）
+管理PID：4122050；动态身份以根launch.json为准。
+
+旧阶段处理：旧v2所有成绩、经验、版本和轨迹归档protocol-v2-invalidated；取消旧交接。一次1秒请求间隔的启动触发供应商Throttling.RateQuota，完整归档official12-rate-startup-invalidated，不进入当前成绩/学习。所有旧费用和预留继续保留在原budget.sqlite。
+
+并发与瓶颈：六个独立协调进程，各两个独立题目子进程，最多十二个同时执行的题目。共享模型席位从2升到12，VM启动席位从2升到4。152逻辑CPU、部署前约153GiB可用内存，12VM最高共48核/72GiB，Docker分区剩余约6.3TiB；CPU和内存尚有余量。主数据分区剩余238GiB，应监测截图增长。官方端口分配锁继续保留，避免并行启动时端口冲突。
+
+上游限流是真实瓶颈：1秒间隔不能稳定运行，返回明确Throttling.RateQuota；正式部署按10秒启动间隔，仍允许12个在途席位。明确限流后共享冷却60秒，最多2次同输入重试，原预留保留；未知网络故障不随之开放重试。12题并发不代表API每秒能接受12次请求。
+
+消融一致性：六组同模型、同题序、同初始图、空经验库、同资源及限流配置。每波最多两题固定版本，完成后按题号提交；八条有效训练轨迹后才学习验证发布，后续题继承。开发/验证独立，保留集仅评估最终已发布版本。未改变特性开关、发布门槛、题目上限和验收标准。
+
+验证：服务器107项通过（六组78、历史适配9、协议8、CPU基础设施7、限流5），另一次12进程共享锁测试通过：12席位同时进入，第13个等待。Windows本地广泛回归一次os.replace权限失败，Linux冻结版本全部通过。没有把离线测试计作真实质量收益。
+
+运行状态：启动已完成；后续以startup-inspection.json、根launch.json、各组状态与实际响应核验。最终启动检查另存，不以进程存活代替实际截图与模型响应。
+
+14:58启动核验：六组协调进程和十二个题目进程均存活，十二台实际CPU容器均为runc、无GPU请求、只映射/dev/kvm，4核/6GiB。baseline、exploration、exploration_local、task_memory已产生真实模型响应；local_memory和full当时仍初始化或等待首个请求，不能将该快照表述为六组均已有响应。正式重启后未再见Throttling.RateQuota，未出现worker-result工程失败。原账本累计结算1.2490216元、39笔预留10.9166928元（含旧归档阶段），实际硬上限仍150元。证据twelve-startup-inspection.json。

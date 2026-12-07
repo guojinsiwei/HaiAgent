@@ -1,0 +1,623 @@
+{
+  "at": 1794274731.0232904,
+  "state": "ready_for_authorized_launch",
+  "entry": "/data/share/lizh639/zh-memory-ablation50-20261110/releases/v1/entry.py",
+  "user_latest_authorization": "start from original ablation initial graph; with and without task memory; online graph learning; 50 same OS tasks each",
+  "plan": {
+    "at": 1794273764.442878,
+    "benchmark": "OSWorld-Verified pinned 369",
+    "variants": [
+      "with_memory",
+      "without_memory"
+    ],
+    "per_variant_tasks": 50,
+    "total_episodes": 100,
+    "repeats": 1,
+    "selection_seed": 42,
+    "selection": "proportional stratum allocation; SHA256 within-stratum and common order; setup-availability exclusions before selection; scores unused",
+    "strata": {
+      "chrome": 7,
+      "gimp": 3,
+      "libreoffice_calc": 7,
+      "libreoffice_impress": 7,
+      "libreoffice_writer": 3,
+      "multi_apps": 12,
+      "os": 3,
+      "thunderbird": 2,
+      "vlc": 2,
+      "vs_code": 4
+    },
+    "eligible_count": 90,
+    "eligibility_exclusions": [
+      {
+        "id": "4e9f0faf-2ecc-4ae8-a804-28c9a75d1ddc",
+        "stratum": "multi_apps",
+        "reason": "official_setup_requires_unavailable_GoogleDrive_credentials",
+        "task_sha256": "15be01d3fbb9f2660d36466f0eb3f88589a1cf687fb9281eaf0d61c8c7a611ff"
+      },
+      {
+        "id": "69acbb55-d945-4927-a87b-8480e1a5bb7e",
+        "stratum": "multi_apps",
+        "reason": "documented_Scholar_network_initialization_dependency_unavailable",
+        "task_sha256": "48a34bed15ad94557262412093f924c57d7ba656057625ccfa5bf3ec06b15cc6"
+      },
+      {
+        "id": "a0b9dc9c-fc07-4a88-8c5d-5e3ecad91bcb",
+        "stratum": "multi_apps",
+        "reason": "official_setup_requires_unavailable_GoogleDrive_credentials",
+        "task_sha256": "e02d7d493810ceaeb8b412776c66e29c6b1752bd8f9a9bf05c5a66a680feb049"
+      }
+    ],
+    "rows": [
+      {
+        "id": "0ed39f63-6049-43d4-ba4d-5fa2fe04a951",
+        "stratum": "vs_code",
+        "group": "ff28c7b0ce9c99393d64440c2298a05e307a3937c5f02af93182d1a8b546e345",
+        "path": "tasks/0ed39f63-6049-43d4-ba4d-5fa2fe04a951.json",
+        "sha256": "ba53fb30a0d1064b46a68babbad9b082bb79b7228788c4643fca828c17c075ff",
+        "split": "evolution"
+      },
+      {
+        "id": "7a5a7856-f1b6-42a4-ade9-1ca81ca0f263",
+        "stratum": "chrome",
+        "group": "326d49921d28e99c992b6ecf98c766ce1f7e2d9ad1701eb438b31c31239c52aa",
+        "path": "tasks/7a5a7856-f1b6-42a4-ade9-1ca81ca0f263.json",
+        "sha256": "6902a90ffdc1ec971eacd295588a090eeb117bc305ac24ec000299081137b6f4",
+        "split": "evolution"
+      },
+      {
+        "id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+        "stratum": "vlc",
+        "group": "853efa6230ff2b567d516d454762c7eae59825c3948a5443d51bba2d3eb3cc9e",
+        "path": "tasks/8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89.json",
+        "sha256": "c748047afac228978e7d4549977a85c26ac2532d9ad356c9c72cdb8924fe082c",
+        "split": "evolution"
+      },
+      {
+        "id": "af23762e-2bfd-4a1d-aada-20fa8de9ce07",
+        "stratum": "libreoffice_impress",
+        "group": "468ea3bd786c1b8aedea8104ef6ffd039a88c91a36fb1ad75be6392e2188aad5",
+        "path": "tasks/af23762e-2bfd-4a1d-aada-20fa8de9ce07.json",
+        "sha256": "cb479b602a4db75f8e79b047ce12806c9d949dd5b12747a6deea0318e48b394f",
+        "split": "evolution"
+      },
+      {
+        "id": "a669ef01-ded5-4099-9ea9-25e99b569840",
+        "stratum": "libreoffice_impress",
+        "group": "4ad7e44f064f373b5bab32540bad1a37be7e0d8ce85410e92676d8562a154eca",
+        "path": "tasks/a669ef01-ded5-4099-9ea9-25e99b569840.json",
+        "sha256": "5651b1fca70c2e78dea79049ec42738be90f85ea82bf81a6efe9936837f169d0",
+        "split": "evolution"
+      },
+      {
+        "id": "3a7c8185-25c1-4941-bd7b-96e823c9f21f",
+        "stratum": "libreoffice_calc",
+        "group": "3a8eaba5c365fc438f32020cb0c2c71ec36b4f909e8d6d13421035d2bb5c60d4",
+        "path": "tasks/3a7c8185-25c1-4941-bd7b-96e823c9f21f.json",
+        "sha256": "780d75625fb67a279b07889aeca23ec107cb66aff9927d4055d33ecf7fceea2b",
+        "split": "evolution"
+      },
+      {
+        "id": "13584542-872b-42d8-b299-866967b5c3ef",
+        "stratum": "os",
+        "group": "b609e06f4b1def31c9c60721c4114c1049a466f65809d38bafb1e3b5d7ab019e",
+        "path": "tasks/13584542-872b-42d8-b299-866967b5c3ef.json",
+        "sha256": "78aa0f75f8b7f09b8b4844bc411369260dfb122aedcb21ac514b4392aaff8fc8",
+        "split": "evolution"
+      },
+      {
+        "id": "7a4deb26-d57d-4ea9-9a73-630f66a7b568",
+        "stratum": "gimp",
+        "group": "c3cd549731a34f1d73827e5e8a18f3c13e1154f664f37c6ada8dc9c3a6a95541",
+        "path": "tasks/7a4deb26-d57d-4ea9-9a73-630f66a7b568.json",
+        "sha256": "8d45710ddce352624a634ab8e650f746cdb11ace0df7fc555f387e54a6cbbffa",
+        "split": "evolution"
+      },
+      {
+        "id": "57242fad-77ca-454f-b71b-f187181a9f23",
+        "stratum": "vs_code",
+        "group": "71f816224e62dcb4351b81a97a94bcf7aecc6e170a7a55589944a44caf64b43c",
+        "path": "tasks/57242fad-77ca-454f-b71b-f187181a9f23.json",
+        "sha256": "71332c545e997c9f27afbfbde4a239b4b8e45c54fbe53268af5cd096519ac154",
+        "split": "evolution"
+      },
+      {
+        "id": "045bf3ff-9077-4b86-b483-a1040a949cff",
+        "stratum": "gimp",
+        "group": "77f6685b7c334e1fa42eadcc1f121f0916cef35f1cfb4022fffcda936c1b2c50",
+        "path": "tasks/045bf3ff-9077-4b86-b483-a1040a949cff.json",
+        "sha256": "72b5a4c5ca3cf16e1251d91669ca9d5e4c3d3a1eed2d1b0f25a4585eeef16496",
+        "split": "evolution"
+      },
+      {
+        "id": "d68204bf-11c1-4b13-b48b-d303c73d4bf6",
+        "stratum": "multi_apps",
+        "group": "139795837b2dff95b01d1f0a5be5f2fedeb8a4b0f27a5082e71c01fe659f3c71",
+        "path": "tasks/d68204bf-11c1-4b13-b48b-d303c73d4bf6.json",
+        "sha256": "71c4d30f86d5c76175cf260e7a0de8424f0b6b6d0b8bf05693d388deb36505cc",
+        "split": "evolution"
+      },
+      {
+        "id": "358aa0a7-6677-453f-ae35-e440f004c31e",
+        "stratum": "libreoffice_impress",
+        "group": "b9708a0c349c6f32b38bdfc8204704f5b0c17c676333fcc211a9cf8d140b2350",
+        "path": "tasks/358aa0a7-6677-453f-ae35-e440f004c31e.json",
+        "sha256": "f78c79a312a63b1c054f0e44978f67f729bd10c2882a4548c69f05eca239a09e",
+        "split": "evolution"
+      },
+      {
+        "id": "8df7e444-8e06-4f93-8a1a-c5c974269d82",
+        "stratum": "multi_apps",
+        "group": "46434419a473230c5e863a82cb4e799b652fdb8dd59866ec6a093afdfd7b1ccb",
+        "path": "tasks/8df7e444-8e06-4f93-8a1a-c5c974269d82.json",
+        "sha256": "947232c27d3c8ed3068826932e9a51d957d97304a4470dc9d61c05c993a94019",
+        "split": "evolution"
+      },
+      {
+        "id": "6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5",
+        "stratum": "libreoffice_calc",
+        "group": "ae9dbb967c5f27af35c0cfb41285ced89839d589cb6ee003f2679d41fc4e1911",
+        "path": "tasks/6e99a1ad-07d2-4b66-a1ce-ece6d99c20a5.json",
+        "sha256": "610adfe4461f26cd2c0dd95053d010be0b1ed1eac294a780a82c67df6b8f46f7",
+        "split": "evolution"
+      },
+      {
+        "id": "510f64c8-9bcc-4be1-8d30-638705850618",
+        "stratum": "multi_apps",
+        "group": "bb24096ffa95be70000d554df0122ac8c07bf35d79a0d8b9231f928cb54f4f0b",
+        "path": "tasks/510f64c8-9bcc-4be1-8d30-638705850618.json",
+        "sha256": "7615fcf76726181b35284b36230cc83d1625827e07ee1d871af8449d36084948",
+        "split": "evolution"
+      },
+      {
+        "id": "ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae",
+        "stratum": "vs_code",
+        "group": "859f136a63ec6fd059b7d01e51980e8912c731fefa24084319c35cf8377f0fc3",
+        "path": "tasks/ea98c5d7-3cf9-4f9b-8ad3-366b58e0fcae.json",
+        "sha256": "754b42cd95a098df9f68de23787d10c8415024f1d64a2a8e3810006b78e953ae",
+        "split": "evolution"
+      },
+      {
+        "id": "4783cc41-c03c-4e1b-89b4-50658f642bd5",
+        "stratum": "os",
+        "group": "21eb04cd9fae9279935894e2d2dfbd265bcd388b18dde1f7c891ef3de6bcfd97",
+        "path": "tasks/4783cc41-c03c-4e1b-89b4-50658f642bd5.json",
+        "sha256": "02e927fcb3d37fba1e9dbf410fcf80a1a485c5d8addb5e61bc06702cd6bb408d",
+        "split": "evolution"
+      },
+      {
+        "id": "59155008-fe71-45ec-8a8f-dc35497b6aa8",
+        "stratum": "chrome",
+        "group": "7d9a3c1b1b8cc4147e4f2bcd25607766d812312e8c44553b2632d44b02fdc8bc",
+        "path": "tasks/59155008-fe71-45ec-8a8f-dc35497b6aa8.json",
+        "sha256": "a6a72fba81abf0fb88e517b8fe66351ea1583160f421f64b4f8cd137e6a0b7d3",
+        "split": "evolution"
+      },
+      {
+        "id": "ac9bb6cb-1888-43ab-81e4-a98a547918cd",
+        "stratum": "libreoffice_impress",
+        "group": "78d75130ec84b10858639473e725c80494d262ef5ddabd180fe62ff86197f8d6",
+        "path": "tasks/ac9bb6cb-1888-43ab-81e4-a98a547918cd.json",
+        "sha256": "22e07a08bc7ffaab4155ae163a4e1651cb011fa197285110d4ee51336ab2193a",
+        "split": "evolution"
+      },
+      {
+        "id": "9b7bc335-06b5-4cd3-9119-1a649c478509",
+        "stratum": "thunderbird",
+        "group": "d56fcbcca36db58356df382b72b7d7b2d600460282b10af18f0db46e120bfa85",
+        "path": "tasks/9b7bc335-06b5-4cd3-9119-1a649c478509.json",
+        "sha256": "66c6e5e35b8453a1e813f81d58348d51f9b490f9f10abbddd59da78040669762",
+        "split": "evolution"
+      },
+      {
+        "id": "4e6fcf72-daf3-439f-a232-c434ce416af6",
+        "stratum": "libreoffice_calc",
+        "group": "028006ccd3e4c8cdeb047f528dae326d2b7141adcdb021d7ef76cba61f412c6e",
+        "path": "tasks/4e6fcf72-daf3-439f-a232-c434ce416af6.json",
+        "sha256": "cc9ff2d1aaefbf885735a2bb57ebb528c4429b20ffd04a1f8edcd4a07041f948",
+        "split": "evolution"
+      },
+      {
+        "id": "2b9493d7-49b8-493a-a71b-56cd1f4d6908",
+        "stratum": "multi_apps",
+        "group": "d439e784844da45c9e98969f367dc85aeb63a659907d2dbf248d7c68d33bb961",
+        "path": "tasks/2b9493d7-49b8-493a-a71b-56cd1f4d6908.json",
+        "sha256": "67e6e8a512387aed0021b1aad48209116fae02ca77eaeb366c11640ddb68d0d0",
+        "split": "evolution"
+      },
+      {
+        "id": "98e8e339-5f91-4ed2-b2b2-12647cb134f4",
+        "stratum": "multi_apps",
+        "group": "a5733d9359a422a33c12c0b3225a31682119b954b0490dfd06cc57ca4be2e98c",
+        "path": "tasks/98e8e339-5f91-4ed2-b2b2-12647cb134f4.json",
+        "sha256": "ade3ffccf98fb30ab83f975f257d66b3889a33161a327de9b17cd85678f91725",
+        "split": "evolution"
+      },
+      {
+        "id": "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+        "stratum": "vlc",
+        "group": "8a41ff8c4ebb9f942d0222a367538661f0518eaa0de83a9de210afbc0332189f",
+        "path": "tasks/9195653c-f4aa-453d-aa95-787f6ccfaae9.json",
+        "sha256": "4d1d46c2a3c461edcca7335bbcfcc14a19d2aaa9fa2c7f2c9bb51a61ad8e7b20",
+        "split": "evolution"
+      },
+      {
+        "id": "873cafdd-a581-47f6-8b33-b9696ddb7b05",
+        "stratum": "multi_apps",
+        "group": "538dc0a1ebe2fe591a8fcc7919def3510f6f206e6d7d2238a798b8f150530a40",
+        "path": "tasks/873cafdd-a581-47f6-8b33-b9696ddb7b05.json",
+        "sha256": "d844f286123e3862cfc644de31f618fe45711583f5d4479942217ab838daa73c",
+        "split": "evolution"
+      },
+      {
+        "id": "09a37c51-e625-49f4-a514-20a773797a8a",
+        "stratum": "multi_apps",
+        "group": "ffbd85fef48a2ec683334679f0a9107a0bce1242333f04ed4b9daa0925d08583",
+        "path": "tasks/09a37c51-e625-49f4-a514-20a773797a8a.json",
+        "sha256": "47f51d759674a58a29c923fbf4d7d16438edd5a67792c62d7d42e161c3360e5f",
+        "split": "evolution"
+      },
+      {
+        "id": "3ef2b351-8a84-4ff2-8724-d86eae9b842e",
+        "stratum": "libreoffice_writer",
+        "group": "43c66c4a3b5e6e1633a4ba4c6ec98584c957fca428ab26e2d2ab79536a80e8e7",
+        "path": "tasks/3ef2b351-8a84-4ff2-8724-d86eae9b842e.json",
+        "sha256": "4a78ade0632e1b3134a6224850243377da8b6b3140214d24742d1ddf4a6fb84b",
+        "split": "evolution"
+      },
+      {
+        "id": "ef9d12bd-bcee-4ba0-a40e-918400f43ddf",
+        "stratum": "libreoffice_impress",
+        "group": "0d79b30452fc08c0acb1298a5f76b040490aa02ae246a3cd6699342c8a30e8df",
+        "path": "tasks/ef9d12bd-bcee-4ba0-a40e-918400f43ddf.json",
+        "sha256": "95af4700a7ab92b518749467d727557f72d398ad28852857372978e86be2d3df",
+        "split": "evolution"
+      },
+      {
+        "id": "0a0faba3-5580-44df-965d-f562a99b291c",
+        "stratum": "libreoffice_writer",
+        "group": "69a23ac62be58b3ba9c3c7ef123692cec7be972b9bf8394300123a507c48f503",
+        "path": "tasks/0a0faba3-5580-44df-965d-f562a99b291c.json",
+        "sha256": "8a6dba40b4279df2bcad960c9d2918ff13996185572ee2b6c985a3d9f643bfe8",
+        "split": "evolution"
+      },
+      {
+        "id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+        "stratum": "chrome",
+        "group": "0c6dc088dc91eeb32bd05c3dc51ae7cded98b6cdc2cf9681bcfbfd81c61c7b9d",
+        "path": "tasks/2ad9387a-65d8-4e33-ad5b-7580065a27ca.json",
+        "sha256": "4ddb526e5f3b9efa72a01e3ccae86ee4d698f480e4a526f9dfde85fd9499559c",
+        "split": "evolution"
+      },
+      {
+        "id": "da52d699-e8d2-4dc5-9191-a2199e0b6a9b",
+        "stratum": "multi_apps",
+        "group": "272a380cf1620ed3e6f3045983eaf60df23c4ab8205ac08e7cdc9ea22ed1bcd9",
+        "path": "tasks/da52d699-e8d2-4dc5-9191-a2199e0b6a9b.json",
+        "sha256": "8f692ca1aab95f07b8e4f85672e7340156e0157936aa773118f0a882906eccf6",
+        "split": "evolution"
+      },
+      {
+        "id": "b070486d-e161-459b-aa2b-ef442d973b92",
+        "stratum": "chrome",
+        "group": "befe7be398e405470fd3d5ceb569c91fe9a8a54eb6efd87c21db4e16130b8438",
+        "path": "tasks/b070486d-e161-459b-aa2b-ef442d973b92.json",
+        "sha256": "c734fb1a2d177ac112ada4302687112f27bac248ac4f93fc741deb690558e1c4",
+        "split": "evolution"
+      },
+      {
+        "id": "0a211154-fda0-48d0-9274-eaac4ce5486d",
+        "stratum": "libreoffice_impress",
+        "group": "af02bfc4508eee3ea16cf2990e4a7580319a15b50a94595a9bbfae9e8004af47",
+        "path": "tasks/0a211154-fda0-48d0-9274-eaac4ce5486d.json",
+        "sha256": "c5107d1a69b09c005f02250f61622e96627e4338631b1dd8cf086929854e15ab",
+        "split": "evolution"
+      },
+      {
+        "id": "fe41f596-a71b-4c2f-9b2f-9dcd40b568c3",
+        "stratum": "os",
+        "group": "8175b02457becfbdf758cc015a7e337a1dd3b8f14b4e55adde408c661d7a0a6d",
+        "path": "tasks/fe41f596-a71b-4c2f-9b2f-9dcd40b568c3.json",
+        "sha256": "2defe362e7e50f0de1ea7d1b076df263165b3958a023740ba075dd3a776533b1",
+        "split": "evolution"
+      },
+      {
+        "id": "3720f614-37fd-4d04-8a6b-76f54f8c222d",
+        "stratum": "chrome",
+        "group": "83ba73a442bc196ba5fec264f878ecc10856239f85d442a3d702c92420e3baba",
+        "path": "tasks/3720f614-37fd-4d04-8a6b-76f54f8c222d.json",
+        "sha256": "decd234bd4ec430aae757235fe347b641b0858b79664ebe572feecb4707181fd",
+        "split": "evolution"
+      },
+      {
+        "id": "ecb0df7a-4e8d-4a03-b162-053391d3afaf",
+        "stratum": "libreoffice_calc",
+        "group": "5a3e612e3c6d856e59fbb36c816d4a329d63bd84991aea4bb9aa5224b408bba2",
+        "path": "tasks/ecb0df7a-4e8d-4a03-b162-053391d3afaf.json",
+        "sha256": "7011efda37467e2afc1073cd0d2236462ba353319426f8889180787c8af73684",
+        "split": "evolution"
+      },
+      {
+        "id": "357ef137-7eeb-4c80-a3bb-0951f26a8aff",
+        "stratum": "libreoffice_calc",
+        "group": "573a43c3589adbc757aa0d959796d6d267a7e8f4d6a8abee510108c12cdb5cf6",
+        "path": "tasks/357ef137-7eeb-4c80-a3bb-0951f26a8aff.json",
+        "sha256": "c7cb07720392d1fd5da5aa323e989d8e9d772de02b8317b0f05370d6ab896511",
+        "split": "evolution"
+      },
+      {
+        "id": "d9b7c649-c975-4f53-88f5-940b29c47247",
+        "stratum": "multi_apps",
+        "group": "016661256d264bb8d6aa58c92023f36df8af809988cf24caeb88b475da15ac47",
+        "path": "tasks/d9b7c649-c975-4f53-88f5-940b29c47247.json",
+        "sha256": "5044e1660a498e5e16022d57cbe23b7e49b84fbb61530b147f4e4b08453f1a21",
+        "split": "evolution"
+      },
+      {
+        "id": "dfac9ee8-9bc4-4cdc-b465-4a4bfcd2f397",
+        "stratum": "thunderbird",
+        "group": "7e1cc3bd58615a3b2edd9353c3c911209eb89f6833b973177d16176e42910f94",
+        "path": "tasks/dfac9ee8-9bc4-4cdc-b465-4a4bfcd2f397.json",
+        "sha256": "a6481280f1d740920ce499da2e299364cf5c3b9dedb862c7a3017542c126c672",
+        "split": "evolution"
+      },
+      {
+        "id": "b21acd93-60fd-4127-8a43-2f5178f4a830",
+        "stratum": "libreoffice_writer",
+        "group": "619e10eb9b685926f7529748c45fb55cd7ce13f3b186aba09fd1cc8663e886eb",
+        "path": "tasks/b21acd93-60fd-4127-8a43-2f5178f4a830.json",
+        "sha256": "bed2fc55cee47d767ff3e93f948f2800305db3c59debc3852533430cbfc2fef7",
+        "split": "evolution"
+      },
+      {
+        "id": "0bf05a7d-b28b-44d2-955a-50b41e24012a",
+        "stratum": "libreoffice_calc",
+        "group": "aa4c73d7e99a987a9b535714c8ab0592ef659d4afe991a7bdb06eac2a89a7b20",
+        "path": "tasks/0bf05a7d-b28b-44d2-955a-50b41e24012a.json",
+        "sha256": "e40b3a8f1429e121dbf0cd6e4a6c5ee2fe2abede5b0e5719e864c9bf2972cacd",
+        "split": "evolution"
+      },
+      {
+        "id": "c2751594-0cd5-4088-be1b-b5f2f9ec97c4",
+        "stratum": "multi_apps",
+        "group": "70c450c57548fab127c7e7b183561a14937cae8b32795499d9834d89d82b9f85",
+        "path": "tasks/c2751594-0cd5-4088-be1b-b5f2f9ec97c4.json",
+        "sha256": "92785dcbee2be4c1c54b8d5362642226b8c36c809eecb6f6d4e14674840fc455",
+        "split": "evolution"
+      },
+      {
+        "id": "e2dd0213-26db-4349-abe5-d5667bfd725c",
+        "stratum": "gimp",
+        "group": "39fa84f8d3316440614d781bcbf2d7a6b07ae1f600ebcc812efbce5e5d5a5abe",
+        "path": "tasks/e2dd0213-26db-4349-abe5-d5667bfd725c.json",
+        "sha256": "f7595569494a880fb7bc37f899681a8b08d5ea5708b0be8e00d60c4c0c8665af",
+        "split": "evolution"
+      },
+      {
+        "id": "e2b5e914-ffe1-44d2-8e92-58f8c5d92bb2",
+        "stratum": "vs_code",
+        "group": "917aaa728bd216fe6067641bf7289237a3a181dfe2d77dd6d55cb8c25c7b3362",
+        "path": "tasks/e2b5e914-ffe1-44d2-8e92-58f8c5d92bb2.json",
+        "sha256": "e7cea7ad388610037927a0bb49d1ce455028ffabd27a60b7b64871329d9ddf74",
+        "split": "evolution"
+      },
+      {
+        "id": "a434992a-89df-4577-925c-0c58b747f0f4",
+        "stratum": "libreoffice_impress",
+        "group": "757671abf1a922adea92091e1adc4109f69a39a55cad0960b2ebae927d3a2eda",
+        "path": "tasks/a434992a-89df-4577-925c-0c58b747f0f4.json",
+        "sha256": "e8059005080b2fe8e339159d2521532dd751cb3ff2995908d1d4c21d89022ea2",
+        "split": "evolution"
+      },
+      {
+        "id": "227d2f97-562b-4ccb-ae47-a5ec9e142fbb",
+        "stratum": "multi_apps",
+        "group": "5f6bc29a671635159a338bef712592c504ab8eaea7222c53d54e439fb13a85b3",
+        "path": "tasks/227d2f97-562b-4ccb-ae47-a5ec9e142fbb.json",
+        "sha256": "227b0aa19cb5001b2fa5bfbd1cd25f078b3309da43fee11d1f52def842b06054",
+        "split": "evolution"
+      },
+      {
+        "id": "81c425f5-78f3-4771-afd6-3d2973825947",
+        "stratum": "multi_apps",
+        "group": "a3307001b9241fbc68609887283d82410922f8a1a059539a91f6172e64778dab",
+        "path": "tasks/81c425f5-78f3-4771-afd6-3d2973825947.json",
+        "sha256": "933d8c24b34c87ee5e6f13bca078e06bc6746a2c3fab53226d466b32f820a315",
+        "split": "evolution"
+      },
+      {
+        "id": "44ee5668-ecd5-4366-a6ce-c1c9b8d4e938",
+        "stratum": "chrome",
+        "group": "5404ed81c414836f6599f4333ca23555707cf3bd949c7cd3f910a158a6d9a507",
+        "path": "tasks/44ee5668-ecd5-4366-a6ce-c1c9b8d4e938.json",
+        "sha256": "5e0285773c2cac1bf3373d6c83077f154d593900ef8406a42f42ace76e547eba",
+        "split": "evolution"
+      },
+      {
+        "id": "fc6d8143-9452-4171-9459-7f515143419a",
+        "stratum": "chrome",
+        "group": "aba0475dc4e04e1db820db03d69e5bd621b25935ab8919f5fdb59905d8213b87",
+        "path": "tasks/fc6d8143-9452-4171-9459-7f515143419a.json",
+        "sha256": "346a2a161e3301dbcb24274cb9b5375d2309841280104c243f8517791a354f27",
+        "split": "evolution"
+      },
+      {
+        "id": "7e429b8d-a3f0-4ed0-9b58-08957d00b127",
+        "stratum": "libreoffice_calc",
+        "group": "ebc73c3f8586fcd00779d839cbb45f5e780028851ebc6b74d72a874cc509438c",
+        "path": "tasks/7e429b8d-a3f0-4ed0-9b58-08957d00b127.json",
+        "sha256": "f3c3058fc15008d37ba60f5aee8b179d094d804348e8089f4c5b3f2d940410ef",
+        "split": "evolution"
+      }
+    ],
+    "initial_graph": {
+      "entry": "solve",
+      "max_visits": 32,
+      "nodes": [
+        {
+          "id": "solve",
+          "next": null,
+          "role": "solver",
+          "when": "always"
+        }
+      ]
+    },
+    "initial_version_id": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+    "initial_task_experiences": 0,
+    "initial_collaboration_experiences": 0,
+    "learning_every_valid_trajectories": 4,
+    "workflow_evolution_both": true,
+    "task_memory_learning_and_retrieval": {
+      "with_memory": true,
+      "without_memory": false
+    },
+    "release_policy": "unchanged zh_real_fragment_trial_v4; paired same-input real model next-action replay; zero GUI; local_executable_trial; quality_gain_proven=false",
+    "per_variant_concurrency": 4,
+    "total_concurrency": 8,
+    "shared_capacity": {
+      "OS": 16,
+      "independent_cold": 4,
+      "models": 32,
+      "model_start_interval_seconds": 2
+    },
+    "limits": {
+      "GUI_calls": 50,
+      "all_role_model_calls": 150,
+      "effective_seconds": 7200
+    },
+    "budget": "original cumulative OS 1000 CNY SQLite, all charges and reserves retained",
+    "historical_graph_experiences_imported": false,
+    "test75_percent_used": false,
+    "engineering_failure_policy": "stop affected variant admission; paid siblings drain; no automatic replay; other variant continues",
+    "final_incomplete_batch": "keep last two valid trajectories; no forced extra learning"
+  },
+  "verification": {
+    "at": 1794274731.0227838,
+    "passed": true,
+    "checks": {
+      "only_task_memory_feature_differs": true,
+      "original_six_arm_matrix_unchanged": true,
+      "same_single_solver_start": true,
+      "both_groups_really_evolve_graph": true,
+      "without_memory_never_learns_or_reads_task_memory": true,
+      "with_memory_learns_and_reads_task_memory": true,
+      "four_trace_checkpoint_valid": true,
+      "paired_fragment_and_screenshot_hash_valid": true,
+      "with_memory/next_frame_refresh": true,
+      "with_memory/final_step_without_next_decision": true,
+      "without_memory/next_frame_refresh": true,
+      "without_memory/final_step_without_next_decision": true,
+      "original_core_tests_passed": true,
+      "with_memory_real_GUI_official_score_and_trace": true,
+      "without_memory_real_GUI_official_score_and_trace": true
+    },
+    "core_tests": {
+      "at": 1794274119.5246964,
+      "run": 142,
+      "passed": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "success": true,
+      "real_model_calls": 0,
+      "real_GUI_actions": 0
+    },
+    "real_model_preflight_calls": 0,
+    "diagnostic_GUI_actions": 4,
+    "preflight_results_excluded_from_training": true,
+    "preflight_recording_repair": {
+      "at": 1794274524.6784778,
+      "reason": "decision-frame refresh overwrote immediate post-dispatch frame; defer transition binding to actual next decision observation, retain separate dispatch receipt",
+      "old_preflights_preserved": true,
+      "old_model_calls": 0,
+      "old_containers_absent": true,
+      "bounded_zero_model_retry": 1,
+      "real_paid_experiment_started": false
+    }
+  },
+  "prepared": {
+    "at": 1794273764.443448,
+    "original_source_sha256": "0b02bf49f48374f2bc93d3de80ced29e32de1b84a24c29d4356d84d7988277e0",
+    "original_source_files": {
+      "additive/config.py": "9fa4b65136eb7ffac0fa43897c45942cc0a977b6179b8ffb89c3b44054967808",
+      "additive/runner.py": "9ecaebd0417b65e8f5aa20fe6270b1aea070dbb9d0a3039db3c0dfe5211f0184",
+      "additive/cua_lite.py": "c47fe8f3d34856dc26b94b28e26e03171be8761523d3506055a6f6bd83e3cd53",
+      "additive/proposal.py": "82d27bd4fe4c8a00ae7b1872ffb5c6b43c0862c2074d4f6baacebeac0e34b0f6",
+      "additive/evolution.py": "e279a0303f2dc21f61add3dd6dd4fb1d431b7f6efcf65d2137c3f871f3d2cd79",
+      "additive/manifest.py": "9461c5cdd96ef9adc737ef7f5cb9d41df47a32345158b1848fd3550d14f3da60",
+      "additive/client.py": "013ee57a67838f1a0bc051442d4ce62a4681bfac6b8632398417f566ac44a4f2",
+      "additive/replay.py": "d03497b463034d295719c44105e33ec9b0b6564bd17020c0ff06633d69b3f584",
+      "additive/actions.py": "7a8552d77d78f9ed3bcf52da4c0e3c888a707206211053f9f8285e0baa537f19",
+      "additive/prepare.py": "d1271c76f5756cb80944cd561991d0c7ba25dada2b43dc6969080311bc7d45ff",
+      "additive/fragments.py": "7b6f971a8e31b3711c04e05f60b40ded37cf172cd9e1d5842e52c731c593dc82",
+      "additive/webarena_lite.py": "b873b6ba9f2a525e690b94979a17f3afd5ae91ad0752296c0f449b6a57362554",
+      "additive/protocol.py": "086fbb3dc701f7432ed4af873308cd649a5c2bc768afe34f87cf65071529626d",
+      "additive/graph.py": "94cdd762f43418c0fcf04bf3274444b861c169c0ec80f36574e82d012609b7d3",
+      "additive/launch.py": "84ca4b00f44fb8e8d61be0e7aad7e9474bc8e49d4e38b40ea03fad7da4d37c5f",
+      "additive/agent.py": "4c39ff857a93eada966cecfd09ca48da21b0e4226e5b53535a6993dd37de33eb",
+      "additive/__init__.py": "6d2f5bc86ce2584cf3eb34a58e5e2e7689ddc36379b9473d8b3b985b36d4eba5",
+      "additive/experiment.py": "af0371579906e9b3ff62f6b5c0133673681d0eaab30b2babcb86c2ceab3757e6",
+      "additive/memory.py": "b7f6f9372190079fb896c67de552f27701c07a13db1cbb35d8c0e86c1820e35a",
+      "yz_source/python/compat.py": "dfd10b5c124ba2efaa5852eb58e7e8098ef53c5141321fa5d91d1c5ba86d29b0",
+      "yz_source/python/osworld_environment.py": "70233fc10cbd6c6ecc67c1f00495f736e695e14fe8b74da456ce5d1c0600e303",
+      "yz_source/python/answer_artifact.py": "7e40a00eff8bb7e3c8707f2c696d0d05f216f78263fbb37f922bb91a952fcf77",
+      "yz_source/python/observation.py": "ec920e02344b620215f27ec49e5be531bb7e5f26d841a2be21b85fd54187aec3",
+      "yz_source/python/batch_learning.py": "56948948cf1109584093ca5b426e9c46d19c63697fd750a403f7a962863fbcb0",
+      "yz_source/python/protocol_feedback.py": "b8115240d35704c23a2f7c0a7a36d1a8df4a96b690942e0d861c4ac3361e4bdc",
+      "yz_source/python/recovery.py": "a799944d4c41e29753007612893470592e4b2e7c412c535be7685d019ecf7ea6",
+      "yz_source/python/structured_input.py": "f8405d44de9affa9915d1128eb8a600917c6e70f52848b8ad971a5a311588905",
+      "yz_source/python/provider_pause.py": "54cce97063a4f0561dcd0a82617b9aaa690ed7cbd414205655034670fe47ecb2",
+      "yz_source/python/request_gate.py": "9757efc5089098b8c867079645f068642d5bb0f70431dbedece1d6fa5ae81fe1",
+      "yz_source/python/run_osworld.py": "e7d3c952165e553d8bbf5bb5b57cedbc0bd28b3054b0218dea8f5157211b87f4",
+      "yz_source/python/outcomes.py": "a964ce60259b0e4a4a4053d4829747c530d16e2248dc85e5cf5084d3d27b361b",
+      "yz_source/python/protocol_normalization.py": "87bf65a657ac51f39cd6e2db45353c8088bb49790e877280ef95c4ded3d911f3",
+      "yz_source/python/upstream.py": "4a1d1466e5a11422aef619da906772bbfec3187fcda99ae9f5447e6434eb6115",
+      "yz_source/python/gui_sync.py": "de224b218c723a34e4a83fc38f1138854fecfb53f98f548690a764de4bce45bb",
+      "yz_source/python/agent_eval_critic.py": "2bf237b78b71b91503142e1479f18cd7f586d56e34706fc41532ccc25ad83ae5",
+      "yz_source/python/actions.py": "9b9dcc6452da798eaf76c023eea4ab17d7b159cf56aab0b2d1be24c13384f98b",
+      "yz_source/python/runtime.py": "cee6a1c010df1a0f851acc02a8d6194ae719e859001f526237d20117a3db99bb",
+      "yz_source/python/gui_action_schema.py": "e8146f88925cab89345e7fb3a658a9386fd44d78427847c69cc61f25ee3d0290",
+      "yz_source/python/shared_budget.py": "a4e3383828327b72c2a4bc3405c4e318c4020be56f6e1aadf7b2e3b372dfb776",
+      "yz_source/python/collaboration_config.py": "0da8d3e59a103e6291e6908b390e377ca07fffed140ab0c0e92520529e57f181",
+      "yz_source/python/suz_agent.py": "a4098cb0fc713c61bc357b82ea2773e34ae9b453244accd2b9301d52d25afaab",
+      "yz_source/python/collaboration_learning.py": "6694a236b1269594b8234e0fe413f6f44ec7af63f6e736dacea44f17c411867d",
+      "yz_source/python/deadline_guard.py": "f80c92ef20724c3fa13ebbe7bf7fd28b111284675359843530a3580c06d21d9b",
+      "yz_source/python/ui_interruptions.py": "e60aca55789e183db1f1bed32b01123a9705b74881e953d65443b510b9654a69",
+      "yz_source/python/online_ablation.py": "b002870fd6257ad2fcc3262fd121112b1154588edf665cf05d3297b4047d10e1",
+      "yz_source/python/evaluation_runner.py": "d2674421f7c060718202e833a674c23a0638e0696d19cf850a2ddcd09c24f141",
+      "yz_source/python/streaming.py": "6b01bdcc54aedab6b469d02358020495a852cad4a04904bc6ce6a6b17e05632c",
+      "yz_source/python/gui_controls.py": "e7e60f45ac9660aeb377babfe12a04468a2ea61f011b29d7e371c2389a72bfc0",
+      "yz_source/python/main_workflow_trace.py": "256a43cda45f11e70d9cd6535b8d0ed261e415d810a142b367ae06e644833f0c",
+      "yz_source/python/goal_policy.py": "54ef848d96c59e881402c64ff263ed093b6612a8205a88304066f2a7cf23e2a3",
+      "yz_source/python/main_workflow_evaluation.py": "7054f061fa23af80d7293728ede547b4c50af461eb1655f0c59a22e64189f3f6",
+      "yz_source/python/local_scenarios.py": "b8f905f113730291678cc6690aa31826205564068ede90c15cd2e44a546fa846",
+      "yz_source/python/offline_demo.py": "3a34cb406216913503f7a1d630eb2a464ef89daf69c4fc55db1f15a4b9b09b1a",
+      "yz_source/python/runtime_policy.py": "a1c28a18080a506c1996afe90995b76547fa36f260cf01a2ca0ed2f920614145",
+      "yz_source/python/workflow_execution.py": "5d9f08ae9cc77cfee3358886fbd16706a299cec93b7a4fb7e92e41d2e5f5f3b5",
+      "yz_source/python/task_lifecycle.py": "37c0841a8e76611d41832215fa832d62f8e77bb7fd9d6db87cac10361ce5a555",
+      "yz_source/python/__init__.py": "bd763c6e9c978d74a7e5eb02130fd62ed777cade75cda2978173faa7524f5d7a",
+      "yz_source/python/osworld_assets.py": "86d538feea4585398910bbe07417c32667e568bfd0d762aa3322de74c9e14f58",
+      "yz_source/python/coverage_preflight.py": "fc7f823233a2cb78ae5f17320cae75c42c65c82ab7161d7f8ca9802b9b966e2f",
+      "yz_source/python/route_actions.py": "9342a814469dca8ae6b6696cfd4a40bb86fef704d706c3d162e9c658848dc0ad",
+      "yz_source/python/gui_normalize.py": "000dd9f4aa9f37cd098deb250dc65f3e0ac23a1c99f9151588bb2fe0997ec5ad",
+      "yz_source/python/curl_transport.py": "55442b3d74d7d981b1afdee41fd3f01f038a42d1b04764110ca6b97cc971f96f",
+      "yz_source/python/miniwob_adapter.py": "a0a4f082fcc4177740fb7cc8e44d9e52a36db87da3e868cd80ae683b2893c155",
+      "yz_source/python/visual.py": "644693eaa55110daa0ae07c767a1bc84db4258045f86771c8907f38d239cc4d4",
+      "yz_source/python/main_workflow_execution.py": "5256699f9dc8bf081ecb1dafef89d599caea9a0282f471a705c738d6bf0ee64b"
+    },
+    "only_algorithm_source_extension": "config.py adds explicit full_no_task_memory alias; original public ARMS matrix unchanged",
+    "configs": {
+      "with_memory": "1c576b74446ac441bb9a54a3509773e9397590e0bc6b16b04c4aae63b9a1b7bb",
+      "without_memory": "502b53907d14a16d187052143f760407d6b3cf4ff63914cefd0fbe17767054fb"
+    },
+    "same_single_solver_empty_start": true,
+    "old_initial_config": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3/maintenance/expansion-150/prepared/full.json",
+    "old_initial_config_sha256": "1f274ca5fa31efcdaafea5b09cfcd58162e316633d31962e494fe0ffac2e1eb0",
+    "actual_model_calls": 0,
+    "actual_GUI_actions": 0
+  },
+  "initial_graph_frozen_for_run": false,
+  "initial_graph_common": true,
+  "historical_graph_or_memory_imported": false,
+  "source_code_release_immutable": true
+}

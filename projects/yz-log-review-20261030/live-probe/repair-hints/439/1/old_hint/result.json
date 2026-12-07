@@ -1,0 +1,115 @@
+{
+  "task": "439",
+  "variant": "old_hint",
+  "repeat": 1,
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market — cancelled order #000000172 item 'I Love My Tuxedo Cat T-Shirt' (SKU B0844BWS76) reordered into shopping cart",
+      "requested_effect": "Identify the cat t-shirt from the 2022 cancelled order and add it back to the cart with matching options",
+      "observed_effect": "Order #000000172 shows 'Canceled', Order Date August 12, 2022, containing 'I Love My Tuxedo Cat T-Shirt' (Fit Type Men, Size Large, $13.98); the current cart (F31) contains the same t-shirt, Men/Large, $13.98, qty 1, persisted after navigation",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F31",
+        "T16_0",
+        "F17",
+        "F18",
+        "F28",
+        "T31_0"
+      ],
+      "reason": "Historical order view establishes the cancelled 2022 cat t-shirt identity; final cart state shows the identical product with matching options and quantity, confirming the reorder persisted"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F31",
+          "T16_0",
+          "F17"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2",
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E28",
+          "E29",
+          "E30",
+          "E31"
+        ],
+        "reason": "All sub-obligations (identify cancelled 2022 order item, add to cart, persistence) are supported by raw screenshots; no omitted original requirements",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "T16_0",
+          "F17",
+          "F18"
+        ],
+        "basis": "historical_event",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "T16_0 shows order #000000172 marked 'Canceled' with Order Date August 12, 2022; F17/F18 show the line item 'I Love My Tuxedo Cat T-Shirt', SKU B0844BWS76, Fit Type Men, Size Large, $13.98",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F28",
+          "F31",
+          "T31_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E28",
+          "E29",
+          "E31"
+        ],
+        "reason": "F28 shows 'You added I Love My Tuxedo Cat T-Shirt to your shopping cart' after selecting Men/Large; F31/T31_0 cart lists the t-shirt at $13.98 with Fit Type: Men, Size: Large, matching the historical order",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F29",
+          "F30",
+          "F31"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E29",
+          "E30",
+          "E31"
+        ],
+        "reason": "Cart badge shows 4 items in F29; the t-shirt remains visible in the cart across F30 and the final F31 frame after scrolling, demonstrating the reorder persisted",
+        "next_step": "none"
+      }
+    ]
+  },
+  "seconds": 16.24254817602923,
+  "hint_chars": 222
+}

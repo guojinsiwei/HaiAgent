@@ -1,0 +1,244 @@
+import {posix} from 'node:path';
+import {commandIdentity, digest} from './policy.mjs';
+import {deliveryPaths} from './progress.mjs';
+import {artifactTarget} from './artifacts.mjs';
+import {relativeTarget} from './memory.mjs';
+import {verificationKey} from './verification-identity.mjs';
+import {ambiguousPresenceMarker,reviewInstructionLines} from './public-contract.mjs';
+
+const regexLiteral=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+
+// Resolve ordinary sentence punctuation and explicit multi-line output lists
+// only after the Solver submits. Use V7's existing path and root checks.
+const negation=/\b(?:not(?! only\b)|never|without|avoid|exclude[ds]?|excluding|except|forbidden|prohibited|omit|no|don't|mustn't)\b|禁止|不要|不得|无需/iu;
+function affirmativeText(text) {
+  const clauses=text.split(/(?<=[.!?。！？])\s+|[;；]|,?\s+\b(?:but|instead)\s+|,?\s+\band\s+(?=(?:do\b|never\b|create\b|write\b|save\b|produce\b|generate\b))/iu);
+  return clauses.map(clause=>{
+    const at=clause.search(negation);
+    if(at<0)return clause;
+    // Preserve an affirmative action before a subordinate prohibition. A noun
+    // preceding "must not exist" is not itself an affirmative action.
+    const prefix=clause.slice(0,at);
+    return /\b(?:generate|create|produce|write|save|deliver)\b|生成|创建|保存|交付/iu.test(prefix)?prefix:'';
+  }).filter(Boolean).join('\n');
+}
+export function submissionPaths(task,root) {
+  const lines=[],listedPaths=new Set();
+  let outputList=false,excludedList=false;
+  for(const line of reviewInstructionLines(task,{listedPaths})) {
+    const item=/^\s*(?:[-*+]|\d+[.)])\s/.test(line);
+    if(line.trim() && !item){outputList=false;excludedList=false;}
+    const positive=affirmativeText(line);
+    if(!positive && negation.test(line) && /[:：]\s*$/.test(line)) {
+      excludedList=true;
+      lines.push('#'); // end an earlier "Required outputs" section
+    }
+    if(excludedList)continue;
+    if(positive)lines.push((outputList?'Save ':'')+positive.replace(/\.(?=\s|$)/g,''));
+    if(/\b(?:write|save|output|produce)\b.*\b(?:files?|paths?|as|to)\s*:\s*$/i.test(positive))outputList=true;
+  }
+  const paths=new Set(deliveryPaths(lines.join('\n'),root));
+  for(const raw of listedPaths) {
+    try {
+      const key=root?artifactTarget(root,raw):relativeTarget(raw.replace(/^\/app\//u,''));
+      if(!/^(?:tests|solution|logs\/verifier|\.git)\//u.test(key))paths.add(key);
+    }catch{} // Explicit lists use the same configured artifact roots.
+  }
+  return [...paths];
+}
+
+export function newFailureSince(evidence,nextEvidence) {
+  const old=new Set(),recent=[];
+  for(const row of Object.values(evidence)) {
+    if(!row.complete || !row.executed || row.nativeToolError || !Number.isInteger(row.exitCode) || row.exitCode===0)continue;
+    const signature=digest([row.command,row.exitCode,row.rawHashes??[row.stdout,row.stderr]]);
+    if(Number(row.id.slice(1))<nextEvidence)old.add(signature);
+    else recent.push(signature);
+  }
+  return recent.some(key=>!old.has(key));
+}
+
+// Resolve only literal paths. An unknown cwd cannot identify an absolute
+// loader error by basename alone.
+function checkPath(base, name) {
+  const normalized = posix.normalize(name.replaceAll('\\','/'));
+  if (/^(?:[a-z]:)?\//i.test(normalized) || !base) return normalized;
+  return posix.join(base.replaceAll('\\','/'), normalized);
+}
+
+function checkerEntry(receipt, workspace) {
+  const command = receipt.command.command;
+  let cwd = checkPath(workspace, receipt.command.workdir || '.');
+  let invocation = commandIdentity(command);
+  if (invocation[0]!=='literal') {
+    const stages = command.split('&&');
+    if (stages.length!==2) return false;
+    const [kind,cd,args] = commandIdentity(stages[0]);
+    if (kind!=='literal' || cd!=='cd') return false;
+    const directory = args.length===2 && args[0]==='--' ? args[1] : args.length===1 ? args[0] : null;
+    if (!directory || directory.startsWith('-')) return false;
+    cwd = checkPath(cwd,directory);
+    invocation = commandIdentity(stages[1]);
+  }
+  if (invocation[0]!=='literal') return false;
+  const [,interpreter,args] = invocation;
+  const script = args[0]==='--' ? args[1] : args[0];
+  if (!script || script.startsWith('-')) return false;
+  const exe = posix.basename(interpreter);
+  if (!/^(?:python(?:\d+(?:\.\d+)*)?|node)(?:\.exe)?$/i.test(exe)) return null;
+  return {exe,cwd,path:checkPath(cwd,script)};
+}
+
+export function checkerEntryTarget(receipt, workspace) {
+  const entry=checkerEntry(receipt,workspace);
+  if (!entry || !workspace) return null;
+  try {return artifactTarget(workspace,entry.path);} catch {return null;}
+}
+
+// Distinguish the missing checker itself from a missing input of that checker.
+export function checkerUnavailable(receipt, task, workspace) {
+  if (!receipt.observation_complete || !receipt.execution_identity?.exact_command ||
+      ['tool_error','not_executed','unknown'].includes(receipt.command_execution)) return true;
+  if (receipt.command_execution!=='failed') return false;
+  const entry=checkerEntry(receipt,workspace);
+  if(!entry)return false;
+  const {exe,cwd}=entry, stderr=String(receipt.stderr);
+  let missing;
+  if (/^python(?:\d+(?:\.\d+)*)?(?:\.exe)?$/i.test(exe)) {
+    missing = stderr.match(/^[^\r\n]*?python(?:\d+(?:\.\d+)*)?(?:\.exe)?: can't open file ['"](.+?)['"]: \[Errno 2\] No such file or directory\s*$/im)?.[1];
+  } else if (/^node(?:\.exe)?$/i.test(exe) && !/^Require stack:/im.test(stderr)) {
+    missing = stderr.match(/^Error: Cannot find module ['"]([^\r\n]+)['"]\s*$/m)?.[1];
+  }
+  if(!missing || checkPath(cwd,missing)!==entry.path)return false;
+  const paths=[entry.path,checkerEntryTarget(receipt,workspace)].filter(Boolean);
+  return !paths.some(name=>new RegExp('(?<![\\w./-])'+regexLiteral(name)+'(?![\\w/-]|\\.[\\w-])','u').test(task.replaceAll('\\','/')));
+}
+
+function usableReceipt(row) {
+  return row.check_available && row.evidence_id && row.observation_complete &&
+    row.execution_identity?.exact_command && ['succeeded','failed'].includes(row.command_execution);
+}
+
+function assertionExpected(row) {
+  if(row.command_execution!=='failed')return null;
+  const log=row.stdout+'\n'+row.stderr;
+  if(!/^(?:\s*E\s+)?\s*AssertionError\b/m.test(log))return null;
+  // Node equality errors print a structured expected value; Python emits
+  // the failing source line (pytest also prints a rewritten equality).
+  const node=/^\s*operator:\s*['"](?:strictEqual|equal|deepStrictEqual)['"]/m.test(log);
+  const match=node
+    ? log.match(/^\s*expected:\s*(?:'([^'\r\n]+)'|"([^"\r\n]+)"|(-?\d+(?:\.\d+)?|true|false))\s*,?\s*$/m)
+    : log.match(/^(?:\s*E\s+)?\s*assert\s+[^\r\n]*?\s*==\s*(?:'([^'\r\n]+)'|"([^"\r\n]+)"|(-?\d+(?:\.\d+)?|True|False))\s*(?:,\s*['"][^\r\n]*['"])?\s*$/m);
+  return match && (match[1]??match[2]??match[3]);
+}
+
+function publicLiteral(text,value) {
+  if(!value || typeof text!=='string')return false;
+  // "42" inside a filename, decimal, or another number is not a stated 42.
+  return new RegExp('(?<![\\w.])'+regexLiteral(value)+'(?!\\w|\\.\\w)','u').test(text);
+}
+
+// Only persist an obligation the harness can check again. A proposed probe's
+// exit code and a model-authored pass marker have no inherent task semantics.
+export function publicFailure(row, catalog) {
+  if (!usableReceipt(row) || row.passed || row.basis?.level!=='attributed_correctness_basis') return null;
+  for (const {id,quote} of catalog) {
+    if (!row.requirement_quotes?.includes(quote)) continue;
+    const rule=row.basis.expected_rule;
+    const markers=(row.assertions??[]).filter(a=>a.status==='not_met' && a.text?.trim() &&
+      publicLiteral(rule,a.text) && publicLiteral(quote,a.text) && !ambiguousPresenceMarker(quote,a.text)).map(a=>a.text);
+    const statedOutput=row.basis.kind==='public_spec' && typeof rule==='string' && quote.includes(rule) &&
+      row.command_execution==='succeeded' && markers.length>0;
+    // A public test runner can exit nonzero for a missing prerequisite too.
+    // Require the named invocation and an actual assertion/test failure.
+    const namedTest=row.basis.kind==='provided_test' && quote.includes(row.command.command) &&
+      row.command_execution==='failed' && /(?:^|\n)\s*(?:FAILED\b|FAIL:|AssertionError\b)|\b[1-9]\d* (?:tests? failed|failed)\b/m.test(row.stdout+'\n'+row.stderr);
+    const expected=assertionExpected(row);
+    const failedEquality=row.basis.kind==='public_spec' && publicLiteral(rule,expected) &&
+      publicLiteral(quote,expected) && quote.includes(rule) && !ambiguousPresenceMarker(quote,expected);
+    if (!statedOutput && !namedTest && !failedEquality) continue;
+    const feedback={kind:'failed_public_check',evidence_id:row.evidence_id,requirement_ref:id,
+      command:row.command.command,result:(row.stderr||row.stdout||'').slice(-750),assertions:row.assertions};
+    return {command:row.command,checker_version:row.checker_version??null,requirement:quote,markers:statedOutput?markers:[],feedback};
+  }
+  return null;
+}
+
+export function reviewConcern(receipts, verdict, catalog) {
+  const claim=verdict.counterexample;
+  const row=claim && receipts.find(r=>r.evidence_id===claim.evidence_id && usableReceipt(r));
+  const requirement=catalog.find(r=>r.id===claim?.requirement_ref);
+  if (row && requirement && row.requirement_quotes?.includes(requirement.quote) &&
+      ['stdout','stderr'].includes(claim.field) && typeof claim.quote === 'string' &&
+      claim.quote.trim() && row[claim.field]?.includes(claim.quote) && typeof claim.reason === 'string' && claim.reason.trim())
+    return {kind:'observed_discrepancy', evidence_id:row.evidence_id, requirement_ref:claim.requirement_ref,
+      observation:claim.quote.slice(0,350), reason:claim.reason.slice(0,500)};
+  return null;
+}
+
+// Return the Critic's explanation alongside the actual observations that it
+// cites. A passing self-check can establish a value conditional on an
+// interpretation without establishing that the public task chose it.
+export function unresolvedPremises(updates, openGaps, receipts, catalog) {
+  const result=[];
+  for(const update of Array.isArray(updates)?updates:[]) {
+    if(!['open','needs_reverification'].includes(update?.status) || typeof update.reason!=='string' || !update.reason.trim())continue;
+    const gap=openGaps.find(g=>g.id===update.gap_id && g.proof_obligation==='correctness_basis');
+    const requirement=gap && catalog.find(q=>q.quote===gap.requirement_quote);
+    if(!requirement || result.some(p=>p.gap_id===gap.id))continue;
+    const rows=receipts.filter(r=>r.check_available && r.passed && r.observation_complete &&
+      r.gap_ids?.includes(gap.id) && r.requirement_quotes?.includes(requirement.quote) &&
+      Array.isArray(update.evidence_ids) && update.evidence_ids.includes(r.evidence_id));
+    if(!rows.length)continue;
+    result.push({gap_id:gap.id,requirement_ref:requirement.id,requirement:requirement.quote.slice(0,800),
+      question:String(gap.detail??'').slice(0,650),critic_assessment:update.reason.slice(0,900),
+      observations:rows.map(r=>({id:r.evidence_id,stdout_tail:r.stdout?.slice(-650),stderr_tail:r.stderr?.slice(-350)}))});
+    if(result.length===2)break;
+  }
+  return result;
+}
+
+export function reconcileFailures(previous, receipts, catalog) {
+  const pending=[...previous];
+  for (const row of receipts) {
+    if (!usableReceipt(row) || row.reused_current_receipt) continue;
+    const sameCheck=issue=>verificationKey(issue.command)===verificationKey(row.command) &&
+      row.requirement_quotes?.includes(issue.requirement);
+    if (row.passed && row.basis?.level==='attributed_correctness_basis') {
+      for (let i=pending.length-1;i>=0;i--) {
+        const issue=pending[i];
+        if (sameCheck(issue) && issue.checker_version && issue.checker_version===row.checker_version &&
+            Number(row.evidence_id.slice(1))>Number(issue.feedback.evidence_id.slice(1)) &&
+            issue.markers.every(text=>row.stdout.includes(text))) pending.splice(i,1);
+      }
+    }
+    const failure=publicFailure(row,catalog);
+    if (failure) {
+      const index=pending.findIndex(issue=>sameCheck(issue) && issue.requirement===failure.requirement &&
+        issue.checker_version===failure.checker_version && digest(issue.markers)===digest(failure.markers));
+      if (index<0) pending.push(failure);
+      else pending[index]=failure;
+    }
+  }
+  return pending;
+}
+
+// Compare requested outputs and observations from the previous review's checks.
+// For tasks with no known public targets use the ordinary workspace fingerprint.
+export function submissionIdentity(state, commands, world) {
+  const requested = new Set(state.delivery?.requested_artifacts ?? []);
+  for (const name of Object.keys(state.dependencies ?? {})) {
+    if ((name.includes('/') && state.taskGoal?.includes(name)) || state.taskGoal?.includes('/'+name) ||
+        state.taskGoal?.includes('`'+name+'`')) requested.add(name);
+  }
+  const targets = [...requested].sort().map(name => [name,state.dependencies?.[name]]);
+  const latest = new Map();
+  for (const row of Object.values(state.evidence ?? {})) {
+    if (commands.includes(row.command) && row.complete && row.executed && !row.nativeToolError)
+      latest.set(row.command,[row.exitCode,row.rawHashes ?? [row.stdout,row.stderr]]);
+  }
+  const fallback = !targets.length || targets.some(([,v])=>!v || v==='unknown');
+  if (fallback && !world && !state.scope?.startsWith('sha256:')) return null;
+  return digest([targets, fallback ? state.scope : null, world && [world.revision,world.submitted],
+    commands.map(command => latest.get(command) ?? null)]);
+}

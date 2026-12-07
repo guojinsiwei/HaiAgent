@@ -1,0 +1,57 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 810,
+  "intent_template_id": 999,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Assign the issue regarding flash alert bug in primer design guide repo to myself.",
+  "intent_template": "Assign the issue regarding {{issue}} {{issue_location}}to {{account}}.",
+  "instantiation_dict": {
+    "issue": "flash alert bug",
+    "issue_location": "in primer design guide repo ",
+    "account": "myself"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params": [
+        "serializer"
+      ],
+      "post_data_schema": {
+        "type": "object",
+        "properties": {
+          "$.issue.assignee_ids": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "expected": {
+        "url": "__GITLAB__/primer/design/-/issues/316.json",
+        "http_method": "PUT",
+        "post_data": {
+          "$.issue.assignee_ids": [
+            2330
+          ]
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

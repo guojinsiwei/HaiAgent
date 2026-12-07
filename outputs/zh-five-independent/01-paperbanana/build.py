@@ -1,0 +1,72 @@
+from pathlib import Path
+from html import escape
+import json
+B=Path(__file__).resolve().parent
+p=[]
+def raw(s):p.append(s)
+def rect(i,x,y,w,h,fill,stroke='#668293',r=14):raw(f'<rect id="{i}" x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+def text(i,x,y,s,size=24,color='#243c50',bold=False,anchor='middle'):
+ raw(f'<text id="{i}" x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" font-size="{size}" font-weight="{600 if bold else 400}" fill="{color}" text-anchor="{anchor}">'+''.join(f'<tspan x="{x}" dy="{0 if n==0 else size*1.32}">{escape(t)}</tspan>' for n,t in enumerate(s.split('\n')))+'</text>')
+def path(i,d,color='#537f8c',arrow=True,dash=False,sw=3):raw(f'<path id="{i}" d="{d}" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round"'+(' stroke-dasharray="8 6"' if dash else '')+(f' marker-end="url(#{"warm" if color=="#a78358" else "arrow"})"' if arrow else '')+'/>')
+def circle(i,x,y,r,fill,stroke='#668293'):raw(f'<circle id="{i}" cx="{x}" cy="{y}" r="{r}" fill="{fill}" stroke="{stroke}" stroke-width="2"/>')
+def screen(i,x,y):
+ rect(i,x,y,116,78,'#fff');path(i+'bar',f'M{x},{y+18} H{x+116}',arrow=False,sw=1.5)
+ rect(i+'side',x+9,y+26,25,42,'#cee3ed','none',3)
+ for j in range(3):path(i+str(j),f'M{x+45},{y+31+j*14} H{x+99}',arrow=False,sw=3)
+ path(i+'stem',f'M{x+58},{y+78} V{y+90} M{x+35},{y+90} H{x+81}',arrow=False,sw=2)
+def graph(i,x,y):
+ for a,b in [(0,1),(0,2),(1,3),(2,3)]:
+  q=[(x,y+30),(x+70,y),(x+70,y+60),(x+140,y+30)];u,v=q[a],q[b];path(i+f'e{a}{b}',f'M{u[0]},{u[1]} L{v[0]},{v[1]}',sw=2)
+ for n,(dx,dy,t) in enumerate([(0,30,'C'),(70,0,'P'),(70,60,'M'),(140,30,'S')]):circle(i+str(n),x+dx,y+dy,18,'#fff');text(i+'t'+str(n),x+dx,y+dy+7,t,18,bold=True)
+raw('<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1120" viewBox="0 0 1800 1120"><title>ZH: Two coupled adaptation loops</title><desc>Task-local semantic exploration and between-task role-graph evolution. Cross-task task memory is absent.</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#537f8c"/></marker><marker id="warm" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="#a78358"/></marker></defs><rect width="1800" height="1120" fill="white"/>')
+text('title',900,55,'ZH: Two Coupled Adaptation Loops',36,bold=True)
+text('subtitle',900,94,'Task-local semantic exploration  ·  Evidence-driven workflow evolution',23,color='#617b87')
+raw('<ellipse id="task-field" cx="805" cy="445" rx="530" ry="322" fill="#f1f7fb" stroke="#c4d7e3" stroke-width="2"/>')
+raw('<ellipse id="inner-field" cx="805" cy="445" rx="318" ry="202" fill="#ffffff" stroke="#b4d4c6" stroke-width="2"/>')
+text('fast-loop-title',1120,181,'WITHIN A TASK',20,color='#446c83',bold=True)
+# Clockwise route makes recurrence explicit, unlike a fixed linear role chain.
+path('state-route','M946,219 C1105,219 1176,273 1176,351')
+path('route-action','M1176,477 C1176,584 1064,663 944,663')
+path('action-feedback','M666,663 C475,663 411,590 411,477')
+path('feedback-state','M411,351 C411,262 497,219 666,219')
+text('condition-label',1065,254,'condition',18,color='#5c7f8c')
+text('choose-label',1202,558,'select',18,color='#5c7f8c')
+text('evidence-label',513,646,'new evidence',18,color='#5c7f8c')
+text('revision-label',479,294,'revise premise',18,color='#5c7f8c')
+rect('state',666,169,278,100,'#e2edf8','#799dbb');text('state-title',805,205,'Semantic state',26,bold=True);text('state-body',805,240,'Visible facts + unknowns',21)
+rect('route',1045,351,263,126,'#e7f1e6','#85a48b');text('route-title',1176,386,'Route hypothesis',25,bold=True);text('route-body',1176,420,'Steps · progress signal\nAbandon condition',20)
+rect('action',666,613,278,100,'#e2edf8','#799dbb');text('action-title',805,650,'Next GUI action',26,bold=True);text('action-body',805,684,'One visible interaction',21)
+rect('monitor',281,351,260,126,'#fff1df','#b79e79');text('monitor-title',411,387,'Progress feedback',25,bold=True);text('monitor-body',411,422,'Progress / stalled\n/ uncertain',21)
+# Center: reusable in-task evidence and graph-controlled coordination.
+text('graph-title',805,310,'Configurable role graph',25,bold=True);graph('g',735,337)
+text('graph-caption',805,444,'Roles and edges are illustrative',18,color='#647e88')
+rect('local',591,470,428,108,'#eaf4e9','#91b299');text('local-title',805,503,'Task-local conditional experience',23,bold=True);text('local-schema',805,535,'condition · lesson · avoid_when',19);text('local-reset',805,560,'Executed-step provenance · reset each task',17,color='#55775a')
+path('local-reuse','M1019,523 H1032 V444 H1045',sw=2)
+path('local-write','M541,444 H566 V523 H591',sw=2)
+text('write',565,493,'extract',16,anchor='end',color='#55775a');text('read',1035,493,'reuse',16,anchor='start',color='#55775a')
+# Free-standing task and environment terminals.
+screen('input',62,217);text('input-title',120,168,'Task goal\n+ screenshot',22,bold=True);text('input-detail',120,344,'Goal-conditioned\nvisible observation',19)
+path('input-state','M179,255 H228 V193 H666',sw=2.5)
+rect('env-frame',1442,324,298,252,'#fbfcfd','#9eb5c2',20);screen('env',1532,352)
+text('env-title',1590,487,'GUI environment',26,bold=True);text('env-detail',1590,525,'Click · type · navigate',21)
+path('act-environment','M944,682 H1387 V531 H1442')
+text('act-label',1300,711,'execute',20,color='#537f8c')
+path('observation-return','M1590,324 V218 H1376 V139 H613 V169 H666')
+text('return-label',1570,195,'next screenshot',21,color='#537f8c')
+text('model-fixed',1510,631,'Base LLM weights stay fixed',20,color='#617b87')
+# Slower loop uses a distinct warm band with a compact evidence path.
+rect('slow-loop',40,818,1720,222,'#fcf5eb','#c4a479',22)
+text('slow-heading',74,853,'BETWEEN TASKS',20,color='#8c6845',bold=True,anchor='start')
+path('trace-descent','M1326,492 H1360 V791 H228 V899','#a78358',True,True,2.5)
+text('traces-tag',527,784,'completed training traces',19,color='#8c6845')
+rect('trace-card',85,899,285,100,'#fffdf8','#c6b39a',12);text('trace-head',228,936,'Training evidence',24,bold=True);text('trace-body',228,972,'Observations · actions · feedback',18)
+rect('propose-card',447,899,300,100,'#fffdf8','#c6b39a',12);text('propose-head',597,936,'Propose a role graph',24,bold=True);text('propose-body',597,972,'Topology · gates · information flow',18)
+rect('check-card',824,883,500,132,'#fffdf8','#c6b39a',12);text('check-head',1074,923,'Paired real-fragment check',25,bold=True);text('check-body',1074,955,'Parent / candidate on the same frozen prefix\nNext action only · zero GUI rollout',20)
+rect('accept-card',1401,899,300,100,'#eef5e9','#a8b99b',12);text('accept-head',1551,936,'Accepted graph',24,bold=True);text('accept-body',1551,972,'Bind at the NEXT task',20)
+for n,(a,b) in enumerate([(370,447),(747,824),(1324,1401)]):path('slow-edge'+str(n),f'M{a},950 H{b}','#a78358',True,True,2.5)
+path('graph-return','M1551,899 H1748 V120 H1000 V328 H936','#a78358',True,True,2.5)
+text('version-update',1630,748,'next-task graph',19,color='#8c6845')
+text('caption',900,1080,'A semantic interaction loop adapts the route; a training-only loop adapts the workflow.',24)
+text('legend',900,1107,'C: Converter   P: Planner   M: Monitor   S: Solver   •   Graph fixed within a task   •   Fragment checks establish local executability',17,color='#617b87')
+raw('</svg>');(B/'ZH-PaperBanana.svg').write_text(''.join(p),encoding='utf-8')
+(B/'design-note.json').write_text(json.dumps({'skill':'paperbanana','design':'Two coupled adaptation loops: central orbital semantic cycle with graph and local experience at its core; a separate warm train-only workflow strip.','independent_choices':['Orbital recurrent geometry, not columns','Fast/slow adaptation distinguished by scale and line treatment','Role graph at center rather than mandatory fixed execution pipeline','Inputs and GUI environment remain free-standing terminals'],'source':['projects/ZH/additive/agent.py','projects/ZH/additive/evolution.py','projects/zh-memory-ablation50-20261110/DEPLOYMENT.json'],'scope':'Current ZH without cross-task task memory','backend':'PaperBanana planning/styling/critique methodology adapted to direct editable SVG; official Gemini/API runtime not run (credentials unavailable). No claim of official end-to-end pipeline execution.','stages':['source retrieval','independent layout planning','styling','native vector visualization','rendered visual critique']},indent=2),encoding='utf-8')

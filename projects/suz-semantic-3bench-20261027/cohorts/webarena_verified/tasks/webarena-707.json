@@ -1,0 +1,76 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 707,
+  "intent_template_id": 268,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Show the sales order report for for last year (today is March 15, 2023).",
+  "intent_template": "Show the {{report}} for {{time_span}} (today is March 15, 2023).",
+  "instantiation_dict": {
+    "report": "sales order report",
+    "time_span": "for last year"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        "^(?!report_type$|from$|to$).*$"
+      ],
+      "decode_base64_query": true,
+      "expected": {
+        "url": "__SHOPPING_ADMIN__/reports/report_sales/sales/filter",
+        "query_params": {
+          "report_type": [
+            "created_at_order"
+          ],
+          "from": [
+            "1/1/2022"
+          ],
+          "to": [
+            "12/31/2022"
+          ]
+        }
+      },
+      "query_params_schema": {
+        "type": "object",
+        "properties": {
+          "report_type": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "from": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

@@ -1,0 +1,34 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 127,
+  "intent_template_id": 1001,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Get the top 3 search terms that match available products in the store.",
+  "intent_template": "Get the top 3 search terms that match available products in the store.",
+  "instantiation_dict": {},
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          "Hollister",
+          "Joust Bag",
+          "Antonia Racer Tank"
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

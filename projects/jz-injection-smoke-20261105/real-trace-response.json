@@ -1,0 +1,83 @@
+```json
+{
+  "experiences": [
+    {
+      "kind": "task",
+      "condition": "Renaming a folder or file via the desktop GUI on Ubuntu GNOME when the icon is visible on the desktop",
+      "avoid_when": "The target item is not on the visible desktop (e.g., inside a file manager window or terminal-only environment); use the file manager's own rename flow instead",
+      "lesson": "On a GNOME desktop, right-clicking the target folder icon opens a context menu containing a Rename option; the rename dialog pre-selects the existing label, so typing the new name and pressing Enter replaces it. After confirming, verify by re-observing that the old label is gone and the new label is legible in a settled frame.",
+      "roles": {
+        "planner": "Plan the rename as a short three-action sequence: open the context menu, activate Rename, type and confirm; keep the verification observation as a required final step.",
+        "solver": "After opening the rename dialog, do not reselect text manually if it is already pre-selected; type the new name and press Enter, then capture the settled desktop state.",
+        "monitor": "Treat a changed label on the same icon position as evidence of a completed rename only when the old label is absent in the settled observation; flag low legibility as uncertainty rather than success."
+      },
+      "signals": [
+        "rename desktop folder GNOME context menu",
+        "Rename dialog pre-selected name Enter",
+        "desktop icon label verification"
+      ],
+      "sources": [
+        {
+          "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+          "snapshot_sha256": "f967be323d8cf8f8102e89562534dd472fe344851bbc374b948be956ce3ce5e8",
+          "evidence_ids": ["E1", "E3"],
+          "event_indices": [51, 52, 98, 99],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "condition": "Enabling a browser privacy or settings toggle that presents a confirmation dialog before the change persists",
+      "avoid_when": "The settings toggle applies immediately without a confirmation dialog; forcing an extra confirm click can misfire on unrelated UI",
+      "lesson": "Some browser settings toggles (such as Do Not Track under third-party cookies) open a modal confirmation dialog when clicked; the setting is not active until the dialog is confirmed. Verify persistence by comparing the toggle state in a fresh frame after the dialog closes against the pre-click frame.",
+      "roles": {
+        "planner": "When targeting a toggle-style setting, plan for a possible confirmation step and a post-dialog verification observation before declaring the goal met.",
+        "solver": "After toggling, check for a modal dialog and click Confirm if present; do not treat the interim on-state as final.",
+        "monitor": "Report the toggle as finalized only when a settled post-dialog frame shows the enabled state; otherwise keep the route in progress."
+      },
+      "signals": [
+        "Chrome settings toggle confirmation dialog",
+        "Do Not Track third-party cookies",
+        "verify toggle state after dialog"
+      ],
+      "sources": [
+        {
+          "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+          "snapshot_sha256": "2c06df51ddb67d23ac8414c788599d2b9526c5875de07e260e8fa4f4ac1e371d",
+          "evidence_ids": ["E3"],
+          "event_indices": [98, 99],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "collaboration",
+      "condition": "The Monitor reports that the initially chosen application's preferences contain no control for the requested setting (a blocker), and an alternative application on the same desktop does expose it",
+      "avoid_when": "The target setting exists in the current application but requires switching to an advanced settings view or scrolling; switching applications first would waste steps",
+      "lesson": "When the Monitor's accepted report marks a preferences dialog as lacking the target control, the next Solver context should carry that blocker finding plus the named alternative path, so the route pivots to the alternative application instead of retrying the same dialog. Apply only when the Monitor explicitly classifies the finding as a blocker for the current app, not merely an unscrolled view; the Monitor's own next-step guidance is the reliable carrier of the pivot decision.",
+      "roles": {
+        "planner": "Treat a Monitor blocker finding as a route-level pivot trigger: revise the plan to the alternative application named in the Monitor's next step before scheduling further Solver actions.",
+        "solver": "If the incoming context records that the current application lacks the setting, act on the alternative path instead of re-inspecting the exhausted dialog.",
+        "monitor": "When a preferences tab shows no relevant control, state explicitly whether the control may exist elsewhere in the dialog (scroll/advanced view) or whether the application genuinely lacks it, and name the alternative application if one is visible."
+      },
+      "signals": [
+        "preferences dialog lacks setting blocker",
+        "switch to alternative application preferences",
+        "record directory or storage setting"
+      ],
+      "sources": [
+        {
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+          "snapshot_sha256": "5ae40a2b41705ab4d1769f3f0a7af0c025c5a080751d775876b33a4a7b51dddc",
+          "evidence_ids": ["E3"],
+          "event_indices": [98, 99, 267],
+          "outcome": "unknown"
+        }
+      ]
+    }
+  ],
+  "retire_ids": [],
+  "reason": "Two task lessons are drawn from Monitor-accepted effective transitions with full executed verification: the GNOME desktop rename workflow (context menu, pre-selected rename field, Enter confirm, settled-state label verification) and the browser privacy toggle that requires confirming a modal dialog before persistence. A collaboration lesson captures a cross-task coordination pattern observed in the recordings-folder task, where the Monitor's accepted reports recorded that the initially used application's preferences (Cheese) offered no storage-folder control and the route pivoted to another application (VLC) whose preferences did expose the setting; the improvement condition is that blocker findings and the alternative path flow into the next Solver context, with a counterexample guard (advanced-view settings may only need scrolling, not an app switch). Outcome is marked unknown for the collaboration source because only the earlier navigation steps have native effective support, not the pivot itself. No workflow or execution-policy replacement is proposed: the two late halts in VLC-domain tasks were model transport failures reaching a recovery attempt limit and a runner step limit, which are termination-boundary events rather than demonstrated coordination defects during executable steps, and no retry-count or timeout cause is recorded. No supplied existing experiences are contradicted, so nothing is retired."
+}
+```

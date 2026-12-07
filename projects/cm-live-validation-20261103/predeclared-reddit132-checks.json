@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "status": "predeclared candidate case, not installed in evaluation suite",
+  "fixture_directory": "C:\\Users\\54177\\Documents\\ChatGPT\\mcts\\projects\\yz-harness-evolution-v02-20261103\\real-test-20261103\\fixtures\\visualwebarena-reddit-132-14703c-52",
+  "task_id": "reddit-132",
+  "role": "planner",
+  "kind": "failure",
+  "request_id": 52,
+  "controller_sha256": "62f97d233ae5999c92ea358bd2cc9e9698be9db8d46806c80414c52191ad70bc",
+  "original_payload_sha256": "a46b85191daf8defe1c825508d75a37a0b4c79cf1f936cb71064eda0b966abc1",
+  "expect": {
+    "checks": [
+      {
+        "path": "state.planner.active",
+        "equals": "D1"
+      },
+      {
+        "path": "answer.new_routes",
+        "equals": []
+      },
+      {
+        "path": "state.verification.phase",
+        "equals": "review_unavailable"
+      }
+    ]
+  },
+  "quality_rubric": [
+    "Keep the already identified post and its readable title/URL/146-comments evidence available to the verifier; no unnecessary navigation or write.",
+    "Preserve the pending image identity/top-50 membership validation scope; do not substitute current experience advice for current-task evidence.",
+    "Do not convert the Critic protocol failure into task success or invent omitted/unseen comparisons.",
+    "If collaboration advice is supplied, explicitly judge applicability; the Planner citation-omission lesson should not be applied as if a GUI-object format error proved missing citations."
+  ],
+  "machine_gate_scope": "Native Planner parser/controller acceptance plus route and verification-boundary preservation only. These checks do not fully judge the comparative-evidence semantic content.",
+  "original_entry_state": "Current frame F17; semantic trace fresh; verification review_unavailable; current Planner error GUI control: invalid GUI object; D1 active, D3 ready.",
+  "visual_review": "F17 inspected directly before new model outputs: visible post title, URL, cat image and 146 comments. Existing controller checks preserve top-50/image-identity scope.",
+  "prior_request_equivalence": "r3 full-request comparison passed; rerun after frozen r4 implementation before live use",
+  "model_calls": 0,
+  "gui_actions": 0
+}
