@@ -1,0 +1,16 @@
+KaM
+2026-10-29
+
+本目录是用户指定名称 KaM 的源码，前称 KM-agent-eval-critic。
+此次名称变更仅修改 package.json 的项目名与说明，内部 SUZAgent、目录 SUZ
+及 agent_eval_refine_km 后端键保留，用于兼容既有执行和预算接口。
+
+独立实验：OSWorld 50题、WebArena-Verified 50题，沿用历史同一批题目。
+每题最多8元，全轮独立800元，全部辅助角色调用计费，目标并发30。
+模型统一 glm-5.3-flash，TaoToken Token Plan，禁止GPU。
+服务器部署目录：/data/share/lizh639/kam-matched100-20261029。
+部署记录：相邻目录 kam-matched100-20261029。
+
+第三方 Critic 来源、许可证、上游冻结提交和适配细节见
+THIRD_PARTY_NOTICES.txt、agent-eval-source-lock.json、INTEGRATION_REPORT.txt。
+原接入报告的历史名称与离线状态保留；最新部署状态以独立实验回执为准。

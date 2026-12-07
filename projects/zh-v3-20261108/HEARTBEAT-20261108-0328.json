@@ -1,0 +1,364 @@
+{
+  "at_utc": "2026-11-08T03:28:20.242Z",
+  "decision": "DONT_NOTIFY",
+  "action": "finite read-only inspection, no restart or replay",
+  "observations": [
+    {
+      "21986": {
+        "http": 200
+      },
+      "21987": {
+        "http": 200
+      },
+      "host": "school",
+      "at": 1794108518.7640715,
+      "groups": {
+        "baseline": {
+          "pid": 1333158,
+          "alive": false,
+          "status": "completed",
+          "train": 48,
+          "valid": 28,
+          "success": 13,
+          "heldout": 32,
+          "versions": 1,
+          "candidates": 0,
+          "pending": []
+        },
+        "exploration": {
+          "pid": 1284282,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 24,
+          "success": 10,
+          "heldout": 28,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 4062732,
+              "case": "heldout/task-0030",
+              "frames": 11,
+              "wait": "native cold-reset queue before reset timer"
+            }
+          ]
+        },
+        "local_memory": {
+          "pid": 1304276,
+          "alive": false,
+          "status": "completed",
+          "train": 48,
+          "valid": 24,
+          "success": 10,
+          "heldout": 32,
+          "versions": 1,
+          "candidates": 0,
+          "pending": []
+        },
+        "exploration_local": {
+          "pid": 1278324,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 26,
+          "success": 15,
+          "heldout": 28,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 4077673,
+              "case": "heldout/task-0029",
+              "frames": 0,
+              "wait": "native cold-reset queue before reset timer"
+            },
+            {
+              "pid": 4077674,
+              "case": "heldout/task-0030",
+              "frames": 0,
+              "wait": "native cold-reset queue before reset timer"
+            }
+          ]
+        },
+        "task_memory": {
+          "pid": 1276832,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 24,
+          "success": 13,
+          "heldout": 12,
+          "versions": 1,
+          "candidates": 1,
+          "pending": [],
+          "active": [
+            {
+              "pid": 4054274,
+              "case": "heldout/task-0013",
+              "frames": 0,
+              "wait": "native cold-reset queue before reset timer"
+            }
+          ]
+        },
+        "full": {
+          "pid": 2071184,
+          "alive": true,
+          "status": "running",
+          "train": 33,
+          "valid": 30,
+          "success": 9,
+          "heldout": 32,
+          "versions": 1,
+          "candidates": 3,
+          "pending": [],
+          "active": [
+            {
+              "pid": 4059063,
+              "case": "train/task-0034",
+              "frames": 0,
+              "wait": "native cold-reset queue before reset timer"
+            }
+          ]
+        },
+        "ZH": {
+          "pid": 3994238,
+          "alive": true,
+          "status": "running",
+          "train": 0,
+          "valid": 0,
+          "success": 0,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 3994245,
+              "case": "train/task-0001",
+              "frames": 0,
+              "wait": "native cold-reset queue before reset timer"
+            }
+          ],
+          "old_drain": {
+            "status": "old_episodes_finished",
+            "at": 1794107512.6542602,
+            "old_processes": []
+          }
+        }
+      },
+      "os_budget": {
+        "limits": {
+          "total": 1000,
+          "bucket:six-glm": 1000
+        },
+        "charges": [
+          [
+            "reserved",
+            24,
+            28.008038400000004
+          ],
+          [
+            "settled",
+            7359,
+            26.4659812
+          ]
+        ]
+      },
+      "web_budget": {
+        "limits": {
+          "total": 1000,
+          "bucket:lite": 1000
+        },
+        "charges": [
+          [
+            "reserved",
+            10,
+            11.670016
+          ],
+          [
+            "settled",
+            3890,
+            9.4056916
+          ]
+        ]
+      }
+    },
+    {
+      "host": "cube1",
+      "at": 1794108522.0102506,
+      "groups": {
+        "baseline": {
+          "pid": 1462821,
+          "alive": false,
+          "status": "completed",
+          "train": 48,
+          "valid": 12,
+          "success": 4,
+          "heldout": 32,
+          "versions": 1,
+          "candidates": 0,
+          "pending": []
+        },
+        "exploration_local": {
+          "pid": 1468992,
+          "alive": true,
+          "status": "running",
+          "train": 3,
+          "valid": 2,
+          "success": 1,
+          "heldout": 12,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1470403,
+              "case": "train/task-0004",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            },
+            {
+              "pid": 1470404,
+              "case": "train/task-0005",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        },
+        "task_memory": {
+          "pid": 1468994,
+          "alive": true,
+          "status": "running",
+          "train": 9,
+          "valid": 8,
+          "success": 1,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 1,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1470407,
+              "case": "evaluation-resume-1794103093289544404/case-00001",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "host": "cube2",
+      "at": 1794108521.043628,
+      "groups": {
+        "exploration": {
+          "pid": 1225988,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 7,
+          "success": 4,
+          "heldout": 20,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1233452,
+              "case": "heldout/task-0022",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            },
+            {
+              "pid": 1233453,
+              "case": "heldout/task-0021",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        },
+        "local_memory": {
+          "pid": 1225989,
+          "alive": true,
+          "status": "completed",
+          "train": 48,
+          "valid": 9,
+          "success": 1,
+          "heldout": 18,
+          "versions": 1,
+          "candidates": 0,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1233420,
+              "case": "heldout/task-0019",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            },
+            {
+              "pid": 1233421,
+              "case": "heldout/task-0020",
+              "frames": 0,
+              "wait": "private website asynchronous initialization queue"
+            }
+          ]
+        },
+        "full": {
+          "pid": 1233490,
+          "alive": true,
+          "status": "running",
+          "train": 17,
+          "valid": 16,
+          "success": 4,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 1,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1246442,
+              "case": "evaluation-resume-1794104982641323531/case-00002",
+              "frames": 0,
+              "wait": "fresh isolated engineering attempt"
+            }
+          ]
+        },
+        "ZH": {
+          "pid": 1241358,
+          "alive": true,
+          "status": "running",
+          "train": 4,
+          "valid": 4,
+          "success": 1,
+          "heldout": 0,
+          "versions": 1,
+          "candidates": 2,
+          "pending": [],
+          "active": [
+            {
+              "pid": 1245932,
+              "case": "evaluation/case-00002",
+              "frames": 11,
+              "wait": null
+            }
+          ],
+          "old_drain": {
+            "status": "old_episodes_finished",
+            "at": 1794107552.9868917,
+            "old_processes": []
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": {
+    "ZH": "Web candidate paired evaluation in progress with11 frames; no publication yet. OS current wave waiting cold-reset; second task raw0 score already known, status awaitingorderedcommit.",
+    "old_ZH": "both drainers completed; no old processes remain",
+    "budgets": "1000 CNY each, unchanged; no exhaustion",
+    "website_queue": "Old21984 running1 backend, current21986 running2. Old async workers still waiting known shared startup queue; no speculative replay or service restart.",
+    "reporting": "Old heldout leftovers for currently reconstructed training arms excluded from current cohort."
+  }
+}

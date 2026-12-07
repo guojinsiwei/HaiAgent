@@ -1,0 +1,20 @@
+{
+  "name": "hld-v7-paired-round",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "HLD terminal agent for DSH, with shared delivery tracking and repeat-probe feedback",
+  "exports": "./src/plugin.mjs",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node scripts/run.mjs",
+    "test": "node --test verification/*.test.mjs",
+    "test:workspace": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --loader ./verification/parent-tests-loader.mjs --test --test-concurrency=2 ../HLD_v7_iteration/verification/*.test.mjs ../HLD_v7_paired_repair/verification/*.test.mjs verification/*.test.mjs verification/historical-trees.mjs"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-scope": "0.2.0-rc.2",
+    "zod": "4.6.5"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "raw": "{\"decision\":\"revise\",\"task_audit\":{\"decision\":\"mismatch\",\"target\":\"One Stop Market category listing page (Chromium tab)\",\"requested_effect\":\"Open the 'women shoes' category page filtered to under $25\",\"observed_effect\":\"F6 shows a generic 'Shoes' category page (URL cat=144&price=0-25, 'Now Shopping by: Category: Shoes, Price: $0.00 - $24.99'). The Women filter from F2 (cat=27) was replaced, not combined, when the Shoes category was clicked, so the page is not the women's shoes category.\",\"equivalent\":false,\"unverified\":[\"G1: page must be the women's shoes category (Women > Shoes), not generic Shoes\"],\"frame_ids\":[\"F6\"],\"reason\":\"Price filter under $25 is correctly applied and visible, but the active category is generic 'Shoes' (4019 items, includes men's), not the women's shoes category. The original task requires the women shoes category.\",\"next_step\":\"Navigate to Women > Shoes under Clothing, Shoes & Jewelry (e.g., select Shoes within the Women category so 'Now Shopping by' shows both Category: Shoes and Women), keeping the price=0-25 filter, then verify the breadcrumb/filter panel shows the women's shoes category.\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"unmet\",\"frame_ids\":[\"F6\"],\"basis\":\"insufficient\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E4\",\"E5\",\"E6\",\"E1\",\"E3\"],\"reason\":\"Price filter met, but the category is generic Shoes, not women's shoes; the Women filter was lost when navigating to Shoes.\",\"next_step\":\"Re-navigate via Women > Shoes so both Women and Shoes category filters are active with price=0-25.\"},{\"id\":\"G1\",\"status\":\"unmet\",\"frame_ids\":[\"F6\"],\"basis\":\"insufficient\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E1\",\"E3\",\"E4\"],\"reason\":\"F6 'Now Shopping by' shows only 'Category: Shoes' with breadcrumb Home > Clothing, Shoes & Jewelry; no Women category indicator. F2 showed Women (cat=27) but F3-F6 show cat=144 alone, meaning the Women filter was replaced.\",\"next_step\":\"Open the Shoes subcategory under Women so the filter panel/breadcrumb identifies the women's shoes category.\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F6\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E4\",\"E5\",\"E6\"],\"reason\":\"F6 URL shows price=0-25 and the panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible sandal/flip-flop products are consistent with sub-$25 items.\",\"next_step\":\"None for this obligation; it must persist after the category is corrected.\"}],\"evaluation_status\":\"failure\"}",
+  "verdict": {
+    "decision": "revise",
+    "task_audit": {
+      "decision": "mismatch",
+      "target": "One Stop Market category listing page (Chromium tab)",
+      "requested_effect": "Open the 'women shoes' category page filtered to under $25",
+      "observed_effect": "F6 shows a generic 'Shoes' category page (URL cat=144&price=0-25, 'Now Shopping by: Category: Shoes, Price: $0.00 - $24.99'). The Women filter from F2 (cat=27) was replaced, not combined, when the Shoes category was clicked, so the page is not the women's shoes category.",
+      "equivalent": false,
+      "unverified": [
+        "G1: page must be the women's shoes category (Women > Shoes), not generic Shoes"
+      ],
+      "frame_ids": [
+        "F6"
+      ],
+      "reason": "Price filter under $25 is correctly applied and visible, but the active category is generic 'Shoes' (4019 items, includes men's), not the women's shoes category. The original task requires the women shoes category.",
+      "next_step": "Navigate to Women > Shoes under Clothing, Shoes & Jewelry (e.g., select Shoes within the Women category so 'Now Shopping by' shows both Category: Shoes and Women), keeping the price=0-25 filter, then verify the breadcrumb/filter panel shows the women's shoes category."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "unmet",
+        "frame_ids": [
+          "F6"
+        ],
+        "basis": "insufficient",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E5",
+          "E6",
+          "E1",
+          "E3"
+        ],
+        "reason": "Price filter met, but the category is generic Shoes, not women's shoes; the Women filter was lost when navigating to Shoes.",
+        "next_step": "Re-navigate via Women > Shoes so both Women and Shoes category filters are active with price=0-25."
+      },
+      {
+        "id": "G1",
+        "status": "unmet",
+        "frame_ids": [
+          "F6"
+        ],
+        "basis": "insufficient",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E3",
+          "E4"
+        ],
+        "reason": "F6 'Now Shopping by' shows only 'Category: Shoes' with breadcrumb Home > Clothing, Shoes & Jewelry; no Women category indicator. F2 showed Women (cat=27) but F3-F6 show cat=144 alone, meaning the Women filter was replaced.",
+        "next_step": "Open the Shoes subcategory under Women so the filter panel/breadcrumb identifies the women's shoes category."
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F6"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "F6 URL shows price=0-25 and the panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible sandal/flip-flop products are consistent with sub-$25 items.",
+        "next_step": "None for this obligation; it must persist after the category is corrected."
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "T5_0",
+        "T5_1",
+        "T5_2",
+        "F5",
+        "F6"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"revise\",\"task_audit\":{\"decision\":\"mismatch\",\"target\":\"One Stop Market category listing page (Chromium tab)\",\"requested_effect\":\"Open the 'women shoes' category page filtered to under $25\",\"observed_effect\":\"F6 shows a generic 'Shoes' category page (URL cat=144&price=0-25, 'Now Shopping by: Category: Shoes, Price: $0.00 - $24.99'). The Women filter from F2 (cat=27) was replaced, not combined, when the Shoes category was clicked, so the page is not the women's shoes category.\",\"equivalent\":false,\"unverified\":[\"G1: page must be the women's shoes category (Women > Shoes), not generic Shoes\"],\"frame_ids\":[\"F6\"],\"reason\":\"Price filter under $25 is correctly applied and visible, but the active category is generic 'Shoes' (4019 items, includes men's), not the women's shoes category. The original task requires the women shoes category.\",\"next_step\":\"Navigate to Women > Shoes under Clothing, Shoes & Jewelry (e.g., select Shoes within the Women category so 'Now Shopping by' shows both Category: Shoes and Women), keeping the price=0-25 filter, then verify the breadcrumb/filter panel shows the women's shoes category.\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"unmet\",\"frame_ids\":[\"F6\"],\"basis\":\"insufficient\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E4\",\"E5\",\"E6\",\"E1\",\"E3\"],\"reason\":\"Price filter met, but the category is generic Shoes, not women's shoes; the Women filter was lost when navigating to Shoes.\",\"next_step\":\"Re-navigate via Women > Shoes so both Women and Shoes category filters are active with price=0-25.\"},{\"id\":\"G1\",\"status\":\"unmet\",\"frame_ids\":[\"F6\"],\"basis\":\"insufficient\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E1\",\"E3\",\"E4\"],\"reason\":\"F6 'Now Shopping by' shows only 'Category: Shoes' with breadcrumb Home > Clothing, Shoes & Jewelry; no Women category indicator. F2 showed Women (cat=27) but F3-F6 show cat=144 alone, meaning the Women filter was replaced.\",\"next_step\":\"Open the Shoes subcategory under Women so the filter panel/breadcrumb identifies the women's shoes category.\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F6\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E4\",\"E5\",\"E6\"],\"reason\":\"F6 URL shows price=0-25 and the panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible sandal/flip-flop products are consistent with sub-$25 items.\",\"next_step\":\"None for this obligation; it must persist after the category is corrected.\"}],\"evaluation_status\":\"failure\"}"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "failure",
+      "decision": "revise",
+      "official_success": null
+    }
+  ]
+}

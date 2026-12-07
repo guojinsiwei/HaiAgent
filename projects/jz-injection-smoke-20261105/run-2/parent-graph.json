@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "hook": "agent_main",
+  "entry": "observe_entry",
+  "max_steps": 96,
+  "max_role_calls": 16,
+  "max_solver_calls": 4,
+  "max_model_requests": 32,
+  "nodes": [
+    {
+      "id": "audit",
+      "type": "role",
+      "role": "critic",
+      "stage": "audit",
+      "on_success": "audit_supported",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "audit_supported",
+      "type": "branch",
+      "condition": {
+        "kind": "audit_supported"
+      },
+      "on_true": "review",
+      "on_false": "review_recover"
+    },
+    {
+      "id": "await_observation",
+      "type": "yield",
+      "next": "observe_entry"
+    },
+    {
+      "id": "capture",
+      "type": "capture_completion",
+      "on_success": "needs_verify",
+      "on_failure": "solver_recover"
+    },
+    {
+      "id": "check",
+      "type": "role",
+      "role": "critic",
+      "stage": "check",
+      "on_success": "check_ready",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "check_ready",
+      "type": "branch",
+      "condition": {
+        "kind": "check_ready"
+      },
+      "on_true": "check",
+      "on_false": "checks_finished"
+    },
+    {
+      "id": "checks_finished",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_ready"
+      },
+      "on_true": "audit",
+      "on_false": "solver"
+    },
+    {
+      "id": "contract_author",
+      "type": "branch",
+      "condition": {
+        "kind": "planner_contract"
+      },
+      "on_true": "planner_contract",
+      "on_false": "critic_contract"
+    },
+    {
+      "id": "contract_needed",
+      "type": "branch",
+      "condition": {
+        "kind": "contract_needed"
+      },
+      "on_true": "contract_author",
+      "on_false": "monitor_needed"
+    },
+    {
+      "id": "convert",
+      "type": "role",
+      "role": "converter",
+      "stage": null,
+      "on_success": "contract_needed",
+      "on_failure": "contract_needed"
+    },
+    {
+      "id": "critic_contract",
+      "type": "role",
+      "role": "critic",
+      "stage": "plan",
+      "on_success": "monitor_needed",
+      "on_failure": "retain_contract"
+    },
+    {
+      "id": "dispatch",
+      "type": "dispatch",
+      "on_success": "await_observation",
+      "on_failure": "solver_recover"
+    },
+    {
+      "id": "end",
+      "type": "end"
+    },
+    {
+      "id": "failure_recover",
+      "type": "recover",
+      "kind": "solver_failure",
+      "next": "monitor_needed"
+    },
+    {
+      "id": "failure_review",
+      "type": "failure_review",
+      "on_success": "finish_failure",
+      "on_failure": "failure_recover"
+    },
+    {
+      "id": "finish_failure",
+      "type": "finalize",
+      "mode": "failure",
+      "on_success": "end",
+      "on_failure": "failure_recover"
+    },
+    {
+      "id": "finish_success",
+      "type": "finalize",
+      "mode": "success",
+      "on_success": "end",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "hld_evidence",
+      "type": "branch",
+      "condition": {
+        "kind": "has_verification_evidence"
+      },
+      "on_true": "verdict_1",
+      "on_false": "review_recover"
+    },
+    {
+      "id": "monitor",
+      "type": "role",
+      "role": "monitor",
+      "stage": null,
+      "on_success": "plan_needed",
+      "on_failure": "plan_needed"
+    },
+    {
+      "id": "monitor_needed",
+      "type": "branch",
+      "condition": {
+        "kind": "scheduled",
+        "role": "monitor"
+      },
+      "on_true": "monitor",
+      "on_false": "plan_needed"
+    },
+    {
+      "id": "needs_verify",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_active"
+      },
+      "on_true": "review_pending",
+      "on_false": "verify"
+    },
+    {
+      "id": "observe_entry",
+      "type": "branch",
+      "condition": {
+        "kind": "scheduled",
+        "role": "converter"
+      },
+      "on_true": "convert",
+      "on_false": "contract_needed"
+    },
+    {
+      "id": "plan_convert",
+      "type": "role",
+      "role": "converter",
+      "stage": null,
+      "on_success": "plan_semantics",
+      "on_failure": "planner"
+    },
+    {
+      "id": "plan_needed",
+      "type": "branch",
+      "condition": {
+        "kind": "scheduled",
+        "role": "planner"
+      },
+      "on_true": "plan_semantics",
+      "on_false": "review_pending"
+    },
+    {
+      "id": "plan_semantics",
+      "type": "branch",
+      "condition": {
+        "kind": "pending_semantics"
+      },
+      "on_true": "plan_convert",
+      "on_false": "planner"
+    },
+    {
+      "id": "planner",
+      "type": "role",
+      "role": "planner",
+      "stage": null,
+      "on_success": "review_pending",
+      "on_failure": "review_pending"
+    },
+    {
+      "id": "planner_contract",
+      "type": "role",
+      "role": "planner",
+      "stage": "contract",
+      "on_success": "monitor_needed",
+      "on_failure": "retain_contract"
+    },
+    {
+      "id": "retain_contract",
+      "type": "recover",
+      "kind": "contract",
+      "next": "monitor_needed"
+    },
+    {
+      "id": "review",
+      "type": "role",
+      "role": "critic",
+      "stage": "review",
+      "on_success": "finish_success",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "review_mode",
+      "type": "branch",
+      "condition": {
+        "kind": "hld_critic"
+      },
+      "on_true": "hld_evidence",
+      "on_false": "check_ready"
+    },
+    {
+      "id": "review_pending",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_active"
+      },
+      "on_true": "review_mode",
+      "on_false": "solver"
+    },
+    {
+      "id": "review_recover",
+      "type": "recover",
+      "kind": "verification_protocol",
+      "next": "plan_needed"
+    },
+    {
+      "id": "solver",
+      "type": "solver",
+      "on_action": "dispatch",
+      "on_done": "capture",
+      "on_fail": "failure_review",
+      "on_error": "solver_recover"
+    },
+    {
+      "id": "solver_recover",
+      "type": "recover",
+      "kind": "solver_protocol",
+      "next": "solver"
+    },
+    {
+      "id": "verdict_1",
+      "type": "role",
+      "role": "critic",
+      "stage": "verdict",
+      "on_success": "verdict_pending_1",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "verdict_2",
+      "type": "role",
+      "role": "critic",
+      "stage": "verdict",
+      "on_success": "verdict_pending_2",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "verdict_3",
+      "type": "role",
+      "role": "critic",
+      "stage": "verdict",
+      "on_success": "verdict_pending_3",
+      "on_failure": "review_recover"
+    },
+    {
+      "id": "verdict_complete",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_complete"
+      },
+      "on_true": "finish_success",
+      "on_false": "plan_needed"
+    },
+    {
+      "id": "verdict_pending_1",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_active"
+      },
+      "on_true": "verdict_2",
+      "on_false": "verdict_complete"
+    },
+    {
+      "id": "verdict_pending_2",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_active"
+      },
+      "on_true": "verdict_3",
+      "on_false": "verdict_complete"
+    },
+    {
+      "id": "verdict_pending_3",
+      "type": "branch",
+      "condition": {
+        "kind": "verification_active"
+      },
+      "on_true": "review_recover",
+      "on_false": "verdict_complete"
+    },
+    {
+      "id": "verify",
+      "type": "role",
+      "role": "critic",
+      "stage": "verify",
+      "on_success": "review_pending",
+      "on_failure": "review_recover"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+require('esbuild').buildSync({entryPoints:[__dirname+'/render.js'],bundle:true,outfile:__dirname+'/bundle.js',define:{'process.env.NODE_ENV':'"production"'},loader:{'.woff2':'file','.woff':'file','.ttf':'file'},logLevel:'warning'});

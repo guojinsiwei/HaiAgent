@@ -1,0 +1,119 @@
+{
+  "previous_deployment": {
+    "variant": "ZH",
+    "status": "both_seventh_groups_running_frozen_r2",
+    "at_utc": "2026-11-07T14:46:05Z",
+    "source_r1": "cf080a945af6c50b4e38258333459db10825308655bd90adf92a4dd14201c454",
+    "source_r2": "1a02f242e0ef2d6c35d412d59c676ae1bd2ee30eea56220970153ad5504a5273",
+    "internal_arm": "full",
+    "external_group": "ZH",
+    "same_G0_and_frozen_tasks": true,
+    "old_six_groups_unchanged": true,
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "cpu_only": true,
+    "per_new_group_episode_slots": 2,
+    "original_coordinators_alive_last_verified": 12,
+    "original_coordinators_verified_at_utc": "2026-11-07T14:16:49Z",
+    "osworld": {
+      "host": "lizh639@172.16.156.27",
+      "root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh",
+      "coordinator_pid": 1562306,
+      "r2_status": "running_after_exit_race_repair",
+      "observed_frames": 0,
+      "observed_responses": 0,
+      "native_reset_in_progress": true,
+      "shared_desktop_cap": 8,
+      "shared_cold_reset_slots": 3,
+      "budget_ledger": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-glm-20261107/budget.sqlite",
+      "budget_total_cny": 1000,
+      "settled_cny_at_inspection": 10.4323564,
+      "reserved_cny_at_inspection": 24.5070336,
+      "task_plan_sha256": "0464da83fa5e0c2b10a8b3c21ec2195eab2fee18de93ec4af01c7b295be60ee9",
+      "retained_original_attempts": 2,
+      "retained_actual_model_calls": 3,
+      "retained_gui_actions": 2,
+      "retained_official_scores": [
+        0
+      ],
+      "new_r2_cases": [
+        3,
+        4
+      ],
+      "new_r2_phase": "shared_FIFO_admission",
+      "zero_start_archive": "r2-race-recovery",
+      "observed_first_wave_real_execution": true,
+      "initial_manager_pid": 1461239,
+      "initial_r2_driver_pid": 1490446,
+      "initial_episode_pids": [
+        1461731,
+        1461732
+      ],
+      "runtime_mapping_authority": "remote launch.json, active coordinator1562306 verified by root"
+    },
+    "webarena_lite": {
+      "host": "cubestudio_container2",
+      "root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh",
+      "manager_pid": 1217000,
+      "coordinator_pid": 1217001,
+      "episode_pids": [
+        1217004,
+        1217005
+      ],
+      "r2_driver_pid": 1217000,
+      "r2_status": "r2_running_after_exit_race_repair",
+      "observed_frames": 0,
+      "observed_responses": 0,
+      "rpc_sessions_created": 2,
+      "backend_initialization_pending": true,
+      "service_port": 21982,
+      "shared_private_backend_slots": 12,
+      "budget_ledger": "/data/share/lizh639/jz-live-validation-20261104/webarena-lite-solver-glm-20261107/budget.sqlite",
+      "budget_total_cny": 1000,
+      "task_plan_sha256": "aef0020d05c3408e2313d3df88ecd8fb2691d211045c517aa64a9645b76ce2e8",
+      "retained_original_attempts": 2,
+      "retained_engineering_failures": 2,
+      "zero_start_archive": "r2-exit-race-audit",
+      "latest_receipt": "r2-post-repair-inspection.json"
+    },
+    "splits": {
+      "train": 48,
+      "development": 8,
+      "validation": 8,
+      "heldout": 32
+    },
+    "receipt_names": [
+      "preflight.json",
+      "start-receipt.json",
+      "startup-inspection.json",
+      "deployment-final-inspection.json",
+      "r2-deployment.json",
+      "r2-handover.json",
+      "handover-r2.log"
+    ],
+    "handover_guarantee": "Exit-race fixed and both groups adopted frozen r2. Initial two executed attempts retained, only four proven zero-model/zero-GUI queued attempts per benchmark archived/requeued. Original request costs/logs retained; no paid task replay.",
+    "extra_learning_probe": "Cancelled after auto-review rejected upload; not transferred, not executed, no probe charges.",
+    "active_source_sha256": "1a02f242e0ef2d6c35d412d59c676ae1bd2ee30eea56220970153ad5504a5273",
+    "handover_exit_race_checks": {
+      "tests": 3,
+      "passed": 3,
+      "file": "deploy/test_handover_exit_race.py",
+      "agent_source_changed": false,
+      "initial_test_environment_issue": "Windows sandbox default temp directory inaccessible; rerun with workspace temp directory passed all3"
+    }
+  },
+  "status": "superseded_by_ZH_v3",
+  "effective_deployment": "projects/zh-v3-20261108/DEPLOYMENT.json",
+  "active_source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+  "old_results_invalidated": true,
+  "osworld": {
+    "root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3",
+    "coordinator": 3994238,
+    "manager": 3994231
+  },
+  "webarena_lite": {
+    "root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3",
+    "coordinator": 1241358,
+    "manager": 1241357
+  }
+}

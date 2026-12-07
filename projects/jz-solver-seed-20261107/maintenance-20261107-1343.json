@@ -1,0 +1,267 @@
+{
+  "school": {
+    "at": "2026-11-07T13:44:11.732815+00:00",
+    "migration": {
+      "pid": 1153241,
+      "at": 1794056995.0047677,
+      "status": "deploying",
+      "arms": {
+        "full": {
+          "old_pid": 532107,
+          "phase": "new_protocol_replay_running",
+          "new_pid": 1231891,
+          "invalidated_protocol": 3,
+          "invalidated_derived": 0,
+          "retained_train": 19
+        },
+        "task_memory": {
+          "old_pid": 532102,
+          "phase": "new_protocol_replay_running",
+          "new_pid": 1276832,
+          "invalidated_protocol": 2,
+          "invalidated_derived": 0,
+          "retained_train": 18
+        },
+        "exploration_local": {
+          "old_pid": 532097,
+          "phase": "new_protocol_replay_running",
+          "new_pid": 1278324,
+          "invalidated_protocol": 5,
+          "invalidated_derived": 0,
+          "retained_train": 23
+        },
+        "exploration": {
+          "old_pid": 532050,
+          "phase": "new_protocol_replay_running",
+          "new_pid": 1284282,
+          "invalidated_protocol": 8,
+          "invalidated_derived": 0,
+          "retained_train": 22
+        },
+        "local_memory": {
+          "old_pid": 532085,
+          "phase": "new_protocol_replay_running",
+          "new_pid": 1304276,
+          "invalidated_protocol": 1,
+          "invalidated_derived": 0,
+          "retained_train": 27
+        },
+        "baseline": {
+          "old_pid": 532044,
+          "phase": "waiting_next_zero_start_boundary"
+        }
+      }
+    },
+    "arms": {
+      "baseline": {
+        "pid": 532044,
+        "state": "S",
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 32,
+        "valid": 18,
+        "success": 7,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "candidates": 0,
+        "latest_error": []
+      },
+      "exploration": {
+        "pid": 1284282,
+        "state": "S",
+        "source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+        "attempts": 10,
+        "valid": 2,
+        "success": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "candidates": 0,
+        "latest_error": [
+          "EnvTimeoutError: reset() timed out after 600.0s"
+        ]
+      },
+      "local_memory": {
+        "pid": 1304276,
+        "state": "S",
+        "source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+        "attempts": 28,
+        "valid": 14,
+        "success": 6,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "candidates": 0,
+        "latest_error": []
+      },
+      "exploration_local": {
+        "pid": 1278324,
+        "state": "S",
+        "source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+        "attempts": 16,
+        "valid": 7,
+        "success": 4,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "candidates": 0,
+        "latest_error": []
+      },
+      "task_memory": {
+        "pid": 1276832,
+        "state": "S",
+        "source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+        "attempts": 16,
+        "valid": 4,
+        "success": 1,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "candidates": 0,
+        "latest_error": [
+          "EnvBlocked: evaluator file could not be downloaded from 'https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_writer/936321ce-5236-426a-9a20-e0e3c5dc536f/Graphemes_Sound_Letter_Patterns_Gold_2.docx': <urlopen error [Errno 104] Connection reset by peer>"
+        ]
+      },
+      "full": {
+        "pid": 1231891,
+        "state": "S",
+        "source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+        "attempts": 16,
+        "valid": 2,
+        "success": 0,
+        "active_version": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "candidates": 0,
+        "latest_error": [
+          "EnvBlocked: evaluator file could not be downloaded from 'https://huggingface.co/datasets/xlangai/ubuntu_osworld_file_cache/resolve/main/libreoffice_writer/936321ce-5236-426a-9a20-e0e3c5dc536f/Graphemes_Sound_Letter_Patterns_Gold_2.docx': <urlopen error [Errno 104] Connection reset by peer>"
+        ]
+      }
+    },
+    "ledger": {
+      "lite-osworld-solver-glm-20261107": [
+        [
+          "reserved",
+          25,
+          29.175040000000003
+        ],
+        [
+          "settled",
+          2896,
+          9.4334436
+        ]
+      ],
+      "webarena-lite-solver-glm-20261107": [
+        [
+          "reserved",
+          8,
+          9.3360128
+        ],
+        [
+          "settled",
+          1828,
+          3.5683304000000002
+        ]
+      ]
+    },
+    "service": {
+      "status": "running",
+      "backend_slots_used": 7
+    }
+  },
+  "cube1": {
+    "at": 1794059052.6232297,
+    "host": "cubestudio_container",
+    "migration": {
+      "pid": 1452430,
+      "at": 1794058815.161808,
+      "status": "deploying",
+      "arms": {
+        "task_memory": {
+          "old_pid": 1426923,
+          "phase": "new_protocol_replay_running",
+          "new_pid": 1452871,
+          "invalidated_protocol": 3,
+          "invalidated_derived": 0,
+          "retained_train": 38
+        },
+        "exploration_local": {
+          "old_pid": 1426922,
+          "phase": "waiting_next_zero_start_boundary"
+        }
+      }
+    },
+    "log_tail": "",
+    "arms": {
+      "baseline": {
+        "pid": 1426921,
+        "state": "S",
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 40,
+        "valid": 12,
+        "success": 4,
+        "latest_error": [
+          "RuntimeError: RuntimeError: backend init failed: shopping"
+        ]
+      },
+      "exploration_local": {
+        "pid": 1426922,
+        "state": "S",
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 42,
+        "valid": 13,
+        "success": 3,
+        "latest_error": [
+          "RuntimeError: TimeoutError: backend HTTP readiness: TimeoutError: timed out"
+        ]
+      },
+      "task_memory": {
+        "pid": 1452871,
+        "state": "S",
+        "source": "9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886",
+        "attempts": 0,
+        "valid": 0,
+        "success": 0,
+        "latest_error": []
+      }
+    }
+  },
+  "cube2": {
+    "at": 1794059053.6127977,
+    "host": "cubestudio_container2",
+    "migration": {
+      "pid": 1213648,
+      "at": 1794058812.230013,
+      "status": "deploying",
+      "arms": {
+        "full": {
+          "old_pid": 1189192,
+          "phase": "waiting_next_zero_start_boundary"
+        }
+      }
+    },
+    "log_tail": "",
+    "arms": {
+      "exploration": {
+        "pid": 1189190,
+        "state": "S",
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 36,
+        "valid": 10,
+        "success": 3,
+        "latest_error": [
+          "RuntimeError: RuntimeError: backend init failed: shopping"
+        ]
+      },
+      "local_memory": {
+        "pid": 1189191,
+        "state": "S",
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 28,
+        "valid": 9,
+        "success": 1,
+        "latest_error": [
+          "RuntimeError: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+        ]
+      },
+      "full": {
+        "pid": 1189192,
+        "state": "S",
+        "source": "18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475",
+        "attempts": 41,
+        "valid": 12,
+        "success": 4,
+        "latest_error": []
+      }
+    }
+  },
+  "finding": "Private Magento initialization started while Redis was LOADING and MySQL refused connections. Existing inspected containers had zero OOM kills. Added side-by-side21983 dependency readiness gate; actual owned-container read-only probe and exact guest-code LOADING/deadline tests passed. One fresh isolated preflight is still running; initial TCP-refused attempt before service bind was archived and retried once only after health passed. Formal factories remain21982 until fresh preflight passes. Protocol migration and healthy arms continue."
+}

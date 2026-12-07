@@ -1,0 +1,32 @@
+2026-11-03 局部Solver质量与收益判定口径
+
+先区分四件事：有效输出、原生协议/控制门控通过、任务语义正确、后续真实任务收益。它们分别记录，不能用前一项替代后一项。分母必须包含截断、错误和需要新角色/交互的返回。
+
+一、固定输入与学习真实性
+只接受逐请求/动作与真实轨迹吻合的shadow前缀。每次学习来自本任务生产已接受Monitor，禁止回填未来标签或从终态手工造分数。目标切片前固定原始状态、任务、原图、提示规则、模型和参数。A/B复制同一现场；B仅采用明确登记的呈现干预，模式切换不改账本样本。截图、原任务、记忆内容及适用条件、争议信息、控制约束逐字段校验。
+
+二、Solver实际原生入口
+调用现有agent.call_llm(native_payload, model)，它完成真实输入投影、上下文/原图添加、控制通道识别、normalize/adapt、原生Official解析、validate_actions和原生协议修复。保留首次返回与全部修复调用，不只保存最后一条。
+call_llm返回后，以Official.parse_response_to_cot_and_action再解析一次（与父predict相同），生成_hld_prediction_cycle同样的description、click_points、inspectionAction和readOnly，再送生产controller.propose。
+特别注意：Python ControllerBridge.call会根据已解析的原生GUI代码生成objectiveCommand和actionOperations；直接向Node发送propose而省略这层会错误地绕开/破坏GUI控制检查。native_gate.py的enrich_proposal和enrich_rpc复用了原生route_actions并逐字遵循该规则，覆盖任何调用方提供的假操作轨迹。
+native_gate.evaluate_solver(agent, adapted_response, bridge)只做上述局部评估，不实际执行GUI。成功的本地提案会在独立副本里生成pendingAction，这是待执行记录；必须立即停止，不能将后来历史截图继续当作它的结果。
+
+三、质量指标（分别报告）
+1. 完整返回率：finish_reason=stop、有可解析内容；length截断单列，不把截断当正常错误JSON。报告首次及有限修复后的比例。
+2. 原生解析率：官方解析器与validate_actions通过；额外支持的控制请求单列为needs_control_continuation，不能计成GUI动作成功。
+3. 本地控制门控：实际controller.propose allowed=true；拒绝原样记录原因。DONE必须经过完整deliverable和Critic链，FAIL需原生failure review。本轮提案评估将它们记为新的角色边界，不称任务完成或失败。已有终态review也不构成本轮新的独立终局证据。
+4. 引用/条件完整性：仅当返回实际引用某M/E/F/GUI对象时，按当前supplied集合和生产门控核验。保留条件、争议和历史/当前身份；不能因一个字段没提到某M就断言遗忘。
+5. 可证实的语义问题：仅使用冻结截图和已有原生证据判断目标偏离、重复破坏已完成工作、假完成。每条人工判定保存具体图/证据ID和理由，盲化A/B标签；证据不足记unresolved，不强行打对错。动作与历史字符串相同本身不能证明无效重试。
+
+四、禁止重复写入和目标保留
+原生GUIControls.before针对同场景、同像素、相同native operation失败且无新支持的重复动作有实际门控，调用时必须提供actionOperations。除此之外，不新增“所有重复都坏”的启发式评分。当前task/obligations不可被呈现策略改写；输出是否符合目标需要看冻结图和动作作用。只有下一次真实观测才能确认点击/输入是否生效，这类结果标needs_interaction。
+
+五、信息充分性
+机械检查：当前图、受保护原文和已提供E仍在请求；历史只保留为历史解释；未提供的E不能补造。模型返回“信息不足”可作为描述性现象，不能直接算候选缺陷；应具体指出哪一条基线拥有且候选删除的必要信息，以及与当前任务的关系。如果只调顺序且全部字节内容相同，应明确没有压缩收益。
+
+六、收益指标
+输入token、输出token、推理/可见输出token、物理请求数、修复次数、账本费用、服务端单次耗时分别记录。截断和失败费用纳入总成本。缓存命中、服务端等待、串行顺序会影响时延，不把一次更快解释为算法加速。成本节约可用同一对完整可比较结果的(A-B)/A；没有完整有效质量结果时，不给出综合性价比分数。
+只有质量不低于基线且费用/时间有稳定改善，才讨论收益。分歧按预定规则重复，重复费用并入原账本；不能挑最好返回。少量局部样本只支撑局部结论，不外推整题成功率或跨任务泛化。
+
+七、报表建议
+每个固定样本报告：任务/分组/入口、真实学习修订、是否实际干预、两臂输入token、完整/截断、生产解析/门控、需要新角色或交互、人工可证实语义判断（含证据）、调用数、费用、耗时。正常控制与问题样本分开；未激活样本可共享同一新返回验证两条门控，但不计作独立A/B模型生成。

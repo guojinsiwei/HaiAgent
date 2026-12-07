@@ -1,0 +1,283 @@
+{
+  "time": 1793089807.6569571,
+  "read_only": true,
+  "model_calls": 0,
+  "scope": "Only completed selected current-cohort SUZ runs; old attempts excluded",
+  "total": {
+    "tasks": 143,
+    "passed": 55,
+    "failed": 88,
+    "controllers": 143,
+    "role_calls": {
+      "converter": 1775,
+      "critic": 370,
+      "planner": 736,
+      "solver": 2729,
+      "monitor": 1410
+    },
+    "role_costs": {
+      "converter": 39.613646399999986,
+      "critic": 8.961569199999998,
+      "planner": 41.37828680000001,
+      "solver": 98.6020312,
+      "monitor": 69.90635559999998
+    },
+    "protocol_rejections": {
+      "critic": 9,
+      "planner": 306,
+      "converter": 172,
+      "monitor": 96
+    },
+    "monitor_verdicts": {
+      "progress": 996,
+      "uncertain": 112,
+      "stalled": 146,
+      "regression": 21
+    },
+    "derived_views": {
+      "diagnostic_crop": 206,
+      "overlay": 6
+    },
+    "stops": {
+      "solver_declared_fail": 8,
+      "visually_accepted": 59,
+      "wall-time limit reached": 25,
+      "repeated unsupported completion; final obligations unresolved": 8,
+      "model transport failed; charge remains reserved: HTTP 400": 1,
+      "unsupported GUI action after bounded repair: GUI batch size exceeded": 2,
+      "unsupported GUI action after bounded repair: total GUI wait exceeds 60 seconds": 1,
+      "Solver stopped without completion": 35,
+      "incomplete model output; cost recorded, no automatic retry": 1,
+      "needs_verification": 1,
+      "public obligation planning failed; no unreviewed completion allowed": 1,
+      "running": 1
+    },
+    "configured_max_steps": {
+      "100": 93,
+      "12": 6,
+      "24": 1,
+      "10": 17,
+      "40": 1,
+      "34": 5,
+      "60": 3,
+      "20": 6,
+      "14": 1,
+      "16": 1,
+      "78": 1,
+      "18": 4,
+      "13": 1,
+      "50": 1,
+      "32": 1,
+      "28": 1
+    },
+    "failed_at_observation_cap": 32,
+    "tasks_with_role_errors": 100,
+    "tasks_with_planner_protocol_rejection": 97,
+    "tasks_with_valid_route_switch": 89,
+    "tasks_with_loop_candidate": 40,
+    "tasks_with_monitor_stalled": 76,
+    "tasks_with_warning": 6,
+    "tasks_with_overlay_sent": 6,
+    "memory_items_retained": 2152,
+    "memory_binding_tasks": 99,
+    "critic_accept_tasks": 60,
+    "critic_accept_failed_tasks": 19,
+    "supported_audit_failed_tasks": 20
+  },
+  "by_benchmark": {
+    "osworld": {
+      "tasks": 49,
+      "passed": 31,
+      "failed": 18,
+      "controllers": 49,
+      "role_calls": {
+        "converter": 681,
+        "critic": 165,
+        "planner": 246,
+        "solver": 995,
+        "monitor": 523
+      },
+      "role_costs": {
+        "converter": 13.4650912,
+        "critic": 5.486700800000001,
+        "planner": 14.1067236,
+        "solver": 40.137858400000006,
+        "monitor": 29.609309199999995
+      },
+      "protocol_rejections": {
+        "critic": 3,
+        "planner": 107,
+        "converter": 72,
+        "monitor": 38
+      },
+      "monitor_verdicts": {
+        "progress": 398,
+        "uncertain": 30,
+        "stalled": 35,
+        "regression": 3
+      },
+      "derived_views": {
+        "diagnostic_crop": 54,
+        "overlay": 3
+      },
+      "stops": {
+        "solver_declared_fail": 2,
+        "visually_accepted": 32,
+        "wall-time limit reached": 10,
+        "repeated unsupported completion; final obligations unresolved": 2,
+        "model transport failed; charge remains reserved: HTTP 400": 1,
+        "unsupported GUI action after bounded repair: GUI batch size exceeded": 2
+      },
+      "configured_max_steps": {
+        "100": 49
+      },
+      "failed_at_observation_cap": 0,
+      "tasks_with_role_errors": 30,
+      "tasks_with_planner_protocol_rejection": 28,
+      "tasks_with_valid_route_switch": 26,
+      "tasks_with_loop_candidate": 14,
+      "tasks_with_monitor_stalled": 18,
+      "tasks_with_warning": 3,
+      "tasks_with_overlay_sent": 3,
+      "memory_items_retained": 763,
+      "memory_binding_tasks": 35,
+      "critic_accept_tasks": 32,
+      "critic_accept_failed_tasks": 8,
+      "supported_audit_failed_tasks": 8
+    },
+    "webarena_verified": {
+      "tasks": 44,
+      "passed": 14,
+      "failed": 30,
+      "controllers": 44,
+      "role_calls": {
+        "converter": 507,
+        "critic": 139,
+        "planner": 198,
+        "solver": 754,
+        "monitor": 392
+      },
+      "role_costs": {
+        "converter": 11.416676,
+        "critic": 2.652081199999999,
+        "planner": 10.304998,
+        "solver": 21.320310800000005,
+        "monitor": 16.0028888
+      },
+      "protocol_rejections": {
+        "planner": 76,
+        "converter": 61,
+        "monitor": 28,
+        "critic": 3
+      },
+      "monitor_verdicts": {
+        "progress": 298,
+        "stalled": 34,
+        "uncertain": 16,
+        "regression": 6
+      },
+      "derived_views": {
+        "diagnostic_crop": 60,
+        "overlay": 2
+      },
+      "stops": {
+        "visually_accepted": 23,
+        "solver_declared_fail": 6,
+        "wall-time limit reached": 8,
+        "repeated unsupported completion; final obligations unresolved": 6,
+        "unsupported GUI action after bounded repair: total GUI wait exceeds 60 seconds": 1
+      },
+      "configured_max_steps": {
+        "100": 44
+      },
+      "failed_at_observation_cap": 0,
+      "tasks_with_role_errors": 31,
+      "tasks_with_planner_protocol_rejection": 31,
+      "tasks_with_valid_route_switch": 22,
+      "tasks_with_loop_candidate": 18,
+      "tasks_with_monitor_stalled": 22,
+      "tasks_with_warning": 2,
+      "tasks_with_overlay_sent": 2,
+      "memory_items_retained": 596,
+      "memory_binding_tasks": 27,
+      "critic_accept_tasks": 24,
+      "critic_accept_failed_tasks": 11,
+      "supported_audit_failed_tasks": 12
+    },
+    "androidworld": {
+      "tasks": 50,
+      "passed": 10,
+      "failed": 40,
+      "controllers": 50,
+      "role_calls": {
+        "converter": 587,
+        "critic": 66,
+        "planner": 292,
+        "solver": 980,
+        "monitor": 495
+      },
+      "role_costs": {
+        "converter": 14.731879200000003,
+        "critic": 0.8227872,
+        "planner": 16.9665652,
+        "solver": 37.14386200000001,
+        "monitor": 24.294157600000002
+      },
+      "protocol_rejections": {
+        "planner": 123,
+        "converter": 39,
+        "monitor": 30,
+        "critic": 3
+      },
+      "monitor_verdicts": {
+        "uncertain": 66,
+        "progress": 300,
+        "stalled": 77,
+        "regression": 12
+      },
+      "derived_views": {
+        "diagnostic_crop": 92,
+        "overlay": 1
+      },
+      "stops": {
+        "Solver stopped without completion": 35,
+        "wall-time limit reached": 7,
+        "incomplete model output; cost recorded, no automatic retry": 1,
+        "needs_verification": 1,
+        "public obligation planning failed; no unreviewed completion allowed": 1,
+        "visually_accepted": 4,
+        "running": 1
+      },
+      "configured_max_steps": {
+        "12": 6,
+        "24": 1,
+        "10": 17,
+        "40": 1,
+        "34": 5,
+        "60": 3,
+        "20": 6,
+        "14": 1,
+        "16": 1,
+        "78": 1,
+        "18": 4,
+        "13": 1,
+        "50": 1,
+        "32": 1,
+        "28": 1
+      },
+      "failed_at_observation_cap": 32,
+      "tasks_with_role_errors": 39,
+      "tasks_with_planner_protocol_rejection": 38,
+      "tasks_with_valid_route_switch": 41,
+      "tasks_with_loop_candidate": 8,
+      "tasks_with_monitor_stalled": 36,
+      "tasks_with_warning": 1,
+      "tasks_with_overlay_sent": 1,
+      "memory_items_retained": 793,
+      "memory_binding_tasks": 37,
+      "critic_accept_tasks": 4,
+      "critic_accept_failed_tasks": 0,
+      "supported_audit_failed_tasks": 0
+    }
+  }
+}

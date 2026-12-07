@@ -1,0 +1,36 @@
+{
+  "sites": [
+    "map"
+  ],
+  "task_id": 40,
+  "intent_template_id": 77,
+  "start_urls": [
+    "__MAP__"
+  ],
+  "intent": "Determine whether the amc theatre in Pittsburgh can be reached within one hour by car from hobart street. Return true if it can, otherwise false. (Use the OSRM direction service.)",
+  "intent_template": "Determine whether the {{place}} in Pittsburgh can be reached within one hour by car from {{location}}{{retrieved_data_format_spec}} (Use the OSRM direction service.)",
+  "instantiation_dict": {
+    "place": "amc theatre",
+    "location": "hobart street",
+    "retrieved_data_format_spec": ". Return true if it can, otherwise false."
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "boolean"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          true
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

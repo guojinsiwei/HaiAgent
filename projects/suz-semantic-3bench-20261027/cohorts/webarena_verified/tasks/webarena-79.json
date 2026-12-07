@@ -1,0 +1,34 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 79,
+  "intent_template_id": 277,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Get the total number of Not Approved reviews amongst all the reviews",
+  "intent_template": "Get the total number of {{status}} reviews amongst all the reviews",
+  "instantiation_dict": {
+    "status": "Not Approved"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "expected": {
+        "task_type": "retrieve",
+        "status": "SUCCESS",
+        "retrieved_data": [
+          0
+        ]
+      }
+    }
+  ],
+  "revision": 2
+}

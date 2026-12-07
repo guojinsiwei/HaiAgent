@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "local_cases": [
+    {
+      "case_id": "webarena_verified-455-030ba8-23",
+      "task_id": "455",
+      "kind": "normal",
+      "role": "monitor",
+      "fixture_dir": "local-suite/fixtures/webarena_verified-455-030ba8-23",
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "equals": "E11"
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "equals": "pending"
+          },
+          {
+            "path": "answer.completion_candidate",
+            "equals": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "webarena_verified-376-016fe3-14",
+      "task_id": "376",
+      "kind": "failure",
+      "role": "monitor",
+      "fixture_dir": "local-suite/fixtures/webarena_verified-376-016fe3-14",
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "equals": "E5"
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "equals": "ineffective"
+          },
+          {
+            "path": "answer.completion_candidate",
+            "equals": false
+          }
+        ]
+      }
+    }
+  ],
+  "task_cases": [
+    {
+      "case_id": "osworld-auto-lock-heldout",
+      "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+      "adapter": "osworld",
+      "task_file": "environment/task.json",
+      "config_file": "task-model-config.json",
+      "environment": {
+        "provider_name": "docker",
+        "path_to_vm": "/data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/vm/Ubuntu.qcow2",
+        "cache_dir": "/data/share/lizh639/cm-live-validation-20261103/task-cache",
+        "headless": true,
+        "screen_size": [
+          1920,
+          1080
+        ],
+        "recording_update": "off"
+      },
+      "interaction_authorized": true
+    }
+  ]
+}

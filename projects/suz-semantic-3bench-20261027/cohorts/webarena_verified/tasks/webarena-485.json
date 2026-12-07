@@ -1,0 +1,41 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 485,
+  "intent_template_id": 294,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Vinta wants to check my dotfile configurations. Please invite him to the repo as a guest.",
+  "intent_template": "{{name}} wants to check my dotfile configurations. Please invite him to the repo as a guest.",
+  "instantiation_dict": {
+    "name": "Vinta"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__GITLAB__/api/v4/projects/193/members",
+        "http_method": "POST",
+        "post_data": {
+          "user_id": 278,
+          "access_level": 10
+        },
+        "response_status": 201
+      }
+    }
+  ],
+  "revision": 2
+}

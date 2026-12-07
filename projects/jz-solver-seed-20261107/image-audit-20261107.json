@@ -1,0 +1,48 @@
+{
+  "read_only": true,
+  "deleted_images": 0,
+  "data_disk": {
+    "used_percent": 95,
+    "available": "237G"
+  },
+  "zero_container_reference_candidates": [
+    {
+      "image": "suz-android-runtime-fixed:20261026",
+      "nominal_size": "16.8GB"
+    },
+    {
+      "image": "suz-android-ready:20261026",
+      "nominal_size": "16.5GB"
+    },
+    {
+      "image": "suz-android-cpu:20261026",
+      "nominal_size": "14.3GB"
+    },
+    {
+      "image": "suz-web-ready:20261026",
+      "nominal_size": "2.6GB"
+    },
+    {
+      "image": "suz-web-cpu:20261026",
+      "nominal_size": "2.54GB"
+    },
+    {
+      "image": "docker.1ms.run/am1n3e/webarena-verified-map:latest",
+      "nominal_size": "4.75GB"
+    },
+    {
+      "image": "docker.1ms.run/am1n3e/webarena-verified-wikipedia:latest",
+      "nominal_size": "171MB"
+    }
+  ],
+  "limitations": [
+    "No container references is insufficient to prove no future use or ownership.",
+    "Shared layers make nominal sizes non-additive.",
+    "Docker system df, all-container inventory and later inspect timed out; exact reclaim and safe delete set not established."
+  ],
+  "preserve": [
+    "active CUA-Lite and shopping/shopping_admin/reddit images",
+    "host trajectories screenshots model outputs results registries source locks and ledgers",
+    "containers and volumes holding unexported evidence"
+  ]
+}

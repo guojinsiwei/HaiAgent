@@ -1,0 +1,67 @@
+{
+  "version": "SUZ-0.4.0",
+  "source_base": "C:\\Users\\54177\\Documents\\ChatGPT\\mcts\\projects\\SUZ-semantic-five-role",
+  "source_upgrade": "C:\\Users\\54177\\Documents\\ChatGPT\\mcts\\projects\\SUZ-planner-critic-v04",
+  "deployment_performed": false,
+  "live_model_calls": 0,
+  "gpu_used": false,
+  "required_config": {
+    "active_verification": true,
+    "route_feedback": true,
+    "semantic_completion_audit": true,
+    "max_verification_rounds": 3
+  },
+  "retain_target_files": [
+    "python/shared_budget.py",
+    "production config",
+    "API credentials",
+    "all run results"
+  ],
+  "apply_rule": "Compare each target file to base_sha256; stop and merge on any mismatch. Use a fresh run directory. Never overwrite a running experiment.",
+  "files": [
+    {
+      "path": "src/controller.mjs",
+      "base_sha256": "95f1b14672a9cc484b2e4b399af8799bb7fa982267c966303f26de3ed13db1fc",
+      "upgrade_sha256": "7c527af56144cc61029ed7b34a31a4b871ce8a0806970aedf337329dc033d596"
+    },
+    {
+      "path": "src/prompts.mjs",
+      "base_sha256": "2bab71724d76a9ed67796992a906cf7d20ec1009b1f72ce2ff03b572bd961a58",
+      "upgrade_sha256": "4cc5c25bcad1236c0f27a5874094141fb0e5ba2a1b8cb5c46cd797c7c24e0f0c"
+    },
+    {
+      "path": "src/rpc.mjs",
+      "base_sha256": "91f88a6ac90304de3688d38be89d93b9f4cfc47461cd09beca19af7444c59a83",
+      "upgrade_sha256": "4585a975a574fb85d4bfade6c493a28f617085cb7676e20101c5e7f890905896"
+    },
+    {
+      "path": "src/gui-planner.mjs",
+      "base_sha256": null,
+      "upgrade_sha256": "c7a921d7430a522a7eeb403006d2d5068f453d15615593d9e9584bdd20fa3e08"
+    },
+    {
+      "path": "src/verification.mjs",
+      "base_sha256": null,
+      "upgrade_sha256": "0b54008e73ef0fd04f87ac76b91c6aa9f64f103d7ff92e398579b2c31d974a36"
+    },
+    {
+      "path": "python/runtime.py",
+      "base_sha256": "b0b554ceba81848cc69af7fd68f58300ff7f0d9db22037a81cf17095405678bd",
+      "upgrade_sha256": "20919ff14b66c848baa91f70a3327fa39b02e6199125fba2c0fe7f599441f267"
+    },
+    {
+      "path": "python/actions.py",
+      "base_sha256": "98a965bb5f131d75dc1a2e99a93f10bf14e77cfeb35e35423a04f5faa67f895e",
+      "upgrade_sha256": "4bbd5f4c51eb51a91e6237c3366363a0548890fc5ecb5032a49bd9f27095b203"
+    },
+    {
+      "path": "python/suz_agent.py",
+      "base_sha256": "63f8b2a4e1dab9fb42a7aacf6dad5f6be548c08cbe246138bcb060740e429da8",
+      "upgrade_sha256": "7e1cada76d0d851f641bf52ebb6a1ede7a5db3eec94a37658dfaa775b95839d1"
+    }
+  ],
+  "frozen_source_locks": {
+    "hld-source-lock.json": "9627856d7b7f6a7133b428d5911ca9cdfbd5d50950bff37ca7dcd6390c865049",
+    "upstream-lock.json": "991bdf0dd015262f5875ce9f02359f80f10fa50a1cffecab9b9174bdf0df4b96"
+  }
+}

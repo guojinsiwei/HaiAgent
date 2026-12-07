@@ -1,0 +1,125 @@
+{
+  "workflow": {
+    "version": 1,
+    "routes": {
+      "begin": [
+        {
+          "role": "converter",
+          "when": "always",
+          "yes": 1,
+          "no": 1
+        },
+        {
+          "role": "planner",
+          "when": "always",
+          "yes": 2,
+          "no": 2
+        },
+        {
+          "role": "solver",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ],
+      "advance": [
+        {
+          "role": "monitor",
+          "when": "always",
+          "yes": 1,
+          "no": 1
+        },
+        {
+          "role": "planner",
+          "when": "replan",
+          "yes": 2,
+          "no": 2
+        },
+        {
+          "role": "solver",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ],
+      "recover": [
+        {
+          "role": "monitor",
+          "when": "always",
+          "yes": 1,
+          "no": 1
+        },
+        {
+          "role": "planner",
+          "when": "blocked",
+          "yes": 2,
+          "no": 2
+        },
+        {
+          "role": "solver",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ],
+      "finish": [
+        {
+          "role": "critic",
+          "when": "always",
+          "yes": null,
+          "no": null
+        }
+      ]
+    },
+    "strategies": {
+      "planner": "When entering recover after the monitor reports blocked/no_progress, produce the smallest delta plan: one or two corrective subgoals targeting the observed blocker, reusing existing subgoal IDs and evidence rather than re-emitting the full plan. If the monitor already reports all goals done with evidence, emit a no-op confirmation instead of a new plan. Never restate completed goals verbatim; reference their IDs."
+    },
+    "memory": {
+      "recent_frames": 6,
+      "evidence_frames": 16,
+      "context": {
+        "planner": [
+          "failures",
+          "monitor",
+          "plan",
+          "recent",
+          "subgoals",
+          "task"
+        ],
+        "monitor": [
+          "failures",
+          "monitor",
+          "plan",
+          "recent",
+          "subgoals",
+          "task"
+        ],
+        "critic": [
+          "failures",
+          "monitor",
+          "plan",
+          "recent",
+          "subgoals",
+          "task"
+        ],
+        "solver": [
+          "failures",
+          "monitor",
+          "plan",
+          "recent",
+          "subgoals",
+          "task"
+        ],
+        "converter": [
+          "failures",
+          "monitor",
+          "plan",
+          "recent",
+          "subgoals",
+          "task"
+        ]
+      }
+    }
+  },
+  "hypothesis": "Failure mechanism: in the training traces, every recover dispatch ran monitor��planner��solver unconditionally. In task 2b9493d7, the monitor had already produced fully-evidenced subgoals (semantic_change=false, goals still 'pending' only because verification was pending), yet the planner ran twice more (4 planner calls total vs 3 needed), and in task 0bf05a7d the planner was invoked on recover even though both goals were already 'done' with frame evidence �� 3 planner calls on a task needing essentially one plan. This inflates project tokens (~55�C61k per task) without adding actions (repair_calls=0, repaired_actions=0). Change: gate the recover-route planner on when='blocked', so monitor evidence flows straight to the solver unless progress is actually blocked. Expected effect: eliminates one planner call per redundant recover cycle (roughly 2�C4k input tokens per dispatch given planner's full context), preserves benchmark quality because the monitor's evidence-based subgoal updates already suffice for the solver to proceed, and the planner still fires when the monitor reports a genuine blocker. Limitations: no test evidence is provided, so the 'blocked' signal depends on the monitor correctly labeling no-progress states; tasks where recovery genuinely needs plan restructuring but is not labeled 'blocked' would proceed solver-only, relying on the solver's next monitor cycle to catch it via the advance route's replan branch."
+}

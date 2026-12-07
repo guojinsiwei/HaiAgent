@@ -1,0 +1,13 @@
+ZH_B OSWorld HTTP停驻修复
+
+根因：原维护器只接受异常类名形式的传输终态，例如StreamProviderError；HTTP 502带空格及状态码，未被识别。已结束的一题因此使整个协调器停在engineering_hold。
+
+改动：仅为登记的B/osworld_verified增加HTTP 502/503/504识别。恢复前要求原生完成与停止记录、任务/Graph/源码/配置身份、容器清理、本地和共享账本全部对齐；HTTP回执必须属于最后一个且唯一未知的调用，有唯一请求开始和匹配状态头、正确时间顺序，不能有该调用的已归档模型响应或usage。未知预留继续reserved，失败题不重放、不改成绩。其他lane不新增HTTP识别。
+
+已完成14项离线校验和真实检查点零模型/零GUI预检。确认原失败题bf4e9888-f10f-47af-8dba-76413038b73c的25号调用仍reserved 1.1670016元，原结果与成本账本哈希不变。原27题19成功、3条待学习轨迹和活动Graph保留。
+
+通过cycle.lock、patrol.lock及原batch.lock完成原子替换，maintenance_cycle.py只更新相应维护入口的SHA256。原文件备份留在学校zhb-http-repair-20261112目录，未改Agent、Graph、原预算、题序或源码锁。使用原凭据加载器和--resume-lane B/osworld_verified接续，原生协调器实际写入running并派发未开始题。未向worker发送信号；ZH_A和B旧Web的停止标记保留。
+
+本修复解决恢复入口不识别HTTP终态的问题；供应商仍可能返回502。历史未知请求保持隔离，不将其当成已结算或重发。运行状态以RUNTIME.json及学校原progress/逐题响应为准。只接续本次已授权的B/OS，继续由同学维护，不新增automation。
+
+本地文件：PATCH.json、test_patch.py、RUNTIME.json；学校同名维护根内SHADOW-VERIFY.json、DEPLOYMENT.json、RESUME-LAUNCH.json及原文件.before。

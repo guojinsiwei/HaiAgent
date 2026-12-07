@@ -1,0 +1,55 @@
+{
+  "arm": "task_memory",
+  "features": {
+    "exploration": true,
+    "local_memory": true,
+    "task_memory": true,
+    "workflow_evolution": false
+  },
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "allow_live": false,
+  "limits": {
+    "max_steps": 30,
+    "max_requests": 180,
+    "max_seconds": 900
+  },
+  "graph": {
+    "entry": "convert",
+    "max_visits": 32,
+    "nodes": [
+      {
+        "id": "convert",
+        "role": "converter",
+        "when": "always",
+        "next": "monitor"
+      },
+      {
+        "id": "monitor",
+        "role": "monitor",
+        "when": "has_transition",
+        "next": "plan"
+      },
+      {
+        "id": "plan",
+        "role": "planner",
+        "when": "needs_plan",
+        "next": "remember"
+      },
+      {
+        "id": "remember",
+        "role": "remember",
+        "when": "has_transition",
+        "next": "solve"
+      },
+      {
+        "id": "solve",
+        "role": "solver",
+        "when": "always",
+        "next": null
+      }
+    ]
+  },
+  "validation_tasks": [],
+  "task_manifest": []
+}

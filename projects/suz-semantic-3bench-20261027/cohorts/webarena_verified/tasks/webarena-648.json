@@ -1,0 +1,46 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 648,
+  "intent_template_id": 19,
+  "start_urls": [
+    "__REDDIT__"
+  ],
+  "intent": "Post in dataisbeautiful forum with title \"What could large language models help the dataisbeautiful field?\"",
+  "intent_template": "Post in {{forum}} forum with title \"{{title}}\"",
+  "instantiation_dict": {
+    "model_type": "large language models",
+    "title": "What could large language models help the dataisbeautiful field?",
+    "forum": "dataisbeautiful"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": [
+          "__REDDIT__/submit",
+          "__REDDIT__/submit/dataisbeautiful"
+        ],
+        "http_method": "POST",
+        "post_data": {
+          "submission[title]": "What could large language models help the dataisbeautiful field?",
+          "submission[forum]": "10042"
+        },
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

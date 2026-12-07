@@ -1,0 +1,72 @@
+KaM 换路落实检查
+日期：2026-10-29
+位置：projects/KaM-structured-context-20261029
+状态：已实现并完成本地离线回归；未部署、未启动付费实验。
+
+实现范围
+沿用 Converter、Planner、Solver、Monitor、Critic 五角色。新增控制器内部的
+RouteExecution 状态模块，复用 Monitor 判断，不增加角色或独立模型调用角色。
+换路观察期间会按需调用 Monitor，因此真实运行的调用次数和费用可能增加。
+
+Planner 已有路线时必须选择 switch、continue、local_repair 或 environment_recovery，
+并引用 1–4 条当前路线执行证据，包含最新一次执行。局部修复与环境恢复允许保留
+当前路线；continue 用于周期复查。明确被现有 route_feedback 否定的路线前提
+仍要求换路。修坐标不再被迫新建路线编号。
+
+switch 需要提供执行约定：选中路线 ID、行为变化、预期界面现象、原生动作有序
+子序列和观察窗口。窗口默认 3 个动作批次，允许 1–6 个批次，给准备动作留空间。
+这里只约束落实判定，Solver 仍可执行合理的准备动作。
+
+Python 从实际下发的、已归一化的 GUI 代码抽取动作，覆盖调用方提交的动作元数据。
+字符串、注释、Solver 的文字自述不能伪造操作记录。键盘和输入文字要求参数匹配，
+鼠标位置可交给 grounding 决定；失败回执中的动作不能作为落实凭据。
+执行后，Monitor 同时查看旧路线基准和新路线执行的前后截图，报告准备中、偏离、
+已落实、局部修复或不确定，并独立判断预期效果得到支持、被反驳或尚不明确。
+
+控制器核对本次尝试 ID、路线 ID、最新证据、截图归属和真实动作子序列。
+“机制变化”沿用基准动作时不给落实记录；相同鼠标手势仅变化坐标按局部修复处理。
+这种保守检查可能漏记完全依靠不同点击目标实现的真实换路。目标/假设变化的语义
+差异仍依赖 Monitor 的截图判断，动作匹配本身无法证明点对控件或提高任务成功率。
+
+计划接受时只增加 proposed；动作与 Monitor 检查通过后增加 implemented，且只计
+一次。planner.metrics.switches 及内部 switches 同步为已落实次数；历史选择次数
+单独保留。supported/refuted 表示本次预期效果的视觉判断，官方任务成功独立评定。
+预期效果还未知时允许后续观察。窗口耗尽、继续旧行为或 Monitor 持续不可用时，
+记录 unimplemented/inconclusive 并触发 Planner 恢复；不把未执行的路线判为无效。
+当前观察窗口会抑制周期性 Planner 打断。已有任务终止条件仍可结束观察。
+局部修复决定的 next_step 覆盖已结束尝试的旧指令。
+
+关键入口
+src/route-execution.mjs：状态、约定与证据校验、计数、反馈规则。
+src/controller.mjs：事务式接入、调度、证据、快照与角色隔离。
+src/gui-planner.mjs：保留路线修复及选择/落实计数分离。
+python/route_actions.py 与 python/runtime.py：原生动作抽取及可信桥接。
+src/gui-context.mjs：保留落实检查所需的基准与当前证据。
+Critic 沿用客观证据通道，不接收新增落实判断作为完成依据。
+
+启用与兼容
+config/structured-context-overlay.json 已设置 route_execution=true。
+scripts/stage_critic_release.py 生成新发布目录时启用该开关，继承已有模型、预算、
+传输和题量配置。离线 overlay 仍为 allow_live=false、budget_cny=0，勿覆盖正式预算。
+config/example.json 显式为 false，旧协议可复现。普通构造默认关闭，部署候选版时
+必须使用新发布脚本或显式开启。已有落实状态的快照禁止关闭该开关后恢复。
+断点保留部分已执行动作、待执行动作归属、检查结果和计数，不重复记账。
+
+验证结果
+Node：116/116 通过；Windows 支持的 Python 离线测试：86/86 通过，共 202 项。
+其中新增换路专项：Node 18 项、Python 8 项。
+覆盖准备动作、跨批次落实、延迟效果、继续旧动作、坐标微调、旧行为改名、错误
+顺序/输入、伪造自述、过期证据、错误截图、失败回执、超时恢复、局部修复、断点
+续跑、事务拒绝、周期调度、Critic 隔离、发布文件与开关，以及真实 Python→Node
+调用链。模型输出与截图使用脚本夹具，付费调用为零，未使用 GPU。
+Windows 沙箱曾阻断临时目录写入与原子重命名；完整回归在沙箱外重跑通过。
+未执行 Linux 文件锁测试或真实 GUI benchmark，尚无成功率收益结论。
+
+日志：validation/route-execution-node.log、validation/route-execution-python.log。
+审计：ROUTE_EXECUTION_VALIDATION.json，包含实际测试统计、源码/日志 SHA-256
+与冻结源码一致性结果；由 scripts/audit_route_execution.py 生成。
+原 SOURCE_AUDIT.json 与 CONTEXT_MIGRATION.txt 的 176 项结果属于结构化上下文
+迁移阶段，保留作为历史记录。运行中的 KaM 发布与实验队列未变更。
+
+后续已加入 HLD 六项执行控制机制，详见 HLD_CONTROL_MIGRATION.txt 与
+HLD_CONTROL_VALIDATION.json。本文件的 202 项结果保留为换路落实阶段记录。

@@ -1,0 +1,392 @@
+diff --git a/packages/components/containers/payments/RenewToggle.tsx b/packages/components/containers/payments/RenewToggle.tsx
+index 8a59091f3..826fd42b0 100644
+--- a/packages/components/containers/payments/RenewToggle.tsx
++++ b/packages/components/containers/payments/RenewToggle.tsx
+@@ -1,62 +1,150 @@
+-import { useState } from 'react';
++import { ReactNode, useState } from 'react';
+ 
+ import { c } from 'ttag';
+ 
+ import { querySubscriptionRenew } from '@proton/shared/lib/api/payments';
+-import { RenewState } from '@proton/shared/lib/interfaces';
++import { RenewState, Subscription } from '@proton/shared/lib/interfaces';
++import { SubscriptionModel } from '@proton/shared/lib/models';
++import { PLANS } from '@proton/shared/lib/constants';
+ 
+-import { Toggle } from '../../components';
+-import { useApi, useEventManager, useNotifications, useSubscription } from '../../hooks';
++import { Toggle, ConfirmModal, Alert } from '../../components';
++import { useApi, useEventManager, useNotifications, useCache } from '../../hooks';
+ 
+-const getNewState = (state: RenewState): RenewState => {
+-    if (state === RenewState.Active) {
+-        return RenewState.DisableAutopay;
+-    }
++const toggleId = 'toggle-subscription-renew';
+ 
+-    return RenewState.Active;
++interface ModalProps {
++    onClose?: () => void;
++    onExit?: () => void;
++}
++
++export interface DisableRenewModalProps extends ModalProps {
++    isVPNPlan: boolean;
++    onResolve: () => void;
++    onReject: () => void;
++}
++
++const DisableRenewModal = ({ isVPNPlan, onResolve, onReject, ...rest }: DisableRenewModalProps) => {
++    return (
++        <ConfirmModal
++            title={c('Title').t`Are you sure?`}
++            onConfirm={onResolve}
++            onClose={onReject}
++            confirm={c('Action').t`Turn off`}
++            cancel={c('Action').t`Keep it on`}
++            {...rest}
++        >
++            <Alert className="mb1" type="warning">
++                {c('Info')
++                    .t`Our system will no longer auto-charge you using this payment method. You will have to pay manually at the end of every billing cycle.`}
++            </Alert>
++            {isVPNPlan ? (
++                <p>{c('Info')
++                    .t`Your VPN connection will still be available until the end of the current billing cycle.`}</p>
++            ) : (
++                <p>{c('Info').t`Your plan will still be available until the end of the current billing cycle.`}</p>
++            )}
++            <button type="button" data-testid="action-disable-autopay" className="hidden" onClick={onResolve} />
++            <button type="button" data-testid="action-keep-autopay" className="hidden" onClick={onReject} />
++        </ConfirmModal>
++    );
++};
++
++const getPlans = (subscription: Subscription | undefined) => subscription?.Plans ?? [];
++
++const detectVPNPlan = (subscription: Subscription | undefined) => {
++    return getPlans(subscription).some((plan: any) => {
++        const name = `${plan?.Name ?? ''}`.toLowerCase();
++        return name === `${PLANS.VPN}`.toLowerCase() || name.includes('vpn');
++    });
+ };
+ 
+-const RenewToggle = () => {
+-    const [subscription] = useSubscription();
++export interface UseRenewToggleResult {
++    onChange: () => void;
++    renewState: RenewState;
++    isUpdating: boolean;
++    disableRenewModal: ReactNode;
++}
++
++export const useRenewToggle = (): UseRenewToggleResult => {
++    const cache = useCache();
+     const api = useApi();
+     const { call } = useEventManager();
+     const { createNotification } = useNotifications();
+ 
+-    const [renew, setRenew] = useState(subscription.Renew);
+-    const toggle = () => setRenew(getNewState);
++    const cached = cache.get(SubscriptionModel.key);
++    const subscription: Subscription | undefined = (cached as any)?.value;
++
++    const [renewState, setRenewState] = useState<RenewState>(subscription?.Renew ?? RenewState.Disabled);
++    const [isUpdating, setUpdating] = useState(false);
++    const [withConfirm, setWithConfirm] = useState(false);
+ 
+-    const [updating, setUpdating] = useState(false);
++    const isVPNPlan = detectVPNPlan(subscription);
+ 
+-    const onChange = async () => {
++    const applyRenewalState = async (RenewalState: RenewState) => {
+         try {
+             setUpdating(true);
+-
+-            const Renew = getNewState(renew);
+-            toggle();
+-            await api(querySubscriptionRenew({ RenewalState: Renew }));
++            await api(querySubscriptionRenew({ RenewalState }));
++            setRenewState(RenewalState);
+             await call();
+-
+             createNotification({
+                 text: c('Subscription renewal state').t`Subscription renewal setting was successfully updated`,
+                 type: 'success',
+             });
+         } catch {
+-            toggle();
++            // keep the previous state
+         } finally {
+             setUpdating(false);
+         }
+     };
+ 
+-    const toggleId = 'toggle-subscription-renew';
++    const onChange = () => {
++        if (renewState === RenewState.Active) {
++            setWithConfirm(true);
++            return;
++        }
++
++        setRenewState(RenewState.Active);
++        void applyRenewalState(RenewState.Active);
++    };
++
++    const onResolve = () => {
++        setWithConfirm(false);
++        setRenewState(RenewState.DisableAutopay);
++        void applyRenewalState(RenewState.DisableAutopay);
++    };
++
++    const onReject = () => {
++        setWithConfirm(false);
++    };
++
++    const disableRenewModal = withConfirm ? (
++        <DisableRenewModal isVPNPlan={isVPNPlan} onResolve={onResolve} onReject={onReject} />
++    ) : null;
++
++    return { onChange, renewState, isUpdating, disableRenewModal };
++};
++
++const RenewToggle = (props: UseRenewToggleResult) => {
++    const { onChange, renewState, isUpdating, disableRenewModal } = props;
+ 
+     return (
+         <>
+-            <Toggle id={toggleId} checked={renew === RenewState.Active} onChange={onChange} disabled={updating} />
++            <Toggle
++                id={toggleId}
++                data-testid={toggleId}
++                checked={renewState === RenewState.Active}
++                onChange={onChange}
++                disabled={isUpdating}
++            />
+             <label htmlFor={toggleId} className="ml1">
+                 <span>{c('Subscription renewal state').t`Enable autopay`}</span>
+             </label>
++            {disableRenewModal}
+         </>
+     );
+ };
+ 
++RenewToggle.DisableRenewModal = DisableRenewModal;
++RenewToggle.useRenewToggle = useRenewToggle;
++
+ export default RenewToggle;
+diff --git a/packages/components/containers/payments/SubscriptionsSection.tsx b/packages/components/containers/payments/SubscriptionsSection.tsx
+index 69e9537d3..df805883e 100644
+--- a/packages/components/containers/payments/SubscriptionsSection.tsx
++++ b/packages/components/containers/payments/SubscriptionsSection.tsx
+@@ -13,7 +13,7 @@ import Price from '../../components/price/Price';
+ import { usePlans, useSubscription } from '../../hooks';
+ import { SettingsSectionWide } from '../account';
+ import MozillaInfoPanel from '../account/MozillaInfoPanel';
+-import RenewToggle from './RenewToggle';
++import RenewToggle, { useRenewToggle } from './RenewToggle';
+ import { getShortBillingText } from './helper';
+ 
+ const getRenewalText = (periodEnd: number) => {
+@@ -89,6 +89,7 @@ const SubscriptionRow = ({
+ const SubscriptionsSection = () => {
+     const [plans, loadingPlans] = usePlans();
+     const [current, loadingSubscription] = useSubscription();
++    const renewToggleProps = useRenewToggle();
+     const upcoming = current?.UpcomingSubscription;
+ 
+     if (loadingSubscription || loadingPlans) {
+@@ -159,7 +160,7 @@ const SubscriptionsSection = () => {
+                     </div>
+                 </div>
+             </div>
+-            <RenewToggle />
++            <RenewToggle {...renewToggleProps} />
+         </SettingsSectionWide>
+     );
+ };
+diff --git a/packages/components/containers/payments/__mocks__/RenewToggle.tsx b/packages/components/containers/payments/__mocks__/RenewToggle.tsx
+index 1d0a7afc0..8515bf0fd 100644
+--- a/packages/components/containers/payments/__mocks__/RenewToggle.tsx
++++ b/packages/components/containers/payments/__mocks__/RenewToggle.tsx
+@@ -1 +1,10 @@
++import { RenewState } from '@proton/shared/lib/interfaces';
++
++export const useRenewToggle = () => ({
++    onChange: jest.fn(),
++    renewState: RenewState.Active,
++    isUpdating: false,
++    disableRenewModal: null,
++});
++
+ export default () => <>RenewToggle</>;
+diff --git a/packages/testing/index.ts b/packages/testing/index.ts
+index 158e10500..d987a7802 100644
+--- a/packages/testing/index.ts
++++ b/packages/testing/index.ts
+@@ -2,8 +2,11 @@ export { rest } from 'msw';
+ export * from './lib/api';
+ export * from './lib/builders';
+ export * from './lib/cache';
++export * from './lib/hocs';
+ export * from './lib/mockApiWithServer';
++export * from './lib/mockEventManager';
+ export * from './lib/mockModals';
+ export * from './lib/mockNotifications';
+ export * from './lib/mockRandomValues';
++export * from './lib/providers';
+ export * from './lib/server';
+diff --git a/packages/testing/lib/hocs.ts b/packages/testing/lib/hocs.ts
+new file mode 100644
+index 000000000..a07c1afd9
+--- /dev/null
++++ b/packages/testing/lib/hocs.ts
+@@ -0,0 +1,28 @@
++import { ComponentType, ReactNode, createElement, Fragment } from 'react';
++
++type HOC = (Component: ComponentType<any>) => ComponentType<any>;
++
++/**
++ * Folds any number of HOCs into a single one and places them around a
++ * component. The first argument ends up being the outermost wrapper, so the
++ * result matches writing `withA(withB(Component))` by hand.
++ */
++export const applyHOCs =
++    (...hocs: HOC[]) =>
++    (Component: ComponentType<any>) =>
++        hocs.reduceRight<ComponentType<any>>((Wrapped, hoc) => hoc(Wrapped), Component);
++
++/**
++ * Folds the same HOCs into one enclosure a hook can run inside. The result
++ * simply renders its children, which makes it usable both as the `wrapper`
++ * option of `renderHook` and as a regular React component.
++ */
++export const hookWrapper =
++    (...hocs: HOC[]) =>
++    ({ children }: { children?: ReactNode }) => {
++        const Inner = ({ children: inner }: { children?: ReactNode }) =>
++            createElement(Fragment, null, inner);
++        const Wrapper = applyHOCs(...hocs)(Inner);
++
++        return createElement(Wrapper, null, children);
++    };
+diff --git a/packages/testing/lib/index.ts b/packages/testing/lib/index.ts
+new file mode 100644
+index 000000000..f815349c6
+--- /dev/null
++++ b/packages/testing/lib/index.ts
+@@ -0,0 +1,11 @@
++export * from './api';
++export * from './builders';
++export * from './cache';
++export * from './hocs';
++export * from './mockApiWithServer';
++export * from './mockEventManager';
++export * from './mockModals';
++export * from './mockNotifications';
++export * from './mockRandomValues';
++export * from './providers';
++export * from './server';
+diff --git a/packages/testing/lib/mockEventManager.ts b/packages/testing/lib/mockEventManager.ts
+new file mode 100644
+index 000000000..7ef3bb59f
+--- /dev/null
++++ b/packages/testing/lib/mockEventManager.ts
+@@ -0,0 +1,14 @@
++/**
++ * Stand in for the event manager context. Every method hands back a resolved
++ * promise so that callers can `await` them without the test hanging.
++ */
++export const mockEventManager = {
++    call: jest.fn(() => Promise.resolve()),
++    stop: jest.fn(() => Promise.resolve()),
++    start: jest.fn(() => Promise.resolve()),
++    setEventID: jest.fn(),
++    getEventID: jest.fn(() => undefined),
++    reset: jest.fn(),
++};
++
++export default mockEventManager;
+diff --git a/packages/testing/lib/providers.tsx b/packages/testing/lib/providers.tsx
+new file mode 100644
+index 000000000..8f796e5b4
+--- /dev/null
++++ b/packages/testing/lib/providers.tsx
+@@ -0,0 +1,76 @@
++import { ComponentType } from 'react';
++
++import ApiContext from '@proton/components/containers/api/apiContext';
++import CacheProvider from '@proton/components/containers/cache/Provider';
++import EventManagerContext from '@proton/components/containers/eventManager/context';
++import { NotificationsProvider } from '@proton/components/containers/notifications';
++
++import { apiMock } from './api';
++import { mockCache } from './cache';
++import { mockEventManager } from './mockEventManager';
++
++const displayName = (Component: ComponentType<any>) => Component.displayName || Component.name || 'Component';
++
++/**
++ * Wraps a component with the notifications provider as it stands.
++ */
++export const withNotifications = (Component: ComponentType<any>) => {
++    const Wrapped = (props: any) => (
++        <NotificationsProvider>
++            <Component {...props} />
++        </NotificationsProvider>
++    );
++    Wrapped.displayName = `withNotifications(${displayName(Component)})`;
++
++    return Wrapped;
++};
++
++/**
++ * Wraps a component with the cache provider. Defaults to the package's
++ * `mockCache`, which is the same instance `addToCache` writes to.
++ */
++export const withCache =
++    (cache: any = mockCache) =>
++    (Component: ComponentType<any>) => {
++        const Wrapped = (props: any) => (
++            <CacheProvider cache={cache}>
++                <Component {...props} />
++            </CacheProvider>
++        );
++        Wrapped.displayName = `withCache(${displayName(Component)})`;
++
++        return Wrapped;
++    };
++
++/**
++ * Wraps a component with the API context. Defaults to `apiMock`.
++ */
++export const withApi =
++    (api: any = apiMock) =>
++    (Component: ComponentType<any>) => {
++        const Wrapped = (props: any) => (
++            <ApiContext.Provider value={api}>
++                <Component {...props} />
++            </ApiContext.Provider>
++        );
++        Wrapped.displayName = `withApi(${displayName(Component)})`;
++
++        return Wrapped;
++    };
++
++/**
++ * Wraps a component with the event manager context. Defaults to the
++ * `mockEventManager` stub.
++ */
++export const withEventManager =
++    (eventManager: any = mockEventManager) =>
++    (Component: ComponentType<any>) => {
++        const Wrapped = (props: any) => (
++            <EventManagerContext.Provider value={eventManager}>
++                <Component {...props} />
++            </EventManagerContext.Provider>
++        );
++        Wrapped.displayName = `withEventManager(${displayName(Component)})`;
++
++        return Wrapped;
++    };

@@ -1,0 +1,122 @@
+{
+  "time": 1793140556.5338595,
+  "automation_id": "10-28-06-30",
+  "automation_deleted": true,
+  "maintenance_closed": true,
+  "ordinary_queue_continues": true,
+  "active": 32,
+  "max_active": 32,
+  "groups": {
+    "suz/osworld": {
+      "planned": 50,
+      "scored": 11,
+      "passed": 5,
+      "stages": {
+        "scored": 11,
+        "engineering_failure": 3,
+        "pending": 36
+      }
+    },
+    "suz/webarena_verified": {
+      "planned": 50,
+      "scored": 26,
+      "passed": 3,
+      "stages": {
+        "scored": 26,
+        "budget_held": 1,
+        "engineering_failure": 5,
+        "running": 1,
+        "pending": 17
+      }
+    },
+    "vlaa_gui/osworld": {
+      "planned": 50,
+      "scored": 49,
+      "passed": 37,
+      "stages": {
+        "reused": 44,
+        "scored": 5,
+        "running": 1
+      }
+    },
+    "vlaa_gui/webarena_verified": {
+      "planned": 50,
+      "scored": 45,
+      "passed": 23,
+      "stages": {
+        "scored": 27,
+        "reused": 18,
+        "running": 5
+      }
+    },
+    "asm/osworld": {
+      "planned": 50,
+      "scored": 33,
+      "passed": 24,
+      "stages": {
+        "scored": 10,
+        "reused": 23,
+        "running": 4,
+        "pending": 13
+      }
+    },
+    "asm/webarena_verified": {
+      "planned": 50,
+      "scored": 35,
+      "passed": 15,
+      "stages": {
+        "scored": 23,
+        "reused": 12,
+        "engineering_failure": 5,
+        "running": 10
+      }
+    },
+    "agent_s1_fixed/osworld": {
+      "planned": 50,
+      "scored": 48,
+      "passed": 31,
+      "stages": {
+        "reused": 43,
+        "scored": 5,
+        "running": 2
+      }
+    },
+    "agent_s1_fixed/webarena_verified": {
+      "planned": 50,
+      "scored": 26,
+      "passed": 13,
+      "stages": {
+        "scored": 22,
+        "reused": 4,
+        "engineering_failure": 6,
+        "running": 9,
+        "pending": 9
+      }
+    }
+  },
+  "provider_hold": {},
+  "admission_pauses": {
+    "benchmarks": [],
+    "groups": [
+      "suz/webarena_verified"
+    ],
+    "time": 1793139408.2048202,
+    "reason": "Only independently validated groups restored; active jobs unchanged",
+    "running_tasks_untouched": true,
+    "max_active_unchanged": 32
+  },
+  "engineering_failure_total": 19,
+  "model_diagnostic_calls": 0,
+  "cpu_only": true,
+  "suz_web_gate_after_deadline": {
+    "passed": true,
+    "release_sha256": "ccf80a9925f4047bf4e90c9a959d7d420d4cd9bf67617d7a02d88db34044291a",
+    "model_calls": 0,
+    "benchmark": "webarena_verified",
+    "example_task": "614",
+    "time": 1793140414.428065
+  },
+  "suz_web_not_admitted_after_deadline": true,
+  "shutdown_receipt": "/data/share/lizh639/suz-two-bench-unbounded-20261027/control/maintenance-shutdown.json",
+  "shutdown_uncertainty": "Standalone r9 zero-model VM stop API timed out; do not repeat blindly, retain container disk and inspect later"
+}

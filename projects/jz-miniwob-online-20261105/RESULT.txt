@@ -1,0 +1,29 @@
+2026-11-06 最新状态：用户要求旧三组作废、新版重跑，仅保留本目录without_collaboration。旧full40、without_local70、without_task100题均已标记invalidated；禁止恢复或并入有效消融。新版full/without_local/without_task在同级miniwob-restart-20261106，主进程275847；本目录去协作组保留40题（24成功）及任务经验，主进程275848继续第41题。四组各300题、共8路，原300元累计账本与所有预留保留。详细变更和有效组映射见 ../jz-miniwob-restart-20261106/RESULT.txt、result-sources.json。以下为历史记录。
+
+JZ MiniWoB++ 在线学习消融：已部署，保持停止（历史）
+
+远端目录：/data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105
+源码锁：65dd1c98c06830146e1328e68b154828feee908012dc4cdc63dba6a8d1a39ed7
+
+用户本轮指令：重新设计并部署在线消融，停止当前全部运行。已停止旧 MiniWoB 接入及冻结消融队列，最终核验相关实验进程为零。旧冻结消融每组完成 3 次，共 9 次，原结果、停止标记和账本保留，不计入新实验。
+
+新方案：full、without_local、without_task、without_collaboration 四组，各 100 题，四路并发。独立空经验库、相同初始图、相同任务顺序。第 10–90 题后每十题批量学习，当前题评分及封存发生在学习前。被消融的跨任务经验禁止生成与使用；去协作组固定初始图。独立开发题用于真实局部正常/失败对照和任务级验证，通过原生发布门控后才供后续题继承。发布失败保留旧版，不强制生成工作流变化。汇总区分经验发布与实际图变化，提供每十题曲线和共同完成题目上的对照。
+
+测试：85 项相关离线检查通过，其中在线协议 9、批量输入 10、原生评估器 26、发布与消融门控 37、MiniWoB 适配 3。服务器通过最终源码锁检查、四组初始配置检查和在线协议回归。本轮模型调用 0，GUI 操作 0；尚未开展新方案真实收益评测。
+
+预算：继续绑定原消融 ablation SQLite 账本的 100 元总上限，已结算 1.1800348 元、4 次未结算预留共 4.6680064 元均保留。可用余额至多 94.1519588 元，预留不能视为退款。部署没有创建新的 100 元额度。
+
+停止状态：USER-STOP.json 存在，无 launch.json，无自动启动。恢复需要后续明确启动指令；不得移除旧实验停止标记或恢复旧队列。新部署内 preflight-revision-1 仅为从未运行的预检版归档，当前 runtime 为上列最终源码锁。
+
+主要代码：projects/JZ/ablation/online/；硬消融约束：projects/JZ/yz_source/python/online_ablation.py；批量入口：batch_learning.py；MiniWoB 原生任务级门控：evaluation_runner.py。
+详细证据：STATUS.json、verification.json、package.json；远端 preflight.json、offline-final-tests.log。
+
+2026-11-05 启动更新：用户明确要求启动新版在线消融，已启动，主进程 PID 2238716。四组均已进入首题并发出真实模型请求，无 ERROR-STOP。最近检查旧账本累计已结算 1.2913528 元，较启动前增加 0.111318 元；预留 8.1690112 元含旧未结算预留，仍共用原 100 元上限。仅归档新版 USER-STOP.json，旧实验停止标记保持原样。源码未变。实时状态以服务器 arms/*/status.json、updates/*/summary.json、共享账本为准；startup-inspection.json 保存首次运行证据。后续无需重复询问本轮既有预算。
+
+2026-11-05 并发更新：用户要求适当提高并发，已通过外部 parallel_run.py 调度器改为每组同时 2 题、总 8 路。新调度 PID 3292356，已核验 8 个真实任务进程及控制器同时运行，无 ERROR-STOP。仍按 10 题一批固定版本，整批评分完成后才学习、验证和发布；同批乱序完成按题号记录，不跨批提前启动。冻结 runtime 源码锁保持 65dd1c98c06830146e1328e68b154828feee908012dc4cdc63dba6a8d1a39ed7，清单及 100 元共享账本均未更换。旧的 5 个调度父进程已暂停，原有 4 个解题进程继续完成，新调度器接纳其结果且不重跑；全部原解题进程结束后自动退出旧调度父进程。后续观察 parallel-launch.json、parallel-inspection.json、parallel-handover-complete.json、parallel.log 和 arms/*/status.json，不能把暂停的旧父进程当作当前主调度卡死。两个调度回归测试通过。最近账本累计已结算 3.3707072 元，预留 12.8370176 元（含旧预留），仍受 100 元总上限限制。
+
+2026-11-05 扩容授权：用户明确要求每组 300 题、预算翻三倍。当前目标为四组各 300 题、共 1200 次评分执行，累计总硬上限 300 元（包含此前已结算费用和未结算预留，不能另加一笔 300 元）。保持八路并发、每十题学习一次，每组共有第 10–290 题后的 29 个更新机会。
+已部署并启动 expand_300.py 自动接续进程 PID 3700966；原 parallel_run.py PID 3292356 继续完成原 100 题。为保留正在进行的学习/验证，采用阶段衔接：原四组 100 题均完成后，接续进程在同一 SQLite 账本内把 total 和 bucket:ablation 从 100 更新为 300，调用记录和预留不改；沿用各组 registry，在第 100 题后补充学习，再以每组两路继续第 101–300 题。当前有效账本上限仍为 100，授权总上限已为 300，后续切换自动执行，无需再次确认预算。原阶段失败会明确 blocked，不清除 ERROR-STOP 或隐式重跑。
+证据：expansion-authorization.json、expansion-launch.json、manifest-300.json、expansion-status.json、expansion-inspection.json；预算切换完成后会有 budget-expansion.json 和 continuation-plan-300.json。新清单前 100 题及前九轮独立验证完全保留，扩展后训练/开发实例无重叠。三项回归在服务器通过，覆盖账本保留与 300 元硬上限、旧题不重跑、第 100 题先学习再运行 101，以及连续 29 次学习边界。运行时源码锁不变。汇总 300 题曲线请使用 summarize_300.py；旧的 runtime 内 summarize.py 只覆盖前 100 题。
+
+2026-11-06 用户明确要求停止后立即继续。原调度因完整组第40题后批量学习的模型通信 JSONDecodeError 触发全局停止，旧记录和未结算预留已保留，ERROR-STOP.before-resume.json 存档。独立续跑器 resume_300.py PID 175629 已启动；原 SQLite 账本同事务内扩到用户已授权总上限300元，4148条已有调用未更改。四组恢复运行，去跨任务解题经验组已接回此前完成但未汇总的第85、86题；其他组原成绩及 registry 保留。网络重试设1次，批量学习暂态传输故障再做一次有界重试；故障隔离按组处理。当前首批观察四组运行、请求和账本增加，真实效果仍待验证。进度以 arms/*/status.json、resume-launch.json、resume.log、resume-completion.json 为准，旧 expansion-status.json 的 blocked 是历史记录；单组失败写入 arms/*/resume-error.json。离线续跑测试通过。旧 task100阶段的冻结统计口径与恢复后的网络恢复设置不同，应在实验报告中记录。

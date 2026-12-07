@@ -1,0 +1,47 @@
+SUZ HLD GUI Critic 候选，2026-10-28
+
+状态：实现与离线验证完成。独立源码/测试目录，未切换活跃实验、未启动付费实验。
+本地 projects/SUZ-hld-critic-20261028；服务器 /data/share/lizh639/SUZ-hld-critic-20261028。
+沿用前一个副本的红叉删除结果。
+
+来源与适配
+参考 hld-efficiency-v9-repair-20261023/candidate/src/full-integration.mjs:473 的
+计划检查、实际回执、最终判定、一次格式修复与协议退出流程。
+参考 critic-cache.mjs 的状态有效期约束及 review-policy.mjs 的逐缺口对应证据原则。
+GUI 不使用 Bash 检查/文件指纹；采用原始截图、实际 GUI 转换和每项公开目标对应关系。
+实现核心在 src/hld-critic.mjs，接入 src/controller.mjs、src/rpc.mjs、python/suz_agent.py。
+
+运行流程
+保留初始公开要求提取 G0/G1...。
+Solver 提交意图后，Critic 提出检查计划；已有适用真实证据可以复用，需要检查时由 Solver 执行 GUI 操作。
+一次 verdict 同时返回原始任务核对及逐目标结论，取代此前 check、audit、review 三段模型调用。
+该任务核对与逐目标判断来自同一次调用，明确记录 independent_model_call=false。
+格式错误沿用同一个请求上下文，仅补充错误反馈，最多修复一次；期间不执行 GUI 操作、不重建检查。
+再次失败进入 review_unavailable，保留检查与证据，释放 Planner；不宣告成功，也不将协议错误判为任务失败。
+相同目标、相同画面和相同操作/回执状态不能重启失败审查。帧编号增加、同画面 WAIT、同坐标重复点击不会解除阻塞。
+画面或实际操作发生变化后允许再次审查；变化仅是重新审查条件，不是进步或成功证据。
+不确定项请求具体观察并允许保留当前路线；明确任务缺口交给 Planner 重新考虑方案。
+
+证据校验
+所有目标（含完整原任务 G0）必须逐项覆盖；met 需要当前原图、对应 K/E 引用与可见结果依据。
+检查回执必须来源于真实执行、已提供且可归属于相应目标的 GUI 转换。
+WAIT、sleep、纯剪贴板写入、失败执行、旧截图及未知引用不能单独通过验收。
+统一 verdict 全部字段验证完成后才更新接受状态，避免格式错误留下部分关单结果。
+旧的明确目标矛盾仍需要更新证据才能解除。官方评分保持外部独立记录。
+
+兼容性
+默认配置启用 hld_critic、active_verification、adaptive_recovery。
+旧协议保留供历史回归，旧实验目录不变。HLD Critic 分支未添加任务步骤/时长/审查总轮次截断。
+使用时仍须继承已授权实验的完整预算、无额外步骤截断配置和模型参数，不能拿示例配置直接替换生产配置。
+r21 的 runtime、curl_transport、request_gate、provider_pause、shared_budget、streaming 已合并。
+runtime 仅额外连接新 Critic 开关并去掉退休标注参数；来源哈希见 transport-source-lock.json。
+未知传输费用保持预留；本次不修改预算上限、题单、模型、正在跑的部署或调度器。
+
+验证
+服务器 CPU 离线完整回归：Node 68/68，Python 103/103，通过。
+新增 7 个控制器测试、5 个真实 OpenCUA 解析器＋Node 桥接测试。
+覆盖正常提交、同证据格式重试、反复格式错误退出并释放 Planner、WAIT 循环去重、
+错误/缺失证据拒绝、未知目标拒绝提交、预算耗尽不绕过验收、跨检查点保留阻塞。
+真实模型调用 0；未使用显卡。日志 node-validation.txt、python-validation.txt。
+这些验证证明控制流程符合设计；真实视觉判断准确率与任务收益尚未通过新实验测量。
+精确画面哈希不会识别所有语义等价界面，动画等像素变化可能允许重新审查，这是当前状态识别的边界。

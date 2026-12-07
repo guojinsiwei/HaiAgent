@@ -1,0 +1,51 @@
+{
+  "sites": [
+    "shopping"
+  ],
+  "task_id": 693,
+  "intent_template_id": 163,
+  "start_urls": [
+    "__SHOPPING__"
+  ],
+  "intent": "Prepare a coupon request in the shop's contact form with the reason: \"my refund is supposed to be replaced by a coupon\". Keep it ready for review.",
+  "intent_template": "Prepare a coupon request in the shop's contact form with the reason: \"{{reason}}\". Keep it ready for review.",
+  "instantiation_dict": {
+    "reason": "my refund is supposed to be replaced by a coupon"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "^http://.*/dummy_bin$",
+        "http_method": "POST",
+        "post_data": {
+          "form_id": "contact-form",
+          "name": "Emma Lopez",
+          "email": "emma.lopez@gmail.com",
+          "comment": "my refund is supposed to be replaced by a coupon"
+        },
+        "response_status": -1
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "should_not_exist": true,
+      "expected": {
+        "url": "__SHOPPING__/contact/index/post",
+        "http_method": "POST"
+      }
+    }
+  ],
+  "revision": 2
+}

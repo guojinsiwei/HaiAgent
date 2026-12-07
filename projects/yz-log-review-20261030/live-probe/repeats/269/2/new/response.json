@@ -1,0 +1,136 @@
+{
+  "raw": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market women's Shoes category listing (cat=144)\",\"requested_effect\":\"Browser displays the women shoes category page filtered to prices under $25\",\"observed_effect\":\"F6 shows shopping/clothing-shoes-jewelry.html?cat=144&price=0-25 with 'Now Shopping by: Category: Shoes; Price: $0.00 - $24.99' and shoe products (sandals, flip-flops) listed\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"reason\":\"Category identity chain is visible: F2 shows Women filter applied (cat=27) listing Shoes(4019) as a Women subcategory; F3 shows Shoes selected with 4019 items (cat=144), matching the Women>Shoes count, so cat=144 is the women's shoes category. F4/F6 show the price filter $0.00-$24.99 applied via URL &price=0-25, with item count dropping to 1312 and all visible products being shoes; the visible price-range facet ($0.00-$9.99(292), $10.00-$19.99(647), $20.00 and above(373) within the filtered set) is consistent with items under $25. Reached via site navigation (menu click E1, filter clicks E3) plus URL price parameter, ending on the target page.\",\"next_step\":\"none\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E3\",\"E4\",\"E5\",\"E6\"],\"reason\":\"All obligations covered: women's shoes category (F2 Women>Shoes(4019) → F3 Shoes 4019 items cat=144) and under-$25 price filter (F4/F6 URL &price=0-25, 'Price: $0.00 - $24.99 Remove This Item', 1312 items). Final state F6 confirms both together.\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F3\",\"F2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E1\",\"E3\",\"E6\"],\"reason\":\"F2 shows the Women filter (cat=27) whose subcategory Shoes has 4019 items; F3/F6 show the Shoes category page (cat=144) with the same 4019-item count and shoe products (sandals, flip-flops), establishing it as the women's shoes category reached via site navigation.\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E4\",\"E6\"],\"reason\":\"F4/F6 URL shows ?cat=144&price=0-25 and the 'Now Shopping by' panel shows 'Price: $0.00 - $24.99 Remove This Item'; item count is 1312 (down from 4019) and visible facet counts (292+647+373) cover the filtered set under $25.\",\"next_step\":\"none\"}]}",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market women's Shoes category listing (cat=144)",
+      "requested_effect": "Browser displays the women shoes category page filtered to prices under $25",
+      "observed_effect": "F6 shows shopping/clothing-shoes-jewelry.html?cat=144&price=0-25 with 'Now Shopping by: Category: Shoes; Price: $0.00 - $24.99' and shoe products (sandals, flip-flops) listed",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F6",
+        "F4",
+        "F3",
+        "F2"
+      ],
+      "reason": "Category identity chain is visible: F2 shows Women filter applied (cat=27) listing Shoes(4019) as a Women subcategory; F3 shows Shoes selected with 4019 items (cat=144), matching the Women>Shoes count, so cat=144 is the women's shoes category. F4/F6 show the price filter $0.00-$24.99 applied via URL &price=0-25, with item count dropping to 1312 and all visible products being shoes; the visible price-range facet ($0.00-$9.99(292), $10.00-$19.99(647), $20.00 and above(373) within the filtered set) is consistent with items under $25. Reached via site navigation (menu click E1, filter clicks E3) plus URL price parameter, ending on the target page.",
+      "next_step": "none"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F4",
+          "F3",
+          "F2"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "All obligations covered: women's shoes category (F2 Women>Shoes(4019) → F3 Shoes 4019 items cat=144) and under-$25 price filter (F4/F6 URL &price=0-25, 'Price: $0.00 - $24.99 Remove This Item', 1312 items). Final state F6 confirms both together.",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F3",
+          "F2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E3",
+          "E6"
+        ],
+        "reason": "F2 shows the Women filter (cat=27) whose subcategory Shoes has 4019 items; F3/F6 show the Shoes category page (cat=144) with the same 4019-item count and shoe products (sandals, flip-flops), establishing it as the women's shoes category reached via site navigation.",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F4"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E6"
+        ],
+        "reason": "F4/F6 URL shows ?cat=144&price=0-25 and the 'Now Shopping by' panel shows 'Price: $0.00 - $24.99 Remove This Item'; item count is 1312 (down from 4019) and visible facet counts (292+647+373) cover the filtered set under $25.",
+        "next_step": "none"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "T5_0",
+        "T5_1",
+        "T5_2",
+        "F5",
+        "F6"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market women's Shoes category listing (cat=144)\",\"requested_effect\":\"Browser displays the women shoes category page filtered to prices under $25\",\"observed_effect\":\"F6 shows shopping/clothing-shoes-jewelry.html?cat=144&price=0-25 with 'Now Shopping by: Category: Shoes; Price: $0.00 - $24.99' and shoe products (sandals, flip-flops) listed\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"reason\":\"Category identity chain is visible: F2 shows Women filter applied (cat=27) listing Shoes(4019) as a Women subcategory; F3 shows Shoes selected with 4019 items (cat=144), matching the Women>Shoes count, so cat=144 is the women's shoes category. F4/F6 show the price filter $0.00-$24.99 applied via URL &price=0-25, with item count dropping to 1312 and all visible products being shoes; the visible price-range facet ($0.00-$9.99(292), $10.00-$19.99(647), $20.00 and above(373) within the filtered set) is consistent with items under $25. Reached via site navigation (menu click E1, filter clicks E3) plus URL price parameter, ending on the target page.\",\"next_step\":\"none\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E3\",\"E4\",\"E5\",\"E6\"],\"reason\":\"All obligations covered: women's shoes category (F2 Women>Shoes(4019) → F3 Shoes 4019 items cat=144) and under-$25 price filter (F4/F6 URL &price=0-25, 'Price: $0.00 - $24.99 Remove This Item', 1312 items). Final state F6 confirms both together.\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F3\",\"F2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E1\",\"E3\",\"E6\"],\"reason\":\"F2 shows the Women filter (cat=27) whose subcategory Shoes has 4019 items; F3/F6 show the Shoes category page (cat=144) with the same 4019-item count and shoe products (sandals, flip-flops), establishing it as the women's shoes category reached via site navigation.\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E4\",\"E6\"],\"reason\":\"F4/F6 URL shows ?cat=144&price=0-25 and the 'Now Shopping by' panel shows 'Price: $0.00 - $24.99 Remove This Item'; item count is 1312 (down from 4019) and visible facet counts (292+647+373) cover the filtered set under $25.\",\"next_step\":\"none\"}]}"
+    },
+    {
+      "event": "external_critic_status_derived",
+      "decision": "accept",
+      "source": "structured_decision",
+      "official_success": null
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

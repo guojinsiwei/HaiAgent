@@ -1,0 +1,84 @@
+ZHv1：保留流程的 Token 效率改进
+
+一、代码来源与范围
+
+本版基于用户提供的 ZH.zip，原压缩包 SHA-256：
+d426e9b0211913ebbc195af2d1f2ff51753fcdb2f0982e75c62637e6b955d321
+
+原服务器冻结版本为 0b02bf49f48374f2bc93d3de80ced29e32de1b84a24c29d4356d84d7988277e0。
+ZHv1 是单独的本地改进版，使用新的 source-lock.json；原版校验、下载说明保留在 provenance/。
+原始 ZH 文件夹和 ZH.zip 未改动。本次没有连接或部署服务器，没有调用真实模型、GUI或付费测试。
+
+二、改了什么
+
+1. 学习输入中的重复长文本无损去重（additive/prompting.py、evolution.py）
+
+学习请求原来会在多个事件的 input 中反复带入同一段任务、计划、反馈和经验。
+新版在“发给模型的副本”中，将重复长字符串存一份 _text_refs，其他位置使用
+{"$text_ref":"tN"} 引用。system 中说明引用仅在当前JSON消息内生效，须展开后理解，
+模型回答仍使用原来的完整schema与原始来源ID。
+
+这里只压缩重复字符串，不删除事件或字段，不截断指令、文件名、GUI目标、公式和失败信息。
+expand_context 可以还原完全相同的数据；原始轨迹、Registry、评分与来源校验保持原样。
+如果有保留标记冲突，或考虑引用表和解释规则后不能缩小请求，就退回原格式。
+
+2. 前后相同截图只发送一张（additive/agent.py）
+
+只在 monitor/remember 本来需要前后图、且两张截图的原始bytes完全相同时去重。
+请求明确说明“前后图片字节完全相同，单张图代表两次观察”。不同bytes仍保留两图。
+不会改截图文件、交互步骤、反馈、图像哈希或角色调用。
+
+3. 减少协议修复的重复上下文（agent.py、evolution.py）
+
+Agent修复不再重复整段system，保留精确错误、完整回答要求、启用机制字段、允许来源
+以及必要GUI动作限制。学习格式修复仅重复最近一次错误回答和纠错对，不把此前错误
+回答不断堆叠；历史检索证据仍保留。所有原始错误回答和错误原因继续进入审计历史。
+修复次数上限、检索轮次、模型与学习/验证流程均未调整。
+
+三、离线测量结果
+
+工具：tools/measure_prompt_efficiency.py
+完整数据：validation/prompt-efficiency.json
+样例为合成任务、假模型与假截图。统计的是模型可见文本的 UTF-8 字节数与image块数量，
+没有测量供应商实际Token、缓存命中、推理Token、费用或任务成功率。
+
+场景                         原文本bytes   新文本bytes   文本减少     图片块(原→新)  调用次数
+前后同图，两步full流程         8,596         8,661         -0.76%      9→7            7→7
+前后不同图，两步full流程       8,596         8,459          1.59%      9→9            7→7
+Solver一次协议修复             6,709         5,126         23.60%      2→2            2→2
+四任务学习批次               656,036       526,814        19.70%      0→0            2→2
+学习中连续四次格式修复     1,650,345     1,317,906        20.14%      0→0            5→5
+
+同图场景多了一句准确的同图说明，所以文本略增；收益是减少重复图像输入，不能将两者
+直接换算成账单Token。普通短请求的文本收益较小，主要收益在重复较多的学习与修复上下文。
+原/新版在这些合成对照中的角色序列、调用次数、原始完整轨迹摘要均相同。
+
+四、验证与边界
+
+核心离线测试：163通过，1跳过，0失败/错误。
+详见 validation/offline-tests.json，报告同时列出未选择和当前平台不支持的模块。
+跳过项是原包缺少的外部 protocol-failure-fixtures.json；未伪造该样例。
+Linux真实锁/账本、provider、GUI和Node/controller等完整集成测试没有宣称通过。
+执行器在运行选定测试时禁止网络、GUI及进程启动，不使用假fcntl替代真实锁。
+
+测试覆盖无损还原、Unicode、保留标记冲突、来源范围、差异canonical输出、历史检索与
+修复交错、完整错误审计、相同/不同图片、原角色序列、动作与轨迹，以及原有核心行为。
+
+本版未进行真实模型A/B，不能保证模型理解引用格式后的任务表现或成功率不变。
+如需对照，可使用 LearningFunction(..., compact_context=False) 仅关闭学习字符串引用压缩；
+截图去重、JSON紧凑化和有界修复仍保留。该参数不修改既有config或Registry身份。
+后续实际实验应为ZHv1重新prepare生成源码锁，并写入独立结果目录，避免混入旧版成绩。
+
+五、复现离线验证
+
+在Windows PowerShell中：
+
+  cd F:\软工科研-cvpr\ZHv1
+  $env:PYTHONUTF8='1'
+  $env:PYTHONDONTWRITEBYTECODE='1'
+  python -B tools/run_offline_tests.py --report validation/offline-tests.json
+  python -B tools/measure_prompt_efficiency.py --baseline ../ZH --report validation/prompt-efficiency.json
+
+不需要API Key或访问服务器。若将ZHv1复制到其他电脑，对照工具的 --baseline 需要指向
+未修改的原版ZH目录。当前服务器适配入口中的绝对路径、Docker/Cua-lite等外部环境依赖
+仍保持原样，本次没有把它改造成可直接在Windows运行的完整GUI实验环境。

@@ -1,0 +1,69 @@
+{
+  "original_task": "Modify the address of order #65 to 789 Pine Lane, San Francisco, CA, 94102\n\nFor this benchmark, when finishing, put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success). Choose these from the requested task and your observations. Then terminate with the usual computer.terminate call in the python action block. Answer using only what you observed. Other start pages are already open as browser tabs. Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available.",
+  "frame_id": "F24",
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "Modify the address of order #65 to 789 Pine Lane, San Francisco, CA, 94102\n\nFor this benchmark, when finishing, put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success). Choose these from the requested task and your observations. Then terminate with the usual computer.terminate call in the python action block. Answer using only what you observed. Other start pages are already open as browser tabs. Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available.",
+      "predicate": "Modify the address of order #65 to 789 Pine Lane, San Francisco, CA, 94102\n\nFor this benchmark, when finishing, put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success). Choose these from the requested task and your observations. Then terminate with the usual computer.terminate call in the python action block. Answer using only what you observed. Other start pages are already open as browser tabs. Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available."
+    },
+    {
+      "id": "G1",
+      "quote": "Modify the address of order #65",
+      "predicate": "The address modification is applied to the order identified as #65 specifically: the GUI shows the order record/edit context for order #65 (identifier '#65' visible in the raw screenshot), and the resulting changed address belongs to that order; no other order's address is modified.",
+      "evidence_requirement": "Raw screenshot(s) showing the GUI identifying the targeted order as #65 (e.g., an order view header, order details page, or list row labeled #65) with its address being edited, and the final state linking the new address to order #65 specifically rather than to any other order.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "789 Pine Lane, San Francisco, CA, 94102",
+      "predicate": "After the edit is saved, order #65's address as displayed in the GUI shows street '789 Pine Lane', city 'San Francisco', state/region 'CA' (including the interface's canonical rendering of CA, e.g., 'California'), and ZIP/postal code '94102'. The task does not distinguish billing vs shipping; the address record the interface exposes as the order's address is the target. A form merely filled in, or a queued/saving/pending indicator, does not satisfy this; the settled post-save view must show the new values.",
+      "evidence_requirement": "A raw screenshot of the settled view after saving (e.g., order #65's details/address section) displaying the full new address 789 Pine Lane, San Francisco, CA 94102. If a transient success toast appears, it is captured in the screenshot taken while it is visible; the toast must not be reproduced by repeating the save action. The durable proof is the persisted post-save address display.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G3",
+      "quote": "put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success)",
+      "predicate": "A Thought section emitted before the final Action contains 'FINAL_ANSWER_JSON:' followed by a JSON object with exactly the fields task_type, status, retrieved_data, and error_details; task_type=MUTATE (the requested task is a modification), retrieved_data=null (not a retrieval), error_details=null if status=SUCCESS, and status reflects only what the raw screenshots actually showed (SUCCESS only if order #65's saved new address is confirmed in the GUI; otherwise the matching observed error status such as NOT_FOUND_ERROR or PERMISSION_DENIED_ERROR).",
+      "evidence_requirement": "The proposed FINAL_ANSWER_JSON object is checked field-by-field against the raw source screenshots (e.g., status=SUCCESS requires a screenshot showing order #65's address saved as 789 Pine Lane, San Francisco, CA 94102; an error status must correspond to what the GUI actually displayed). The answer uses only observed information and is never required to appear inside the website.",
+      "temporal_scope": "final_state",
+      "evidence_type": "answer"
+    },
+    {
+      "id": "G4",
+      "quote": "Then terminate with the usual computer.terminate call in the python action block.",
+      "predicate": "After the FINAL_ANSWER_JSON thought, the episode is ended by a computer.terminate call issued inside a python action block, with no further site interactions or writes after it.",
+      "evidence_requirement": "The closing python action block in the trajectory visibly contains the computer.terminate call, positioned after the FINAL_ANSWER_JSON thought; the final observed screen state follows this termination call.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G5",
+      "quote": "Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available.",
+      "predicate": "Throughout the episode, all interaction with the site occurs via visible GUI screenshots and keyboard/mouse actions; no developer tools, source inspection, scripts, HTTP clients, or terminal are used at any point.",
+      "evidence_requirement": "The observation history contains only normal browser pages and mouse/keyboard actions; no devtools panel, terminal window, address-bar script or HTTP invocation, or source-view inspection appears in any screenshot or recorded action.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    }
+  ],
+  "goal_issues": {},
+  "recovery_items": [],
+  "critic_control": {
+    "blocked": false,
+    "reason": null,
+    "rule": "Unchanged evidence cannot restart a failed review. Preserve completed work; choose a useful task observation or report the blocker."
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1,
+    "active_check": null
+  },
+  "latest_transition_id": "E24",
+  "task_success": null,
+  "scope": "Judge local decision from original task and frozen images; do not assume DONE proves acceptance."
+}

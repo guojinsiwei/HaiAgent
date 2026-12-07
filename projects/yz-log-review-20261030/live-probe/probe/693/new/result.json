@@ -1,0 +1,107 @@
+{
+  "task": "693",
+  "variant": "new",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market Contact Us form (shopping/contact/)",
+      "requested_effect": "Contact form prepared with reason text 'my refund is supposed to be replaced by a coupon', left unsubmitted for review",
+      "observed_effect": "F3 shows the Contact Us page with the message field containing exactly 'my refund is supposed to be replaced by a coupon'; form remains on shopping/contact/ with Submit button unactivated and no success message",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F3",
+        "T3_0",
+        "T3_1"
+      ],
+      "reason": "All original requirements are covered: contact form open, exact reason text typed, and form left unsubmitted. No omitted conditions found."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_0",
+          "T3_1"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ],
+        "reason": "Covered by G1-G3 evidence: contact form filled with exact reason text and left unsubmitted",
+        "next_step": ""
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ],
+        "reason": "F3 shows the One Stop Market Contact Us page (shopping/contact/) with Name/Email fields and the message field populated",
+        "next_step": ""
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_0",
+          "T3_1"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "F3 and T3_0/T3_1 show the 'What's on your mind?' field containing exactly 'my refund is supposed to be replaced by a coupon', character-for-character",
+        "next_step": ""
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "F3 still shows the filled form on shopping/contact/ with the Submit button unclicked and no success/thanks message or toast; no submit action was performed",
+        "next_step": ""
+      }
+    ]
+  },
+  "seconds": 13.270026528974995,
+  "frames": [
+    "F3",
+    "F0",
+    "T3_0",
+    "T3_1",
+    "T2_0",
+    "F1",
+    "F2"
+  ],
+  "payload_sha256": "385fd24efc99cc142ce30286c53e32988cc7e4760f9f60e8c10853576d3df7bf"
+}

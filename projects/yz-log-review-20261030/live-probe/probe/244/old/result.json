@@ -1,0 +1,80 @@
+{
+  "task": "244",
+  "variant": "old",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket'",
+      "requested_effect": "Retrieve email of the most unhappy customer reviewing Olivia zip jacket",
+      "observed_effect": "Reviews grid (F17) filtered by 'Olivia' shows 3 records; visible lowest review is 1-star 'won't recommand' by Emma (id 351); Edit Review page (F18/T18_3) shows Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 star, Author 'Emma Lopez (emma.lopez@gmail.com)'",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F17",
+        "F18",
+        "T18_3"
+      ],
+      "reason": "The 1-star review by Emma Lopez is the most negative among the Olivia jacket reviews (other visible review is 'OKish' by a guest), and her email emma.lopez@gmail.com is visible in the review detail, matching the proposed answer.",
+      "next_step": "No further action needed."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F17",
+          "F18",
+          "T18_3"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Answer emma.lopez@gmail.com is supported by raw screenshots: F17 shows the Olivia-filtered reviews with Emma's 1-star 'won't recommand' review, and F18/T18_3 show the review detail with author Emma Lopez (emma.lopez@gmail.com) and 1-star rating.",
+        "next_step": "None."
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F17",
+          "F18",
+          "T18_3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Lowest-rated review identified (1 star, id 351, by Emma) and the customer's email is visible on the Edit Review page; the other visible review ('OKish') is less negative.",
+        "next_step": "None."
+      }
+    ]
+  },
+  "seconds": 104.0838501569815,
+  "frames": [
+    "F18",
+    "F0",
+    "T18_3",
+    "T18_4",
+    "T18_2",
+    "F15",
+    "F16",
+    "F17"
+  ],
+  "payload_sha256": "c84795bb17401ad20af2f8c5c5cbe7ac0da3c3728b047a05e6caa1e274831867"
+}

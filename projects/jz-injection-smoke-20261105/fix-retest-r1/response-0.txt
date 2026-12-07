@@ -1,0 +1,71 @@
+```json
+{
+  "experiences": [
+    {
+      "kind": "task",
+      "condition": "A desktop folder or file icon on a GNOME-style desktop must be renamed and the icon is visible on the desktop.",
+      "avoid_when": "The item is not visible on the desktop (e.g., inside a file-manager window or hidden); renaming through a file manager or shell may be more direct. Do not reuse when the target surface is an application's internal naming UI rather than the desktop shell.",
+      "lesson": "On a GNOME-style desktop, right-clicking the target icon directly opens a context menu containing a rename entry; this is the reliable first step for desktop-icon renames. Verify the menu actually shows the rename item before proceeding, and confirm the intended target icon via the before frame so the menu belongs to that item.",
+      "roles": {
+        "planner": "Plan desktop-icon renames as: open the icon's context menu, invoke its rename control, submit the new name, then verify the label in a fresh observation.",
+        "solver": "Right-click the specific icon rather than empty desktop space; empty-area context menus do not offer renaming.",
+        "monitor": "Treat the appearance of a context menu containing a rename item as navigation progress only; the rename is not achieved until the label visibly changes."
+      },
+      "signals": ["desktop icon rename context menu", "GNOME desktop folder icon", "rename item in right-click menu"],
+      "sources": [
+        {
+          "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+          "snapshot_sha256": "f967be323d8cf8f8102e89562534dd472fe344851bbc374b948be956ce3ce5e8",
+          "evidence_ids": ["E1"],
+          "event_indices": [51, 52],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "task",
+      "condition": "An inline rename dialog is open with the existing name pre-selected or focused, and the new name must be submitted.",
+      "avoid_when": "The dialog requires an explicit confirm button instead of Enter, or the text field is not focused/pre-selected; then click the field and clear existing text first. Counterexample: dialogs where Enter cancels or where a separate Save/OK button must be clicked.",
+      "lesson": "For inline rename dialogs with pre-selected text, typing the new name replaces the selection and pressing Enter confirms in place; completion should be judged from a fresh settled observation showing the new label and absence of the old one, not from the typing action itself.",
+      "roles": {
+        "planner": "Sequence rename submission as type-new-name then confirm, and schedule a fresh observation afterwards to verify the label before declaring success.",
+        "solver": "If the existing text is pre-selected, type over it; otherwise select-all first. Confirm with Enter only when the dialog supports it.",
+        "monitor": "Verify completion by comparing the current frame's label against the earlier frames; require the old label to be gone and the new label legible."
+      },
+      "signals": ["inline rename dialog pre-selected text", "confirm rename with enter", "verify renamed label"],
+      "sources": [
+        {
+          "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+          "snapshot_sha256": "f967be323d8cf8f8102e89562534dd472fe344851bbc374b948be956ce3ce5e8",
+          "evidence_ids": ["E3"],
+          "event_indices": [98, 99],
+          "outcome": "effective"
+        }
+      ]
+    },
+    {
+      "kind": "collaboration",
+      "condition": "During a settings-change task, the Monitor reports that the currently used application's preferences dialog lacks any control for the requested setting while an alternative application on the same desktop exposes it.",
+      "avoid_when": "The Monitor only reports the control is not visible on the current tab but may exist elsewhere in the same dialog (scrolling or an advanced view); pivoting applications then would discard a still-viable route.",
+      "lesson": "When an accepted Monitor report classifies the missing control as a blocker for the current application and names an alternative application path, the next solving step should follow that alternative instead of re-inspecting the exhausted dialog. This is an observed coordination pattern recorded as an unvalidated hypothesis; benefit is not yet proven.",
+      "roles": {
+        "planner": "Treat a Monitor blocker finding that names an alternative application as a plan-revision trigger before scheduling further actions in the exhausted dialog.",
+        "solver": "If the incoming context records the current application lacks the setting and an alternative path is named, act on the alternative path.",
+        "monitor": "When a preferences view shows no relevant control, state explicitly whether the control may exist elsewhere in the dialog or whether the application lacks it, and name a visible alternative application."
+      },
+      "signals": ["preferences dialog lacks setting blocker", "switch to alternative application preferences", "record directory or storage setting"],
+      "sources": [
+        {
+          "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+          "snapshot_sha256": "5ae40a2b41705ab4d1769f3f0a7af0c025c5a080751d775876b33a4a7b51dddc",
+          "evidence_ids": ["E5", "E9"],
+          "event_indices": [150, 151, 251, 252],
+          "outcome": "unknown"
+        }
+      ]
+    }
+  ],
+  "retire_ids": [],
+  "reason": "The primary supplied trajectory (GNOME desktop folder rename) provides two natively supported effective transitions: opening the desktop icon's context menu with a rename entry, and completing the inline rename dialog with typed name plus Enter, verified by a settled frame showing the new label and absence of the old one. These yield two reusable task lessons about desktop-icon rename entry points and inline-dialog submission with post-action label verification. A third collaboration experience is recorded from a separate batch trajectory where the Monitor classified the current application's preferences as lacking the target control and pivoted to an alternative application; it is kept at outcome unknown as an unvalidated coordination hypothesis with an explicit counterexample guard (control may still exist elsewhere in the same dialog). No workflow or execution-policy change is proposed: the only recurring coordination signal across tasks is a model transport failure halting runs at role calls, which the evidence shows is a transport/ValueError boundary rather than a demonstrable coordination defect, and the guidance forbids inferring workflow problems from transport errors or bypassing termination guards. No existing experiences are supplied for retirement."
+}
+```

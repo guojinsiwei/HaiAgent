@@ -1,0 +1,246 @@
+{
+  "checked_at": 1793033525.3147113,
+  "queue": {
+    "time": 1793033521.823972,
+    "pid": 2821575,
+    "stage": "dispatching",
+    "planned": 150,
+    "started": 3,
+    "finished": 1,
+    "failed": 0,
+    "active": [
+      {
+        "job": 71,
+        "benchmark": "webarena_verified",
+        "task": "638",
+        "pid": 2786365,
+        "preflight": false,
+        "script": "/data/share/lizh639/suz-semantic-3bench-20261027/run_job.py",
+        "start_ticks": 11357790
+      },
+      {
+        "job": 100,
+        "benchmark": "androidworld",
+        "task": "androidworld-AudioRecorderRecordAudio",
+        "pid": 2843866,
+        "preflight": false,
+        "script": "/data/share/lizh639/suz-semantic-3bench-20261027/run_job.py",
+        "start_ticks": 11494599
+      }
+    ],
+    "other_active": {
+      "osworld": 5,
+      "androidworld": 2,
+      "webarena_verified": 6
+    },
+    "limits": {
+      "osworld": 5,
+      "webarena_verified": 6,
+      "androidworld": 4
+    },
+    "held": [],
+    "preflight_failed": [],
+    "canary_passed": [
+      "osworld"
+    ],
+    "waiting_sites": [
+      {
+        "benchmark": "webarena_verified",
+        "task": "810"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "569"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "397"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "44"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "295"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "804"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "485"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "568"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "315"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "103"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "533"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "564"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "556"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "40"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "38"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "154"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "152"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "370"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "81"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "253"
+      },
+      {
+        "benchmark": "webarena_verified",
+        "task": "738"
+      }
+    ],
+    "memory_available_gib": 82.2,
+    "cpu_only": true,
+    "total_budget_cny": 1200,
+    "task_budget_cny": 8,
+    "release_sha256": "669b0bca2166767579f579002ca75c0d5863fb428a3ec7488ab879b45fc37c6c"
+  },
+  "benchmarks": {
+    "osworld": {
+      "planned": 50,
+      "attempted": 1,
+      "model_started": 1,
+      "scored": 1,
+      "recent": [
+        {
+          "task": "3720f614-37fd-4d04-8a6b-76f54f8c222d",
+          "stage": "completed",
+          "score": 1,
+          "error": null,
+          "calls": 29,
+          "roles": {
+            "converter": 8,
+            "critic": 2,
+            "planner": 3,
+            "solver": 11,
+            "monitor": 5
+          },
+          "cost_cny": 0.599251,
+          "controller_version": 2,
+          "role_errors": 2,
+          "output": "/data/share/lizh639/suz-semantic-3bench-20261027/environments/osworld/runs/suz/3720f614-37fd-4d04-8a6b-76f54f8c222d"
+        }
+      ],
+      "gated": true
+    },
+    "webarena_verified": {
+      "planned": 50,
+      "attempted": 1,
+      "model_started": 1,
+      "scored": 0,
+      "recent": [
+        {
+          "task": "638",
+          "stage": "running",
+          "score": null,
+          "error": null,
+          "calls": 29,
+          "roles": {
+            "converter": 7,
+            "critic": 1,
+            "planner": 2,
+            "solver": 13,
+            "monitor": 6
+          },
+          "cost_cny": 1.474976,
+          "controller_version": 2,
+          "role_errors": 1,
+          "output": "/data/share/lizh639/suz-semantic-3bench-20261027/environments/webarena_verified/runs/suz/638"
+        }
+      ],
+      "gated": true
+    },
+    "androidworld": {
+      "planned": 50,
+      "attempted": 1,
+      "model_started": 0,
+      "scored": 0,
+      "recent": [
+        {
+          "task": "androidworld-AudioRecorderRecordAudio",
+          "stage": null,
+          "score": null,
+          "error": null,
+          "calls": 0,
+          "roles": {},
+          "cost_cny": 0,
+          "controller_version": null,
+          "role_errors": 0,
+          "output": "/data/share/lizh639/suz-semantic-3bench-20261027/environments/androidworld/runs/androidworld/suz/androidworld-AudioRecorderRecordAudio"
+        }
+      ],
+      "gated": true
+    }
+  },
+  "budget": {
+    "accounted_cny": 2.0742268,
+    "requests": 58,
+    "by_role": [
+      [
+        "converter",
+        15,
+        0.2369132
+      ],
+      [
+        "critic",
+        3,
+        0.0248536
+      ],
+      [
+        "monitor",
+        11,
+        0.3172424
+      ],
+      [
+        "planner",
+        5,
+        0.1794376
+      ],
+      [
+        "solver",
+        24,
+        1.31578
+      ]
+    ]
+  }
+}

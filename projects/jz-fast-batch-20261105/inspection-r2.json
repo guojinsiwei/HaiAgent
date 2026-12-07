@@ -1,0 +1,126 @@
+{
+  "checked_at": 1793862313.4991028,
+  "alive": true,
+  "pid": 3952051,
+  "status": "validation-source-r2-1",
+  "error": null,
+  "learning_status": "candidate_recorded",
+  "learning_error": null,
+  "candidate_id": "4ce3d20277c6f7c8728776b49dffd6cbf1dc7ff614b512d661504d42d71493ce",
+  "registry": {
+    "sources": 8,
+    "proposals": 1,
+    "versions": 2,
+    "active": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+    "promotions": 0
+  },
+  "changes": {
+    "schema_version": 1,
+    "producer": "jz_evaluation_plan",
+    "baseline_id": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+    "candidate_id": "4ce3d20277c6f7c8728776b49dffd6cbf1dc7ff614b512d661504d42d71493ce",
+    "intervention_scope": "main_workflow",
+    "workflow_changed": false,
+    "execution_policy_changed": false,
+    "changed_task_experience_ids": [
+      "c940544f6edae8466fe5f53d10be44b277109b7c51552a2d98365e123424f304",
+      "fd2eb3c61498eaaaef18d6b355714b79f2fb3e4c1df7850aca54123ff927bf13"
+    ],
+    "changed_collaboration_experience_ids": [
+      "56c346cd3d39785babdd6f0d98f22f2c0b9388b8e5df2d2aaec864377a0cb98b"
+    ],
+    "runtime_changed": true,
+    "status": "native_coverage_required",
+    "requires_paid_workflow_operation_difference": false,
+    "requires_task_experience_exposure": true,
+    "quality_status": "unmeasured",
+    "note": "Retain the full pinned workflow in both arms. Collaboration lessons are workflow-learning input; changing them alone does not change runtime retrieval."
+  },
+  "evaluation": null,
+  "coverage": null,
+  "inheritance": null,
+  "accounting": [
+    {
+      "status": "reserved",
+      "calls": 3,
+      "cny": 3.5010048000000005
+    },
+    {
+      "status": "settled",
+      "calls": 136,
+      "cny": 1.8986852
+    }
+  ],
+  "remaining_cny": 4.6003099999999995,
+  "proposals": [
+    {
+      "file": "proposal-0.json",
+      "experience_kinds": [
+        "task",
+        "task",
+        "collaboration"
+      ],
+      "workflow_present": false,
+      "reason": "Three reusable lessons emerge from the batch. First, settings toggles are frequently not final on a single click: in the Chrome Do Not Track task the toggle opened a confirmation dialog that had to be accepted, and in the VLC auto-close task the unchecked option remained unsaved with the dialog open; in both cases accepted Monitor reports explicitly flagged the pending persistence step, so the next action targeted Confirm/Save. Second, across all three VLC tasks the target option was missing from Simple Preferences and required the advanced (All) tree view or a different tab (Playlist for quit-after-playback, Input / Codecs for the record directory), which is a consistent prerequisite worth retaining. Third, as a collaboration observation, monitor feedback comparing before/after frames and naming the pending confirmation/Save step reliably closed the information gap between a click and the actual goal state, so this checkpoint should stay in the monitor-to-solver handoff. No replacement workflow is proposed: the only coordination anomalies are two halts labeled 'model transport failed: ValueError; recovery attempt limit reached' (during a converter call and a monitor call) and one 'runner_step_limit' halt. Without explicit attempt or timing records these do not establish a retry, a workflow defect, or a bypassable budget, and budget guards cannot be relaxed via graph changes. The existing observe/monitor/solver/verify loop otherwise advanced cleanly to visual acceptance in the successful tasks, so a graph change would be unsupported. No existing experiences were supplied to retire.",
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "label": "train-1",
+      "task_id": "e0df059f-28a6-4169-924f-b9623e7184cc",
+      "official_score": 1,
+      "model_requests": 12,
+      "outcome_kind": "agent_completed"
+    },
+    {
+      "label": "train-2",
+      "task_id": "f9be0997-4b7c-45c5-b05c-4612b44a6118",
+      "official_score": 1,
+      "model_requests": 10,
+      "outcome_kind": "agent_completed"
+    },
+    {
+      "label": "train-3",
+      "task_id": "030eeff7-b492-4218-b312-701ec99ee0cc",
+      "official_score": 1,
+      "model_requests": 14,
+      "outcome_kind": "agent_completed"
+    },
+    {
+      "label": "train-4",
+      "task_id": "2ad9387a-65d8-4e33-ad5b-7580065a27ca",
+      "official_score": 1,
+      "model_requests": 19,
+      "outcome_kind": "agent_completed"
+    },
+    {
+      "label": "train-5",
+      "task_id": "2ae9ba84-3a0d-4d4c-8338-3a1478dc5fe3",
+      "official_score": 1,
+      "model_requests": 16,
+      "outcome_kind": "agent_completed"
+    },
+    {
+      "label": "train-6",
+      "task_id": "5ac2891a-eacd-4954-b339-98abba077adb",
+      "official_score": 1,
+      "model_requests": 21,
+      "outcome_kind": "resource_limit"
+    },
+    {
+      "label": "train-7",
+      "task_id": "8ba5ae7a-5ae5-4eab-9fcc-5dd4fe3abf89",
+      "official_score": 0,
+      "model_requests": 22,
+      "outcome_kind": "unclassified_stop"
+    },
+    {
+      "label": "train-8",
+      "task_id": "9195653c-f4aa-453d-aa95-787f6ccfaae9",
+      "official_score": 0,
+      "model_requests": 18,
+      "outcome_kind": "resource_limit"
+    }
+  ]
+}

@@ -1,0 +1,1043 @@
+{
+  "budget_limit_cny": 10,
+  "phases": {
+    "learning-recovery-r2b": {
+      "result": {
+        "learning": {
+          "status": "no_candidate",
+          "reason": "The supplied trajectory is only the run tail (original events 247 through 253) plus five dispatched-action evidence records, with no screenshots. The reference contract lists eligible_accepted_event_indices as empty: none of the supplied events is a natively accepted planner, monitor or converter role output or a dispatched-action event. The role operation initiation and collaboration exposure events are coordination records only, and the role I/O records lie outside the supplied index range, so no source object can satisfy the requirement of citing at least one natively accepted event. Both experiences proposed in the prior output — the finite-delay dropdown re-observation lesson and the transport-failure handoff record — therefore fail the provenance requirement and are dropped rather than retained with unsupported claims; their outcomes were already unknown because no accepted Monitor output with a complete, executed transition exists in this trajectory. Observable facts: after the final dropdown-selection dispatch the workflow resumed, passed the contract-needed and monitor-needed branch checks, scheduled the monitor role, and then the monitor model call failed with 'model transport failed: ValueError; recovery attempt limit reached' at step 9, leaving the latest transition unconverted, the settled panel state unverified, and no verdict; no task success can be inferred from the halt or from any claim. Because the only failure evidence is a model transport error at an already correctly scheduled monitor call — the graph branched normally before the halt — there is no observed coordination or graph defect, so no execution policy or workflow replacement is proposed. No existing experiences were supplied and the retirable list is empty, so retire_ids is empty. The dropped observations remain available as unvalidated hypotheses for future task-end learning once a trajectory with accepted role or dispatch events provides an anchor.",
+          "source_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+          "protocol_repaired": true
+        },
+        "accounting": [
+          {
+            "status": "reserved",
+            "calls": 2,
+            "cny": 2.3340032
+          },
+          {
+            "status": "settled",
+            "calls": 33,
+            "cny": 0.5755136
+          }
+        ]
+      },
+      "learning": {
+        "protocol_repaired": true,
+        "reason": "The supplied trajectory is only the run tail (original events 247 through 253) plus five dispatched-action evidence records, with no screenshots. The reference contract lists eligible_accepted_event_indices as empty: none of the supplied events is a natively accepted planner, monitor or converter role output or a dispatched-action event. The role operation initiation and collaboration exposure events are coordination records only, and the role I/O records lie outside the supplied index range, so no source object can satisfy the requirement of citing at least one natively accepted event. Both experiences proposed in the prior output — the finite-delay dropdown re-observation lesson and the transport-failure handoff record — therefore fail the provenance requirement and are dropped rather than retained with unsupported claims; their outcomes were already unknown because no accepted Monitor output with a complete, executed transition exists in this trajectory. Observable facts: after the final dropdown-selection dispatch the workflow resumed, passed the contract-needed and monitor-needed branch checks, scheduled the monitor role, and then the monitor model call failed with 'model transport failed: ValueError; recovery attempt limit reached' at step 9, leaving the latest transition unconverted, the settled panel state unverified, and no verdict; no task success can be inferred from the halt or from any claim. Because the only failure evidence is a model transport error at an already correctly scheduled monitor call — the graph branched normally before the halt — there is no observed coordination or graph defect, so no execution policy or workflow replacement is proposed. No existing experiences were supplied and the retirable list is empty, so retire_ids is empty. The dropped observations remain available as unvalidated hypotheses for future task-end learning once a trajectory with accepted role or dispatch events provides an anchor.",
+        "source_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+        "status": "no_candidate"
+      },
+      "traces": 0,
+      "calls": 3,
+      "roles": {
+        "collaboration_learning": 2,
+        "collaboration_learning_repair": 1
+      }
+    },
+    "learning-recovery-r3": {
+      "result": {
+        "learning": {
+          "status": "failed",
+          "error_type": "RunStop",
+          "error": "all-role model request limit reached"
+        },
+        "accounting": [
+          {
+            "status": "reserved",
+            "calls": 2,
+            "cny": 2.3340032
+          },
+          {
+            "status": "settled",
+            "calls": 49,
+            "cny": 0.8310704
+          }
+        ]
+      },
+      "learning": {
+        "error_type": "RunStop",
+        "message": "all-role model request limit reached",
+        "status": "failed"
+      },
+      "traces": 0,
+      "calls": 2,
+      "roles": {
+        "collaboration_learning": 1,
+        "collaboration_learning_repair": 1
+      }
+    },
+    "learning-recovery-r4": {
+      "result": {
+        "learning": {
+          "status": "candidate_recorded",
+          "candidate": {
+            "parent": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+            "generation": 1,
+            "experiences": [
+              {
+                "id": "450139c335a4c3be93a80f5c264582b638ed2dc60f16dcf779febc7291b87c2d",
+                "kind": "collaboration",
+                "condition": "A dispatched write action has been observed but not yet converted into the shared semantic trace, and the next role call (monitor) is scheduled on the fresh observation.",
+                "avoid_when": "All transitions are already converted and the semantic trace is current; when a different role is next in the schedule; when the observation itself failed or is not yet delivered.",
+                "lesson": "After the final dispatched action, its transition remained pending conversion while the monitor role was invoked on the new observation; the monitor call then failed with a model transport error and the recovery attempt limit was reached, halting the run with the latest action's interpretation never delivered. Conditional improvement: when a role is invoked while unconverted transitions are pending, either run the converter on the new observation first or ensure the monitor can proceed from raw frames with the pending transition explicitly flagged, so a transport failure does not strand the final write uninterpreted. This is a sequencing observation, not proof the monitor would have succeeded.",
+                "roles": {
+                  "planner": "No change; keep route contracts as-is.",
+                  "solver": "No change; dispatch and observation boundaries remain fixed.",
+                  "monitor": "When invoked with pending unconverted transitions, treat the latest write as uninterpreted and rely on raw frames; if role input lacks the newest evidence, request retrieval or conversion rather than proceeding as if the trace were complete."
+                },
+                "signals": [
+                  "pending unconverted transition",
+                  "monitor called after fresh observation",
+                  "stale semantic trace before monitor",
+                  "model transport failure recovery limit"
+                ]
+              },
+              {
+                "id": "a149507b3d93f42632dd4a859fac3b1bfb2b17672045bbbe3ab3f216611bfe01",
+                "kind": "task",
+                "condition": "Ubuntu GNOME desktop task requiring the computer to lock automatically after the user leaves; GNOME Settings is reachable from the Activities overview.",
+                "avoid_when": "Non-GNOME desktops or builds where lock controls are exposed elsewhere; when the idle delay already shows a finite value and only the toggle state must be confirmed; when the settings panel is not yet open.",
+                "lesson": "On this GNOME build the screen-lock controls sit under Settings > Privacy > 'Screen' (not a separate 'Screen Lock' sidebar entry). The panel exposes a 'Screen Lock' group with 'Blank Screen Delay', 'Automatic Screen Lock' toggle, and 'Automatic Screen Lock Delay' (default 'Screen Turns Off'). Enable the toggle only if it is OFF, and open 'Blank Screen Delay' and pick a finite duration only if it reads 'Never' — a finite blank delay plus the enabled toggle makes the lock chain engage. GNOME applies changes immediately; leave the settled panel open for the final capture. Panel layout is version-dependent, so verify the sidebar entries before assuming this path.",
+                "roles": {
+                  "planner": "Plan navigation to Settings > Privacy > Screen, inspect toggle and delay states before any write, and only mutate values that are OFF or 'Never'; include a Power-panel fallback if the delay control is absent.",
+                  "solver": "Execute single navigation and toggle clicks, re-observe after each write, and avoid repeated writes when the dropdown is already open.",
+                  "monitor": "Assess the latest action against the settled panel state; distinguish localized toggle/dropdown changes from cosmetic pixel drift, and keep completion unclaimed until the settled view shows the toggle ON and a finite delay."
+                },
+                "signals": [
+                  "GNOME Settings Privacy Screen panel",
+                  "Automatic Screen Lock toggle state",
+                  "Blank Screen Delay dropdown Never",
+                  "screen lock after leaving computer",
+                  "settled final panel capture"
+                ]
+              }
+            ],
+            "policy_id": "1b422a69e8ce9e964a69b4d4b5aed694d2641e19a29e16f3db25d97466feceb2",
+            "workflow": {
+              "schema_version": 1,
+              "hook": "agent_main",
+              "entry": "observe_entry",
+              "max_steps": 96,
+              "max_role_calls": 16,
+              "max_solver_calls": 4,
+              "max_model_requests": 32,
+              "nodes": [
+                {
+                  "id": "audit",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "audit",
+                  "on_success": "audit_supported",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "audit_supported",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "audit_supported"
+                  },
+                  "on_true": "review",
+                  "on_false": "review_recover"
+                },
+                {
+                  "id": "await_observation",
+                  "type": "yield",
+                  "next": "observe_entry"
+                },
+                {
+                  "id": "capture",
+                  "type": "capture_completion",
+                  "on_success": "needs_verify",
+                  "on_failure": "solver_recover"
+                },
+                {
+                  "id": "check",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "check",
+                  "on_success": "check_ready",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "check_ready",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "check_ready"
+                  },
+                  "on_true": "check",
+                  "on_false": "checks_finished"
+                },
+                {
+                  "id": "checks_finished",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_ready"
+                  },
+                  "on_true": "audit",
+                  "on_false": "solver"
+                },
+                {
+                  "id": "contract_author",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "planner_contract"
+                  },
+                  "on_true": "planner_contract",
+                  "on_false": "critic_contract"
+                },
+                {
+                  "id": "contract_needed",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "contract_needed"
+                  },
+                  "on_true": "contract_author",
+                  "on_false": "monitor_needed"
+                },
+                {
+                  "id": "convert",
+                  "type": "role",
+                  "role": "converter",
+                  "stage": null,
+                  "on_success": "contract_needed",
+                  "on_failure": "contract_needed"
+                },
+                {
+                  "id": "critic_contract",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "plan",
+                  "on_success": "monitor_needed",
+                  "on_failure": "retain_contract"
+                },
+                {
+                  "id": "dispatch",
+                  "type": "dispatch",
+                  "on_success": "await_observation",
+                  "on_failure": "solver_recover"
+                },
+                {
+                  "id": "end",
+                  "type": "end"
+                },
+                {
+                  "id": "failure_recover",
+                  "type": "recover",
+                  "kind": "solver_failure",
+                  "next": "monitor_needed"
+                },
+                {
+                  "id": "failure_review",
+                  "type": "failure_review",
+                  "on_success": "finish_failure",
+                  "on_failure": "failure_recover"
+                },
+                {
+                  "id": "finish_failure",
+                  "type": "finalize",
+                  "mode": "failure",
+                  "on_success": "end",
+                  "on_failure": "failure_recover"
+                },
+                {
+                  "id": "finish_success",
+                  "type": "finalize",
+                  "mode": "success",
+                  "on_success": "end",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "hld_evidence",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "has_verification_evidence"
+                  },
+                  "on_true": "verdict_1",
+                  "on_false": "review_recover"
+                },
+                {
+                  "id": "monitor",
+                  "type": "role",
+                  "role": "monitor",
+                  "stage": null,
+                  "on_success": "plan_needed",
+                  "on_failure": "plan_needed"
+                },
+                {
+                  "id": "monitor_needed",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "scheduled",
+                    "role": "monitor"
+                  },
+                  "on_true": "monitor",
+                  "on_false": "plan_needed"
+                },
+                {
+                  "id": "needs_verify",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_active"
+                  },
+                  "on_true": "review_pending",
+                  "on_false": "verify"
+                },
+                {
+                  "id": "observe_entry",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "scheduled",
+                    "role": "converter"
+                  },
+                  "on_true": "convert",
+                  "on_false": "contract_needed"
+                },
+                {
+                  "id": "plan_convert",
+                  "type": "role",
+                  "role": "converter",
+                  "stage": null,
+                  "on_success": "plan_semantics",
+                  "on_failure": "planner"
+                },
+                {
+                  "id": "plan_needed",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "scheduled",
+                    "role": "planner"
+                  },
+                  "on_true": "plan_semantics",
+                  "on_false": "review_pending"
+                },
+                {
+                  "id": "plan_semantics",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "pending_semantics"
+                  },
+                  "on_true": "plan_convert",
+                  "on_false": "planner"
+                },
+                {
+                  "id": "planner",
+                  "type": "role",
+                  "role": "planner",
+                  "stage": null,
+                  "on_success": "review_pending",
+                  "on_failure": "review_pending"
+                },
+                {
+                  "id": "planner_contract",
+                  "type": "role",
+                  "role": "planner",
+                  "stage": "contract",
+                  "on_success": "monitor_needed",
+                  "on_failure": "retain_contract"
+                },
+                {
+                  "id": "retain_contract",
+                  "type": "recover",
+                  "kind": "contract",
+                  "next": "monitor_needed"
+                },
+                {
+                  "id": "review",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "review",
+                  "on_success": "finish_success",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "review_mode",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "hld_critic"
+                  },
+                  "on_true": "hld_evidence",
+                  "on_false": "check_ready"
+                },
+                {
+                  "id": "review_pending",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_active"
+                  },
+                  "on_true": "review_mode",
+                  "on_false": "solver"
+                },
+                {
+                  "id": "review_recover",
+                  "type": "recover",
+                  "kind": "verification_protocol",
+                  "next": "plan_needed"
+                },
+                {
+                  "id": "solver",
+                  "type": "solver",
+                  "on_action": "dispatch",
+                  "on_done": "capture",
+                  "on_fail": "failure_review",
+                  "on_error": "solver_recover"
+                },
+                {
+                  "id": "solver_recover",
+                  "type": "recover",
+                  "kind": "solver_protocol",
+                  "next": "solver"
+                },
+                {
+                  "id": "verdict_1",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "verdict",
+                  "on_success": "verdict_pending_1",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "verdict_2",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "verdict",
+                  "on_success": "verdict_pending_2",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "verdict_3",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "verdict",
+                  "on_success": "verdict_pending_3",
+                  "on_failure": "review_recover"
+                },
+                {
+                  "id": "verdict_complete",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_complete"
+                  },
+                  "on_true": "finish_success",
+                  "on_false": "plan_needed"
+                },
+                {
+                  "id": "verdict_pending_1",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_active"
+                  },
+                  "on_true": "verdict_2",
+                  "on_false": "verdict_complete"
+                },
+                {
+                  "id": "verdict_pending_2",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_active"
+                  },
+                  "on_true": "verdict_3",
+                  "on_false": "verdict_complete"
+                },
+                {
+                  "id": "verdict_pending_3",
+                  "type": "branch",
+                  "condition": {
+                    "kind": "verification_active"
+                  },
+                  "on_true": "review_recover",
+                  "on_false": "verdict_complete"
+                },
+                {
+                  "id": "verify",
+                  "type": "role",
+                  "role": "critic",
+                  "stage": "verify",
+                  "on_success": "review_pending",
+                  "on_failure": "review_recover"
+                }
+              ]
+            },
+            "training_tasks": [
+              "a4d98375-215b-4a4d-aee9-3d4370fccc41"
+            ],
+            "training_snapshots": [
+              "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c"
+            ],
+            "quarantined": false,
+            "proposal_id": "a2c4756d87e41ac253341039a309a20e3de7f2202df3dff758673ef1d8bbcccd",
+            "id": "6554d8ac2cbe2a51659a0740e20e97a3c4da26992a851480a1d5db4299214723"
+          },
+          "source_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+          "activated": false,
+          "provenance": "production_snapshot"
+        },
+        "accounting": [
+          {
+            "status": "reserved",
+            "calls": 2,
+            "cny": 2.3340032
+          },
+          {
+            "status": "settled",
+            "calls": 57,
+            "cny": 0.8807212
+          }
+        ]
+      },
+      "learning": {
+        "activated": false,
+        "candidate": {
+          "experiences": [
+            {
+              "avoid_when": "All transitions are already converted and the semantic trace is current; when a different role is next in the schedule; when the observation itself failed or is not yet delivered.",
+              "condition": "A dispatched write action has been observed but not yet converted into the shared semantic trace, and the next role call (monitor) is scheduled on the fresh observation.",
+              "id": "450139c335a4c3be93a80f5c264582b638ed2dc60f16dcf779febc7291b87c2d",
+              "kind": "collaboration",
+              "lesson": "After the final dispatched action, its transition remained pending conversion while the monitor role was invoked on the new observation; the monitor call then failed with a model transport error and the recovery attempt limit was reached, halting the run with the latest action's interpretation never delivered. Conditional improvement: when a role is invoked while unconverted transitions are pending, either run the converter on the new observation first or ensure the monitor can proceed from raw frames with the pending transition explicitly flagged, so a transport failure does not strand the final write uninterpreted. This is a sequencing observation, not proof the monitor would have succeeded.",
+              "roles": {
+                "monitor": "When invoked with pending unconverted transitions, treat the latest write as uninterpreted and rely on raw frames; if role input lacks the newest evidence, request retrieval or conversion rather than proceeding as if the trace were complete.",
+                "planner": "No change; keep route contracts as-is.",
+                "solver": "No change; dispatch and observation boundaries remain fixed."
+              },
+              "signals": [
+                "pending unconverted transition",
+                "monitor called after fresh observation",
+                "stale semantic trace before monitor",
+                "model transport failure recovery limit"
+              ]
+            },
+            {
+              "avoid_when": "Non-GNOME desktops or builds where lock controls are exposed elsewhere; when the idle delay already shows a finite value and only the toggle state must be confirmed; when the settings panel is not yet open.",
+              "condition": "Ubuntu GNOME desktop task requiring the computer to lock automatically after the user leaves; GNOME Settings is reachable from the Activities overview.",
+              "id": "a149507b3d93f42632dd4a859fac3b1bfb2b17672045bbbe3ab3f216611bfe01",
+              "kind": "task",
+              "lesson": "On this GNOME build the screen-lock controls sit under Settings > Privacy > 'Screen' (not a separate 'Screen Lock' sidebar entry). The panel exposes a 'Screen Lock' group with 'Blank Screen Delay', 'Automatic Screen Lock' toggle, and 'Automatic Screen Lock Delay' (default 'Screen Turns Off'). Enable the toggle only if it is OFF, and open 'Blank Screen Delay' and pick a finite duration only if it reads 'Never' — a finite blank delay plus the enabled toggle makes the lock chain engage. GNOME applies changes immediately; leave the settled panel open for the final capture. Panel layout is version-dependent, so verify the sidebar entries before assuming this path.",
+              "roles": {
+                "monitor": "Assess the latest action against the settled panel state; distinguish localized toggle/dropdown changes from cosmetic pixel drift, and keep completion unclaimed until the settled view shows the toggle ON and a finite delay.",
+                "planner": "Plan navigation to Settings > Privacy > Screen, inspect toggle and delay states before any write, and only mutate values that are OFF or 'Never'; include a Power-panel fallback if the delay control is absent.",
+                "solver": "Execute single navigation and toggle clicks, re-observe after each write, and avoid repeated writes when the dropdown is already open."
+              },
+              "signals": [
+                "GNOME Settings Privacy Screen panel",
+                "Automatic Screen Lock toggle state",
+                "Blank Screen Delay dropdown Never",
+                "screen lock after leaving computer",
+                "settled final panel capture"
+              ]
+            }
+          ],
+          "generation": 1,
+          "id": "6554d8ac2cbe2a51659a0740e20e97a3c4da26992a851480a1d5db4299214723",
+          "parent": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+          "policy_id": "1b422a69e8ce9e964a69b4d4b5aed694d2641e19a29e16f3db25d97466feceb2",
+          "proposal_id": "a2c4756d87e41ac253341039a309a20e3de7f2202df3dff758673ef1d8bbcccd",
+          "quarantined": false,
+          "training_snapshots": [
+            "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c"
+          ],
+          "training_tasks": [
+            "a4d98375-215b-4a4d-aee9-3d4370fccc41"
+          ],
+          "workflow": {
+            "entry": "observe_entry",
+            "hook": "agent_main",
+            "max_model_requests": 32,
+            "max_role_calls": 16,
+            "max_solver_calls": 4,
+            "max_steps": 96,
+            "nodes": [
+              {
+                "id": "audit",
+                "on_failure": "review_recover",
+                "on_success": "audit_supported",
+                "role": "critic",
+                "stage": "audit",
+                "type": "role"
+              },
+              {
+                "condition": {
+                  "kind": "audit_supported"
+                },
+                "id": "audit_supported",
+                "on_false": "review_recover",
+                "on_true": "review",
+                "type": "branch"
+              },
+              {
+                "id": "await_observation",
+                "next": "observe_entry",
+                "type": "yield"
+              },
+              {
+                "id": "capture",
+                "on_failure": "solver_recover",
+                "on_success": "needs_verify",
+                "type": "capture_completion"
+              },
+              {
+                "id": "check",
+                "on_failure": "review_recover",
+                "on_success": "check_ready",
+                "role": "critic",
+                "stage": "check",
+                "type": "role"
+              },
+              {
+                "condition": {
+                  "kind": "check_ready"
+                },
+                "id": "check_ready",
+                "on_false": "checks_finished",
+                "on_true": "check",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "verification_ready"
+                },
+                "id": "checks_finished",
+                "on_false": "solver",
+                "on_true": "audit",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "planner_contract"
+                },
+                "id": "contract_author",
+                "on_false": "critic_contract",
+                "on_true": "planner_contract",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "contract_needed"
+                },
+                "id": "contract_needed",
+                "on_false": "monitor_needed",
+                "on_true": "contract_author",
+                "type": "branch"
+              },
+              {
+                "id": "convert",
+                "on_failure": "contract_needed",
+                "on_success": "contract_needed",
+                "role": "converter",
+                "stage": null,
+                "type": "role"
+              },
+              {
+                "id": "critic_contract",
+                "on_failure": "retain_contract",
+                "on_success": "monitor_needed",
+                "role": "critic",
+                "stage": "plan",
+                "type": "role"
+              },
+              {
+                "id": "dispatch",
+                "on_failure": "solver_recover",
+                "on_success": "await_observation",
+                "type": "dispatch"
+              },
+              {
+                "id": "end",
+                "type": "end"
+              },
+              {
+                "id": "failure_recover",
+                "kind": "solver_failure",
+                "next": "monitor_needed",
+                "type": "recover"
+              },
+              {
+                "id": "failure_review",
+                "on_failure": "failure_recover",
+                "on_success": "finish_failure",
+                "type": "failure_review"
+              },
+              {
+                "id": "finish_failure",
+                "mode": "failure",
+                "on_failure": "failure_recover",
+                "on_success": "end",
+                "type": "finalize"
+              },
+              {
+                "id": "finish_success",
+                "mode": "success",
+                "on_failure": "review_recover",
+                "on_success": "end",
+                "type": "finalize"
+              },
+              {
+                "condition": {
+                  "kind": "has_verification_evidence"
+                },
+                "id": "hld_evidence",
+                "on_false": "review_recover",
+                "on_true": "verdict_1",
+                "type": "branch"
+              },
+              {
+                "id": "monitor",
+                "on_failure": "plan_needed",
+                "on_success": "plan_needed",
+                "role": "monitor",
+                "stage": null,
+                "type": "role"
+              },
+              {
+                "condition": {
+                  "kind": "scheduled",
+                  "role": "monitor"
+                },
+                "id": "monitor_needed",
+                "on_false": "plan_needed",
+                "on_true": "monitor",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "verification_active"
+                },
+                "id": "needs_verify",
+                "on_false": "verify",
+                "on_true": "review_pending",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "scheduled",
+                  "role": "converter"
+                },
+                "id": "observe_entry",
+                "on_false": "contract_needed",
+                "on_true": "convert",
+                "type": "branch"
+              },
+              {
+                "id": "plan_convert",
+                "on_failure": "planner",
+                "on_success": "plan_semantics",
+                "role": "converter",
+                "stage": null,
+                "type": "role"
+              },
+              {
+                "condition": {
+                  "kind": "scheduled",
+                  "role": "planner"
+                },
+                "id": "plan_needed",
+                "on_false": "review_pending",
+                "on_true": "plan_semantics",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "pending_semantics"
+                },
+                "id": "plan_semantics",
+                "on_false": "planner",
+                "on_true": "plan_convert",
+                "type": "branch"
+              },
+              {
+                "id": "planner",
+                "on_failure": "review_pending",
+                "on_success": "review_pending",
+                "role": "planner",
+                "stage": null,
+                "type": "role"
+              },
+              {
+                "id": "planner_contract",
+                "on_failure": "retain_contract",
+                "on_success": "monitor_needed",
+                "role": "planner",
+                "stage": "contract",
+                "type": "role"
+              },
+              {
+                "id": "retain_contract",
+                "kind": "contract",
+                "next": "monitor_needed",
+                "type": "recover"
+              },
+              {
+                "id": "review",
+                "on_failure": "review_recover",
+                "on_success": "finish_success",
+                "role": "critic",
+                "stage": "review",
+                "type": "role"
+              },
+              {
+                "condition": {
+                  "kind": "hld_critic"
+                },
+                "id": "review_mode",
+                "on_false": "check_ready",
+                "on_true": "hld_evidence",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "verification_active"
+                },
+                "id": "review_pending",
+                "on_false": "solver",
+                "on_true": "review_mode",
+                "type": "branch"
+              },
+              {
+                "id": "review_recover",
+                "kind": "verification_protocol",
+                "next": "plan_needed",
+                "type": "recover"
+              },
+              {
+                "id": "solver",
+                "on_action": "dispatch",
+                "on_done": "capture",
+                "on_error": "solver_recover",
+                "on_fail": "failure_review",
+                "type": "solver"
+              },
+              {
+                "id": "solver_recover",
+                "kind": "solver_protocol",
+                "next": "solver",
+                "type": "recover"
+              },
+              {
+                "id": "verdict_1",
+                "on_failure": "review_recover",
+                "on_success": "verdict_pending_1",
+                "role": "critic",
+                "stage": "verdict",
+                "type": "role"
+              },
+              {
+                "id": "verdict_2",
+                "on_failure": "review_recover",
+                "on_success": "verdict_pending_2",
+                "role": "critic",
+                "stage": "verdict",
+                "type": "role"
+              },
+              {
+                "id": "verdict_3",
+                "on_failure": "review_recover",
+                "on_success": "verdict_pending_3",
+                "role": "critic",
+                "stage": "verdict",
+                "type": "role"
+              },
+              {
+                "condition": {
+                  "kind": "verification_complete"
+                },
+                "id": "verdict_complete",
+                "on_false": "plan_needed",
+                "on_true": "finish_success",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "verification_active"
+                },
+                "id": "verdict_pending_1",
+                "on_false": "verdict_complete",
+                "on_true": "verdict_2",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "verification_active"
+                },
+                "id": "verdict_pending_2",
+                "on_false": "verdict_complete",
+                "on_true": "verdict_3",
+                "type": "branch"
+              },
+              {
+                "condition": {
+                  "kind": "verification_active"
+                },
+                "id": "verdict_pending_3",
+                "on_false": "verdict_complete",
+                "on_true": "review_recover",
+                "type": "branch"
+              },
+              {
+                "id": "verify",
+                "on_failure": "review_recover",
+                "on_success": "review_pending",
+                "role": "critic",
+                "stage": "verify",
+                "type": "role"
+              }
+            ],
+            "schema_version": 1
+          }
+        },
+        "provenance": "production_snapshot",
+        "source_sha256": "e52fc351a632d8609d9aa0fa44d1917d09dc51056445e005cde47f34a96b306c",
+        "status": "candidate_recorded"
+      },
+      "traces": 0,
+      "calls": 1,
+      "roles": {
+        "collaboration_learning": 1
+      }
+    },
+    "validation-source-task2": {
+      "result": {
+        "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+        "official_score": 1,
+        "error": null,
+        "executed_batches": 5,
+        "phase": "graded",
+        "agent_status": "visually_accepted",
+        "task_end_reason": "agent_sentinel",
+        "wall_seconds": 592.4330868721008,
+        "total_accounted_cny": 0.2154164,
+        "model_requests": 21,
+        "solving_accounted_cny": 0.2154164,
+        "solving_model_requests": 21,
+        "collaboration_learning_cny": 0.0,
+        "collaboration_learning_requests": 0,
+        "outcome_kind": "agent_completed"
+      },
+      "learning": null,
+      "traces": 0,
+      "calls": 21,
+      "roles": {
+        "converter": 2,
+        "planner": 4,
+        "critic": 5,
+        "solver": 6,
+        "monitor": 4
+      }
+    },
+    "validation-source-task2-enforce": {
+      "result": {
+        "task_id": "3ce045a0-877b-42aa-8d2c-b4a863336ab8",
+        "official_score": 0.0,
+        "error": null,
+        "executed_batches": 7,
+        "phase": "graded",
+        "agent_status": "model transport failed: ValueError; recovery attempt limit reached",
+        "task_end_reason": "agent_sentinel",
+        "wall_seconds": 1200.4709074497223,
+        "total_accounted_cny": 1.4005396,
+        "model_requests": 20,
+        "solving_accounted_cny": 1.4005396,
+        "solving_model_requests": 20,
+        "collaboration_learning_cny": 0.0,
+        "collaboration_learning_requests": 0,
+        "outcome_kind": "resource_limit"
+      },
+      "learning": null,
+      "traces": 8,
+      "calls": 20,
+      "roles": {
+        "converter": 3,
+        "planner": 3,
+        "critic": 1,
+        "solver": 8,
+        "monitor": 5
+      }
+    }
+  },
+  "registries": {
+    "r2": {
+      "active": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+      "versions": 1,
+      "proposals": 0,
+      "reports": 0,
+      "candidates": []
+    },
+    "r3": {
+      "active": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+      "versions": 1,
+      "proposals": 0,
+      "reports": 0,
+      "candidates": []
+    },
+    "r4": {
+      "active": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+      "versions": 4,
+      "proposals": 3,
+      "reports": 0,
+      "candidates": [
+        {
+          "id": "6554d8ac2cbe2a51659a0740e20e97a3c4da26992a851480a1d5db4299214723",
+          "policy_id": "1b422a69e8ce9e964a69b4d4b5aed694d2641e19a29e16f3db25d97466feceb2",
+          "experiences": 2,
+          "training_tasks": [
+            "a4d98375-215b-4a4d-aee9-3d4370fccc41"
+          ],
+          "workflow_changed": false,
+          "quarantined": false
+        },
+        {
+          "id": "bc28c0196ffb54abb2542c05851184e17dd0aee6cc710ff1cd874c0e3e6a1263",
+          "policy_id": "166dee8defd5d160bd4091cde9d4fdb9243059636b3ca86e592ed6399d89128f",
+          "experiences": 2,
+          "training_tasks": [
+            "a4d98375-215b-4a4d-aee9-3d4370fccc41"
+          ],
+          "workflow_changed": false,
+          "quarantined": false
+        },
+        {
+          "id": "ba215c4ae23cc5e68e35cb77acc8a0ed011b5feb23e7cd017d19fd69e8c246f2",
+          "policy_id": "3c598e124f169c45df6b120195c5578614418b2a0b455f6ebdb31defc30ddece",
+          "experiences": 2,
+          "training_tasks": [
+            "a4d98375-215b-4a4d-aee9-3d4370fccc41"
+          ],
+          "workflow_changed": true,
+          "quarantined": false
+        }
+      ]
+    }
+  },
+  "budget": [
+    {
+      "bucket": "learning_recovery",
+      "status": "settled",
+      "calls": 8,
+      "cny": 0.2328472
+    },
+    {
+      "bucket": "real_tasks",
+      "status": "reserved",
+      "calls": 1,
+      "cny": 1.1670016
+    },
+    {
+      "bucket": "real_tasks",
+      "status": "settled",
+      "calls": 22,
+      "cny": 0.4554036
+    },
+    {
+      "bucket": "validation",
+      "status": "reserved",
+      "calls": 1,
+      "cny": 1.1670016
+    },
+    {
+      "bucket": "validation",
+      "status": "settled",
+      "calls": 79,
+      "cny": 0.8348352
+    }
+  ],
+  "occupied_cny": 3.8570892000000003
+}

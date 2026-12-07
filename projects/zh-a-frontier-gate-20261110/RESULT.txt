@@ -1,0 +1,3 @@
+OS未跑满的直接原因：ZH_A在当前4条训练轨迹学习前沿之外提前创建了大量执行票据。队首票据当前不可派发，却仍以ZH最高优先级参与选择，阻塞普通方法补位。执行锁即时核验未发现可释放的孤立锁；fair-dispatch旧occupied为滞后快照。
+修复：外部frontier_gate只暂时隐藏当前不可运行的ZH_A票据，恢复时保留原文件、锁、身份与原等待时间。当前任务、Agent、Graph、学习、评分、费用、容量均未改动，无worker信号。4项零模型前沿检查通过；OS实锁从5回升10，AFlow8/VLAA1/ZH_A1；Web保持20。最终实时数以VERIFY-LIVE.json为准。
+远端server-experiment-patrol-20261110/zh-a-frontier-gate-20261110/progress.json；历史PID3041720仅定位。不可删除在途租约或修改票据时间戳。

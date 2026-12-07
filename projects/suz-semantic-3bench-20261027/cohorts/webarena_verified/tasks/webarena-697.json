@@ -1,0 +1,52 @@
+{
+  "sites": [
+    "shopping_admin"
+  ],
+  "task_id": 697,
+  "intent_template_id": 256,
+  "start_urls": [
+    "__SHOPPING_ADMIN__"
+  ],
+  "intent": "Add a simple product named \"Swatch Smart Watch\" with 42 in stock, available in a single size and color Blue, priced at $769.99 using the appropriate attribute set.",
+  "intent_template": "Add a simple product named \"{{product}}\" with {{stock}} in stock, available in {{size}} and color {{color}}, priced at ${{price}} using the appropriate attribute set.",
+  "instantiation_dict": {
+    "product": "Swatch Smart Watch",
+    "stock": "42",
+    "size": "a single size",
+    "color": "Blue",
+    "price": "769.99"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        "isAjax"
+      ],
+      "expected": {
+        "url": "^__SHOPPING_ADMIN__/catalog/product/save/type/simple/store/0/set/\\d+/back/edit$",
+        "http_method": "POST",
+        "response_status": 302,
+        "post_data": {
+          "product[name]": "Swatch Smart Watch",
+          "product[price]": "769.99",
+          "product[status]": "1",
+          "product[quantity_and_stock_status][qty]": "42",
+          "product[quantity_and_stock_status][is_in_stock]": "1",
+          "product[color]": "50"
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

@@ -1,0 +1,130 @@
+{
+  "task": "282",
+  "variant": "new",
+  "group": "diagnostic_gap",
+  "decision": "insufficient",
+  "verdict": {
+    "decision": "insufficient",
+    "task_audit": {
+      "decision": "inspect",
+      "target": "One Stop Market search results for 'Nike slide slipper' (shopping/catalogsearch/result/index)",
+      "requested_effect": "Answer object with keys names (full names of all available Nike slide slipper models), min and max (numbers) covering the price range of available models, no extra details",
+      "observed_effect": "Page 1 of the search results was inspected (F12/F13/T18_0/F18): 9 Nike slide products with names and prices {36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99} are visible and match the proposed answer; non-Nike items ($7.99, $58.44) and the Nike sliding shorts ($28.01) were correctly excluded. However, the listing shows 'Items 1-12 of 28822' with pagination pages 1-5 (F13/F15), and pages 2-5 were never opened, so completeness of the names list and the global min/max are unverified.",
+      "equivalent": false,
+      "unverified": [
+        "Coverage of Nike slide slipper models on result pages 2-5 (could add names or change min/max)"
+      ],
+      "frame_ids": [
+        "F18",
+        "T18_0",
+        "F13",
+        "F15"
+      ],
+      "reason": "Page-1 evidence fully supports the 9 proposed names and min=36.86/max=90.65 for that page, but the visible pagination (5 pages) means the 'available models' set is not proven complete; the extremum and full name list cannot be accepted from an unsorted first page alone.",
+      "next_step": "Open result pages 2, 3, 4 and 5 via the pagination controls at the bottom of the listing and inspect each page for additional Nike slide slipper names/prices, then confirm or amend the proposed names list and min/max."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "unknown",
+        "frame_ids": [
+          "F18",
+          "T18_0",
+          "F13"
+        ],
+        "basis": "insufficient",
+        "check_ids": [
+          "K1_1",
+          "K1_2",
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E13",
+          "E18"
+        ],
+        "reason": "The answer format (bare object with names/min/max, numbers 36.86 and 90.65) matches the visible page-1 data, but the completeness condition ('available models') is unverified because result pages 2-5 shown in the pagination were never inspected.",
+        "next_step": "Inspect result pages 2-5 for additional Nike slide slipper products before finalizing the answer."
+      },
+      {
+        "id": "G1",
+        "status": "unknown",
+        "frame_ids": [
+          "F12",
+          "F13",
+          "T18_0",
+          "F18"
+        ],
+        "basis": "insufficient",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E18"
+        ],
+        "reason": "All 9 proposed full names are traceable to visible product cards on page 1 (F12/F13/T18_0), with correct exclusion of the non-slide shorts and non-Nike items, but pages 2-5 of the 5-page listing were never opened, so the list may be incomplete.",
+        "next_step": "Open pagination pages 2-5 and check for further Nike slide slipper names."
+      },
+      {
+        "id": "G2",
+        "status": "unknown",
+        "frame_ids": [
+          "F12",
+          "F13",
+          "T18_0",
+          "F18"
+        ],
+        "basis": "insufficient",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E18"
+        ],
+        "reason": "Prices 36.86 (min) and 90.65 (max) are visible on page 1 and consistent with the proposed numbers, but without inspecting pages 2-5 the global minimum/maximum across all available models is not established.",
+        "next_step": "Inspect pages 2-5 prices to confirm or update min=36.86 and max=90.65."
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F18",
+          "T18_0"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_3"
+        ],
+        "evidence_ids": [
+          "E18"
+        ],
+        "reason": "The proposed answer is a bare object with exactly keys names (9 full names matching on-screen card text), min: 36.86 and max: 90.65 as numbers, with no extra keys or prose; every value is traceable to F12/F13/T18_0.",
+        "next_step": "None; format condition satisfied pending completeness of values (G1/G2)."
+      }
+    ]
+  },
+  "seconds": 30.811286739015486,
+  "frames": [
+    "F18",
+    "F0",
+    "T18_0",
+    "T18_1",
+    "T18_2",
+    "F16",
+    "F10",
+    "F4",
+    "F6",
+    "F17",
+    "F13",
+    "F15",
+    "F12",
+    "F9",
+    "F3",
+    "F5"
+  ],
+  "payload_sha256": "3151a89870ffffcaa4e9824d799313b3d8f7482fa2747cf7fec150f530801919"
+}

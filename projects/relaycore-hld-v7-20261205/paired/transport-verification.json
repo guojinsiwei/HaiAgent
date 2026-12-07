@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-05",
+  "source_campaign": "/mnt/sdb/home/lizh639/tb2-v7-relaycore-path-tracing-retry-20261205",
+  "source_guard_sha256": "630543d208a160e40aa7ef63f3baaa96c663e5781899c13c3765275ce00bc4c3",
+  "paired_guard_sha256": "cbc41f4bc2189f779cd48c0cc78faa882950d5c9b9baf64ab95c628b85d987e3",
+  "observed_prior_campaign": "/mnt/sdb/home/lizh639/tb2-v7-relaycore-flash-eight-20261205",
+  "prior_errors": [
+    {"task":"path-tracing","code":"upstream_reasoning_only","http_attempts":18,"requests_with_unknown_usage":1},
+    {"task":"write-compressor","code":"upstream_stream_invalid_tool_arguments","http_attempts":51,"requests_with_unknown_usage":1},
+    {"task":"raman-fitting","code":"upstream_stream_error","http_attempts":21,"requests_with_unknown_usage":1}
+  ],
+  "verification": {
+    "script": "test-guard.mjs",
+    "checks_passed": 12,
+    "checks_failed": 0,
+    "model_requests": 0,
+    "mode": "Local replay of constructed SSE fixtures using the exact deployed guard dependencies. The source campaign persisted error classifications and usage, not the original raw upstream wire bytes.",
+    "spending_client_sha256": "5f355d6d6a94d7ab4ae829da7a1d79ef630307481a3c4e8e29b1debea723bd3f",
+    "messages_protocol_sha256": "0f2f609fc02d90cf6f2f0dab90b60ce4b52e5bbc0c65c11f08d8c890b60f1c69"
+  }
+}

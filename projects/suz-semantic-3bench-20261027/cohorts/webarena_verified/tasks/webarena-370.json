@@ -1,0 +1,35 @@
+{
+  "sites": [
+    "map"
+  ],
+  "task_id": 370,
+  "intent_template_id": 52,
+  "start_urls": [
+    "__MAP__"
+  ],
+  "intent": "Pull up the description page of Carnegie Mellon University on Map",
+  "intent_template": "Pull up the description page of {{location}} on Map",
+  "instantiation_dict": {
+    "location": "Carnegie Mellon University"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__MAP__/relation/2279034/"
+      }
+    }
+  ],
+  "revision": 2
+}

@@ -1,0 +1,34 @@
+请接手 surf3 和 WZ7 上的 gemini-gpt-3x5-20261114 实验。surf3 本机按 36 路持续补位，WZ7 本机实际解题并发至少 21 路。两个 Cube 由原团队维护。即使在 surf3 看到 Cube 的桌面、日志、认领或 SSH 进程，也请保留，并从两台本机并发中扣除。使用现有队列，不创建定时任务。
+
+【从自己的电脑接手】
+使用你自己的 SSH 账号、密钥和学校网络，分别登录两台服务器。以下命令在登录后的 Linux 终端执行。先用 hostname 确认机器，再进入对应目录；后续路径都相对于该实验根目录。
+surf3：cd /mnt/data3/surf3/gemini-gpt-3x5-20261114
+WZ7：cd /data/share/lizh639/gemini-gpt-3x5-20261114
+两台通用：D=gpt-osworld-verified-20261115
+两台通用：python3 -B status.py
+surf3：python3 -B gpt-backfill-surf51-net-20261115/verify-gpt.py
+WZ7：python3 -B gpt-wz7-lightweight-20261115/verify-gpt.py
+status.py 查看 OSWorld 的分组和近期活动，后两条核对各自的 WebGames、VAB。不同脚本可能覆盖同一题，汇总时按模型、基准、方法、题号去重。
+
+【并发低时直接补位】
+用户已授权：通过本机原生预检、能立即官方评分、两台都未尝试的 GPT 组合，每个组合可付费首跑一次，直接从队列领取，无需逐批确认。沿现有认领锁核对两机归属、已有 attempt、官方结果及计费回执，把 Cube 已认领的组合留给原团队。已发请求而费用未知、已有成绩、依赖缺失或预检失败的组合保留记录，跳到下一题。优先用可跑的新题填空；重跑付费失败需要该组合另有明确授权。已有官方 0 分计为有效完成。
+
+surf3 的本机派发器是 $D/pending_worker.py，队列是 $D/surf3-pending.sqlite。进实验目录后可直接查：
+pgrep -af '[p]ending_worker.py'
+tail -n 40 "$D/pending-worker.log"
+python3 -c "import sqlite3; db=sqlite3.connect('file:gpt-osworld-verified-20261115/surf3-pending.sqlite?mode=ro',uri=True); print(db.execute('select state,count(*) from jobs group by state').fetchall())"
+队列里的 ready_waiting_authorization 是旧状态名。本次授权已接入本机派发器，符合首跑条件的题会由它加锁认领。若有就绪题却无人领取，查派发器、停止标记、跨机归属、资源门槛和日志。数据库中的 running 也可能包含原团队的 Cube 任务。
+
+WZ7 的本机派发器是 $D/wz_first_pool.py。查看：
+pgrep -af '[w]z_first_pool.py'
+tail -n 40 "$D/wz-first-pool.log"
+ls -lt "$D/queue-logs" | head
+WZ7 优先接轻量题，沿共享执行槽及冷启动锁运行。若任务已领但迟迟没有动作，逐题区分等槽、桌面初始化、等模型回包和已退出。确认某题故障后释放它自己占用的资源，保留回执，让其他题补位。若确认某台本机派发器已退出、无用户停止标记，且实验目录和锁均核对无误，只恢复该机现有入口一次：
+surf3：nohup python3 -Bu "$D/pending_worker.py" >> "$D/pending-worker.log" 2>&1 </dev/null &
+WZ7：nohup python3 -Bu "$D/wz_first_pool.py" >> "$D/wz-first-pool.log" 2>&1 </dev/null &
+
+【实验口径】
+只跑 GPT-6.1-Sol 的 WebGames、VAB、OSWorld Verified，方法为 VLAA-GUI、Agent S3、AFlow、ADAS、ZH_B。OSWorld 用 WZ7 原 50 步版本，276 道留出题的 UUID 和哈希见 $D/osworld-verified-test.json，跳过缺官方 Drive 凭据的 6 题。保留 STOP-os2、15 步对照和 ADAS 学习的停止标记。VAB 跳过缺官方裁判的题。模型凭据留在 surf3，WZ7 走既有受限计费连接。
+
+【什么时候可以报并发】
+每次只计本机仍存活、尚无终态的题，而且同一题最近 180 秒内既有 GPT-6.1-Sol 成功回包，又有真实执行的 GUI 动作。OSWorld 到 $D/runs/<方法>/<UUID>/attempt-001/ 核对：WZ7 查 model-events.jsonl 的 responded，surf3 查 requests/ 的模型响应，两边对照 status.json 的 gui_actions 和时间。带 cube-method-identity.json 的题由 Cube 执行方法，排除于本机数。连续取三次新样本，比较同题回包时间和动作计数是否向前。用北京时间分别报三次 surf3、WZ7 的实数，附一题的回包与动作证据；低于目标就写实际缺口。历史峰值、预检、仅已领或仅已启动均不能充作实际解题并发。

@@ -1,0 +1,48 @@
+{
+  "coordinator_alive": false,
+  "progress": {
+    "time": 1796122363.009925,
+    "active": [],
+    "pending": [],
+    "max_requests": 400,
+    "concurrency": 5,
+    "disk": {
+      "/mnt/data3/surf3/thld-v2-low16k-pair2-20261201": {
+        "free_bytes": 1381506822144,
+        "free_inodes": 233234435,
+        "device": 66307
+      },
+      "/mnt/data4/docker/lib": {
+        "free_bytes": 6783746224128,
+        "free_inodes": 230252351,
+        "device": 66305
+      }
+    }
+  },
+  "rows": [
+    {
+      "task": "largest-eigenval",
+      "phase": "finished",
+      "reward": "0",
+      "failure": null,
+      "requests": 400,
+      "tools": 108,
+      "tokens": 3675046,
+      "unknown": 0,
+      "status": "stopped",
+      "errorCode": "THLD_LIMIT"
+    },
+    {
+      "task": "model-extraction-relu-logits",
+      "phase": "finished",
+      "reward": "0",
+      "failure": null,
+      "requests": 213,
+      "tools": 64,
+      "tokens": 2193706,
+      "unknown": 0,
+      "status": "engineering_failure",
+      "errorCode": null
+    }
+  ]
+}

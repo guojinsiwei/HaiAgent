@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yz-single-semantic"
+version = "0.1.7"
+requires-python = ">=3.10"
+dependencies = ["Pillow", "httpx", "backoff", "loguru", "numpy"]
+
+[tool.setuptools.packages.find]
+include = ["yz_single*"]
+
+[tool.setuptools.package-data]
+yz_single = ["vendor/opencua/*.py", "vendor/opencua/LICENSE"]

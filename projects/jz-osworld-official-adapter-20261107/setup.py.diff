@@ -1,0 +1,21 @@
+--- official/setup.py
+
++++ current/setup.py
+
+@@ -390,6 +390,9 @@
+
+                 os.path.basename(path)))
+             if not url or not path:
+                 raise Exception(f"Setup Download - Invalid URL ({url}) or path ({path}).")
++
++            from .verified_asset_cache import stage_asset
++            stage_asset(url, cache_path)
+ 
+             if not os.path.exists(cache_path):
+                 logger.info(f"Cache file not found, downloading from {url} to {cache_path}")
+@@ -1379,4 +1382,3 @@
+
+ 
+ 
+ 
+-

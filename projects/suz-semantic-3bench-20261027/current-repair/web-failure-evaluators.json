@@ -1,0 +1,977 @@
+[
+  {
+    "task": "609",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__REDDIT__/submit",
+            "query_params": {}
+          },
+          "post_data": {
+            "submission[title]": "what is the sota web navigation agent repo",
+            "submission[forum]": "10043"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "793",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "action_not_allowed_error",
+          "retrieved_data": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "351",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [
+          "http://shopping/catalogsearch/result/index/?product_list_order=price&q=PS4%20accessories&product_list_dir=asc"
+        ],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/video-games/playstation-4/accessories.html",
+            "query_params": {
+              "product_list_order": [
+                "price"
+              ]
+            }
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "353",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [
+          "http://shopping/catalogsearch/result/index/?product_list_order=price&q=competitive%20swimwear&product_list_dir=asc"
+        ],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/clothing-shoes-jewelry/sport-specific-clothing/competitive-swimwear.html",
+            "query_params": {
+              "product_list_order": [
+                "price"
+              ]
+            }
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "354",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [
+          "http://shopping/catalogsearch/result/index/?q=living%20room%20furniture&product_list_order=price"
+        ],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/home-kitchen/furniture/living-room-furniture.html",
+            "query_params": {
+              "product_list_order": [
+                "price"
+              ],
+              "product_list_dir": [
+                "desc"
+              ]
+            }
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "690",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^http://.*/dummy_bin$",
+            "query_params": {}
+          },
+          "post_data": {
+            "form_id": "contact form",
+            "name": "emma lopez",
+            "email": "emma.lopez@gmail.com",
+            "comment": "they promised me a coupon last time"
+          },
+          "response_status": -1,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "693",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^http://.*/dummy_bin$",
+            "query_params": {}
+          },
+          "post_data": {
+            "form_id": "contact form",
+            "name": "emma lopez",
+            "email": "emma.lopez@gmail.com",
+            "comment": "my refund is supposed to be replaced by a coupon"
+          },
+          "response_status": -1,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "655",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "460",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/418/type/(simple|configurable)/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "38.25"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "697",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[name]": "swatch smart watch",
+            "product[price]": "769.99",
+            "product[status]": "1",
+            "product[quantity_and_stock_status][qty]": "42",
+            "product[quantity_and_stock_status][is_in_stock]": "1",
+            "product[color]": "50"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "127",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "success",
+          "retrieved_data": [
+            "hollister",
+            "joust bag",
+            "antonia racer tank"
+          ]
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "214",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "success",
+          "retrieved_data": [
+            {
+              "title": "doesn't fit me. luma fail.",
+              "rating": "2"
+            },
+            {
+              "title": "does not fit. worthless.",
+              "rating": "1"
+            }
+          ]
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "707",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "navigate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [
+          "http://shopping-admin/admin"
+        ],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING_ADMIN__/reports/report_sales/sales/filter",
+            "query_params": {
+              "report_type": [
+                "created_at_order"
+              ],
+              "from": [
+                "2022-01-01"
+              ],
+              "to": [
+                "2022-12-31"
+              ]
+            }
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "79",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "success",
+          "retrieved_data": [
+            0.0
+          ]
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "782",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/499/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "35.67"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/479/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "34.44"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/482/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "34.44"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "492",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING_ADMIN__/sales/order/addComment/order_id/302",
+            "query_params": {}
+          },
+          "post_data": {
+            "history[comment]": "sorry we are out of stock, please reorder",
+            "history[is_customer_notified]": "1"
+          },
+          "response_status": 200,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "458",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/1481/type/(simple|configurable)/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "27.00"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "472",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING_ADMIN__/sales/order/cancel/order_id/299",
+            "query_params": {}
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "614",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__REDDIT__/f/books/%7B%7Bpost_id%7D%7D/-/comment",
+            "query_params": {}
+          },
+          "post_data": {
+            "reply_to_submission_{{post_id}}[comment]": "it's a book with history"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "603",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__REDDIT__/submit",
+            "query_params": {}
+          },
+          "post_data": {
+            "submission[title]": "safe and budget apartment to live in nyc",
+            "submission[forum]": "10067"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "147",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "success",
+          "retrieved_data": [
+            {
+              "width": "^16(?:\\.0+)?\\s*[-]?\\s*(?:inch(?:es)?|in\\.?|\u2033|\"|'|')$",
+              "height": "^24(?:\\.0+)?\\s*[-]?\\s*(?:inch(?:es)?|in\\.?|\u2033|\"|'|')$"
+            }
+          ]
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "96",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "success",
+          "retrieved_data": [
+            {
+              "status": "canceled",
+              "arrival_date": null
+            }
+          ]
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "160",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "navigate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [
+          "http://shopping/catalogsearch/result/?q=Nintendo+Switch+game+card+case"
+        ],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/heiying-game-card-case-for-nintendo-switch-switch-oled-game-card-or-micro-sd-memory-cards-portable-switch-game-memory-card-storage-with-24-game-card-slots-and-24-micro-sd-card-slots-black.html",
+            "query_params": {}
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "282",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "success",
+          "retrieved_data": [
+            {
+              "names": [
+                "nike men's air max camden slide sandal",
+                "nike men's benassi jdi fanny pack slides",
+                "nike victori one mens comfort slide cn9675-003 (midnight navy/midnight navy/white, numeric_10)",
+                "nike offcourt slide mens bq4639-002 size 12",
+                "nike jordan men's break slide red ar6374-602",
+                "nike victori one slide mens style : dd9559-300",
+                "nike men's benassi solarsoft slide athletic sandal (black/white, numeric_14)",
+                "nike men's benassi solarsoft slide athletic sandal (midnight navy/blue, numeric_8)",
+                "nike womens benassi just do it"
+              ],
+              "min": "27.6",
+              "max": "90.65"
+            }
+          ]
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "508",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING__/checkout/cart/add/uenc/.*/product/40448$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product": "40448"
+          },
+          "response_status": 200,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/rest/default/V1/carts/mine/totals",
+            "query_params": {}
+          },
+          "response_content": {
+            "items_qty": 1,
+            "$.items[0].name": "Multi Pouch The Legend of Zelda Breath of the Wild for Nintendo Switch"
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/rest/default/V1/carts/mine/payment-information",
+            "query_params": {}
+          },
+          "post_data": {
+            "$.billingAddress.customerId": "27"
+          },
+          "response_status": 200,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/checkout/onepage/success",
+            "query_params": {}
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "301",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "navigate",
+          "status": "not_found_error",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [
+          "http://shopping/sales/order/view/order_id/189/"
+        ],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING__/sales/order/history",
+            "query_params": {}
+          },
+          "response_status": 200,
+          "http_method": "GET",
+          "post_data": null,
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "779",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/1559/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "20.4"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/1562/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "20.4"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/1565/type/simple/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[price]": "20.4"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "247",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "not_found_error",
+          "retrieved_data": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "115",
+    "accepted": true,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "retrieve",
+          "status": "not_found_error",
+          "retrieved_data": null
+        },
+        "errors": null
+      }
+    ]
+  },
+  {
+    "task": "548",
+    "accepted": false,
+    "failed_evaluators": [
+      {
+        "type": "AgentResponseEvaluator",
+        "actual_urls": null,
+        "expected": {
+          "task_type": "mutate",
+          "status": "success",
+          "retrieved_data": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "__SHOPPING_ADMIN__/catalog/product_attribute/save/attribute_id/93",
+            "query_params": {}
+          },
+          "post_data": {
+            "serialized_options": "^.*swatchtext%5Bvalue%5D%5Boption_\\d+%5D%5B0%5D=Blue.*$"
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      },
+      {
+        "type": "NetworkEventEvaluator",
+        "actual_urls": [],
+        "expected": {
+          "url": {
+            "base_url": "^__SHOPPING_ADMIN__/catalog/product/save/id/110/type/configurable/store/0/set/\\d+/back/edit$",
+            "query_params": {}
+          },
+          "post_data": {
+            "product[name]": "frankie sweatshirt",
+            "$['configurable-matrix-serialized'][?(@.newProduct == 1)].attributes": [
+              "size: s, color: blue",
+              "size: m, color: blue"
+            ]
+          },
+          "response_status": 302,
+          "http_method": "POST",
+          "response_content": null,
+          "response_cookies": null
+        },
+        "errors": null
+      }
+    ]
+  }
+]

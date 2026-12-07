@@ -56,3 +56,7 @@ Windows 下 HAIAgent 可直接执行 `projects/HAIAgent/test.ps1`。本次离线
 ## CLI 阶段补齐（2026-10-31）
 
 早期 BestFGS 工作副本、冻结基线和官方评测准备脚本已补齐，详见 [CLI 源码补齐索引](PRE_CV_SOURCE_GUIDE.md)。新增文件位于 `releases/pre-cv-archive-20261031/`。
+
+## 近期源码增补（2026-12-07）
+
+HLD、THLD、SAGE、视觉系列和实验基础设施见 [三份归档索引](source-audit-20261207/README.md)。

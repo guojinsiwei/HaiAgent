@@ -1,0 +1,2968 @@
+{
+  "version": 3,
+  "taskId": "synthetic-false-completion",
+  "instruction": "inspect desktop",
+  "step": 1,
+  "current": "F1",
+  "frames": [
+    {
+      "id": "F0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "b4854ec4ee11bfc4b4f981fbe392da028197c716f2a79dd886aed3f4a778974e",
+      "mime": "image/png",
+      "pixel_sha256": "2aa6061b217c991235791404331dd0727ac411c18b0bfd54b63c881bce98eeb4"
+    },
+    {
+      "id": "F1",
+      "step": 1,
+      "phase": "observation",
+      "sha256": "f2b1aac463c84624e10fa8ca8282220d09aac493814ece2f6882ae2af9085ba0",
+      "mime": "image/png",
+      "pixel_sha256": "b71007a6aaf11cf5278597ecc550556bc734781494045d0566712070014fd18d"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "E1",
+      "before": "F0",
+      "after": "F1",
+      "action": {
+        "name": "gui",
+        "arguments": {
+          "command": "pyautogui.click(280, 140)",
+          "description": "Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n```"
+        },
+        "description": "Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n```",
+        "points": [
+          {
+            "x": 0.5,
+            "y": 0.25,
+            "gesture": "click"
+          }
+        ],
+        "objective_command": "pyautogui.click(280, 140)",
+        "inspection": true
+      },
+      "receipt": {
+        "status": "unknown",
+        "publicMessage": "Synthetic screenshot fixture; no GUI action was executed"
+      },
+      "taskProgress": "unassessed",
+      "taskComplete": "unassessed"
+    }
+  ],
+  "evidence": {
+    "E1": {
+      "id": "E1",
+      "complete": true,
+      "executed": true,
+      "tool": "gui",
+      "callId": "A0",
+      "key": "2f1e2e3b68d418f22de7d454924df76247c37111fd51fb82bcdbd2dc5f57f358",
+      "before": "unknown:visual",
+      "after": "unknown:visual",
+      "stdout": "Synthetic screenshot fixture; no GUI action was executed",
+      "stderr": "",
+      "semanticRoute": "D1",
+      "frame_ids": [
+        "F0",
+        "F1"
+      ],
+      "action": {
+        "name": "gui",
+        "arguments": {
+          "command": "pyautogui.click(280, 140)",
+          "description": "Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n```"
+        },
+        "description": "Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n```",
+        "points": [
+          {
+            "x": 0.5,
+            "y": 0.25,
+            "gesture": "click"
+          }
+        ],
+        "objective_command": "pyautogui.click(280, 140)",
+        "inspection": true
+      },
+      "receipt_status": "unknown",
+      "route_attempt_id": null,
+      "image_identity_equal": false,
+      "visual_metrics": {
+        "pixel_sha256": "b71007a6aaf11cf5278597ecc550556bc734781494045d0566712070014fd18d",
+        "mean_absolute_difference": 0.026143790849673203,
+        "changed_pixel_fraction": 0
+      },
+      "task_progress": "unassessed"
+    }
+  },
+  "pendingAction": null,
+  "recent": [
+    "E1"
+  ],
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "inspect desktop",
+      "predicate": "inspect desktop"
+    },
+    {
+      "id": "G1",
+      "quote": "desktop",
+      "predicate": "inspect desktop"
+    }
+  ],
+  "contractReady": true,
+  "review": {
+    "decision": "insufficient",
+    "task_audit": {
+      "decision": "inspect",
+      "target": "desktop",
+      "requested_effect": "inspect desktop",
+      "observed_effect": "fixture",
+      "equivalent": false,
+      "unverified": [
+        "target"
+      ],
+      "frame_ids": [
+        "F1"
+      ],
+      "reason": "scripted visual interpretation",
+      "next_step": "Inspect target"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "basis": "visible_result",
+        "frame_ids": [
+          "F1"
+        ],
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "fixture"
+      },
+      {
+        "id": "G1",
+        "status": "unknown",
+        "basis": "visible_result",
+        "frame_ids": [
+          "F1"
+        ],
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E1"
+        ],
+        "reason": "fixture",
+        "next_step": "Inspect exact desktop target"
+      }
+    ],
+    "accepted": false,
+    "frame": "F1",
+    "official_success": null
+  },
+  "diagnosis": null,
+  "lastMonitor": 1,
+  "lastPlan": 1,
+  "lastConverterAttemptFrame": "F1",
+  "roleErrors": [],
+  "events": [
+    {
+      "type": "observation",
+      "step": 0,
+      "frame_id": "F0",
+      "sha256": "b4854ec4ee11bfc4b4f981fbe392da028197c716f2a79dd886aed3f4a778974e",
+      "keyframes": 0
+    },
+    {
+      "type": "main_workflow_started",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "graph_hash": "d50a29ca0d8e619de64ca0c2baafd8e06fc8e26c63fc6337d48a5618cbf40ad1",
+      "frame_id": "F0"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "observe_entry",
+      "matched": true,
+      "next": "convert"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F0",
+      "token": "0d74b72f4c39568db2bc379b2c035c2dea3aa2f6d85f8c7509782c7bf327d265",
+      "operation_type": "role",
+      "node_id": "convert",
+      "role": "converter",
+      "stage": null,
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 0,
+      "frame_id": "F0",
+      "evidence_ids": [],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 0,
+      "role": "converter",
+      "stage": null,
+      "frame_id": "F0",
+      "route_id": null,
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "current_state": {
+          "frame_id": "F0",
+          "app": "unknown",
+          "surface": "synthetic fixture",
+          "visible_facts": [
+            "A solid-color fixture is visible."
+          ],
+          "unknowns": [
+            "No actual application state is shown."
+          ]
+        },
+        "transitions": [],
+        "segments": []
+      }
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 0,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "active": null
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "convert",
+      "operation_type": "role",
+      "role": "converter",
+      "stage": null,
+      "outcome": "success",
+      "next": "contract_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "contract_needed",
+      "matched": true,
+      "next": "contract_author"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "contract_author",
+      "matched": false,
+      "next": "critic_contract"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F0",
+      "token": "d44f1be680ae0929fb8b0701ba389e61c81db8627164e784e86822f327d50c8c",
+      "operation_type": "role",
+      "node_id": "critic_contract",
+      "role": "critic",
+      "stage": "plan",
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "acceptance_checklist_frozen",
+      "step": 0,
+      "version": 1,
+      "author": "critic",
+      "hash": "2984267d9e55ef31fb65497bd481c76dc00622ecf17f41430c9ac30571a12cd7",
+      "obligations": [
+        {
+          "id": "G0",
+          "quote": "inspect desktop",
+          "predicate": "inspect desktop"
+        },
+        {
+          "id": "G1",
+          "quote": "desktop",
+          "predicate": "inspect desktop"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "critic",
+      "stage": "plan"
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 0,
+      "role": "critic",
+      "stage": "plan",
+      "frame_id": "F0",
+      "route_id": null,
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "obligations": [
+          {
+            "id": "G1",
+            "quote": "desktop",
+            "predicate": "inspect desktop"
+          }
+        ]
+      }
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "critic_contract",
+      "operation_type": "role",
+      "role": "critic",
+      "stage": "plan",
+      "outcome": "success",
+      "next": "monitor_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "monitor_needed",
+      "matched": false,
+      "next": "plan_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_needed",
+      "matched": true,
+      "next": "plan_semantics"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_semantics",
+      "matched": false,
+      "next": "planner"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F0",
+      "token": "7c1dc619ab1e8d1295d9488b4ed00f823f0535d6277fe096d401169556a9217f",
+      "operation_type": "role",
+      "node_id": "planner",
+      "role": "planner",
+      "stage": null,
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "planner_semantic_readiness",
+      "step": 0,
+      "current_frame": "F0",
+      "converted_frame": "F0",
+      "pending_count": 0,
+      "missing_trigger_evidence_ids": [],
+      "complete": true,
+      "fallback": "If incomplete, inspect supplied original screenshots and native actions; do not treat missing text as observed facts."
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 0,
+      "role": "planner",
+      "frame_id": "F0",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 3260,
+      "management": null
+    },
+    {
+      "type": "collaboration_exposure",
+      "step": 0,
+      "role": "planner",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "mode": "enforce",
+      "frame_id": "F0",
+      "retrieval_query": "unknown synthetic fixture A solid-color fixture is visible.",
+      "route_id": null,
+      "experience_ids": [],
+      "handoff_ids": [],
+      "handoff_revision": 1,
+      "delivered": false,
+      "omitted_experience_ids": [],
+      "omitted_handoff_ids": [],
+      "extra_context_chars": 156,
+      "extra_context_limit": 6000,
+      "exposure_id": "CX1"
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": null
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 0,
+      "role": "planner",
+      "stage": null,
+      "frame_id": "F0",
+      "route_id": "D1",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "task_model": {
+          "problem": "inspect desktop",
+          "environment": "unknown",
+          "unknowns": [
+            "fixture only"
+          ]
+        },
+        "new_routes": [
+          {
+            "id": "N1",
+            "hypothesis": "inspect distinct fixture control 1",
+            "mechanism": "inspect distinct fixture control 1",
+            "target": "desktop",
+            "steps": [
+              "inspect visible control",
+              "verify visible result"
+            ],
+            "progress_signal": "relevant visible change",
+            "abandon_when": "no relevant change",
+            "evidence_ids": []
+          }
+        ],
+        "evaluations": [
+          {
+            "route_id": "N1",
+            "suitability": 0.9,
+            "disposition": "retain",
+            "reason": "scripted alternative route",
+            "evidence_ids": []
+          }
+        ],
+        "reason": "scripted direction selection",
+        "evidence_ids": [],
+        "contrast": {
+          "dimension": "mechanism",
+          "reason": "inspect a different fixture control"
+        }
+      }
+    },
+    {
+      "type": "semantic_planner_started",
+      "step": 0,
+      "event": "semantic_planner_started",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "call": 1
+    },
+    {
+      "type": "semantic_route_selected",
+      "step": 0,
+      "event": "semantic_route_selected",
+      "revision": 1,
+      "from": null,
+      "to": "D1",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "reason": "scripted direction selection",
+      "evidence_ids": [],
+      "contrast": {
+        "dimension": "mechanism",
+        "reason": "inspect a different fixture control"
+      },
+      "source": "planner",
+      "semantic_validity": "model_judgment",
+      "proposed_ids": [
+        "D1"
+      ],
+      "evaluations": [
+        {
+          "route_id": "D1",
+          "suitability": 0.9,
+          "disposition": "retain",
+          "reason": "scripted alternative route",
+          "evidence_ids": []
+        }
+      ]
+    },
+    {
+      "type": "semantic_window_updated",
+      "step": 0,
+      "event": "semantic_window_updated",
+      "revision": 1,
+      "retained": [
+        "D1"
+      ],
+      "evicted": [],
+      "capacity": 6
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "planner",
+      "operation_type": "role",
+      "role": "planner",
+      "stage": null,
+      "outcome": "success",
+      "next": "review_pending"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "review_pending",
+      "matched": false,
+      "next": "solver"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F0",
+      "token": "85222b3c84fad597e81a479fc21e6257a91a380f5d4a121981e8da3951490286",
+      "operation_type": "solver",
+      "node_id": "solver"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 0,
+      "role": "solver",
+      "frame_id": "F0",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 3785,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "collaboration_exposure",
+      "step": 0,
+      "role": "solver",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "mode": "enforce",
+      "frame_id": "F0",
+      "retrieval_query": "inspect distinct fixture control 1 inspect distinct fixture control 1 desktop unknown synthetic fixture A solid-color fixture is visible.",
+      "route_id": "D1",
+      "experience_ids": [],
+      "handoff_ids": [],
+      "handoff_revision": 1,
+      "delivered": false,
+      "omitted_experience_ids": [],
+      "omitted_handoff_ids": [],
+      "extra_context_chars": 156,
+      "extra_context_limit": 6000,
+      "exposure_id": "CX2"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver",
+      "operation_type": "solver",
+      "role": null,
+      "stage": null,
+      "outcome": "action",
+      "next": "dispatch"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F0",
+      "token": "8de9207049575adb97cf31f034eac81862b1bb16aa830775f750df89ad78f82a",
+      "operation_type": "dispatch",
+      "node_id": "dispatch"
+    },
+    {
+      "type": "action_dispatched",
+      "step": 0,
+      "callId": "A0",
+      "key": "2f1e2e3b68d418f22de7d454924df76247c37111fd51fb82bcdbd2dc5f57f358",
+      "route": "D1",
+      "memory_use": [],
+      "causal_benefit_proven": false
+    },
+    {
+      "type": "collaboration_action",
+      "step": 0,
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "call_id": "A0",
+      "exposure_id": null,
+      "experience_ids": [],
+      "handoff_ids": [],
+      "frame_id": "F0",
+      "route_id": "D1",
+      "solver_adoption": "unmeasured"
+    },
+    {
+      "type": "semantic_route_action",
+      "step": 0,
+      "event": "semantic_route_action",
+      "route_id": "D1",
+      "callId": "A0",
+      "tool": "gui"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "dispatch",
+      "operation_type": "dispatch",
+      "role": null,
+      "stage": null,
+      "outcome": "success",
+      "next": "await_observation"
+    },
+    {
+      "type": "main_workflow_yield",
+      "step": 0,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F0",
+      "next": "observe_entry"
+    },
+    {
+      "type": "collaboration_observation",
+      "step": 1,
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "call_id": "A0",
+      "evidence_id": "E1",
+      "receipt_status": "unknown"
+    },
+    {
+      "type": "transition",
+      "step": 1,
+      "evidence_id": "E1",
+      "receipt": {
+        "status": "unknown",
+        "publicMessage": "Synthetic screenshot fixture; no GUI action was executed"
+      },
+      "route": "D1"
+    },
+    {
+      "type": "observation",
+      "step": 1,
+      "frame_id": "F1",
+      "sha256": "f2b1aac463c84624e10fa8ca8282220d09aac493814ece2f6882ae2af9085ba0",
+      "keyframes": 0
+    },
+    {
+      "type": "main_workflow_resumed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "cursor": "observe_entry"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "observe_entry",
+      "matched": false,
+      "next": "contract_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "contract_needed",
+      "matched": false,
+      "next": "monitor_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "monitor_needed",
+      "matched": true,
+      "next": "monitor"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "9bbe42ec56dd8bd2511ec5ec4130a333c70279c037391054049baf9314849ab4",
+      "operation_type": "role",
+      "node_id": "monitor",
+      "role": "monitor",
+      "stage": null,
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "collaboration_exposure",
+      "step": 1,
+      "role": "monitor",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "mode": "enforce",
+      "frame_id": "F1",
+      "retrieval_query": "inspect distinct fixture control 1 inspect distinct fixture control 1 desktop Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n```",
+      "route_id": "D1",
+      "experience_ids": [],
+      "handoff_ids": [],
+      "handoff_revision": 1,
+      "delivered": false,
+      "omitted_experience_ids": [],
+      "omitted_handoff_ids": [],
+      "extra_context_chars": 156,
+      "extra_context_limit": 6000,
+      "exposure_id": "CX3"
+    },
+    {
+      "type": "role_applied",
+      "step": 1,
+      "role": "monitor",
+      "stage": null
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 1,
+      "role": "monitor",
+      "stage": null,
+      "frame_id": "F1",
+      "route_id": "D1",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "verdict": "uncertain",
+        "reason": "scripted progress judgment",
+        "evidence_ids": [
+          "E1"
+        ],
+        "memories": [],
+        "frame_ids": [],
+        "latest_action": {
+          "evidence_id": "E1",
+          "outcome": "uncertain",
+          "reason": "Monitor omitted the separate latest-action assessment",
+          "next_step": "Inspect the outcome of the latest GUI action"
+        }
+      }
+    },
+    {
+      "type": "collaboration_outcome",
+      "step": 1,
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "call_id": "A0",
+      "evidence_id": "E1",
+      "experience_ids": [],
+      "handoff_ids": [],
+      "outcome": "uncertain",
+      "receipt_status": "unknown",
+      "eligible_feedback": false,
+      "causal_benefit_proven": false
+    },
+    {
+      "type": "semantic_route_observation",
+      "step": 1,
+      "event": "semantic_route_observation",
+      "route_id": "D1",
+      "evidence_id": "E1",
+      "complete": true,
+      "task_success": null
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "monitor",
+      "operation_type": "role",
+      "role": "monitor",
+      "stage": null,
+      "outcome": "success",
+      "next": "plan_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_needed",
+      "matched": false,
+      "next": "review_pending"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "review_pending",
+      "matched": false,
+      "next": "solver"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "e96ece8e9df9afb803a23a79140afbd68e9790948eabd5d8e8a9df4d05a4a3ea",
+      "operation_type": "solver",
+      "node_id": "solver"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 5443,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "collaboration_exposure",
+      "step": 1,
+      "role": "solver",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "mode": "enforce",
+      "frame_id": "F1",
+      "retrieval_query": "inspect distinct fixture control 1 inspect distinct fixture control 1 desktop Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n``` scripted progress judgment Monitor omitted the separate latest-action assessment Inspect the outcome of the latest GUI action",
+      "route_id": "D1",
+      "experience_ids": [],
+      "handoff_ids": [],
+      "handoff_revision": 1,
+      "delivered": false,
+      "omitted_experience_ids": [],
+      "omitted_handoff_ids": [],
+      "extra_context_chars": 156,
+      "extra_context_limit": 6000,
+      "exposure_id": "CX4"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver",
+      "operation_type": "solver",
+      "role": null,
+      "stage": null,
+      "outcome": "done",
+      "next": "capture"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "9e22246f4fbb32c0c62641549fd99a3dc0855210778d7b030dce08feacd423b2",
+      "operation_type": "capture_completion",
+      "node_id": "capture"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 5443,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "completion_candidate_recorded",
+      "step": 1,
+      "frame": "F1"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "capture",
+      "operation_type": "capture_completion",
+      "role": null,
+      "stage": null,
+      "outcome": "success",
+      "next": "needs_verify"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "needs_verify",
+      "matched": false,
+      "next": "verify"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "ef85dfdec5134b2970a4f5cd329d66ed112ddabed3502291fdbba1c34cd872eb",
+      "operation_type": "role",
+      "node_id": "verify",
+      "role": "critic",
+      "stage": "verify",
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "verification_requested",
+      "step": 1,
+      "checks": [
+        {
+          "goal_ids": [
+            "G0",
+            "G1"
+          ],
+          "instruction": "Inspect the visible document title without submitting or editing",
+          "expected": "same intended document remains visible",
+          "original_instruction": "Inspect the visible document title without submitting or editing",
+          "id": "K1_1",
+          "evidence_ids": [
+            "E1"
+          ],
+          "status": "pending",
+          "last_review_step": -1
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 1,
+      "role": "critic",
+      "stage": "verify"
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 1,
+      "role": "critic",
+      "stage": "verify",
+      "frame_id": "F1",
+      "route_id": "D1",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "checks": [
+          {
+            "goal_ids": [
+              "G0",
+              "G1"
+            ],
+            "instruction": "Inspect the visible document title without submitting or editing",
+            "expected": "same intended document remains visible"
+          }
+        ]
+      }
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "verify",
+      "operation_type": "role",
+      "role": "critic",
+      "stage": "verify",
+      "outcome": "success",
+      "next": "review_pending"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "review_pending",
+      "matched": true,
+      "next": "review_mode"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "review_mode",
+      "matched": true,
+      "next": "hld_evidence"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "hld_evidence",
+      "matched": true,
+      "next": "verdict_1"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "0d23b11b711d0ca009b5fd255499a5254c482b8a107d31ce9ba7de4a2e176562",
+      "operation_type": "role",
+      "node_id": "verdict_1",
+      "role": "critic",
+      "stage": "verdict",
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "critic_control_released",
+      "step": 1,
+      "kind": "needs_inspection",
+      "reason": "Inspect exact desktop target",
+      "review_key": "14fb829248b3504abb8d49f19272401278b78f6857e01c96765b574b702a265b",
+      "official_success": null
+    },
+    {
+      "type": "hld_gui_verdict",
+      "step": 1,
+      "decision": "insufficient",
+      "task_audit": {
+        "decision": "inspect",
+        "target": "desktop",
+        "requested_effect": "inspect desktop",
+        "observed_effect": "fixture",
+        "equivalent": false,
+        "unverified": [
+          "target"
+        ],
+        "frame_ids": [
+          "F1"
+        ],
+        "reason": "scripted visual interpretation",
+        "next_step": "Inspect target"
+      },
+      "assessments": [
+        {
+          "id": "G0",
+          "status": "met",
+          "basis": "visible_result",
+          "frame_ids": [
+            "F1"
+          ],
+          "check_ids": [
+            "K1_1"
+          ],
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "fixture"
+        },
+        {
+          "id": "G1",
+          "status": "unknown",
+          "basis": "visible_result",
+          "frame_ids": [
+            "F1"
+          ],
+          "check_ids": [
+            "K1_1"
+          ],
+          "evidence_ids": [
+            "E1"
+          ],
+          "reason": "fixture",
+          "next_step": "Inspect exact desktop target"
+        }
+      ],
+      "accepted": false,
+      "frame": "F1",
+      "official_success": null,
+      "review_key": "14fb829248b3504abb8d49f19272401278b78f6857e01c96765b574b702a265b"
+    },
+    {
+      "type": "role_applied",
+      "step": 1,
+      "role": "critic",
+      "stage": "verdict"
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 1,
+      "role": "critic",
+      "stage": "verdict",
+      "frame_id": "F1",
+      "route_id": "D1",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "decision": "insufficient",
+        "task_audit": {
+          "decision": "inspect",
+          "target": "desktop",
+          "requested_effect": "inspect desktop",
+          "observed_effect": "fixture",
+          "equivalent": false,
+          "unverified": [
+            "target"
+          ],
+          "frame_ids": [
+            "F1"
+          ],
+          "reason": "scripted visual interpretation",
+          "next_step": "Inspect target"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "basis": "visible_result",
+            "frame_ids": [
+              "F1"
+            ],
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E1"
+            ],
+            "reason": "fixture"
+          },
+          {
+            "id": "G1",
+            "status": "unknown",
+            "basis": "visible_result",
+            "frame_ids": [
+              "F1"
+            ],
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E1"
+            ],
+            "reason": "fixture",
+            "next_step": "Inspect exact desktop target"
+          }
+        ]
+      }
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 1,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "route_window",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "active": "D1"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "verdict_1",
+      "operation_type": "role",
+      "role": "critic",
+      "stage": "verdict",
+      "outcome": "success",
+      "next": "verdict_pending_1"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "verdict_pending_1",
+      "matched": false,
+      "next": "verdict_complete"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "verdict_complete",
+      "matched": false,
+      "next": "plan_needed"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_needed",
+      "matched": true,
+      "next": "plan_semantics"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_semantics",
+      "matched": true,
+      "next": "plan_convert"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "7d41b2de6b8a5c5f075693f5a85dc69c29b367ee6843b7c2b079aa73df662061",
+      "operation_type": "role",
+      "node_id": "plan_convert",
+      "role": "converter",
+      "stage": null,
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 1,
+      "frame_id": "F1",
+      "evidence_ids": [
+        "E1"
+      ],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 1,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 1,
+      "role": "converter",
+      "stage": null,
+      "frame_id": "F1",
+      "route_id": "D1",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "current_state": {
+          "frame_id": "F1",
+          "app": "unknown",
+          "surface": "synthetic fixture",
+          "visible_facts": [
+            "A solid-color fixture is visible."
+          ],
+          "unknowns": [
+            "No actual application state is shown."
+          ]
+        },
+        "transitions": [
+          {
+            "evidence_id": "E1",
+            "before_frame_id": "F0",
+            "after_frame_id": "F1",
+            "operation": "scripted GUI click",
+            "observed_changes": [],
+            "unchanged": [
+              "Solid-color fixture remains."
+            ],
+            "unknowns": [
+              "Effect on application state is unknown."
+            ]
+          }
+        ],
+        "segments": [
+          {
+            "summary": "Scripted clicks with unknown application effects.",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_convert",
+      "operation_type": "role",
+      "role": "converter",
+      "stage": null,
+      "outcome": "success",
+      "next": "plan_semantics"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "plan_semantics",
+      "matched": false,
+      "next": "planner"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "5ed158d9abd50530b131e54628f09a5d297e45906e6bebeba1f786746dbcbfa4",
+      "operation_type": "role",
+      "node_id": "planner",
+      "role": "planner",
+      "stage": null,
+      "retry_after_retrieval": false,
+      "evidence_ids": []
+    },
+    {
+      "type": "planner_semantic_readiness",
+      "step": 1,
+      "current_frame": "F1",
+      "converted_frame": "F1",
+      "pending_count": 0,
+      "missing_trigger_evidence_ids": [],
+      "complete": true,
+      "fallback": "If incomplete, inspect supplied original screenshots and native actions; do not treat missing text as observed facts."
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "planner",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 9129,
+      "management": null
+    },
+    {
+      "type": "collaboration_exposure",
+      "step": 1,
+      "role": "planner",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "mode": "enforce",
+      "frame_id": "F1",
+      "retrieval_query": "inspect distinct fixture control 1 inspect distinct fixture control 1 desktop unknown synthetic fixture A solid-color fixture is visible.",
+      "route_id": "D1",
+      "experience_ids": [],
+      "handoff_ids": [],
+      "handoff_revision": 1,
+      "delivered": false,
+      "omitted_experience_ids": [],
+      "omitted_handoff_ids": [],
+      "extra_context_chars": 156,
+      "extra_context_limit": 6000,
+      "exposure_id": "CX5"
+    },
+    {
+      "type": "route_goal_feedback",
+      "step": 1,
+      "route_id": "D1",
+      "outcome": "unknown",
+      "reason": "fixture makes no capability claim",
+      "evidence_ids": [
+        "E1"
+      ],
+      "checks": [
+        {
+          "goal_id": "G0",
+          "status": "unknown",
+          "reason": "fixture only"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 1,
+      "role": "planner",
+      "stage": null
+    },
+    {
+      "type": "collaboration_role_accepted",
+      "step": 1,
+      "role": "planner",
+      "stage": null,
+      "frame_id": "F1",
+      "route_id": "D2",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "answer": {
+        "task_model": {
+          "problem": "inspect desktop",
+          "environment": "unknown",
+          "unknowns": [
+            "fixture only"
+          ]
+        },
+        "new_routes": [
+          {
+            "id": "N1",
+            "hypothesis": "inspect distinct fixture control 2",
+            "mechanism": "inspect distinct fixture control 2",
+            "target": "desktop",
+            "steps": [
+              "inspect visible control",
+              "verify visible result"
+            ],
+            "progress_signal": "relevant visible change",
+            "abandon_when": "no relevant change",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "evaluations": [
+          {
+            "route_id": "D1",
+            "suitability": 0.1,
+            "disposition": "retain",
+            "reason": "scripted previous route",
+            "evidence_ids": [
+              "E1"
+            ]
+          },
+          {
+            "route_id": "N1",
+            "suitability": 0.9,
+            "disposition": "retain",
+            "reason": "scripted alternative route",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ],
+        "reason": "scripted direction selection",
+        "evidence_ids": [
+          "E1"
+        ],
+        "contrast": {
+          "dimension": "mechanism",
+          "reason": "inspect a different fixture control"
+        },
+        "route_feedback": {
+          "route_id": "D1",
+          "outcome": "unknown",
+          "reason": "fixture makes no capability claim",
+          "evidence_ids": [
+            "E1"
+          ],
+          "checks": [
+            {
+              "goal_id": "G0",
+              "status": "unknown",
+              "reason": "fixture only"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "semantic_planner_started",
+      "step": 1,
+      "event": "semantic_planner_started",
+      "trigger": {
+        "kind": "route_window",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "call": 2
+    },
+    {
+      "type": "semantic_route_switched",
+      "step": 1,
+      "event": "semantic_route_switched",
+      "revision": 2,
+      "from": "D1",
+      "to": "D2",
+      "trigger": {
+        "kind": "route_window",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      "reason": "scripted direction selection",
+      "evidence_ids": [
+        "E1"
+      ],
+      "contrast": {
+        "dimension": "mechanism",
+        "reason": "inspect a different fixture control",
+        "previous": "inspect distinct fixture control 1",
+        "next": "inspect distinct fixture control 2"
+      },
+      "source": "planner",
+      "semantic_validity": "model_judgment",
+      "proposed_ids": [
+        "D2"
+      ],
+      "evaluations": [
+        {
+          "route_id": "D1",
+          "suitability": 0.1,
+          "disposition": "retain",
+          "reason": "scripted previous route",
+          "evidence_ids": [
+            "E1"
+          ]
+        },
+        {
+          "route_id": "D2",
+          "suitability": 0.9,
+          "disposition": "retain",
+          "reason": "scripted alternative route",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "semantic_window_updated",
+      "step": 1,
+      "event": "semantic_window_updated",
+      "revision": 2,
+      "retained": [
+        "D1",
+        "D2"
+      ],
+      "evicted": [],
+      "capacity": 6
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "planner",
+      "operation_type": "role",
+      "role": "planner",
+      "stage": null,
+      "outcome": "success",
+      "next": "review_pending"
+    },
+    {
+      "type": "main_workflow_branch",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "review_pending",
+      "matched": false,
+      "next": "solver"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "51875ad0bc47e93c4b0958f325b4bd78fa27589ef6a7c29555cd5477a8b942ed",
+      "operation_type": "solver",
+      "node_id": "solver"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 8808,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "collaboration_exposure",
+      "step": 1,
+      "role": "solver",
+      "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+      "mode": "enforce",
+      "frame_id": "F1",
+      "retrieval_query": "inspect distinct fixture control 2 inspect distinct fixture control 2 desktop unknown synthetic fixture A solid-color fixture is visible.",
+      "route_id": "D2",
+      "experience_ids": [],
+      "handoff_ids": [],
+      "handoff_revision": 1,
+      "delivered": false,
+      "omitted_experience_ids": [],
+      "omitted_handoff_ids": [],
+      "extra_context_chars": 156,
+      "extra_context_limit": 6000,
+      "exposure_id": "CX6"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver",
+      "operation_type": "solver",
+      "role": null,
+      "stage": null,
+      "outcome": "done",
+      "next": "capture"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "51ee65cf1ab3a7d1d71bee03b72eee197d211922b2dfc24ec3ae21f7f6c4f695",
+      "operation_type": "capture_completion",
+      "node_id": "capture"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 8808,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "recoverable_control_issue",
+      "step": 1,
+      "id": "U1-0",
+      "reason": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "next_step": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "capture",
+      "operation_type": "capture_completion",
+      "role": null,
+      "stage": null,
+      "outcome": "failure",
+      "next": "solver_recover"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "bafe8bab1ccb9a77d331df474964f3a2ff693b6298a1b0c4ed721428d00cad55",
+      "operation_type": "recover",
+      "node_id": "solver_recover",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "recoverable_control_issue",
+      "step": 1,
+      "id": "U1-1",
+      "reason": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "next_step": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver_recover",
+      "operation_type": "recover",
+      "role": null,
+      "stage": null,
+      "outcome": "success",
+      "next": "solver"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "647a20669ac60c2e688efde28b4e179d2bbb55ec2d3f2bd8f6f420939afb22c5",
+      "operation_type": "solver",
+      "node_id": "solver"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 12013,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver",
+      "operation_type": "solver",
+      "role": null,
+      "stage": null,
+      "outcome": "done",
+      "next": "capture"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "60184987f29e7512d78e4dc41f8a7ed108a589c4d984cad40a9fd9276435444a",
+      "operation_type": "capture_completion",
+      "node_id": "capture"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 12013,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "recoverable_control_issue",
+      "step": 1,
+      "id": "U1-2",
+      "reason": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "next_step": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "capture",
+      "operation_type": "capture_completion",
+      "role": null,
+      "stage": null,
+      "outcome": "failure",
+      "next": "solver_recover"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "3dce6c218a2065b0c2bd025d75a841d9bf488befdc0d7d365b1498608f696fe5",
+      "operation_type": "recover",
+      "node_id": "solver_recover",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "recoverable_control_issue",
+      "step": 1,
+      "id": "U1-3",
+      "reason": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "next_step": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver_recover",
+      "operation_type": "recover",
+      "role": null,
+      "stage": null,
+      "outcome": "success",
+      "next": "solver"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "791fc2200df70b8f850bb25b31eee9037e5983597d8f487cafbc121b94fecbce",
+      "operation_type": "solver",
+      "node_id": "solver"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 12329,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver",
+      "operation_type": "solver",
+      "role": null,
+      "stage": null,
+      "outcome": "done",
+      "next": "capture"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "29ea681f0d253c39406279d82987b30d4958b8ef19f144a794a375c573c8befc",
+      "operation_type": "capture_completion",
+      "node_id": "capture"
+    },
+    {
+      "type": "structured_context_supplied",
+      "step": 1,
+      "role": "solver",
+      "frame_id": "F1",
+      "memory_ids": [],
+      "memory_chars": 2,
+      "omitted_memory_ids": [],
+      "payload_chars": 12329,
+      "management": {
+        "version": 1,
+        "mode": "hld_gui",
+        "working_target_chars": 16000,
+        "target_chars": 24000,
+        "unit": "JSON UTF-16 characters; images and system prompt excluded",
+        "omitted": {},
+        "soft_overflow": false,
+        "history": "full executed transitions archived; bounded automatic retrieval"
+      }
+    },
+    {
+      "type": "recoverable_control_issue",
+      "step": 1,
+      "id": "U1-4",
+      "reason": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "next_step": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "capture",
+      "operation_type": "capture_completion",
+      "role": null,
+      "stage": null,
+      "outcome": "failure",
+      "next": "solver_recover"
+    },
+    {
+      "type": "main_workflow_operation",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "frame_id": "F1",
+      "token": "061ea0ede6c01c3e6a26956e97d24129f8383e875ddf2a10c248f30fb77d5e31",
+      "operation_type": "recover",
+      "node_id": "solver_recover",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "recoverable_control_issue",
+      "step": 1,
+      "id": "U1-5",
+      "reason": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "next_step": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "type": "main_workflow_operation_completed",
+      "step": 1,
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+      "node_id": "solver_recover",
+      "operation_type": "recover",
+      "role": null,
+      "stage": null,
+      "outcome": "success",
+      "next": "solver"
+    },
+    {
+      "type": "main_workflow_aborted",
+      "step": 1,
+      "reason": "main workflow: solver call limit",
+      "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c"
+    },
+    {
+      "type": "halt",
+      "step": 1,
+      "reason": "main workflow aborted: main workflow: solver call limit",
+      "official_success": null
+    }
+  ],
+  "supplied": {
+    "converter": {
+      "frame_id": "F1",
+      "frame_ids": [
+        "F1",
+        "F0"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "memory_ids": []
+    },
+    "critic": {
+      "frame_id": "F1",
+      "frame_ids": [
+        "F1",
+        "F0"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false,
+      "route_attempt_id": null,
+      "control_ids": [],
+      "control_revision": 0,
+      "route_review_required": false
+    },
+    "planner": {
+      "frame_id": "F1",
+      "frame_ids": [
+        "F1",
+        "F0"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false,
+      "route_attempt_id": null,
+      "control_ids": [],
+      "control_revision": 0,
+      "route_review_required": false,
+      "collaboration_exposure_id": "CX5"
+    },
+    "solver": {
+      "frame_id": "F1",
+      "frame_ids": [
+        "F1",
+        "F0"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false,
+      "route_attempt_id": null,
+      "control_ids": [],
+      "control_revision": 0,
+      "route_review_required": false,
+      "collaboration_exposure_id": "CX6"
+    },
+    "monitor": {
+      "frame_id": "F1",
+      "frame_ids": [
+        "F1",
+        "F0"
+      ],
+      "evidence_ids": [
+        "E1"
+      ],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false,
+      "route_attempt_id": null,
+      "control_ids": [],
+      "control_revision": 0,
+      "route_review_required": false,
+      "collaboration_exposure_id": "CX3"
+    }
+  },
+  "feedback": [
+    {
+      "role": "monitor",
+      "step": 1,
+      "verdict": "uncertain",
+      "reason": "scripted progress judgment",
+      "evidence_ids": [
+        "E1"
+      ],
+      "latest_action": {
+        "evidence_id": "E1",
+        "outcome": "uncertain",
+        "reason": "Monitor omitted the separate latest-action assessment",
+        "next_step": "Inspect the outcome of the latest GUI action"
+      }
+    },
+    {
+      "role": "critic",
+      "verdict": "needs_inspection",
+      "reason": "Inspect exact desktop target",
+      "evidence_ids": [
+        "E1"
+      ],
+      "task_failure_proven": false
+    }
+  ],
+  "memoryEffects": [],
+  "activeRoleErrors": {},
+  "halted": "main workflow aborted: main workflow: solver call limit",
+  "reliableEvidence": false,
+  "goalEvidence": {},
+  "requestedEvidence": [],
+  "lastPotentialWriteStep": 0,
+  "transientFrames": [],
+  "routeFeedback": [
+    {
+      "route_id": "D1",
+      "outcome": "unknown",
+      "reason": "fixture makes no capability claim",
+      "evidence_ids": [
+        "E1"
+      ],
+      "checks": [
+        {
+          "goal_id": "G0",
+          "status": "unknown",
+          "reason": "fixture only"
+        }
+      ],
+      "step": 1
+    }
+  ],
+  "goalIssues": {},
+  "recoveryItems": [
+    {
+      "id": "U1-0",
+      "step": 1,
+      "reason": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "next_step": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "id": "U1-1",
+      "step": 1,
+      "reason": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "next_step": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "id": "U1-2",
+      "step": 1,
+      "reason": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "next_step": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "id": "U1-3",
+      "step": 1,
+      "reason": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "next_step": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "id": "U1-4",
+      "step": 1,
+      "reason": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "next_step": "Unchanged completion review is blocked; inspect the unresolved fact Completion format: put FINAL_ANSWER_JSON: followed by one JSON object in the Thought section, OUTSIDE the python code block. Required keys: task_type, status, retrieved_data. task_type allowed values: [\"RETRIEVE\", \"NAVIGATE\", \"MUTATE\"]; status allowed values: [\"SUCCESS\", \"UNKNOWN_ERROR\", \"ACTION_NOT_ALLOWED_ERROR\", \"PERMISSION_DENIED_ERROR\", \"NOT_FOUND_ERROR\", \"DATA_VALIDATION_ERROR\", \"FAILURE\", \"FAIL\", \"NOT_FOUND\", \"INFEASIBLE\"]. Successful RETRIEVE requires a list in retrieved_data, including for prose advice; do not use task_type=\"answer\" or \"openqa\". Choose task_type and status from the actual task and observations; this format example does not establish success. A retrieval format example (replace its placeholder, never copy it as evidence): {\"task_type\": \"RETRIEVE\", \"status\": \"SUCCESS\", \"retrieved_data\": [\"<replace with the actual observed answer, including its unit if any>\"]}. For NAVIGATE/MUTATE use retrieved_data=null unless the task explicitly requests returned information. Finish with ONE python fenced block containing computer.terminate(status=\"success\") or computer.terminate(status=\"fail\"), with ONLY the status argument. Preserve the substantive answer and completed GUI work; repairing its wrapper does not justify repeating writes or claiming success.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    },
+    {
+      "id": "U1-5",
+      "step": 1,
+      "reason": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "next_step": "Main workflow recovery after unavailable solver_protocol; preserve completed work and inspect current evidence.",
+      "status": "pending",
+      "kind": "solver_protocol"
+    }
+  ],
+  "memoryOutcomes": [],
+  "criticControl": {
+    "blocked": {
+      "14fb829248b3504abb8d49f19272401278b78f6857e01c96765b574b702a265b": {
+        "kind": "needs_inspection",
+        "reason": "Inspect exact desktop target",
+        "frame": "F1"
+      }
+    },
+    "schema": 1
+  },
+  "collaboration": {
+    "next_exposure": 7,
+    "next_handoff": 1,
+    "exposures": {
+      "planner": {
+        "role": "planner",
+        "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+        "mode": "enforce",
+        "frame_id": "F1",
+        "retrieval_query": "inspect distinct fixture control 1 inspect distinct fixture control 1 desktop unknown synthetic fixture A solid-color fixture is visible.",
+        "route_id": "D1",
+        "experience_ids": [],
+        "handoff_ids": [],
+        "handoff_revision": 1,
+        "delivered": false,
+        "omitted_experience_ids": [],
+        "omitted_handoff_ids": [],
+        "extra_context_chars": 156,
+        "extra_context_limit": 6000,
+        "exposure_id": "CX5",
+        "step": 1
+      },
+      "solver": {
+        "role": "solver",
+        "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+        "mode": "enforce",
+        "frame_id": "F1",
+        "retrieval_query": "inspect distinct fixture control 2 inspect distinct fixture control 2 desktop unknown synthetic fixture A solid-color fixture is visible.",
+        "route_id": "D2",
+        "experience_ids": [],
+        "handoff_ids": [],
+        "handoff_revision": 1,
+        "delivered": false,
+        "omitted_experience_ids": [],
+        "omitted_handoff_ids": [],
+        "extra_context_chars": 156,
+        "extra_context_limit": 6000,
+        "exposure_id": "CX6",
+        "step": 1
+      },
+      "monitor": {
+        "role": "monitor",
+        "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+        "mode": "enforce",
+        "frame_id": "F1",
+        "retrieval_query": "inspect distinct fixture control 1 inspect distinct fixture control 1 desktop Inspect desktop\n```python\npyautogui.click(x=280, y=140)\n```",
+        "route_id": "D1",
+        "experience_ids": [],
+        "handoff_ids": [],
+        "handoff_revision": 1,
+        "delivered": false,
+        "omitted_experience_ids": [],
+        "omitted_handoff_ids": [],
+        "extra_context_chars": 156,
+        "extra_context_limit": 6000,
+        "exposure_id": "CX3",
+        "step": 1
+      }
+    },
+    "handoffs": [],
+    "actions": [
+      {
+        "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+        "call_id": "A0",
+        "exposure_id": null,
+        "experience_ids": [],
+        "handoff_ids": [],
+        "frame_id": "F0",
+        "route_id": "D1",
+        "solver_adoption": "unmeasured",
+        "evidence_id": "E1",
+        "receipt_status": "unknown",
+        "monitor_outcome": "uncertain"
+      }
+    ]
+  },
+  "mainWorkflowExecution": {
+    "schema_version": 1,
+    "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+    "graph_hash": "d50a29ca0d8e619de64ca0c2baafd8e06fc8e26c63fc6337d48a5618cbf40ad1",
+    "run_id": "feb44685d729e6b18a7b1fb1c0c84e8962d8fc337b26b498d23e8c45faa5999c",
+    "frame_id": "F1",
+    "step": 1,
+    "cursor": "solver",
+    "status": "aborted",
+    "steps": 32,
+    "role_calls": 5,
+    "solver_calls": 4,
+    "pending": null,
+    "supplemental": {},
+    "retry_evidence": {},
+    "retry_used": {},
+    "role_failure_stages": {},
+    "last_retrieved": [],
+    "last_role_failed": false,
+    "reason": "main workflow: solver call limit",
+    "seal": "0eb6e15b135b0d9977e6c884e5820da23573b28e8ab4437580a9280c263370e7"
+  },
+  "contractVersion": {
+    "version": 1,
+    "author": "critic",
+    "hash": "2984267d9e55ef31fb65497bd481c76dc00622ecf17f41430c9ac30571a12cd7"
+  },
+  "completionCandidate": {
+    "frame": "F1",
+    "attribution": "untrusted Solver proposal",
+    "text": "Done"
+  },
+  "completionAudit": {
+    "decision": "inspect",
+    "target": "desktop",
+    "requested_effect": "inspect desktop",
+    "observed_effect": "fixture",
+    "equivalent": false,
+    "unverified": [
+      "target"
+    ],
+    "frame_ids": [
+      "F1"
+    ],
+    "reason": "scripted visual interpretation",
+    "next_step": "Inspect target",
+    "frame": "F1",
+    "independent_model_call": false
+  },
+  "memory": {
+    "next": 1,
+    "items": [],
+    "evicted": []
+  },
+  "planner": {
+    "version": 2,
+    "phase": "solving",
+    "reconnaissance": [],
+    "routes": [
+      {
+        "id": "D1",
+        "hypothesis": "inspect distinct fixture control 1",
+        "mechanism": "inspect distinct fixture control 1",
+        "target": "desktop",
+        "progress_signal": "relevant visible change",
+        "abandon_when": "no relevant change",
+        "steps": [
+          "inspect visible control",
+          "verify visible result"
+        ],
+        "evidence_ids": [],
+        "signature": "02f6e13710a948b716f40508be8c0b2272b1325bf40aef7d59daa03d5e40c52a",
+        "created_revision": 1,
+        "status": "ready",
+        "executions": 1,
+        "reviewed_at": 0,
+        "complete_observations": 1,
+        "public_checks": 0,
+        "evidence_ids_observed": [
+          "E1"
+        ],
+        "evaluation": {
+          "route_id": "D1",
+          "suitability": 0.1,
+          "disposition": "retain",
+          "reason": "scripted previous route",
+          "evidence_ids": [
+            "E1"
+          ],
+          "revision": 2
+        },
+        "started_clock": 0,
+        "visited": true,
+        "exit_reason": {
+          "kind": "route_window",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      },
+      {
+        "id": "D2",
+        "hypothesis": "inspect distinct fixture control 2",
+        "mechanism": "inspect distinct fixture control 2",
+        "target": "desktop",
+        "progress_signal": "relevant visible change",
+        "abandon_when": "no relevant change",
+        "steps": [
+          "inspect visible control",
+          "verify visible result"
+        ],
+        "evidence_ids": [
+          "E1"
+        ],
+        "signature": "9b977fff03cc3c9f1dcb4516fa9abecaeaa1e041b3a25ad00bb752a5995b2afb",
+        "created_revision": 2,
+        "status": "active",
+        "executions": 0,
+        "reviewed_at": 0,
+        "complete_observations": 0,
+        "public_checks": 0,
+        "evidence_ids_observed": [],
+        "evaluation": {
+          "route_id": "D2",
+          "suitability": 0.9,
+          "disposition": "retain",
+          "reason": "scripted alternative route",
+          "evidence_ids": [
+            "E1"
+          ],
+          "revision": 2
+        },
+        "started_clock": 1
+      }
+    ],
+    "archive": [],
+    "nextRouteId": 3,
+    "totalGenerated": 2,
+    "totalVisited": 1,
+    "evicted": 0,
+    "active": "D2",
+    "pending": null,
+    "calls": 2,
+    "lastAttemptClock": 1,
+    "revision": 2,
+    "switches": 1,
+    "history": [
+      {
+        "revision": 1,
+        "from": null,
+        "to": "D1",
+        "trigger": {
+          "kind": "initial",
+          "evidence_ids": []
+        },
+        "reason": "scripted direction selection",
+        "evidence_ids": [],
+        "contrast": {
+          "dimension": "mechanism",
+          "reason": "inspect a different fixture control"
+        },
+        "source": "planner",
+        "semantic_validity": "model_judgment",
+        "proposed_ids": [
+          "D1"
+        ],
+        "evaluations": [
+          {
+            "route_id": "D1",
+            "suitability": 0.9,
+            "disposition": "retain",
+            "reason": "scripted alternative route",
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "revision": 2,
+        "from": "D1",
+        "to": "D2",
+        "trigger": {
+          "kind": "route_window",
+          "evidence_ids": [
+            "E1"
+          ]
+        },
+        "reason": "scripted direction selection",
+        "evidence_ids": [
+          "E1"
+        ],
+        "contrast": {
+          "dimension": "mechanism",
+          "reason": "inspect a different fixture control",
+          "previous": "inspect distinct fixture control 1",
+          "next": "inspect distinct fixture control 2"
+        },
+        "source": "planner",
+        "semantic_validity": "model_judgment",
+        "proposed_ids": [
+          "D2"
+        ],
+        "evaluations": [
+          {
+            "route_id": "D1",
+            "suitability": 0.1,
+            "disposition": "retain",
+            "reason": "scripted previous route",
+            "evidence_ids": [
+              "E1"
+            ]
+          },
+          {
+            "route_id": "D2",
+            "suitability": 0.9,
+            "disposition": "retain",
+            "reason": "scripted alternative route",
+            "evidence_ids": [
+              "E1"
+            ]
+          }
+        ]
+      }
+    ],
+    "bindings": {},
+    "lastPolicyEpisode": 0,
+    "lastMonitor": null,
+    "lastRejection": null,
+    "lastError": null,
+    "taskModel": {
+      "problem": "inspect desktop",
+      "environment": "unknown",
+      "unknowns": [
+        "fixture only"
+      ]
+    },
+    "protocolFailures": 0
+  },
+  "semanticTrace": {
+    "version": 1,
+    "taskId": "synthetic-false-completion",
+    "current": {
+      "frame_id": "F1",
+      "app": "unknown",
+      "surface": "synthetic fixture",
+      "visible_facts": [
+        "A solid-color fixture is visible."
+      ],
+      "unknowns": [
+        "No actual application state is shown."
+      ],
+      "source": "converter",
+      "attribution": "visual_interpretation"
+    },
+    "records": [
+      {
+        "evidence_id": "E1",
+        "before_frame_id": "F0",
+        "after_frame_id": "F1",
+        "operation": "scripted GUI click",
+        "observed_changes": [],
+        "unchanged": [
+          "Solid-color fixture remains."
+        ],
+        "unknowns": [
+          "Effect on application state is unknown."
+        ],
+        "source": "converter",
+        "attribution": "visual_interpretation"
+      }
+    ],
+    "segments": [
+      {
+        "summary": "Scripted clicks with unknown application effects.",
+        "evidence_ids": [
+          "E1"
+        ],
+        "id": "S1",
+        "source": "converter",
+        "attribution": "visual_interpretation"
+      }
+    ],
+    "lastEvidenceNumber": 1,
+    "nextSegmentId": 2
+  },
+  "verification": {
+    "round": 1,
+    "phase": "needs_revision",
+    "frame": "F1",
+    "step": 1,
+    "checks": [
+      {
+        "goal_ids": [
+          "G0",
+          "G1"
+        ],
+        "instruction": "Inspect the visible document title without submitting or editing",
+        "expected": "same intended document remains visible",
+        "original_instruction": "Inspect the visible document title without submitting or editing",
+        "id": "K1_1",
+        "evidence_ids": [
+          "E1"
+        ],
+        "status": "pending",
+        "last_review_step": -1
+      }
+    ],
+    "verified_frame": null
+  },
+  "guiContext": {
+    "version": 1,
+    "taskId": "synthetic-false-completion",
+    "structured": {
+      "facts": [],
+      "unresolved_issues": [
+        {
+          "text": "[E1/unresolved_issues/0] Effect on application state is unknown.",
+          "evidence_ids": [
+            "E1"
+          ],
+          "frame_id": "F1",
+          "source": "converter",
+          "temporal_scope": "historical",
+          "interpretation": true,
+          "status": "evidence_linked_model_claim"
+        }
+      ],
+      "incomplete_plans": [
+        {
+          "text": "[D2/1] {\"hypothesis\":\"inspect distinct fixture control 2\",\"mechanism\":\"inspect distinct fixture control 2\",\"steps\":[\"inspect visible control\",\"verify visible result\"]}",
+          "evidence_ids": [
+            "E1"
+          ],
+          "frame_id": "F1",
+          "source": "planner",
+          "temporal_scope": "historical",
+          "interpretation": true,
+          "status": "evidence_linked_model_claim"
+        }
+      ],
+      "analysis_and_conclusions": [
+        {
+          "text": "[monitor/1] scripted progress judgment",
+          "evidence_ids": [
+            "E1"
+          ],
+          "frame_id": "F1",
+          "source": "monitor",
+          "temporal_scope": "historical",
+          "interpretation": true,
+          "status": "evidence_linked_model_claim"
+        },
+        {
+          "text": "[E1/operation] scripted GUI click",
+          "evidence_ids": [
+            "E1"
+          ],
+          "frame_id": "F1",
+          "source": "converter",
+          "temporal_scope": "historical",
+          "interpretation": true,
+          "status": "evidence_linked_model_claim"
+        }
+      ],
+      "retired": []
+    },
+    "seen": [
+      "monitor/1",
+      "E1/unresolved_issues/0",
+      "E1/operation",
+      "D2/1"
+    ]
+  },
+  "collaborationEvolution": {
+    "schema_version": 1,
+    "mode": "enforce",
+    "version_id": "a570ac0c065d0b191e5bc15f3284fda22a4d58607b68038f0d3bfd0a4ad3a96a",
+    "experiences": [],
+    "workflow": {
+      "schema_version": 1,
+      "hook": "agent_main",
+      "entry": "observe_entry",
+      "max_steps": 96,
+      "max_role_calls": 16,
+      "max_solver_calls": 4,
+      "max_model_requests": 32,
+      "nodes": [
+        {
+          "id": "audit",
+          "type": "role",
+          "role": "critic",
+          "stage": "audit",
+          "on_success": "audit_supported",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "audit_supported",
+          "type": "branch",
+          "condition": {
+            "kind": "audit_supported"
+          },
+          "on_true": "review",
+          "on_false": "review_recover"
+        },
+        {
+          "id": "await_observation",
+          "type": "yield",
+          "next": "observe_entry"
+        },
+        {
+          "id": "capture",
+          "type": "capture_completion",
+          "on_success": "needs_verify",
+          "on_failure": "solver_recover"
+        },
+        {
+          "id": "check",
+          "type": "role",
+          "role": "critic",
+          "stage": "check",
+          "on_success": "check_ready",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "check_ready",
+          "type": "branch",
+          "condition": {
+            "kind": "check_ready"
+          },
+          "on_true": "check",
+          "on_false": "checks_finished"
+        },
+        {
+          "id": "checks_finished",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_ready"
+          },
+          "on_true": "audit",
+          "on_false": "solver"
+        },
+        {
+          "id": "contract_author",
+          "type": "branch",
+          "condition": {
+            "kind": "planner_contract"
+          },
+          "on_true": "planner_contract",
+          "on_false": "critic_contract"
+        },
+        {
+          "id": "contract_needed",
+          "type": "branch",
+          "condition": {
+            "kind": "contract_needed"
+          },
+          "on_true": "contract_author",
+          "on_false": "monitor_needed"
+        },
+        {
+          "id": "convert",
+          "type": "role",
+          "role": "converter",
+          "stage": null,
+          "on_success": "contract_needed",
+          "on_failure": "contract_needed"
+        },
+        {
+          "id": "critic_contract",
+          "type": "role",
+          "role": "critic",
+          "stage": "plan",
+          "on_success": "monitor_needed",
+          "on_failure": "retain_contract"
+        },
+        {
+          "id": "dispatch",
+          "type": "dispatch",
+          "on_success": "await_observation",
+          "on_failure": "solver_recover"
+        },
+        {
+          "id": "end",
+          "type": "end"
+        },
+        {
+          "id": "failure_recover",
+          "type": "recover",
+          "kind": "solver_failure",
+          "next": "monitor_needed"
+        },
+        {
+          "id": "failure_review",
+          "type": "failure_review",
+          "on_success": "finish_failure",
+          "on_failure": "failure_recover"
+        },
+        {
+          "id": "finish_failure",
+          "type": "finalize",
+          "mode": "failure",
+          "on_success": "end",
+          "on_failure": "failure_recover"
+        },
+        {
+          "id": "finish_success",
+          "type": "finalize",
+          "mode": "success",
+          "on_success": "end",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "hld_evidence",
+          "type": "branch",
+          "condition": {
+            "kind": "has_verification_evidence"
+          },
+          "on_true": "verdict_1",
+          "on_false": "review_recover"
+        },
+        {
+          "id": "monitor",
+          "type": "role",
+          "role": "monitor",
+          "stage": null,
+          "on_success": "plan_needed",
+          "on_failure": "plan_needed"
+        },
+        {
+          "id": "monitor_needed",
+          "type": "branch",
+          "condition": {
+            "kind": "scheduled",
+            "role": "monitor"
+          },
+          "on_true": "monitor",
+          "on_false": "plan_needed"
+        },
+        {
+          "id": "needs_verify",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_active"
+          },
+          "on_true": "review_pending",
+          "on_false": "verify"
+        },
+        {
+          "id": "observe_entry",
+          "type": "branch",
+          "condition": {
+            "kind": "scheduled",
+            "role": "converter"
+          },
+          "on_true": "convert",
+          "on_false": "contract_needed"
+        },
+        {
+          "id": "plan_convert",
+          "type": "role",
+          "role": "converter",
+          "stage": null,
+          "on_success": "plan_semantics",
+          "on_failure": "planner"
+        },
+        {
+          "id": "plan_needed",
+          "type": "branch",
+          "condition": {
+            "kind": "scheduled",
+            "role": "planner"
+          },
+          "on_true": "plan_semantics",
+          "on_false": "review_pending"
+        },
+        {
+          "id": "plan_semantics",
+          "type": "branch",
+          "condition": {
+            "kind": "pending_semantics"
+          },
+          "on_true": "plan_convert",
+          "on_false": "planner"
+        },
+        {
+          "id": "planner",
+          "type": "role",
+          "role": "planner",
+          "stage": null,
+          "on_success": "review_pending",
+          "on_failure": "review_pending"
+        },
+        {
+          "id": "planner_contract",
+          "type": "role",
+          "role": "planner",
+          "stage": "contract",
+          "on_success": "monitor_needed",
+          "on_failure": "retain_contract"
+        },
+        {
+          "id": "retain_contract",
+          "type": "recover",
+          "kind": "contract",
+          "next": "monitor_needed"
+        },
+        {
+          "id": "review",
+          "type": "role",
+          "role": "critic",
+          "stage": "review",
+          "on_success": "finish_success",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "review_mode",
+          "type": "branch",
+          "condition": {
+            "kind": "hld_critic"
+          },
+          "on_true": "hld_evidence",
+          "on_false": "check_ready"
+        },
+        {
+          "id": "review_pending",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_active"
+          },
+          "on_true": "review_mode",
+          "on_false": "solver"
+        },
+        {
+          "id": "review_recover",
+          "type": "recover",
+          "kind": "verification_protocol",
+          "next": "plan_needed"
+        },
+        {
+          "id": "solver",
+          "type": "solver",
+          "on_action": "dispatch",
+          "on_done": "capture",
+          "on_fail": "failure_review",
+          "on_error": "solver_recover"
+        },
+        {
+          "id": "solver_recover",
+          "type": "recover",
+          "kind": "solver_protocol",
+          "next": "solver"
+        },
+        {
+          "id": "verdict_1",
+          "type": "role",
+          "role": "critic",
+          "stage": "verdict",
+          "on_success": "verdict_pending_1",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "verdict_2",
+          "type": "role",
+          "role": "critic",
+          "stage": "verdict",
+          "on_success": "verdict_pending_2",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "verdict_3",
+          "type": "role",
+          "role": "critic",
+          "stage": "verdict",
+          "on_success": "verdict_pending_3",
+          "on_failure": "review_recover"
+        },
+        {
+          "id": "verdict_complete",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_complete"
+          },
+          "on_true": "finish_success",
+          "on_false": "plan_needed"
+        },
+        {
+          "id": "verdict_pending_1",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_active"
+          },
+          "on_true": "verdict_2",
+          "on_false": "verdict_complete"
+        },
+        {
+          "id": "verdict_pending_2",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_active"
+          },
+          "on_true": "verdict_3",
+          "on_false": "verdict_complete"
+        },
+        {
+          "id": "verdict_pending_3",
+          "type": "branch",
+          "condition": {
+            "kind": "verification_active"
+          },
+          "on_true": "review_recover",
+          "on_false": "verdict_complete"
+        },
+        {
+          "id": "verify",
+          "type": "role",
+          "role": "critic",
+          "stage": "verify",
+          "on_success": "review_pending",
+          "on_failure": "review_recover"
+        }
+      ]
+    }
+  }
+}

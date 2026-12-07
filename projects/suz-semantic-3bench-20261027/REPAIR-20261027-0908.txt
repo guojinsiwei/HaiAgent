@@ -1,0 +1,25 @@
+2026-10-27 09:08 CST deployment handoff
+
+User requested higher concurrency and engineering repairs; latest question asks causes.
+CPU only; no GPT calls/automation; original CNY1200 total/CNY8 cumulative per task retained.
+
+Deployed cap: OSWorld14, WebArena8, AndroidWorld10 =32. Startup admission stays3.
+32 worker PIDs verified alive at08:57; startup/setup slots must not be described as all actively solving.
+
+Completed: empty-network cleanup (prior turn); SQLite WAL plus short cross-process writer lock/BEGIN IMMEDIATE; 32-process no-model budget test; five-role runtime integration passed. Only accounting source changed, mechanism/prompts/grading unchanged. 11 lock-failed jobs archived and cleanly requeued at08:47. One additional old Web127 lock failure requeued by finish_setup_repair.py at09:07. All retries share original budget.sqlite; no charges reset.
+Completed: Docker asynchronous create reconciliation extended from6 to60 read-only checks, never replay create. Fake late-create/exhaustion tests and actual same-image container-create probe passed. Never-started orphan container1e03c4c42013eb2d69c109b7de90aa09583460e7ab7eac9cde62f2af74086ca7 was inspected, metadata retained, then removed. Android SimpleSmsSendReceivedAddress (job146) cleanly requeued at08:56. No active worker signalled.
+
+IN PROGRESS: OSWorld window readiness180->600 seconds, preserve timeout window evidence; Android SimpleSmsReplyMostRecent setup-only read wait for received SMS, preserving official task generation and grader. New worker traceback logging added. Actual zero-model probes running:
+ OSWorld job47 PID3985359
+ Android job145 PID3985360
+Both respective gates currently false, so future OS/Android dispatch waits for these probes. Already running tasks continue. Web gate true.
+Finite completion helper PID3998893: finish_setup_repair.py, deadline1800sec. It requeues only confirmed matching faults once current gates/probe receipts pass, adopts running workers, preserves attempts/budget. It makes no model calls. Check setup-repair-finish-status.json and finish-setup-repair.log. If a probe fails, helper records needs_attention; do not claim initialization repairs validated yet.
+
+External blockers: OSWorld Google Drive task78aed49a-a710-4321-a793-b611a7c5b56b lacks OAuth client_secrets.json/credentials; bounded user-project filename search found none. Do not invent credentials or bypass setup.
+Wikipedia: official CMU, Google Drive and Archive.org endpoints inaccessible from server; local Archive DNS also failed. No alternative data substituted.
+Map: official S3 nominatim download continues PID2245175, last86.6GB at08:35; osm tile tar41.28GB complete. Do not duplicate/delete partials.
+GitLab: fixed verified manifest sha256:673ba94d757c5b3f4bb55751ad8b745a33bad2b987349322403cbc41035a92e0 pull/provision helper PID3922744, bounded1800sec; largest layer22GB downloading at08:56. Read gitlab-pinned-repair.json. Do not claim ready until successful.
+
+Root causes: missing network reclamation; high-concurrency shared SQLite with DELETE journal and30sec timeout; slow shared-disk fsync amplifies contention (I/O waiting20-40%); Docker timeout with late successful create and short reconciliation; asynchronous window/SMS setup readiness assumptions; missing external credentials/assets. Previous expansion also omitted internal readiness receipt refresh, causing no-call blocked starts; corrected and archived.
+
+Archive: scale32-repair-records.tar.gz contains deployed repair code, locks and test receipts, no secrets. Remote deployment root /data/share/lizh639/suz-semantic-3bench-20261027; SSH lizh639@172.16.156.27 with C:/Users/54177/.ssh/cubestudio_notebook. Other baseline queues remain priority-held by this campaign. Latest live source/release locks on server differ from original local deployment files; never overwrite blindly.

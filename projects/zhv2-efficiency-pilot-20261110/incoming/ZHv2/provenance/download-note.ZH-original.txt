@@ -1,0 +1,24 @@
+ZH 源码下载说明
+下载时间：2026-11-09T22:14:54+08:00
+本地位置：F:\软工科研-cvpr\ZH
+服务器：school-jz（WZ7）
+源码来源：/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3/maintenance/fragment-release-v4/runtime
+冻结版本：0b02bf49f48374f2bc93d3de80ced29e32de1b84a24c29d4356d84d7988277e0
+
+目录：
+  additive/        ZH 的 Agent、Graph、记忆、训练、片段验证等核心实现
+  yz_source/       冻结版本所依赖的 YZ Python 源码
+  tests/           随服务器源码下载的测试文件（本次没有执行）
+  server_support/  ZH 恢复辅助模块、原阶段与扩题入口、共享调度支持源码
+  source-lock.json 服务器发布时的冻结校验清单
+  SOURCE_MANIFEST.json 本次下载每个文件的远端路径、SHA-256 与大小
+
+这是最近实验使用的 fragment-release-v4 版本，不是旧 zh-v3/runtime 快照。
+65 个锁定核心文件的摘要与服务器发布记录一致；所有下载文件也均逐一核验。
+settings/*.reference.json 只保留非凭据的路径和运行参数，用于理解原服务器环境。
+
+本次仅从服务器读取源码，没有停止、启动或修改实验，没有修改服务器文件。
+未下载凭据、账本、实验轨迹、模型响应、注册表、容器镜像或虚拟环境。
+代码中的服务器绝对路径保持原样，未为本机改写；Linux/Docker/fcntl、Cua-lite、
+模型配置与任务准备等外部运行依赖仍需另行准备。当前快照可供阅读和开发，
+不等于已经在 Windows 配置好可直接运行的实验环境。

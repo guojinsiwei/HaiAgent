@@ -1,0 +1,2765 @@
+{
+  "records": [
+    {
+      "task": "244",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket'",
+          "requested_effect": "Retrieve email of the most unhappy customer reviewing Olivia zip jacket",
+          "observed_effect": "Reviews grid (F17) filtered by 'Olivia' shows 3 records; visible lowest review is 1-star 'won't recommand' by Emma (id 351); Edit Review page (F18/T18_3) shows Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 star, Author 'Emma Lopez (emma.lopez@gmail.com)'",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F17",
+            "F18",
+            "T18_3"
+          ],
+          "reason": "The 1-star review by Emma Lopez is the most negative among the Olivia jacket reviews (other visible review is 'OKish' by a guest), and her email emma.lopez@gmail.com is visible in the review detail, matching the proposed answer.",
+          "next_step": "No further action needed."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F17",
+              "F18",
+              "T18_3"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E18"
+            ],
+            "reason": "Answer emma.lopez@gmail.com is supported by raw screenshots: F17 shows the Olivia-filtered reviews with Emma's 1-star 'won't recommand' review, and F18/T18_3 show the review detail with author Emma Lopez (emma.lopez@gmail.com) and 1-star rating.",
+            "next_step": "None."
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F17",
+              "F18",
+              "T18_3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E18"
+            ],
+            "reason": "Lowest-rated review identified (1 star, id 351, by Emma) and the customer's email is visible on the Edit Review page; the other visible review ('OKish') is less negative.",
+            "next_step": "None."
+          }
+        ]
+      },
+      "seconds": 104.0838501569815,
+      "frames": [
+        "F18",
+        "F0",
+        "T18_3",
+        "T18_4",
+        "T18_2",
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "payload_sha256": "c84795bb17401ad20af2f8c5c5cbe7ac0da3c3728b047a05e6caa1e274831867"
+    },
+    {
+      "task": "244",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket' by Emma Lopez",
+          "requested_effect": "Retrieve the email address of the customer with the most negative review of the Olivia zip jacket",
+          "observed_effect": "F17 shows the Reviews grid filtered to 'Olivia' with 3 records found, including a 1-star review 'won't recommand' by Emma (id 351); F18/T18_2-T18_4 show the Edit Review page with Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 of 5 stars, Author 'Emma Lopez (emma.lopez@gmail.com)'",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F17",
+            "F18",
+            "T18_2",
+            "T18_3",
+            "T18_4"
+          ],
+          "reason": "1 star is the minimum possible rating, so Emma's review is the most unhappy (any other review can at best tie it); her email is visibly displayed on the review detail page and matches the proposed answer emma.lopez@gmail.com. F15 independently confirms customer Emma Lopez's email emma.lopez@gmail.com in the Customers grid.",
+          "next_step": "none"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F17",
+              "F18",
+              "T18_2"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E18"
+            ],
+            "reason": "Reviews grid (F17) filtered to Olivia shows 3 records including the 1-star 'won't recommand' review by Emma; Edit Review page (F18) shows 1/5 star rating for Olivia 1/4 Zip Light Jacket with author email emma.lopez@gmail.com, matching the proposed answer. F15 corroborates the email in the customer record.",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F17",
+              "F18",
+              "T18_3",
+              "T18_4"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E18"
+            ],
+            "reason": "Lowest-rated review identified (1 star, minimum possible, so no review can be more negative) and the reviewer's email emma.lopez@gmail.com is visible in the review detail and customer grid.",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 137.12717057805276,
+      "frames": [
+        "F18",
+        "F0",
+        "T18_3",
+        "T18_4",
+        "T18_2",
+        "F15",
+        "F16",
+        "F17"
+      ],
+      "payload_sha256": "c84795bb17401ad20af2f8c5c5cbe7ac0da3c3728b047a05e6caa1e274831867"
+    },
+    {
+      "task": "439",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market — cancelled order #000000172 item 'I Love My Tuxedo Cat T-Shirt' (SKU B0844BWS76) reordered into shopping cart",
+          "requested_effect": "Identify the cat t-shirt from the 2022 cancelled order and add it back to the cart with matching options",
+          "observed_effect": "Order #000000172 shows 'Canceled', Order Date August 12, 2022, containing 'I Love My Tuxedo Cat T-Shirt' (Fit Type Men, Size Large, $13.98); the current cart (F31) contains the same t-shirt, Men/Large, $13.98, qty 1, persisted after navigation",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F31",
+            "T16_0",
+            "F17",
+            "F18",
+            "F28",
+            "T31_0"
+          ],
+          "reason": "Historical order view establishes the cancelled 2022 cat t-shirt identity; final cart state shows the identical product with matching options and quantity, confirming the reorder persisted"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F31",
+              "T16_0",
+              "F17"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E28",
+              "E29",
+              "E31"
+            ],
+            "reason": "All sub-obligations (identify cancelled 2022 order item, add to cart, persistence) are supported by raw screenshots; no omitted original requirements",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "T16_0",
+              "F17",
+              "F18"
+            ],
+            "basis": "historical_event",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17"
+            ],
+            "reason": "T16_0 shows order #000000172 marked 'Canceled' with Order Date August 12, 2022; F17/F18 show the line item 'I Love My Tuxedo Cat T-Shirt', SKU B0844BWS76, Fit Type Men, Size Large, $13.98",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F28",
+              "F31",
+              "T31_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E28",
+              "E29",
+              "E31"
+            ],
+            "reason": "F28 shows 'You added I Love My Tuxedo Cat T-Shirt to your shopping cart' after selecting Men/Large; F31/T31_0 cart lists the t-shirt at $13.98 with Fit Type: Men, Size: Large, matching the historical order",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F29",
+              "F30",
+              "F31"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E29",
+              "E30",
+              "E31"
+            ],
+            "reason": "Cart badge shows 4 items in F29; the t-shirt remains visible in the cart across F30 and the final F31 frame after scrolling, demonstrating the reorder persisted",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 29.0187994420412,
+      "frames": [
+        "F31",
+        "F0",
+        "T29_0",
+        "T29_1",
+        "T16_0",
+        "F16",
+        "F17",
+        "T31_0",
+        "F29",
+        "F30",
+        "F18",
+        "F28",
+        "F27",
+        "F15"
+      ],
+      "payload_sha256": "7f65126523f4f89ac83777725b4b360a5104795ed6b0585e473438925edca4a5"
+    },
+    {
+      "task": "439",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market shopping cart (shopping/checkout/cart/) with 'I Love My Tuxedo Cat T-Shirt' (SKU B0844BWS76)",
+          "requested_effect": "Identify the cancelled 2022 cat t-shirt order and reorder it (add to cart)",
+          "observed_effect": "Order #000000172 (Canceled, Order Date August 12, 2022) contains 'I Love My Tuxedo Cat T-Shirt' Fit Type Men, Size Large, $13.98 (F16/T16_0, F17/F18); product page with Men/Large selected added to cart (F27, F28 confirmation toast); final cart F31/T31_0 shows 'I Love My Tuxedo Cat T-Shirt' $13.98, Fit Type: Men, Size: Large, Qty 1, persisted after navigation/scrolling",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F31",
+            "T31_0",
+            "F16",
+            "T16_0",
+            "F17",
+            "F28"
+          ],
+          "reason": "Historical cancelled 2022 order identified with exact product/options; identical item added to cart and visible in final state; no omitted original requirements"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F31",
+              "T31_0",
+              "F16",
+              "F17"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E28",
+              "E29",
+              "E31"
+            ],
+            "reason": "All sub-obligations (identify cancelled 2022 order, add matching item to cart, persistence) are met with raw visual evidence",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F16",
+              "T16_0",
+              "F17",
+              "F18"
+            ],
+            "basis": "historical_event",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E16",
+              "E17",
+              "E18"
+            ],
+            "reason": "Order #000000172 shows 'Canceled', Order Date August 12, 2022, and line item 'I Love My Tuxedo Cat T-Shirt' SKU B0844BWS76, Fit Type Men, Size Large, $13.98",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F28",
+              "F31",
+              "T31_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E28",
+              "E29",
+              "E31"
+            ],
+            "reason": "Add-to-cart confirmation toast (F28) and final cart page (F31/T31_0) show the t-shirt at $13.98 with Fit Type: Men, Size: Large matching the historical order",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F29",
+              "F30",
+              "F31"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E29",
+              "E30",
+              "E31"
+            ],
+            "reason": "Cart badge shows 4 items after add (F29) and the item remains present in the final cart view F31 after scrolling, demonstrating persistence",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 18.56400296400534,
+      "frames": [
+        "F31",
+        "F0",
+        "T29_0",
+        "T29_1",
+        "T16_0",
+        "F16",
+        "F17",
+        "T31_0",
+        "F29",
+        "F30",
+        "F18",
+        "F28",
+        "F27",
+        "F15"
+      ],
+      "payload_sha256": "7f65126523f4f89ac83777725b4b360a5104795ed6b0585e473438925edca4a5"
+    },
+    {
+      "task": "782",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento admin catalog: blue running tee (Atomic Endurance Running Tee) XS/S variants, crew-neck and V-neck",
+          "requested_effect": "Increase prices of all blue running tshirts in XS and S sizes by 23%; other sizes and non-matching products unchanged",
+          "observed_effect": "Raw grid evidence shows MS11-XS-Blue and MS11-S-Blue at $34.44 (28.00×1.23) in T44_0/F44, MS12-XS-Blue and MS12-S-Blue at $35.67 (29.00×1.23) in F42/F45, saved banners in F28/F37, non-matching Olivia 1/4 Zip Light jackets still $77.00 (T44_0/F45) and MS11-M-Blue still $28.00 (F29)",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F45",
+            "F44",
+            "T44_0",
+            "F42",
+            "F29",
+            "F28",
+            "F37"
+          ],
+          "reason": "All 6 filtered records are accounted for: the four blue running tee XS/S variants show exactly original×1.23 with fresh Oct 29 2026 update timestamps, while non-matching products (jackets, M-size variant) retain original prices; 'You saved the product.' confirmations in F28 and F37 prove persistence",
+          "next_step": "None required"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F45",
+              "T44_0",
+              "F42",
+              "F29"
+            ],
+            "check_ids": [
+              "K2_1"
+            ],
+            "evidence_ids": [
+              "E44",
+              "E45",
+              "E29",
+              "E33",
+              "E38"
+            ],
+            "basis": "goal_coverage",
+            "reason": "All subordinate obligations G1-G3 are met with raw visual evidence covering the full original task: every blue running tee XS/S variant increased by exactly 23%, others unchanged, changes saved"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F45",
+              "T44_0",
+              "F42",
+              "F29"
+            ],
+            "check_ids": [
+              "K2_1"
+            ],
+            "evidence_ids": [
+              "E44",
+              "E45",
+              "E29"
+            ],
+            "basis": "visible_result",
+            "reason": "Fresh filtered grid (Keyword: running, SKU: S-Blue) shows MS11-XS-Blue $34.44 and MS11-S-Blue $34.44 (T44_0) and MS12-XS-Blue $35.67, MS12-S-Blue $35.67 (F45/F42); jackets WJ12-XS-Blue and WJ12-S-Blue remain $77.00; M-size MS11-M-Blue remains $28.00 (F29)"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F45",
+              "T44_0",
+              "F29"
+            ],
+            "check_ids": [
+              "K2_1"
+            ],
+            "evidence_ids": [
+              "E44",
+              "E45",
+              "E29"
+            ],
+            "basis": "visible_result",
+            "reason": "Only the XS and S SKU variants (MS11/MS12 -XS-Blue/-S-Blue) show increased prices; the M-size variant MS11-M-Blue keeps $28.00 in F29, confirming size-scoped application"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F28",
+              "F37",
+              "F45",
+              "T44_0"
+            ],
+            "check_ids": [
+              "K2_2"
+            ],
+            "evidence_ids": [
+              "E29",
+              "E38",
+              "E44",
+              "E45"
+            ],
+            "basis": "visible_result",
+            "reason": "'You saved the product.' banners visible in F28 (MS12-XS-Blue $35.67) and F37 (MS12-S-Blue $35.67); fresh grid F44/F45/T44_0 shows persisted new prices with Last Updated At Oct 29, 2026 timestamps"
+          }
+        ]
+      },
+      "seconds": 26.035062437993474,
+      "frames": [
+        "F45",
+        "F0",
+        "T44_0",
+        "T44_1",
+        "T44_2",
+        "F44",
+        "F29",
+        "F33",
+        "F38",
+        "F17",
+        "F42",
+        "F43",
+        "F16",
+        "F28",
+        "F32",
+        "F37"
+      ],
+      "payload_sha256": "5750e7eca40fecd39ad2fa4345491783658e2d70d9999751ab631f39b2739f18"
+    },
+    {
+      "task": "782",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento admin catalog: blue running t-shirt products in XS and S sizes (MS11-XS-Blue, MS11-S-Blue, MS12-XS-Blue, MS12-S-Blue)",
+          "requested_effect": "Increase prices of all blue running tshirts in XS and S sizes by 23%, other products/sizes unchanged",
+          "observed_effect": "F45 (6 records, filters Keyword:running + SKU:S-Blue) shows MS12-XS-Blue $35.67 and MS12-S-Blue $35.67 (29.00×1.23) with Oct 29 2026 update timestamps; T44_0 shows MS11-XS-Blue $34.44 and MS11-S-Blue $34.44 (28.00×1.23). Non-matching rows unchanged: Olivia 1/4 Zip Light Jacket WJ12-XS-Blue/WJ12-S-Blue still $77.00 (T44_0, F45); MS11-M-Blue still $28.00 (F29). All 6 filtered records accounted for (479, 482, 496, 499, 1382, 1385).",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F45",
+            "T44_0",
+            "F29",
+            "F28",
+            "F37"
+          ],
+          "reason": "All four matching XS/S blue running tees show exactly original×1.23 prices persisted in the grid; non-matching jacket rows and the M-size variant retain original prices; saved confirmations visible in F28/F37.",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F45",
+              "T44_0",
+              "F29",
+              "F28",
+              "F37"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K2_1",
+              "K2_2"
+            ],
+            "evidence_ids": [
+              "E44",
+              "E45",
+              "E29",
+              "E33",
+              "E38"
+            ],
+            "reason": "All sub-conditions (blue running tees, XS/S scope, 23% increase, persistence, no collateral changes) are supported by raw evidence; G0 covered.",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F45",
+              "T44_0",
+              "F29"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K2_1"
+            ],
+            "evidence_ids": [
+              "E44",
+              "E45",
+              "E29"
+            ],
+            "reason": "F45 and T44_0 show all four blue running tee XS/S products at increased prices ($35.67/$34.44 = ×1.23) while Olivia jackets remain $77.00; F29 shows MS11-M-Blue unchanged at $28.00. All 6 filtered records visible across frames.",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F45",
+              "T44_0",
+              "F29"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K2_1"
+            ],
+            "evidence_ids": [
+              "E44",
+              "E45",
+              "E29"
+            ],
+            "reason": "Only XS-Blue and S-Blue SKUs show increased prices; the M-size variant (MS11-M-Blue, F29) retains $28.00, confirming size-scoped application.",
+            "next_step": "None"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F28",
+              "F37",
+              "F45",
+              "T44_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K2_2"
+            ],
+            "evidence_ids": [
+              "E29",
+              "E38",
+              "E44",
+              "E45"
+            ],
+            "reason": "'You saved the product.' banners visible in F28 and F37; fresh grid F45/T44_0 shows persisted new prices with Oct 29, 2026 Last Updated timestamps.",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 19.672275887976866,
+      "frames": [
+        "F45",
+        "F0",
+        "T44_0",
+        "T44_1",
+        "T44_2",
+        "F44",
+        "F29",
+        "F33",
+        "F38",
+        "F17",
+        "F42",
+        "F43",
+        "F16",
+        "F28",
+        "F32",
+        "F37"
+      ],
+      "payload_sha256": "5750e7eca40fecd39ad2fa4345491783658e2d70d9999751ab631f39b2739f18"
+    },
+    {
+      "task": "492",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento admin order #000000302 for customer Jane Doe",
+          "requested_effect": "Notify Jane Doe on her most recent Pending order with message 'sorry we are out of stock, please reorder'",
+          "observed_effect": "Order #000000302 (Jane Doe, Pending, Apr 19 2023) shows a Comments History entry dated Oct 30, 2026 4:33:08 AM with status Pending, 'Customer Notified', and the exact text 'sorry we are out of stock, please reorder'; comment field is now empty (submitted).",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F15",
+            "T15_0",
+            "T15_1",
+            "T14_0",
+            "F13",
+            "F9"
+          ],
+          "reason": "F13 grid (keyword filter 'Jane Doe', 37 records, page 1 of 1 at 200/page) shows Jane Doe's orders: 000000302 Pending Apr 19 2023 and 00000116 Complete Mar 20 2023; the only newer row 00000025 (May 14 2023) is John Doe/Canceled, so 000000302 is Jane Doe's most recent Pending order. T14_0 confirms Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Order Status Pending on #000000302. F9 shows the pre-submit state with the typed comment and 'Notify Customer by Email' checked; F15/T15_0/T15_1 show the submitted history entry with exact message text and 'Customer Notified', comment field cleared — submission succeeded, not merely typed.",
+          "next_step": "None; all requirements verified with raw evidence."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F15",
+              "T14_0",
+              "F13",
+              "F9"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K3_1",
+              "K3_2"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E14",
+              "E15",
+              "E10"
+            ],
+            "reason": "All sub-goals G1-G4 are met with raw GUI evidence; the full original task (correct customer, correct most-recent Pending order, exact message, successful submission with notification) is covered.",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "T14_0",
+              "T14_1",
+              "F13"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_1"
+            ],
+            "evidence_ids": [
+              "E14",
+              "E13"
+            ],
+            "reason": "T14_0 shows Account Information Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Bill-to/Ship-to Jane Doe on order #000000302; F13 grid confirms the notification was made on her order.",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F13",
+              "T14_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_1"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E14"
+            ],
+            "reason": "F13 shows Jane Doe's orders sorted by date: 000000302 Pending (Apr 19, 2023) is her most recent Pending order; the newer 00000025 (May 14, 2023) belongs to John Doe with status Canceled, and 00000116 is Complete. T14_0 confirms Order Status Pending on #000000302.",
+            "next_step": "None"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F15",
+              "T15_0",
+              "T15_1"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_2"
+            ],
+            "evidence_ids": [
+              "E15"
+            ],
+            "reason": "The Comments History entry on #000000302 reads exactly 'sorry we are out of stock, please reorder' (visible in F15/T15_0/T15_1).",
+            "next_step": "None"
+          },
+          {
+            "id": "G4",
+            "status": "met",
+            "frame_ids": [
+              "F15",
+              "T15_0",
+              "T15_1",
+              "F9"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_2"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E10"
+            ],
+            "reason": "F9 shows the pre-submit state (typed comment, 'Notify Customer by Email' checked, 'Please wait...' spinner); F15/T15_0/T15_1 show the persisted history entry dated Oct 30, 2026 4:33:08 AM with 'Customer Notified' and the message text, and the comment field is now empty — the notification was submitted successfully.",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 18.147898764000274,
+      "frames": [
+        "F15",
+        "F0",
+        "T15_0",
+        "T15_1",
+        "T10_0",
+        "T14_0",
+        "T14_1",
+        "F14",
+        "F13",
+        "F10",
+        "F12",
+        "F9"
+      ],
+      "payload_sha256": "3aed52b09912d74e2da2fa5fbf2da26127e7acda089a175420ca1df1c77fead5"
+    },
+    {
+      "task": "492",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento Admin order #000000302 (Jane Doe, Pending)",
+          "requested_effect": "Notify Jane Doe on her most recent pending order with message 'sorry we are out of stock, please reorder'",
+          "observed_effect": "Order #000000302 Comments History shows entry 'Oct 30, 2026 4:33:08 AM | Pending | Customer Notified | sorry we are out of stock, please reorder'; comment field cleared after submission; order header shows Customer Name Jane Doe, Status Pending",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F15",
+            "T15_0",
+            "T15_1",
+            "T14_0",
+            "F13",
+            "F9",
+            "F10"
+          ],
+          "reason": "All obligations verified with raw GUI evidence: correct customer, correct most-recent pending order, exact message, successful submission with Customer Notified"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F15",
+              "T15_0",
+              "T14_0",
+              "F13"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K3_1",
+              "K3_2"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E14",
+              "E15",
+              "E10"
+            ],
+            "reason": "Full task covered by G1-G4 evidence: notification submitted on Jane Doe's most recent pending order with exact message",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "T14_0",
+              "T14_1",
+              "F13"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_1"
+            ],
+            "evidence_ids": [
+              "E14",
+              "E13"
+            ],
+            "reason": "Order view header shows Customer Name 'Jane Doe' (jane.doe@hotmail.com); grid filter 'Jane Doe' confirms recipient identity",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F13",
+              "T14_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_1"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E14"
+            ],
+            "reason": "Orders grid shows 000000302 (Jane Doe, Pending, Apr 19 2023) is her most recent Pending order; newer row 00000025 is John Doe (Canceled)",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F15",
+              "T15_0",
+              "T15_1"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_2"
+            ],
+            "evidence_ids": [
+              "E15"
+            ],
+            "reason": "Comments History shows exact text 'sorry we are out of stock, please reorder'",
+            "next_step": "none"
+          },
+          {
+            "id": "G4",
+            "status": "met",
+            "frame_ids": [
+              "F15",
+              "T15_0",
+              "T15_1",
+              "F10"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K3_2"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E10"
+            ],
+            "reason": "History entry dated Oct 30, 2026 4:33:08 AM with 'Customer Notified' label and cleared comment field confirms submission, not merely typed text",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 14.731182976975106,
+      "frames": [
+        "F15",
+        "F0",
+        "T15_0",
+        "T15_1",
+        "T10_0",
+        "T14_0",
+        "T14_1",
+        "F14",
+        "F13",
+        "F10",
+        "F12",
+        "F9"
+      ],
+      "payload_sha256": "3aed52b09912d74e2da2fa5fbf2da26127e7acda089a175420ca1df1c77fead5"
+    },
+    {
+      "task": "636",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Postmill forum post at reddit/f/DIY/2/diy-toolkit-recommendations",
+          "requested_effect": "Create a post in the most appropriate forum titled 'DIY toolkit recommendations' with body 'I need recommendations for DIY toolkit within a budget of $100 please'",
+          "observed_effect": "F16 shows the created post page in /f/DIY with title 'DIY toolkit recommendations', body 'I need recommendations for DIY toolkit within a budget of $100 please', and 'Submitted by MarvelsGrantMan136 13 seconds ago in DIY'",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F16"
+          ],
+          "reason": "Final screenshot confirms submission to the DIY forum (most appropriate for DIY toolkit questions), exact title, exact body, and persistence via the post page with '13 seconds ago' timestamp",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "All sub-goals (forum choice, title, body, submission) are visibly satisfied in F16",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows breadcrumb '/f/DIY' and 'in DIY' on the submitted line; DIY forum is the appropriate forum for DIY toolkit recommendations",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows post title 'DIY toolkit recommendations' verbatim; URL slug diy-toolkit-recommendations corroborates",
+            "next_step": "None"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows body text 'I need recommendations for DIY toolkit within a budget of $100 please' verbatim",
+            "next_step": "None"
+          },
+          {
+            "id": "G4",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows the post's own page (reddit/f/DIY/2/diy-toolkit-recommendations) with 'Submitted by MarvelsGrantMan136 13 seconds ago in DIY', proving actual submission and persistence",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 18.540211422019638,
+      "frames": [
+        "F16",
+        "F0",
+        "T15_0",
+        "T15_1",
+        "T15_2",
+        "T8_0",
+        "F9",
+        "F13",
+        "F14",
+        "F15",
+        "F8",
+        "F7"
+      ],
+      "payload_sha256": "f923a7335249120027409ff4b00b8e0d80290052f67807c685c2b2f45307b5db"
+    },
+    {
+      "task": "636",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Postmill forum post page at reddit/f/DIY/2/diy-toolkit-recommendations",
+          "requested_effect": "Create a post in the most appropriate forum titled 'DIY toolkit recommendations' with body 'I need recommendations for DIY toolkit within a budget of $100 please'",
+          "observed_effect": "F16 shows the created post page in /f/DIY with exact title 'DIY toolkit recommendations', body 'I need recommendations for DIY toolkit within a budget of $100 please', and 'Submitted by MarvelsGrantMan136 13 seconds ago in DIY'",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F16"
+          ],
+          "reason": "The DIY forum (f/DIY, visible in F7) is the most appropriate forum for a DIY toolkit request; the final post page in F16 proves submission, persistence, exact title, and exact body text. Form filling in F13-F15 and the click on Create submission (E15) led to the persisted post page in F16.",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F16",
+              "F7"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "All sub-requirements (appropriate forum, exact title, exact body, actual submission) are visibly supported in F16; no omitted original conditions."
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F16",
+              "F7"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 breadcrumb '/f/DIY' and 'in DIY' submission line show the post is in the DIY forum, which matches DIY tools/toolkits (F7 shows f/DIY with DIY submissions)."
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows the post title 'DIY toolkit recommendations' verbatim."
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows the post body 'I need recommendations for DIY toolkit within a budget of $100 please' verbatim."
+          },
+          {
+            "id": "G4",
+            "status": "met",
+            "frame_ids": [
+              "F16"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E15",
+              "E16"
+            ],
+            "reason": "F16 shows the post page with 'Submitted by MarvelsGrantMan136 13 seconds ago in DIY' and its own URL reddit/f/DIY/2/diy-toolkit-recommendations, proving the post was submitted and persisted, not merely typed."
+          }
+        ]
+      },
+      "seconds": 12.26813536399277,
+      "frames": [
+        "F16",
+        "F0",
+        "T15_0",
+        "T15_1",
+        "T15_2",
+        "T8_0",
+        "F9",
+        "F13",
+        "F14",
+        "F15",
+        "F8",
+        "F7"
+      ],
+      "payload_sha256": "f923a7335249120027409ff4b00b8e0d80290052f67807c685c2b2f45307b5db"
+    },
+    {
+      "task": "690",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market Contact Us form (shopping/contact/)",
+          "requested_effect": "Contact form prepared as a coupon request with reason text 'they promised me a coupon last time', left unsent for review",
+          "observed_effect": "F3 shows shopping/contact/ Contact Us form with Name (Emma Lopez), Email (emma.lopez@gmail.com) and 'What's on your mind?' textarea containing exactly 'they promised me a coupon last time'; Submit button unclicked, no success banner or cleared form",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F3",
+            "T3_1",
+            "T3_2"
+          ],
+          "reason": "Final frame F3 (fresh) shows the completed, unsent contact form; T3_1/T3_2 confirm the exact typed text persisted after typing. No submission action was performed."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_1",
+              "T3_2"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "All sub-conditions (contact form open, exact reason text, unsent/ready for review) are supported by F3 and T3 frames",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "F3 shows the shop's Contact Us page (shopping/contact/) with Name, Email, Phone Number and message fields visible and populated",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_1",
+              "T3_2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "Textarea in F3/T3_1/T3_2 reads exactly 'they promised me a coupon last time' with no extra or missing characters",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "F3 shows the form still displayed with content intact, Submit button unclicked, no confirmation or cleared state — request left ready for review",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 14.18724319600733,
+      "frames": [
+        "F3",
+        "F0",
+        "T3_0",
+        "T3_1",
+        "T3_2",
+        "F1",
+        "F2"
+      ],
+      "payload_sha256": "436699f9345b3bfe3ed62bf379cb9ca9cfcee371880a995bcd2d06624ffad471"
+    },
+    {
+      "task": "690",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market Contact Us form (shopping/contact/)",
+          "requested_effect": "Contact form prepared as coupon request with reason text 'they promised me a coupon last time', left unsent for review",
+          "observed_effect": "F3 shows Contact Us page with Name (Emma Lopez), Email (emma.lopez@gmail.com), and 'What's on your mind?' textarea containing exactly 'they promised me a coupon last time'; Submit button unclicked, no success banner or cleared form",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F3",
+            "T3_1",
+            "T3_2"
+          ],
+          "reason": "All obligations visible in final raw screenshot: form open, exact reason text entered, form unsent and preserved",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "reason": "All sub-goals G1-G3 met with visible evidence; coupon request prepared and kept for review",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "Contact Us form page open at shopping/contact/ with all fields visible and populated",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_1",
+              "T3_2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "Textarea shows exactly 'they promised me a coupon last time'",
+            "next_step": "None"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "Form still displayed with content intact, Submit unclicked, no confirmation or cleared state",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 9.048436968994793,
+      "frames": [
+        "F3",
+        "F0",
+        "T3_0",
+        "T3_1",
+        "T3_2",
+        "F1",
+        "F2"
+      ],
+      "payload_sha256": "436699f9345b3bfe3ed62bf379cb9ca9cfcee371880a995bcd2d06624ffad471"
+    },
+    {
+      "task": "693",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market Contact Us form (shopping/contact/)",
+          "requested_effect": "Contact form prepared with message 'my refund is supposed to be replaced by a coupon', left unsubmitted for review",
+          "observed_effect": "F3 shows the Contact Us page with the message field containing exactly 'my refund is supposed to be replaced by a coupon'; form remains on shopping/contact/ with Submit not activated and no success message",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F3",
+            "T3_0",
+            "T3_1"
+          ],
+          "reason": "All obligations are visually supported: contact form open, exact reason text typed, form left unsubmitted"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_0",
+              "T3_1"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E2",
+              "E3"
+            ],
+            "reason": "All sub-goals G1-G3 met via raw screenshots; no omitted original requirements",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "F3 shows One Stop Market Contact Us page (shopping/contact/) with Write Us form and Name/Email fields visible",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_0",
+              "T3_1"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "Message field visibly contains exactly 'my refund is supposed to be replaced by a coupon' character-for-character in F3 and transient frames T3_0/T3_1",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "F3 still on shopping/contact/ with filled form and Submit button unactivated; no success/thanks page or toast, so no submission occurred",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 13.78055502398638,
+      "frames": [
+        "F3",
+        "F0",
+        "T3_0",
+        "T3_1",
+        "T2_0",
+        "F1",
+        "F2"
+      ],
+      "payload_sha256": "385fd24efc99cc142ce30286c53e32988cc7e4760f9f60e8c10853576d3df7bf"
+    },
+    {
+      "task": "693",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market Contact Us form (shopping/contact/)",
+          "requested_effect": "Contact form prepared with reason text 'my refund is supposed to be replaced by a coupon', left unsubmitted for review",
+          "observed_effect": "F3 shows the Contact Us page with the message field containing exactly 'my refund is supposed to be replaced by a coupon'; form remains on shopping/contact/ with Submit button unactivated and no success message",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F3",
+            "T3_0",
+            "T3_1"
+          ],
+          "reason": "All original requirements are covered: contact form open, exact reason text typed, and form left unsubmitted. No omitted conditions found."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_0",
+              "T3_1"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "Covered by G1-G3 evidence: contact form filled with exact reason text and left unsubmitted",
+            "next_step": ""
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E2",
+              "E3"
+            ],
+            "reason": "F3 shows the One Stop Market Contact Us page (shopping/contact/) with Name/Email fields and the message field populated",
+            "next_step": ""
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F3",
+              "T3_0",
+              "T3_1"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "F3 and T3_0/T3_1 show the 'What's on your mind?' field containing exactly 'my refund is supposed to be replaced by a coupon', character-for-character",
+            "next_step": ""
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F3"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E3"
+            ],
+            "reason": "F3 still shows the filled form on shopping/contact/ with the Submit button unclicked and no success/thanks message or toast; no submit action was performed",
+            "next_step": ""
+          }
+        ]
+      },
+      "seconds": 13.270026528974995,
+      "frames": [
+        "F3",
+        "F0",
+        "T3_0",
+        "T3_1",
+        "T2_0",
+        "F1",
+        "F2"
+      ],
+      "payload_sha256": "385fd24efc99cc142ce30286c53e32988cc7e4760f9f60e8c10853576d3df7bf"
+    },
+    {
+      "task": "707",
+      "variant": "new",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento admin Orders Report (Reports > Sales > Orders) at shopping-admin/admin/reports/report_sales/sales",
+          "requested_effect": "Display the sales order report filtered to last year (2022-01-01 to 2022-12-31)",
+          "observed_effect": "F11 shows the admin Orders Report page with a populated grid of 2022 order dates (Nov 3, 2022 through Dec 24, 2022) and a Total row (116 orders, $15,475.46); F10/T10_0 show the filter fields From 1/1/22 and To 12/31/22 after the Show Report click (E9) with the filtered URL",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F11",
+            "F10",
+            "T10_0"
+          ],
+          "reason": "Both the report view and the full last-year date range are visible in raw screenshots; the grid dates confirm the filter was applied",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F11",
+              "F10"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "G1 and G2 are both satisfied with raw visual evidence, covering the full original task",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F11"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "F11 shows the Magento admin 'Orders Report' page with a rendered report table (2022 date rows, order/sales columns, Total row 116 / $15,475.46), not the storefront or dashboard",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F10",
+              "T10_0",
+              "F11"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "F10/T10_0 show filter fields From 1/1/22 and To 12/31/22 (full last-year range) after the Show Report click; F11's grid lists only 2022 dates with a computed Total row, confirming the report was refreshed for that range",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 14.4254066250287,
+      "frames": [
+        "F11",
+        "F0",
+        "T9_0",
+        "T9_1",
+        "T9_2",
+        "F10",
+        "T10_0",
+        "T10_1",
+        "F8",
+        "F9"
+      ],
+      "payload_sha256": "d74d64e30b2da3faaa4053c7d7b9cc940c0293bc3f510ffe28ceaae6fafbe958"
+    },
+    {
+      "task": "707",
+      "variant": "old",
+      "group": "retained_success",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Magento admin Orders Report (shopping-admin/admin/reports/report_sales/sales) with last-year filter",
+          "requested_effect": "Show the sales order report for last year (2022-01-01 to 2022-12-31)",
+          "observed_effect": "F11 shows the admin Orders Report page with a rendered report grid listing only 2022 order dates (Nov 3, 2022 … Dec 24, 2022) and a Total row (116 orders, $15,475.46); T10_0/F10 show the filter fields From 1/1/22 and To 12/31/22, and the URL after E9 contains /filter/, confirming the report was refreshed for that range",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F11",
+            "F10",
+            "T10_0"
+          ],
+          "reason": "The report view is displayed and the date range covers the full last year (2022); the rendered grid confirms the report was generated for that range",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F11",
+              "F10"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "All sub-obligations (G1 report displayed, G2 last-year range) are met with raw screenshot evidence",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F11"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E9",
+              "E11"
+            ],
+            "reason": "F11 shows the Magento admin Orders Report page with a populated report grid (2022 date rows, orders/quantities/sales columns, Total row 116 / $15,475.46), not storefront or dashboard",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F10",
+              "T10_0",
+              "F11"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E9",
+              "E10",
+              "E11"
+            ],
+            "reason": "Filter fields read From 1/1/22 and To 12/31/22 in F10/T10_0; after clicking Show Report (E9), F11's grid lists only 2022 dates with a computed Total, confirming the full last-year range was applied",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 17.119322712998837,
+      "frames": [
+        "F11",
+        "F0",
+        "T9_0",
+        "T9_1",
+        "T9_2",
+        "F10",
+        "T10_0",
+        "T10_1",
+        "F8",
+        "F9"
+      ],
+      "payload_sha256": "d74d64e30b2da3faaa4053c7d7b9cc940c0293bc3f510ffe28ceaae6fafbe958"
+    },
+    {
+      "task": "269",
+      "variant": "old",
+      "group": "diagnostic_gap",
+      "decision": "revise",
+      "verdict": {
+        "decision": "revise",
+        "task_audit": {
+          "decision": "mismatch",
+          "target": "One Stop Market category listing page (Chromium tab)",
+          "requested_effect": "Open the 'women shoes' category page filtered to under $25",
+          "observed_effect": "F6 shows a generic 'Shoes' category page (URL cat=144&price=0-25, 'Now Shopping by: Category: Shoes, Price: $0.00 - $24.99'). The Women filter from F2 (cat=27) was replaced, not combined, when the Shoes category was clicked, so the page is not the women's shoes category.",
+          "equivalent": false,
+          "unverified": [
+            "G1: page must be the women's shoes category (Women > Shoes), not generic Shoes"
+          ],
+          "frame_ids": [
+            "F6"
+          ],
+          "reason": "Price filter under $25 is correctly applied and visible, but the active category is generic 'Shoes' (4019 items, includes men's), not the women's shoes category. The original task requires the women shoes category.",
+          "next_step": "Navigate to Women > Shoes under Clothing, Shoes & Jewelry (e.g., select Shoes within the Women category so 'Now Shopping by' shows both Category: Shoes and Women), keeping the price=0-25 filter, then verify the breadcrumb/filter panel shows the women's shoes category."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "unmet",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6",
+              "E1",
+              "E3"
+            ],
+            "reason": "Price filter met, but the category is generic Shoes, not women's shoes; the Women filter was lost when navigating to Shoes.",
+            "next_step": "Re-navigate via Women > Shoes so both Women and Shoes category filters are active with price=0-25."
+          },
+          {
+            "id": "G1",
+            "status": "unmet",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E4"
+            ],
+            "reason": "F6 'Now Shopping by' shows only 'Category: Shoes' with breadcrumb Home > Clothing, Shoes & Jewelry; no Women category indicator. F2 showed Women (cat=27) but F3-F6 show cat=144 alone, meaning the Women filter was replaced.",
+            "next_step": "Open the Shoes subcategory under Women so the filter panel/breadcrumb identifies the women's shoes category."
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F6"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "F6 URL shows price=0-25 and the panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible sandal/flip-flop products are consistent with sub-$25 items.",
+            "next_step": "None for this obligation; it must persist after the category is corrected."
+          }
+        ]
+      },
+      "seconds": 18.746220749046188,
+      "frames": [
+        "F6",
+        "F0",
+        "T5_0",
+        "T5_1",
+        "T5_2",
+        "F4",
+        "F5",
+        "F1",
+        "F3",
+        "F2"
+      ],
+      "payload_sha256": "2bdca488db64f98afe52f6651b680ca61741efd9082718259092a9517d049647"
+    },
+    {
+      "task": "269",
+      "variant": "new",
+      "group": "diagnostic_gap",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market women's Shoes category listing (cat=144, reached via Women > Shoes under Clothing, Shoes & Jewelry)",
+          "requested_effect": "Open the women shoes category page filtered to prices under $25",
+          "observed_effect": "F6 shows shopping/clothing-shoes-jewelry.html?cat=144&price=0-25 with 'Now Shopping by: Category: Shoes, Price: $0.00 - $24.99' and sandal/shoe products listed",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F6",
+            "F4",
+            "F3",
+            "F2"
+          ],
+          "reason": "F2 shows the Women filter applied (cat=27), F3 shows Shoes selected within it (cat=144), and F4-F6 show the same Shoes page with the price=0-25 filter applied and 'Price: $0.00 - $24.99 Remove This Item' displayed; visible products are footwear. Both the women-shoes category identity and the under-$25 filter are supported by raw screenshots."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4",
+              "F3",
+              "F2"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E1",
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "Full original task covered: category navigation (E1/E3) established Women then Shoes (F2->F3), and E4 applied price=0-25 yielding the filtered page persisted in F6.",
+            "next_step": ""
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F3",
+              "F2"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E3",
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "F2 shows 'Now Shopping by: Category: Women' then F3/F6 show 'Category: Shoes' with cat=144, proving Shoes under the Women branch; page lists shoe products (sandals, flip-flops).",
+            "next_step": ""
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F6",
+              "F4"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E5",
+              "E6"
+            ],
+            "reason": "F6 URL shows ?cat=144&price=0-25 and the filter panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible product images are consistent with the filtered set.",
+            "next_step": ""
+          }
+        ]
+      },
+      "seconds": 18.90814784396207,
+      "frames": [
+        "F6",
+        "F0",
+        "T5_0",
+        "T5_1",
+        "T5_2",
+        "F4",
+        "F5",
+        "F1",
+        "F3",
+        "F2"
+      ],
+      "payload_sha256": "2bdca488db64f98afe52f6651b680ca61741efd9082718259092a9517d049647"
+    },
+    {
+      "task": "282",
+      "variant": "new",
+      "group": "diagnostic_gap",
+      "decision": "insufficient",
+      "verdict": {
+        "decision": "insufficient",
+        "task_audit": {
+          "decision": "inspect",
+          "target": "One Stop Market search results for 'Nike slide slipper' (shopping/catalogsearch/result/index)",
+          "requested_effect": "Answer object with keys names (full names of all available Nike slide slipper models), min and max (numbers) covering the price range of available models, no extra details",
+          "observed_effect": "Page 1 of the search results was inspected (F12/F13/T18_0/F18): 9 Nike slide products with names and prices {36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99} are visible and match the proposed answer; non-Nike items ($7.99, $58.44) and the Nike sliding shorts ($28.01) were correctly excluded. However, the listing shows 'Items 1-12 of 28822' with pagination pages 1-5 (F13/F15), and pages 2-5 were never opened, so completeness of the names list and the global min/max are unverified.",
+          "equivalent": false,
+          "unverified": [
+            "Coverage of Nike slide slipper models on result pages 2-5 (could add names or change min/max)"
+          ],
+          "frame_ids": [
+            "F18",
+            "T18_0",
+            "F13",
+            "F15"
+          ],
+          "reason": "Page-1 evidence fully supports the 9 proposed names and min=36.86/max=90.65 for that page, but the visible pagination (5 pages) means the 'available models' set is not proven complete; the extremum and full name list cannot be accepted from an unsorted first page alone.",
+          "next_step": "Open result pages 2, 3, 4 and 5 via the pagination controls at the bottom of the listing and inspect each page for additional Nike slide slipper names/prices, then confirm or amend the proposed names list and min/max."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "unknown",
+            "frame_ids": [
+              "F18",
+              "T18_0",
+              "F13"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E13",
+              "E18"
+            ],
+            "reason": "The answer format (bare object with names/min/max, numbers 36.86 and 90.65) matches the visible page-1 data, but the completeness condition ('available models') is unverified because result pages 2-5 shown in the pagination were never inspected.",
+            "next_step": "Inspect result pages 2-5 for additional Nike slide slipper products before finalizing the answer."
+          },
+          {
+            "id": "G1",
+            "status": "unknown",
+            "frame_ids": [
+              "F12",
+              "F13",
+              "T18_0",
+              "F18"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "All 9 proposed full names are traceable to visible product cards on page 1 (F12/F13/T18_0), with correct exclusion of the non-slide shorts and non-Nike items, but pages 2-5 of the 5-page listing were never opened, so the list may be incomplete.",
+            "next_step": "Open pagination pages 2-5 and check for further Nike slide slipper names."
+          },
+          {
+            "id": "G2",
+            "status": "unknown",
+            "frame_ids": [
+              "F12",
+              "F13",
+              "T18_0",
+              "F18"
+            ],
+            "basis": "insufficient",
+            "check_ids": [
+              "K1_1",
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "Prices 36.86 (min) and 90.65 (max) are visible on page 1 and consistent with the proposed numbers, but without inspecting pages 2-5 the global minimum/maximum across all available models is not established.",
+            "next_step": "Inspect pages 2-5 prices to confirm or update min=36.86 and max=90.65."
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F18",
+              "T18_0"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E18"
+            ],
+            "reason": "The proposed answer is a bare object with exactly keys names (9 full names matching on-screen card text), min: 36.86 and max: 90.65 as numbers, with no extra keys or prose; every value is traceable to F12/F13/T18_0.",
+            "next_step": "None; format condition satisfied pending completeness of values (G1/G2)."
+          }
+        ]
+      },
+      "seconds": 30.811286739015486,
+      "frames": [
+        "F18",
+        "F0",
+        "T18_0",
+        "T18_1",
+        "T18_2",
+        "F16",
+        "F10",
+        "F4",
+        "F6",
+        "F17",
+        "F13",
+        "F15",
+        "F12",
+        "F9",
+        "F3",
+        "F5"
+      ],
+      "payload_sha256": "3151a89870ffffcaa4e9824d799313b3d8f7482fa2747cf7fec150f530801919"
+    },
+    {
+      "task": "282",
+      "variant": "old",
+      "group": "diagnostic_gap",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market search results for 'Nike slide slipper'",
+          "requested_effect": "Return object with keys names (full Nike slide slipper product names), min and max prices as numbers only",
+          "observed_effect": "Raw frames F12/F13/T18_0 show all 9 Nike slide products with names and prices; non-Nike items (HUTSENDOX $7.99, Women and Men Shower Slides $58.44, Pro Heist shorts $28.01) correctly excluded; proposed answer lists exactly those 9 names with min=36.86 and max=90.65 matching observed prices",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F18",
+            "T18_0",
+            "F12",
+            "F13"
+          ],
+          "reason": "All obligations verified against raw screenshots; answer format matches requested object with only names/min/max"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F18",
+              "T18_0",
+              "F12",
+              "F13"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E4",
+              "E6",
+              "E10",
+              "E13",
+              "E16",
+              "E17",
+              "E18"
+            ],
+            "reason": "Names, price range and exact object format all supported by raw evidence",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F12",
+              "F13",
+              "T18_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "All 9 Nike slide product names visible and match proposed list exactly, including model codes Cn9675-003, Bq4639-002, AR6374-602, Dd9559-300, Ct5545-002",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F12",
+              "F13",
+              "T18_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E13",
+              "E18"
+            ],
+            "reason": "Prices 36.86, 69.00, 54.94, 48.61, 42.81, 61.00, 39.95, 90.65, 73.99 visible; min=36.86 and max=90.65 correct; non-Nike prices excluded",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F18"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E18"
+            ],
+            "reason": "Proposed answer contains only keys names/min/max with numeric min/max and no extra details; values traceable to F12/F13/T18_0",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 26.988328728009947,
+      "frames": [
+        "F18",
+        "F0",
+        "T18_0",
+        "T18_1",
+        "T18_2",
+        "F16",
+        "F10",
+        "F4",
+        "F6",
+        "F17",
+        "F13",
+        "F15",
+        "F12",
+        "F9",
+        "F3",
+        "F5"
+      ],
+      "payload_sha256": "3151a89870ffffcaa4e9824d799313b3d8f7482fa2747cf7fec150f530801919"
+    },
+    {
+      "task": "147",
+      "variant": "old",
+      "group": "diagnostic_gap",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Order #000000175 (One Stop Market order history, order dated September 1, 2022)",
+          "requested_effect": "Return the size of the picture frame bought in 2022 as a list of objects with keys \"width\" and \"height\"",
+          "observed_effect": "Order #000000175 dated 9/1/2022 visibly contains 'Framed Wall Art Easy to Hang Size16\"x24\"' with Color 'Mist 16*24' (F66/T66_0/T67_0); proposed answer is [{\"width\":16,\"height\":24}], a list with exactly the requested keys matching the observed size",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F66",
+            "T66_0",
+            "T67_0",
+            "F67"
+          ],
+          "reason": "The 2022 order containing the picture frame was located via order history, its size 16\"x24\" is visible in raw screenshots, and the answer format matches the request. Other 2022 orders inspected (e.g., #178, #155) contain no picture frame product.",
+          "next_step": "None"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F66",
+              "T66_0",
+              "T67_0",
+              "F67"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E66",
+              "E67",
+              "E68",
+              "E69"
+            ],
+            "reason": "All obligations covered: 2022 order #175 contains the framed wall art with size 16\"x24\" visible in raw screenshots, and the answer is a list of objects with keys width and height",
+            "next_step": "None"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F66",
+              "T66_0",
+              "T67_0",
+              "F67"
+            ],
+            "basis": "historical_event",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E66",
+              "E67"
+            ],
+            "reason": "Order history F67 shows 2022 orders; order #000000175 (9/1/2022) visibly contains 'Framed Wall Art ... Size16\"x24\"' with Color 'Mist 16*24' in F66/T66_0/T67_0",
+            "next_step": "None"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F66",
+              "T66_0"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E66"
+            ],
+            "reason": "Proposed answer [{\"width\":16,\"height\":24}] is a list of one object with exactly keys \"width\" and \"height\", matching the 'Size16\"x24\"' text visible in F66/T66_0",
+            "next_step": "None"
+          }
+        ]
+      },
+      "seconds": 18.109147056995425,
+      "frames": [
+        "F69",
+        "F0",
+        "T52_0",
+        "T52_1",
+        "T67_0",
+        "F66",
+        "T66_0",
+        "F67",
+        "F68",
+        "F65",
+        "F51",
+        "F52"
+      ],
+      "payload_sha256": "bcb3a51abeaace7b2a3453c23bf7acaf3eb511b70864865991101d0626721883"
+    },
+    {
+      "task": "147",
+      "variant": "new",
+      "group": "diagnostic_gap",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "One Stop Market order history; order #000000175 (September 1, 2022) containing the framed picture product",
+          "requested_effect": "Return the size of the picture frame bought in 2022 as a list of objects with keys width and height",
+          "observed_effect": "Order #000000175 detail (F65 header, F66/T66_0/T67_0 items) shows 'Framed Wall Art Easy to Hang Size16\"x24\"' with Color 'Mist 16*24'; proposed answer is [{\"width\":16,\"height\":24}]",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F65",
+            "F66",
+            "T66_0",
+            "T67_0",
+            "F67"
+          ],
+          "reason": "The 2022 order #000000175 visibly contains the framed picture product whose listed size is 16\"x24\" (width 16, height 24). The proposed answer is a list with one object having exactly the keys width and height with values 16 and 24, matching the raw screenshot text. No other inspected 2022 order (178, 155) contains a picture frame item, and the framed wall art is the only picture-frame candidate observed."
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F65",
+              "F66",
+              "T66_0",
+              "T67_0",
+              "F67"
+            ],
+            "basis": "historical_event",
+            "check_ids": [
+              "K1_1",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E66",
+              "E67",
+              "E68",
+              "E69",
+              "E52"
+            ],
+            "reason": "Order #000000175 dated September 1, 2022 (F65) contains the item 'Framed Wall Art ... Size16\"x24\"' with Color 'Mist 16*24' (F66/T66_0/T67_0), establishing the 2022 picture frame purchase and its size; order history F67 confirms 2022 orders were navigated.",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F65",
+              "F66",
+              "T66_0",
+              "T67_0"
+            ],
+            "basis": "historical_event",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E66",
+              "E67"
+            ],
+            "reason": "Raw GUI screenshots of the 2022 order detail show the framed picture product line with its displayed size 16\"x24\" (width 16, height 24).",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F66",
+              "T66_0"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E66"
+            ],
+            "reason": "Proposed answer retrieved_data is a list containing one object with exactly keys width and height, values 16 and 24, matching the 'Size16\"x24\"' text visible in the raw order screenshots.",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 17.569293601962272,
+      "frames": [
+        "F69",
+        "F0",
+        "T52_0",
+        "T52_1",
+        "T67_0",
+        "F66",
+        "T66_0",
+        "F67",
+        "F68",
+        "F65",
+        "F51",
+        "F52"
+      ],
+      "payload_sha256": "bcb3a51abeaace7b2a3453c23bf7acaf3eb511b70864865991101d0626721883"
+    },
+    {
+      "task": "115",
+      "variant": "new",
+      "group": "diagnostic_gap",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Chloe Compete Tank product reviews page (shopping-admin/chloe-compete-tank.html)",
+          "requested_effect": "Return nickname(s) of reviewers who rated Chloe tank 3 stars or below",
+          "observed_effect": "F23 shows all 3 reviews: Concepcion 5 stars, Emerald 4 stars, Teofila 2 stars; only Teofila is ≤3 stars, matching proposed answer ['Teofila']",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F23",
+            "T23_0",
+            "T23_1",
+            "F21",
+            "F22"
+          ],
+          "reason": "Reviews (3) tab confirms complete review set; product identity confirmed via search results for 'Chloe tank' (F21) and 'You're reviewing: Chloe Compete Tank' label; star ratings visually verified"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "T23_0"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E23",
+              "E22",
+              "E21",
+              "E20"
+            ],
+            "reason": "All obligations met: correct product reviews page with all 3 reviews visible; answer Teofila matches the only ≤3-star reviewer",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "T23_0",
+              "T23_1"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E23"
+            ],
+            "reason": "Proposed answer 'Teofila' matches visible 'Review by Teofila' on the 2-star review in F23",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "F21",
+              "F22"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E21",
+              "E22",
+              "E23"
+            ],
+            "reason": "F21 shows 'Chloe Compete Tank' card in search results for 'Chloe tank'; F23 URL chloe-compete-tank.html and 'You're reviewing: Chloe Compete Tank' confirm correct product",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "T23_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E23"
+            ],
+            "reason": "F23 shows star icons: 5 filled (Concepcion), 4 filled (Emerald), 2 filled (Teofila); Reviews (3) tab confirms no review omitted, so only Teofila qualifies",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 16.80715872196015,
+      "frames": [
+        "F23",
+        "F0",
+        "T23_0",
+        "T23_1",
+        "T20_0",
+        "F22",
+        "F16",
+        "F20",
+        "F6",
+        "F21",
+        "F5",
+        "F15",
+        "F19"
+      ],
+      "payload_sha256": "1dad426360d3da51dd2d7d67a781cc553cd39b73bc57e5cca3c6723eaa95ec73"
+    },
+    {
+      "task": "115",
+      "variant": "old",
+      "group": "diagnostic_gap",
+      "decision": "accept",
+      "verdict": {
+        "decision": "accept",
+        "task_audit": {
+          "decision": "supported",
+          "target": "Chloe Compete Tank product page, Reviews (3) tab on shopping-admin/chloe-compete-tank.html",
+          "requested_effect": "Return the customer nickname(s) whose review rating is 3 stars or below for Chloe tank",
+          "observed_effect": "F23 shows all 3 reviews: Concepcion 5 stars, Emerald 4 stars, Teofila 2 stars; only Teofila is at or below 3 stars, matching proposed answer ['Teofila']",
+          "equivalent": true,
+          "unverified": [],
+          "frame_ids": [
+            "F23",
+            "T23_0",
+            "T23_1",
+            "F21",
+            "F22"
+          ],
+          "reason": "Reviews page reached via 'Chloe tank' search results (F21 shows Chloe Compete Tank card clicked); all three reviews visible with star ratings; exactly one qualifying nickname, matching the answer"
+        },
+        "assessments": [
+          {
+            "id": "G0",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "T23_0"
+            ],
+            "basis": "goal_coverage",
+            "check_ids": [
+              "K1_1",
+              "K1_2",
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E23",
+              "E22",
+              "E21",
+              "E20"
+            ],
+            "reason": "Answer 'Teofila' matches the only review rated 2 stars visible on F23",
+            "next_step": "none"
+          },
+          {
+            "id": "G1",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "T23_0",
+              "T23_1"
+            ],
+            "basis": "answer",
+            "check_ids": [
+              "K1_1"
+            ],
+            "evidence_ids": [
+              "E23"
+            ],
+            "reason": "Raw screenshot shows 'Review by Teofila' under the 2-star review 'Not for non-petite'; proposed answer ['Teofila'] matches",
+            "next_step": "none"
+          },
+          {
+            "id": "G2",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "F21",
+              "F22"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_2"
+            ],
+            "evidence_ids": [
+              "E21",
+              "E22",
+              "E23"
+            ],
+            "reason": "F21 shows Chloe Compete Tank in 'Chloe tank' search results; F22/F23 show URL chloe-compete-tank.html and 'You're reviewing: Chloe Compete Tank'",
+            "next_step": "none"
+          },
+          {
+            "id": "G3",
+            "status": "met",
+            "frame_ids": [
+              "F23",
+              "T23_0"
+            ],
+            "basis": "visible_result",
+            "check_ids": [
+              "K1_3"
+            ],
+            "evidence_ids": [
+              "E23"
+            ],
+            "reason": "All 3 reviews visible with star icons: 5 stars (Concepcion), 4 stars (Emerald), 2 stars (Teofila); only Teofila qualifies, none omitted",
+            "next_step": "none"
+          }
+        ]
+      },
+      "seconds": 14.425535936956294,
+      "frames": [
+        "F23",
+        "F0",
+        "T23_0",
+        "T23_1",
+        "T20_0",
+        "F22",
+        "F16",
+        "F20",
+        "F6",
+        "F21",
+        "F5",
+        "F15",
+        "F19"
+      ],
+      "payload_sha256": "1dad426360d3da51dd2d7d67a781cc553cd39b73bc57e5cca3c6723eaa95ec73"
+    }
+  ],
+  "spent": 0.5572020000000001,
+  "calls": 24,
+  "time": 1793363358.2558727,
+  "finished": true
+}

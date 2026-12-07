@@ -1,0 +1,123 @@
+{
+  "study": {
+    "name": "JZ",
+    "status": "finished_real_task_stage",
+    "budget_limit_cny": 10,
+    "results": [
+      {
+        "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+        "official_score": 1.0,
+        "error": null,
+        "executed_batches": 9,
+        "phase": "graded",
+        "agent_status": "model transport failed: ValueError; recovery attempt limit reached",
+        "task_end_reason": "agent_sentinel",
+        "wall_seconds": 1202.2785322666168,
+        "total_accounted_cny": 1.6067748000000002,
+        "model_requests": 22,
+        "solving_accounted_cny": 1.6067748000000002,
+        "solving_model_requests": 22,
+        "collaboration_learning_cny": 0.0,
+        "collaboration_learning_requests": 0,
+        "outcome_kind": "resource_limit"
+      }
+    ],
+    "started": 1793790960.3477266,
+    "current_task": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+    "accounting": [
+      {
+        "status": "reserved",
+        "calls": 1,
+        "cny": 1.1670016
+      },
+      {
+        "status": "settled",
+        "calls": 22,
+        "cny": 0.4554036
+      }
+    ],
+    "finished": 1793792206.6297095
+  },
+  "launch": {
+    "pid": 1797020,
+    "budget_cny": 10,
+    "directory": "/data/share/lizh639/jz-live-validation-20261104",
+    "repair": "restore native role/output cap compatibility; preserve all previous charges"
+  },
+  "tasks": [
+    {
+      "directory": "task-1",
+      "result": {
+        "task_id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+        "official_score": 1.0,
+        "error": null,
+        "executed_batches": 9,
+        "phase": "graded",
+        "agent_status": "model transport failed: ValueError; recovery attempt limit reached",
+        "task_end_reason": "agent_sentinel",
+        "wall_seconds": 1202.2785322666168,
+        "total_accounted_cny": 1.6067748000000002,
+        "model_requests": 22,
+        "solving_accounted_cny": 1.6067748000000002,
+        "solving_model_requests": 22,
+        "collaboration_learning_cny": 0.0,
+        "collaboration_learning_requests": 0,
+        "outcome_kind": "resource_limit"
+      },
+      "learning": {
+        "error_type": "RunStop",
+        "message": "wall-time limit reached",
+        "status": "failed"
+      },
+      "main_entries": 10,
+      "frozen_entries": 9,
+      "actual_requests": 22,
+      "calls_by_role": {
+        "converter": 3,
+        "planner": 3,
+        "critic": 1,
+        "solver": 10,
+        "monitor": 5
+      },
+      "controller": {
+        "step": 9,
+        "current": "F9",
+        "halted": "model transport failed: ValueError; recovery attempt limit reached"
+      },
+      "main_workflow": {
+        "status": "operation",
+        "cursor": "monitor",
+        "reason": null,
+        "steps": 4,
+        "role_calls": 1,
+        "solver_calls": 0
+      }
+    }
+  ],
+  "accounting": [
+    {
+      "status": "reserved",
+      "calls": 1,
+      "cny": 1.1670016
+    },
+    {
+      "status": "settled",
+      "calls": 22,
+      "cny": 0.4554036
+    }
+  ],
+  "selected_tasks": [
+    {
+      "id": "a4d98375-215b-4a4d-aee9-3d4370fccc41",
+      "instruction": "I want to have my computer automatically locked after I leaved. Can you help me?"
+    }
+  ],
+  "process_alive": false,
+  "registry": {
+    "active": "213d55bd3e273e3a51d63b138bc700e2b9dec7f174898110f609db0eab80b212",
+    "versions": 1,
+    "proposals": 0,
+    "experiences": 0,
+    "reports": 0
+  }
+}

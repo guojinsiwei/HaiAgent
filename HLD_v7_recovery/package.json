@@ -1,0 +1,18 @@
+{
+  "name": "hld-v7-outcome-recovery",
+  "version": "0.3.2-recovery.1",
+  "private": true,
+  "type": "module",
+  "description": "HLD V7 with evidence-based recovery from repeated terminal outcomes",
+  "exports": "./src/plugin.mjs",
+  "scripts": {
+    "test": "node --test verification/*.test.mjs",
+    "test:replay": "node verification/replay-paired-receipts.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.2.0-rc.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

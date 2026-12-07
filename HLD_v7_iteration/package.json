@@ -1,0 +1,17 @@
+{
+  "name": "hld-v7-iteration",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HLD V7 iteration on the d6bb49 paired TB2 release",
+  "exports": "./src/plugin.mjs",
+  "scripts": {
+    "test": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --test verification/*.test.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.2.0-rc.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

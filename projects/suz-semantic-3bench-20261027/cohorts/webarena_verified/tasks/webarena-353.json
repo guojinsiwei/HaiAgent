@@ -1,0 +1,41 @@
+{
+  "sites": [
+    "shopping"
+  ],
+  "task_id": 353,
+  "intent_template_id": 137,
+  "start_urls": [
+    "__SHOPPING__"
+  ],
+  "intent": "Go to the page showing competitive swimwear products sorted by ascending price",
+  "intent_template": "Go to the page showing {{product_category}} products sorted by {{order}} price",
+  "instantiation_dict": {
+    "product_category": "competitive swimwear",
+    "order": "ascending"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__SHOPPING__/clothing-shoes-jewelry/sport-specific-clothing/competitive-swimwear.html",
+        "query_params": {
+          "product_list_order": [
+            "price"
+          ]
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

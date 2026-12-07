@@ -1,0 +1,416 @@
+{
+  "at": "2026-11-07T06:58:12Z",
+  "launch": {
+    "pid": 4122050,
+    "at": "2026-11-07T06:52:52.166467+00:00",
+    "model": "qwen3.7-flash",
+    "source_sha256": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+    "workers": {
+      "baseline": 4122051,
+      "exploration": 4122052,
+      "local_memory": 4122053,
+      "exploration_local": 4122054,
+      "task_memory": 4122055,
+      "full": 4122056
+    },
+    "worker_sources": {
+      "baseline": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "exploration": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "local_memory": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "exploration_local": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "task_memory": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "full": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0"
+    },
+    "worker_runtime": {
+      "baseline": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/runtime",
+      "exploration": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/runtime",
+      "local_memory": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/runtime",
+      "exploration_local": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/runtime",
+      "task_memory": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/runtime",
+      "full": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/runtime"
+    },
+    "worker_environment": {
+      "baseline": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/OSWorld-official",
+      "exploration": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/OSWorld-official",
+      "local_memory": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/OSWorld-official",
+      "exploration_local": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/OSWorld-official",
+      "task_memory": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/OSWorld-official",
+      "full": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/maintenance/official-twelve/OSWorld-official"
+    },
+    "episode_concurrency": 12,
+    "per_arm_concurrency": 2,
+    "model_request_slots": 12,
+    "request_start_interval_seconds": 10,
+    "vm_boot_slots": 4,
+    "cpu_only": true,
+    "upstream_commit": "8903ebeb0efdf74331bd7dc37ed91ccbbff22317",
+    "restart_from_empty_registry": true,
+    "invalidated_archive": "/data/share/lizh639/jz-live-validation-20261104/osworld-six-qwen-20261107/protocol-v2-invalidated"
+  },
+  "groups": [
+    {
+      "arm": "baseline",
+      "coordinator_alive": true,
+      "source": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "cases": [
+        {
+          "task": "task-0001",
+          "pid": 4124364,
+          "alive": true,
+          "responses": 5,
+          "frames": 6,
+          "quota_rejections": 0,
+          "result": null
+        },
+        {
+          "task": "task-0002",
+          "pid": 4124365,
+          "alive": true,
+          "responses": 0,
+          "frames": 0,
+          "quota_rejections": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "arm": "exploration",
+      "coordinator_alive": true,
+      "source": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "cases": [
+        {
+          "task": "task-0001",
+          "pid": 4124360,
+          "alive": true,
+          "responses": 2,
+          "frames": 1,
+          "quota_rejections": 0,
+          "result": null
+        },
+        {
+          "task": "task-0002",
+          "pid": 4124361,
+          "alive": true,
+          "responses": 1,
+          "frames": 1,
+          "quota_rejections": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "arm": "local_memory",
+      "coordinator_alive": true,
+      "source": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "cases": [
+        {
+          "task": "task-0001",
+          "pid": 4124362,
+          "alive": true,
+          "responses": 0,
+          "frames": 0,
+          "quota_rejections": 0,
+          "result": null
+        },
+        {
+          "task": "task-0002",
+          "pid": 4124363,
+          "alive": true,
+          "responses": 0,
+          "frames": 0,
+          "quota_rejections": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "arm": "exploration_local",
+      "coordinator_alive": true,
+      "source": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "cases": [
+        {
+          "task": "task-0001",
+          "pid": 4124366,
+          "alive": true,
+          "responses": 2,
+          "frames": 1,
+          "quota_rejections": 0,
+          "result": null
+        },
+        {
+          "task": "task-0002",
+          "pid": 4124367,
+          "alive": true,
+          "responses": 9,
+          "frames": 3,
+          "quota_rejections": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "arm": "task_memory",
+      "coordinator_alive": true,
+      "source": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "cases": [
+        {
+          "task": "task-0001",
+          "pid": 4124348,
+          "alive": true,
+          "responses": 3,
+          "frames": 2,
+          "quota_rejections": 0,
+          "result": null
+        },
+        {
+          "task": "task-0002",
+          "pid": 4124351,
+          "alive": true,
+          "responses": 0,
+          "frames": 1,
+          "quota_rejections": 0,
+          "result": null
+        }
+      ]
+    },
+    {
+      "arm": "full",
+      "coordinator_alive": true,
+      "source": "9ad924ff05a059827d4a4d5e7adb86112dde3cbd0e693b0f229c9afea0706ce0",
+      "cases": [
+        {
+          "task": "task-0001",
+          "pid": 4124350,
+          "alive": true,
+          "responses": 0,
+          "frames": 0,
+          "quota_rejections": 0,
+          "result": null
+        },
+        {
+          "task": "task-0002",
+          "pid": 4124352,
+          "alive": true,
+          "responses": 0,
+          "frames": 1,
+          "quota_rejections": 0,
+          "result": null
+        }
+      ]
+    }
+  ],
+  "containers": [
+    {
+      "id": "2611e0db49da",
+      "worker": "4124365",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "3c256b769193",
+      "worker": "4124362",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "b8bb7b375c37",
+      "worker": "4124363",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "297b5fca96d1",
+      "worker": "4124350",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "d10f56bc2aa9",
+      "worker": "4124352",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "9cf7efcdd69d",
+      "worker": "4124351",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "1cea246b4f69",
+      "worker": "4124361",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "5b2b3de99097",
+      "worker": "4124366",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "a255d0e7996d",
+      "worker": "4124367",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "cd5b96ca7e36",
+      "worker": "4124364",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "88ffe79dc1b9",
+      "worker": "4124360",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    },
+    {
+      "id": "9d7d7ef88c4d",
+      "worker": "4124348",
+      "runtime": "runc",
+      "gpu_requests": null,
+      "devices": [
+        {
+          "PathOnHost": "/dev/kvm",
+          "PathInContainer": "/dev/kvm",
+          "CgroupPermissions": "rwm"
+        }
+      ],
+      "cpu": 4000000000,
+      "memory": 6442450944
+    }
+  ],
+  "gate": {
+    "rate_limit_until": 1794034430.0099406,
+    "next_start_at": 1794034695.2024007,
+    "last_event": 1794034689.1676755,
+    "consecutive_failures": 0,
+    "retry_at": 0,
+    "last_success": 1794034689.167679
+  },
+  "ledger": [
+    [
+      "reserved",
+      39,
+      10.916692800000002
+    ],
+    [
+      "settled",
+      1302,
+      1.2490216
+    ]
+  ],
+  "limits": [
+    [
+      "total",
+      150.0
+    ],
+    [
+      "bucket:six-qwen",
+      150.0
+    ]
+  ],
+  "cpu_only_verified": true,
+  "launcher_sha256": "d54f76bb73ba658c5acac0f35ac43c05175264d8035ae4b0596352ee979b41c4"
+}

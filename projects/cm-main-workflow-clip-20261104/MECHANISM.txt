@@ -1,0 +1,29 @@
+CM 0.9.1-dev：主工作流自进化与测试发布门控
+
+一、运行过程
+Agent 的 predict 完成观测同步后进入 execute_main_workflow。Node 控制器的 main_start / main_next / main_record 按版本固定的 agent_main 图派发单步操作。主图覆盖角色、Solver、验收、恢复和派发；Python 主机执行单项原生能力，OSWorld 执行器负责实际 GUI 动作。等待状态在真实新观测进入后恢复，当前任务固定启动版本。
+
+二、自进化过程
+任务执行积累任务型与协作型经验。任务结束的 learn_from_task 读取来源可核实的轨迹及协作线索，以当前已发布图为父版本生成候选。任务经验用于后续角色检索；协作经验帮助提出新的执行图。图属于可执行配置，由控制器解释执行。
+候选经过图合法性与来源校验、原生冻结覆盖预检、真实局部大嗨测试、独立任务验证及质量/费用门控。通过后激活新版本，供后续任务使用；验证失败则保留旧版本。后台队列、重启恢复、账本与来源隔离继续保留。
+
+三、已取消的限制
+取消每代增删节点数、操作/条件/连线修改数、编辑距离、父图落点距离、相对预算变化比例、入口与生命周期节点身份固定等CLIP约束。执行片段变化比例仅作诊断，不作为拒绝条件；配套的至少5片段要求取消。候选存储和学习输入不再包含workflow_clip或workflow_clip_constraints。
+合法候选可以更换入口，完整调整相关节点及其衔接，也可以在绝对额度内调整调用预算。变化较大可以进入评测，不能直接跳过评测发布。
+
+四、保留的执行与验证边界
+图schema要求有效连线、可达节点、终止路径、原生操作类型。每帧最多96步、16次角色、4次Solver和64次实际模型请求，主图最多64节点。计费、原生验收和观测边界不由图改写。已启用主图保持agent_main模式，主图启用或移除需要显式配置。
+覆盖检查保留至少2个不同来源的正常/失败冻结片段，阻止重复源、输入篡改和训练/评估泄漏。免费预检只重放相同输入对应的原始返回，首次新请求即停止；局部真实对照在首个GUI边界停止，不使用已分叉轨迹未来截图。当前冻结入口仍限于before_main_entry及原图yield回到其入口后的新观测，任意中间游标需要另行设计切片。
+发布依赖实际质量、误放行、开销以及独立任务结果。局部通过不能推断整个任务成功，测试不足或证据不可核实均不发布。
+
+五、关键代码
+运行时：yz_source/src/main-workflow.mjs、controller.mjs、rpc.mjs。
+主机：yz_source/python/main_workflow_execution.py、suz_agent.py。
+候选：yz_source/python/collaboration_learning.py、lib/experience-store.mjs。
+更新校验：lib/workflow-update.mjs；覆盖检查：lib/behavior-coverage.mjs。
+覆盖证明：lib/main-coverage-proof.mjs；后台：lib/background.mjs；发布：lib/registry.mjs。
+冻结评测：yz_source/python/main_workflow_evaluation.py、coverage_preflight.py、evaluation_runner.py、yz_source/src/evaluation-rpc.mjs。
+原始捕获与冻结：yz_source/python/main_workflow_trace.py。
+
+六、验证状态
+本开发版未部署，本轮真实模型请求0、GUI操作0，实际任务收益仍待真实验证。离线测试使用合成模型返回和原生Agent/控制器，检验工程机制；最终数量与源码锁见RESULT.txt和artifacts/LOCAL-VALIDATION.json。历史0.9.0的CLIP报告保存在artifacts/clip-0.9.0-history，仅供追溯。正式CM v06和0.8源码未改，旧实验预算不沿用。

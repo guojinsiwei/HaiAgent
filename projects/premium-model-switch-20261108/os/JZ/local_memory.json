@@ -1,0 +1,674 @@
+{
+  "arm": "local_memory",
+  "features": {
+    "exploration": false,
+    "local_memory": true,
+    "task_memory": false,
+    "workflow_evolution": false
+  },
+  "model": "kimi-k3",
+  "reasoning_effort": "low",
+  "allow_live": false,
+  "limits": {
+    "max_steps": 30,
+    "max_requests": 180,
+    "max_seconds": 1800
+  },
+  "graph": {
+    "entry": "solve",
+    "max_visits": 32,
+    "nodes": [
+      {
+        "id": "solve",
+        "role": "solver",
+        "when": "always",
+        "next": null
+      }
+    ]
+  },
+  "validation_tasks": [
+    {
+      "task_id": "osworld_vlc_efcf0d81",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_adf5e2c3",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_gimp_554785e9",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_chrome_9656a811",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_0f84bef9",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_os_a4d98375",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_vs_code_57242fad",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_8b1ce5f2",
+      "split": "development"
+    },
+    {
+      "task_id": "osworld_vlc_aa4b5023",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_gimp_7b7617bd",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_08aced46",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_chrome_f3b19d1e",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_1334ca3e",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_os_28cc3b7e",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_e246f6d8",
+      "split": "validation"
+    },
+    {
+      "task_id": "osworld_vs_code_ea98c5d7",
+      "split": "validation"
+    }
+  ],
+  "design": "solver_seed_v1",
+  "task_manifest": [
+    {
+      "task_id": "osworld_os_37887e8c",
+      "split": "train",
+      "instance_sha256": "2e188562b1c8eec704805897fefdf6f14d2f6eadbe4509cfa6a9402ba434ec2c",
+      "task_sha256": "b9d4b2b697fe730b12fe815c73c9b1ffaab50547903d21dff27481f2c34b59a4"
+    },
+    {
+      "task_id": "osworld_chrome_fc6d8143",
+      "split": "train",
+      "instance_sha256": "ae89d7ca1c356b92152ba2e39658335d70f9359536fb23393b2858435ef51117",
+      "task_sha256": "3b880dedb07a8616ad96e8ac1ff4255dd4430835fbedb5db3c6266845c7a2dff"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_eb03d19a",
+      "split": "train",
+      "instance_sha256": "2b2b64a5e1c43b6e622990a4bfba59a6b9c26cb977590cd856cec7327257b441",
+      "task_sha256": "4cc31eb2d7410e2d2f9aa0dc92d94205ed03f04a198246b9777841d5c7d3cca9"
+    },
+    {
+      "task_id": "osworld_os_b6781586",
+      "split": "train",
+      "instance_sha256": "6bcc5013dbb36faf571ebbf0767c2327baa9e3e57a520c30ab795579ad485a1d",
+      "task_sha256": "7a60a731634e841c4ceff7d5f564b6698657d1475f3913e93717fe1a43bd02bb"
+    },
+    {
+      "task_id": "osworld_vs_code_6ed0a554",
+      "split": "train",
+      "instance_sha256": "f289f99c1e145b933fa59754fa9bf855150ecaa3a330bf979ca609b288a3626c",
+      "task_sha256": "4a440bf44bd22dd62d6e96cabf76df4929843c519dab7a49bd66ab42c39ef5ba"
+    },
+    {
+      "task_id": "osworld_chrome_b7895e80",
+      "split": "train",
+      "instance_sha256": "4d69cd04fec3527ee748bde85cc8325b1429efbddb0690becdef72f82f0df8ea",
+      "task_sha256": "c59e010f42a3d213c5b17868b76f1ab9dcffd92d067cc568ce8a8e118a0f0af9"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_05dd4c1d",
+      "split": "train",
+      "instance_sha256": "43c9505458918c8e8f3d803e8eeb83cb52965fa84fdcf696b41b982841964a1c",
+      "task_sha256": "eaa1908c06fac86427ba4c4798b3b5c3f98d6951efd4306fe547cae85efe0df6"
+    },
+    {
+      "task_id": "osworld_os_3ce045a0",
+      "split": "train",
+      "instance_sha256": "f4044b69855154bb8b1cc41d339828b249b88afa8d6872497fb6dc8c34ca28df",
+      "task_sha256": "07074e762d001f7bce64bb29b0aebbd73ae3c4d623b9b40078f7c4848ed2f2e8"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_4188d3a4",
+      "split": "train",
+      "instance_sha256": "1601de1e3cc865a432f27bcbb72364f8ce3be77a4ff0ac1fca2ab64ed5823145",
+      "task_sha256": "0439e443e95909b72d597aea63df736d01b42d640aff20098ad0057e5bfa0865"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_f178a4a9",
+      "split": "train",
+      "instance_sha256": "c371c33b14f7814b031ab99f81ad0c81c86c1cdfa0ae273a608ef6a233e8f4cd",
+      "task_sha256": "0e70bfe5aab5162698c0c3cf184a7270e19c9d8c65acaccfd2daed46bd806d20"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_c82632a4",
+      "split": "train",
+      "instance_sha256": "abb6fccfad42cd2ecb0a6f74b31edee9ed2e40b4e2e8753d5762039ec8e89da4",
+      "task_sha256": "4335e8af86b903d5565cf970aa651b0d88c85cb9866a15df0960275a33ffd85f"
+    },
+    {
+      "task_id": "osworld_vs_code_982d12a5",
+      "split": "train",
+      "instance_sha256": "6bb3e1d2ab3204ba81f5f0a5e8e8f268ad0249fd2e9bcd6d53d453943954d827",
+      "task_sha256": "2628ad5420f85e0cfa568e658d9a721d27b5e5905ca23f1964085e21619e216e"
+    },
+    {
+      "task_id": "osworld_chrome_9f935cce",
+      "split": "train",
+      "instance_sha256": "01c4912b85b12a2e8d5d0885ae26f210844ae50bf25fb46126713b9f141d0c3b",
+      "task_sha256": "90f1331c93af24b60afa34880f7babb3a06dac3dc85498b24ee3a1d82d4979d3"
+    },
+    {
+      "task_id": "osworld_vs_code_c6bf789c",
+      "split": "train",
+      "instance_sha256": "4c7a5a9681b01cdaa870c19706a056896895b9ab30d55aaa02e3129819525661",
+      "task_sha256": "d6efc203f1605c83c9ed3389b007b5082eec825b9fcfca945bdb4e24f18ae896"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_3161d64e",
+      "split": "train",
+      "instance_sha256": "d0dd0bb3089dc57f58dbe4aadcbb4b046e7eab6a6ce8d9b001c3885844023f9d",
+      "task_sha256": "e0e9d7cdd78b3135634db1bdb211be6c6552db04a8fc3a23c57b86d1be0434b4"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_936321ce",
+      "split": "train",
+      "instance_sha256": "88e002ad7b6f2f6342495c971d3a8aae8d942bb571463c31eff9652521e2b6a5",
+      "task_sha256": "1fa1d4adbff4371d43652cab46b4293fc48e2872484fe14e3a68657bb502bea4"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_6a33f9b9",
+      "split": "train",
+      "instance_sha256": "66a86efdcd38d0bfc2e1af5c0f12a9a9c62c84a328595e97bea9cfdeea78fe2f",
+      "task_sha256": "26961d1a0f785c0e8e7ec6f30caa5db9577b3eaa3c3fe55b03d3bd694729cb0c"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_3ef2b351",
+      "split": "train",
+      "instance_sha256": "af06e3285a2db070a30c199fa84929498daad53f5985e912c770eb2494a4756d",
+      "task_sha256": "13ee379c7f1b081b5cb3727c52aa7111c980e51555238b26ce875319c5f83e74"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_88fe4b2d",
+      "split": "train",
+      "instance_sha256": "070f8df67c51a67b974b9757df7723b25f915409dbd29d753ff1a36ad86e3111",
+      "task_sha256": "808ee30d82db0c51023861765e46f4ce41ed500d089f63b1a4cef7f35517e304"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_73c99fb9",
+      "split": "train",
+      "instance_sha256": "cc61dcc8e8fb1bdf1d82073d15414f40d8a71a6125ddb0e6267887a371eb668c",
+      "task_sha256": "5ea36ee0014b41ac70f6aaaa1f335d7243e677cfa6369bbecce88817e75b283a"
+    },
+    {
+      "task_id": "osworld_gimp_a746add2",
+      "split": "train",
+      "instance_sha256": "61751611fe62e629b4db00b44eaff90fffa000ba789d385626dbd3910744bbdd",
+      "task_sha256": "44a9c23aed921e70b23fea88757a211dadbcfc55df6eec7e655bb03b34f52120"
+    },
+    {
+      "task_id": "osworld_gimp_d16c99dc",
+      "split": "train",
+      "instance_sha256": "23bebfd167c6bf25e165ab558790dd9453fdf7db81c17eee7ef20dde8febdd37",
+      "task_sha256": "24b7f743f2403b6f8d039dc70ba8f660b406a0c41447b296586a6ba0c6b844b3"
+    },
+    {
+      "task_id": "osworld_os_f9be0997",
+      "split": "train",
+      "instance_sha256": "8d836c7dc449ebe80cae83685156f1f176ab3bf34bac56610ba2c7e9cfbc9c2b",
+      "task_sha256": "d7c75de54fdaa1f98380dfa660be70c4ea6c22f822b52e5183db3bd4654797de"
+    },
+    {
+      "task_id": "osworld_gimp_d52d6308",
+      "split": "train",
+      "instance_sha256": "ffa133a3e49d7887ab1b5aaec1f5713008b27c6ac8befbcdacc4335830c360ff",
+      "task_sha256": "3622e0b65a79f23530f96ce3291c0186ed074b52c891205d626a3399ed0065b7"
+    },
+    {
+      "task_id": "osworld_chrome_368d9ba4",
+      "split": "train",
+      "instance_sha256": "4b73e3cab2d094400efb2b4a7f22192c358127ed3c8454799cf492d5c759f1e8",
+      "task_sha256": "b1a1f2b0817e86eef83a0cbb1565b7354be5d986013adc1f3d19b485d666337b"
+    },
+    {
+      "task_id": "osworld_vlc_8f080098",
+      "split": "train",
+      "instance_sha256": "576cd0af46c708af690900db3bdf0dd3adf6bb99f516bc91d559b31259214494",
+      "task_sha256": "ff8cacc7968348ba315cdfe977f26a82c46701d97f4390a87bcc3d5c2775a014"
+    },
+    {
+      "task_id": "osworld_vlc_59f21cfb",
+      "split": "train",
+      "instance_sha256": "dbd09e98205fcb5bb17a17e059d5a424d43a806975f31938c20df7c7facae33f",
+      "task_sha256": "db74f466c712443596c52bbe058785bca0de4ff96be564ace1adbf1bf8ad2d32"
+    },
+    {
+      "task_id": "osworld_gimp_e2dd0213",
+      "split": "train",
+      "instance_sha256": "34e54e1b0e7548d90c2c602ee37b649f7485be73d9b5ff8bf46b949f1b639c3f",
+      "task_sha256": "4e7fb1807b003a213e3890a590a9335c576eea720bffa7da6b2bbfb0f2cffe67"
+    },
+    {
+      "task_id": "osworld_vs_code_70745df8",
+      "split": "train",
+      "instance_sha256": "f8c66bf8a3d6e046b43453f5a1ba0257ad0584d06fa1bcbd9b7d8d8e1ffcc9b4",
+      "task_sha256": "de1e0d5095b7d46f3207bf2027578c9a3f0e0a2b1cfe0bb4d467c7e9fbbd88a6"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_550ce7e7",
+      "split": "train",
+      "instance_sha256": "b2d0cf2aad359d9b197580d5e4676676d281d454b728e4082c5b28aae0c351fe",
+      "task_sha256": "1607196438c551238627db63081689bc36d82fa443e5431ac574b21da220037e"
+    },
+    {
+      "task_id": "osworld_vlc_9195653c",
+      "split": "train",
+      "instance_sha256": "c4dd2bf3fd261891b942266924d9a9afef4d3aebc5ee20bc20f260d2c2072328",
+      "task_sha256": "6b289e3671305bc48b1dddf5e03bb455d80ff1867d7e39b7f5b10e7c26707c44"
+    },
+    {
+      "task_id": "osworld_vlc_8ba5ae7a",
+      "split": "train",
+      "instance_sha256": "dd725eb63e8dcec06c01b3f64d23db2bc811164e4fd5633220ddff94b969555d",
+      "task_sha256": "bc3a4a38238648c74d62ba9a156d921a1a9fc1013ae74f8af0592186c738feb4"
+    },
+    {
+      "task_id": "osworld_os_5c1075ca",
+      "split": "train",
+      "instance_sha256": "966d91468a2d26f02544aff2c84dfe9d83ca987fe5b4f99c2a1d783d5ea76c30",
+      "task_sha256": "a91aaeda333f441455046c0531d24685a5b91138ec7b448ee6102001cb0bd4b9"
+    },
+    {
+      "task_id": "osworld_chrome_93eabf48",
+      "split": "train",
+      "instance_sha256": "7e2aeeb75a81776c6456ce6510965d32f70c588ffad5c211840d2d0821173cba",
+      "task_sha256": "b8dae2aadb7e2ecded1a9f35b2fe17ac8a6c05cacfb19a33555a11b5ca1b45b7"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_6e99a1ad",
+      "split": "train",
+      "instance_sha256": "474c6eb68fc0dded78e6f6bdc251b2d69a17f38a9b9f9c210fa73cc11229dcc9",
+      "task_sha256": "cf7a2789ca4b65325fff81a87d2f1ecf0389c8d1d363ddd88a24b55f3db6e1be"
+    },
+    {
+      "task_id": "osworld_gimp_7a4deb26",
+      "split": "train",
+      "instance_sha256": "dc9179cc2a3b14bf7b1694ef8f6eae17f7bbbea65e2c609c65721916df39f5b3",
+      "task_sha256": "af1d60e9cd026f06b521c8d7704e5ce4a4138f4558bbe9b216b4c10b0a86cbcb"
+    },
+    {
+      "task_id": "osworld_gimp_b148e375",
+      "split": "train",
+      "instance_sha256": "e479c438d741faec4e24bf8b45093c219a3765fe61efe601b9d906ba4f8dd02c",
+      "task_sha256": "8225498ce5fd7739cf0ca5396a3ad8f92e70e6e902b6e2ec1149be707078b284"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_21ab7b40",
+      "split": "train",
+      "instance_sha256": "961f0933c504b210d95d38be71ab656a132aed6ff0c0d13221684c7859cfd0fd",
+      "task_sha256": "5afeddfc28d344e834653f21abea4ac9c24db2e42a22ddf1ad4f3d99bbf7f1a8"
+    },
+    {
+      "task_id": "osworld_chrome_7f52cab9",
+      "split": "train",
+      "instance_sha256": "f34b98f253bfd1aa6c087d90039e495b9aabf799684a5e006958726a569963f7",
+      "task_sha256": "ed73140812566ec397c653dfe26850f6d8d68091063a77e66f40fb2f6a3e620d"
+    },
+    {
+      "task_id": "osworld_vlc_215dfd39",
+      "split": "train",
+      "instance_sha256": "39c4e44b2321f98d6e0c768caddd1b0fe29420fff78d4d24633863020c774ddd",
+      "task_sha256": "a3967ba9b6d5db11791688b25b1e9de54816e1c869a637850fd327fabba3146a"
+    },
+    {
+      "task_id": "osworld_vlc_8d9fd4e2",
+      "split": "train",
+      "instance_sha256": "d4534ad0e00803dd8fbe0f094d25228f930b550c1466555a0f0a4a207fa3f7e5",
+      "task_sha256": "d3405e2a65241a1e2f8fb4674721e341e49820fb3dad240528f48d5db6a1dac0"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_26a8440e",
+      "split": "train",
+      "instance_sha256": "28cf36cbebd8af7120d08feadcfdf5eb153f6565007a3d8027c3750b300bb0ad",
+      "task_sha256": "1937b1d4555152c3e7939fef381dee85de6f412cc1903a788678baabc0949d12"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_1954cced",
+      "split": "train",
+      "instance_sha256": "b1c6c2bd6692e31709fe03a2dd3a9d66408c1e6e3ae1a1ac8ccb51e1c29964e0",
+      "task_sha256": "051b5e671b484c6f882279f639b96d798ce46ff1dc0aa3ba0daaa5ffad36897c"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_ac1b39ff",
+      "split": "train",
+      "instance_sha256": "fbb1cf934285dd1465a535307ea37b006b99b4276582e988877e9221ee522253",
+      "task_sha256": "c9154c7a3b8b1f8cb35df409f24c78a5aad38d4cfd177e5da3f83148f9c37536"
+    },
+    {
+      "task_id": "osworld_os_5812b315",
+      "split": "train",
+      "instance_sha256": "063d2eb81447b8ff446914732db785e1ebc9bdac66abef2ad9c0e3ee6955c761",
+      "task_sha256": "10e68ff4b70655d5bdba49f774b5ad0b39846a7fa8b09d8c28079c31d6b55183"
+    },
+    {
+      "task_id": "osworld_vs_code_eabc805a",
+      "split": "train",
+      "instance_sha256": "1e13123c9b366a05f918628cde32cc71adcfd1385d62bfeb081ee70f07143000",
+      "task_sha256": "14dc1b380caef1a4738e795e6f524c2a4ae6c2701c98af29e7c1900c060d07b2"
+    },
+    {
+      "task_id": "osworld_vs_code_9439a27b",
+      "split": "train",
+      "instance_sha256": "c5f8c5e71b1e3f6165f3ba46e04140cd9f25783ebdbaecd0e12c2144e06c9ce3",
+      "task_sha256": "38225433874b3d114e6e74356d9e809b80cc986bde8aafea8da07b4c9f623c2c"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_e528b65e",
+      "split": "train",
+      "instance_sha256": "8113ea40ba5e251219af11349b193589ceb8b93272d286e5ca409bd1e89adabf",
+      "task_sha256": "f6d62b2f6d975f4d669eb8c98445e617f0f95a58b445ca97acbfe495aff68835"
+    },
+    {
+      "task_id": "osworld_vlc_efcf0d81",
+      "split": "development",
+      "instance_sha256": "426c3bae17bbba7b5da74c48c3a37949f416165580e012bafd3968453f4ef2fb",
+      "task_sha256": "eaa53755928abe4827f0831bbb6e8eba5e3a18c59a0c580e05647f121ba26fd1"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_adf5e2c3",
+      "split": "development",
+      "instance_sha256": "345fb4659604f1a43bcc24fc76f61a29e75b73700ee659f5c73c2bc806c2442a",
+      "task_sha256": "47f4fa0f7b279ae959e0d1591c966835330ca8a06bdb7fd24ff97308f554b9b8"
+    },
+    {
+      "task_id": "osworld_gimp_554785e9",
+      "split": "development",
+      "instance_sha256": "80c9841a8ee9e3bb813befe27b3b29f6556200f9b0385703663c57e217a5de77",
+      "task_sha256": "8ea5e2dad69b34a23c4f6194f3f44dd140dd78f236e7c0d97e51c8495ee6045f"
+    },
+    {
+      "task_id": "osworld_chrome_9656a811",
+      "split": "development",
+      "instance_sha256": "60a51c3454574a1cb6d32be3bf89de9bc899da28058c69b10eb2806fd0319f6e",
+      "task_sha256": "0d84105d8b898386453e0d2b06191ece5eb5305ba0b578e627b640c40a6e99c0"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_0f84bef9",
+      "split": "development",
+      "instance_sha256": "3aaadb881fa71f93f1db02c2a9a71b181c74ba56e65961190d7ccf40b15aeaf4",
+      "task_sha256": "fcc16b40f729328ab74f4f3db8ac20ed9ae4fde7eecdf2598ea0aa6890e74758"
+    },
+    {
+      "task_id": "osworld_os_a4d98375",
+      "split": "development",
+      "instance_sha256": "7643d7ca1a4568bc1ec38ddf88e198989a5d65814f713a688d9681f733e0d3a7",
+      "task_sha256": "6bcfbadaa1e6ba3ceb10c704ccbfd5317c6c08849103ce1f82229c6bda3307aa"
+    },
+    {
+      "task_id": "osworld_vs_code_57242fad",
+      "split": "development",
+      "instance_sha256": "f232e8a46c56182ca6bb3fb33b4fc0d6da29d026201a4987d9ab8663134d93b3",
+      "task_sha256": "baf0b3bf8b40bd7fc90a878dcccce62f06be0ef731ddd705f5512f49d9b92f03"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_8b1ce5f2",
+      "split": "development",
+      "instance_sha256": "93014707e51f273f6300de5a09400ed9cf19ba22cd5f5c98146320698651bac0",
+      "task_sha256": "825fa5d23584de4b4275d9a095d2a359721ddb173fdab0aa2e9170046c2642d2"
+    },
+    {
+      "task_id": "osworld_vlc_aa4b5023",
+      "split": "validation",
+      "instance_sha256": "f6212c65408335e7edb5caeb1f93eb0fe8c9a1430bf14440c641392003925171",
+      "task_sha256": "21abd15a15ca4a89af14f02b0cc58d5846ecaeb23a747ca15f70b1dfee77ab00"
+    },
+    {
+      "task_id": "osworld_gimp_7b7617bd",
+      "split": "validation",
+      "instance_sha256": "5fd67ba32a24c2f5ad8c828da897b5d3a974a43668dd2a19868c9ae53e955e3a",
+      "task_sha256": "94c88ff09a8cf19d7eab19a750795fe9a864e3cc9768fdc9256b5d673da80a57"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_08aced46",
+      "split": "validation",
+      "instance_sha256": "477d3b834949ee4a67a2889003a8eeb58826f7f277427cace0df4fa03ba96c87",
+      "task_sha256": "befc9bf070ea0d4648430e2e36aae5bf012f8c792d7544029a03445246ada3d6"
+    },
+    {
+      "task_id": "osworld_chrome_f3b19d1e",
+      "split": "validation",
+      "instance_sha256": "be236f73b7f1de6100b5daecdc411d615256d6fdedabc8200df9b4be1790a223",
+      "task_sha256": "498bfd6938c4a6a0571517c7c94f3bed161d8940c08de6449d0fbbe412a7ca79"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_1334ca3e",
+      "split": "validation",
+      "instance_sha256": "ca6efb1d73d9598d18f39f20434794566e90b4079ad17fa28dbb42514cf413c7",
+      "task_sha256": "5f9f9ae0a5c97bf7ae1205746374bf8f44f6fef9bd2ffcc9f1d69e5ea7a62bd6"
+    },
+    {
+      "task_id": "osworld_os_28cc3b7e",
+      "split": "validation",
+      "instance_sha256": "26b4cea402246a1140eefbe6f7f6f1bc533977b033ddf35a3606385a85192edf",
+      "task_sha256": "96efb343e374fcd762f81f8a65256acb584d0737e2bb40ea42e81e8fa87b2da8"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_e246f6d8",
+      "split": "validation",
+      "instance_sha256": "0de1af648a41fe82ee835e7a1b548a6bf1e36fab5195ac5d11fede4fdf349c32",
+      "task_sha256": "764f80e3c64c633d8cd6bb1c9edc983eb91f370502a8a531d6cddcaf021b44b4"
+    },
+    {
+      "task_id": "osworld_vs_code_ea98c5d7",
+      "split": "validation",
+      "instance_sha256": "75e51c5a87d47ba2066079538b2d1fd44083982144f345cdd1dfe01a5c5fea0f",
+      "task_sha256": "f4bd15f2aeedf72fe06086f8254b1b7871b3057b67e53fb425c9ed7b314acec4"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_af23762e",
+      "split": "heldout",
+      "instance_sha256": "c6b7c7b86c9390319e4f111f5f2f1d106b61713c4838bc752c6ffde2e52368f6",
+      "task_sha256": "a4849c7ad09ac059e99c98b0b202281ac43c6b29a004a0a406c788ea56a5ed3a"
+    },
+    {
+      "task_id": "osworld_vs_code_53ad5833",
+      "split": "heldout",
+      "instance_sha256": "064e16d4be37edd1f0a874c8c8e43a625605aa0b04c7e216bb5bdd83180b9708",
+      "task_sha256": "33309db36e65f5cf95cfa20b0834239fc165fb534b0c9ade5b7e83981ddc10e2"
+    },
+    {
+      "task_id": "osworld_chrome_a96b564e",
+      "split": "heldout",
+      "instance_sha256": "31e14ee08a771f4980b103520ce6d7abc3d5d52c5f58b4a36baf12dbbf98a5fb",
+      "task_sha256": "61ab78942b8e6f77e8dc2666b11a1bf838b410bdd933c7ad54aa26147eb03ba8"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_1de60575",
+      "split": "heldout",
+      "instance_sha256": "a69a1bf2a20e6a31a85eaa952fae82921dda19becd24ed73ed617be25a609bbc",
+      "task_sha256": "ac76f9076b9587b5a21daf7e0eeca9ca7beac85da10762cfef3b66548172bf3b"
+    },
+    {
+      "task_id": "osworld_os_bedcedc4",
+      "split": "heldout",
+      "instance_sha256": "04a59a8b12e99a162367fceecde5bc762deda468f7d73fbc29d19666ce60c5e1",
+      "task_sha256": "63fcef91da38bf91b9acef5ace7d20e9c7342bfab0d9dacc6bf82072fde1ac64"
+    },
+    {
+      "task_id": "osworld_os_e0df059f",
+      "split": "heldout",
+      "instance_sha256": "57c78b8919e24476b2b1f809a231bab8b0f531fc34424e442ed634489d6415ab",
+      "task_sha256": "1e8f716013a70983b5853230a5327b4b2fb99630fcc1736ed7e9e83e112a43fc"
+    },
+    {
+      "task_id": "osworld_chrome_99146c54",
+      "split": "heldout",
+      "instance_sha256": "67180eafee68d0d84f36e3384f92a580c55783eef7fe8cd27a833e355450645b",
+      "task_sha256": "a97fe30d0dcde7c3baa920de960cc3c5f2d95df28b285b25cb6326fdbda05ebf"
+    },
+    {
+      "task_id": "osworld_vs_code_9d425400",
+      "split": "heldout",
+      "instance_sha256": "400603a04ed65a9423a56cfa94e692bc390b55a1debaf76a731c08e0bb4aa37c",
+      "task_sha256": "e20d2f4a0e92d3544a628af7c5b137d74db04c956490d68fca90734cee0bf14b"
+    },
+    {
+      "task_id": "osworld_gimp_f723c744",
+      "split": "heldout",
+      "instance_sha256": "d464004a933ba63f8fc032f664b90649248ebae64a545c81e48a0eaa25e5942a",
+      "task_sha256": "6cbe111f02b26fe6586c1eaf45abdd1b0ce325499b0b00f0534d10e1adabb299"
+    },
+    {
+      "task_id": "osworld_vlc_bba3381f",
+      "split": "heldout",
+      "instance_sha256": "8e5861763aab894f416ef60d2d61a89076221043eaba1a1bbd0fda5f2b591623",
+      "task_sha256": "6af470fb764885a0a5a22d6dbad01e696b41b44646c58b19529f227ee692fdde"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_f23acfd2",
+      "split": "heldout",
+      "instance_sha256": "84eb648a5d9447d1833c7e5077e5c05b321064478961e69ef38f1a54d06f1d8b",
+      "task_sha256": "3116a4bd0cb037da3fd4d79786ac698265205535ea06a3c1be0b0d668003c1e0"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_6ada715d",
+      "split": "heldout",
+      "instance_sha256": "950be426cb81fabed59abeb44b70ca0cb7e111f10b43811c41f2e2c50ba0c679",
+      "task_sha256": "36e4db205380c9a85f9f8aee064017c012166f6f2e890996f931d822b9b131be"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_0a0faba3",
+      "split": "heldout",
+      "instance_sha256": "211040ff404fb7c26f0131a66c352388e2d5683c664ee5f11d408963f10f30f7",
+      "task_sha256": "5b43d123ba0a966c38843ce06874ee7fd3b0e0a930939f80bc819a0b38ffe43c"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_5cfb9197",
+      "split": "heldout",
+      "instance_sha256": "b0d1869f5875621d4ce9ff04b64bdd2696fb879e82f8e4e783eb48ac670ddaf7",
+      "task_sha256": "c95fed0472b15ae3926ec4b7fde12e5fb474e8ddae96da5207f6f8875621d09e"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_035f41ba",
+      "split": "heldout",
+      "instance_sha256": "aaba6bd7c4c3d0e1f06a15a64516790b29471ce548880317996a04329f53f2cd",
+      "task_sha256": "cf3c4f2dc7a448b13d1357eda4117c2dd98d4b1748d765815ef58581ec205c4a"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_4172ea6e",
+      "split": "heldout",
+      "instance_sha256": "a419a74c3787d58a4a7ce088cc565a85b5244dcbc7c2974a234cf7c91a12945d",
+      "task_sha256": "6656c38a34285e2d91c3722efe15eef7bf1d6e853d7993036b56049a23af2fa7"
+    },
+    {
+      "task_id": "osworld_vs_code_276cc624",
+      "split": "heldout",
+      "instance_sha256": "5044c9b739d46d3fa66515a3a26c8eb4b04b84bdddd1231fc02c75e685d48f44",
+      "task_sha256": "05e9db4b13f991bba19a55dbc52d252b49871eaea3e3a8949f7a26be5abc8864"
+    },
+    {
+      "task_id": "osworld_vs_code_4e60007a",
+      "split": "heldout",
+      "instance_sha256": "778750e9168d2041fb99b670bb64cd8b7c39b92784a397a3f1dc0597693afd64",
+      "task_sha256": "a1dc1250d855f742217ce27e821304c0892498b449ea39d31582370a73365780"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_ecc2413d",
+      "split": "heldout",
+      "instance_sha256": "404cec3b62ad223931f3652f7de753ad36930a58b2ec782228c5cb5a9f8b9e7c",
+      "task_sha256": "0878d6f1b9686e5344276588ba4e76e677cf1d87ee1deff8970d90f64ce268d1"
+    },
+    {
+      "task_id": "osworld_gimp_7767eef2",
+      "split": "heldout",
+      "instance_sha256": "060efeb61cfb1ec98ce128a28f81eb05d827dc10ca68629000d99437db8b5434",
+      "task_sha256": "1ec47fb00c2beb59e5aa35e34e233b6761bc779c07dbb06b4774b451607e75bd"
+    },
+    {
+      "task_id": "osworld_vlc_386dbd0e",
+      "split": "heldout",
+      "instance_sha256": "b79b122e08f03da269ce42a18df33b0db65b5b602f996e1576d4089ab3119b0a",
+      "task_sha256": "c8b082f941ce01ed1b7559263d6013f7aa82eccfa76f77e9f86c68c5484fd88d"
+    },
+    {
+      "task_id": "osworld_chrome_6766f2b8",
+      "split": "heldout",
+      "instance_sha256": "66f0d721bec46c44a127c427b8f35ce347a275241b06a05d54d09dfd48ce84fe",
+      "task_sha256": "252bb0a81c7a4e5c920662c547bb3a026da0fb7f422f8ed0e2ffea9ba05bacf5"
+    },
+    {
+      "task_id": "osworld_vlc_f3977615",
+      "split": "heldout",
+      "instance_sha256": "49cf03fc518c08f691586bb863378be797ba786f52edbd20eba06ac2d7eb1b61",
+      "task_sha256": "469068503d7363c98390ee31a18a5c2a1afbbcf4e7584d96fc2fbbf53c99b3cc"
+    },
+    {
+      "task_id": "osworld_libreoffice_impress_edb61b14",
+      "split": "heldout",
+      "instance_sha256": "93e421deee54a2226db052bb3ea27c89abef0f0f61f7ddcee96afdc9b5decc3b",
+      "task_sha256": "f09253a7a59987f21efd356cbb416e0fae1c1bc7e31a05e8bdc133047872198d"
+    },
+    {
+      "task_id": "osworld_chrome_e1e75309",
+      "split": "heldout",
+      "instance_sha256": "2c0280c01849b27cdb0a8c43153cadd44dae4703981fc4c5cda237ee37e3ab5a",
+      "task_sha256": "84f42e7bca699f3823e0f2ffb109de5a5f1c49099f82ca06a6de8fac45c5823d"
+    },
+    {
+      "task_id": "osworld_vlc_a5bbbcd5",
+      "split": "heldout",
+      "instance_sha256": "6d3bbe87d2dfe3fdb0bd5c4bb12e38f0a87e338d83e36cb1d7bd71028dbe28e9",
+      "task_sha256": "ba8414c90e7b1003c4634bcf73e8f25a4c970b58e731c9e64f864c6e9fdfe8c6"
+    },
+    {
+      "task_id": "osworld_gimp_06ca5602",
+      "split": "heldout",
+      "instance_sha256": "cf3322327d2b811084b781136389086790d7f930a5a5e118d0f7d44bd06656b6",
+      "task_sha256": "c50f42d090be217d6417d3b0e9718e05eb85cb4805408ac2c356281d855a26e4"
+    },
+    {
+      "task_id": "osworld_libreoffice_writer_d53ff5ee",
+      "split": "heldout",
+      "instance_sha256": "21921fff59c94fdf5af9c14a3f095aed78f46e02b665dcc42775924d4034109e",
+      "task_sha256": "45dd9048f7a1f11793427551ad893d518f939bbf927f3fee27afc8e100d279ab"
+    },
+    {
+      "task_id": "osworld_libreoffice_calc_a01fbce3",
+      "split": "heldout",
+      "instance_sha256": "bfd0faa69bdb4b33bac61113076730d533b5e9e10fd05c49d7dd5e859e209665",
+      "task_sha256": "e2ebc7134998f35559032cd80d30f0365a9fee5771fb3308532140dc23a20dee"
+    },
+    {
+      "task_id": "osworld_gimp_2a729ded",
+      "split": "heldout",
+      "instance_sha256": "2d09c9ef45c22c58242027b486b7d0a8ff6f1a2ff67f069526827805f0eba6b8",
+      "task_sha256": "fa98b44da7d14ee7cd379330203ae6e9e928000109b437e3fb98369405b9a4b9"
+    },
+    {
+      "task_id": "osworld_os_23393935",
+      "split": "heldout",
+      "instance_sha256": "6712d9d1e63f64e393b5c6fc82c2f0a789d1c68c8209a01ead41f29b5b56f3b8",
+      "task_sha256": "1635f03d6813bc748b46fe1f140385776094fcad4770bbdb6f6026fff24b88e5"
+    },
+    {
+      "task_id": "osworld_os_4d117223",
+      "split": "heldout",
+      "instance_sha256": "a434bddca5b627400fbf5ed74099c44fddfe76b3a3afd43ae4b1202b46c0a73e",
+      "task_sha256": "a87f5d1edb84d895d0dd07d8cf5422af65bd9e9b41f08df734d16b2631dfeb71"
+    }
+  ]
+}

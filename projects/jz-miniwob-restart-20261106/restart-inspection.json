@@ -1,0 +1,167 @@
+{
+  "time": 1793937532.8624377,
+  "arms": {
+    "full": {
+      "status": "running",
+      "completed": 0,
+      "success": 0,
+      "updates": 0,
+      "error": null,
+      "latest": [
+        {
+          "episode": "001",
+          "transport_phases": [
+            "first_body_line",
+            "request_settled",
+            "completion_start",
+            "response_headers",
+            "first_body_line"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        },
+        {
+          "episode": "002",
+          "transport_phases": [
+            "completion_start",
+            "response_headers",
+            "first_body_line",
+            "request_settled",
+            "completion_start"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        }
+      ]
+    },
+    "without_local": {
+      "status": "running",
+      "completed": 0,
+      "success": 0,
+      "updates": 0,
+      "error": null,
+      "latest": [
+        {
+          "episode": "001",
+          "transport_phases": [
+            "first_body_line",
+            "request_settled",
+            "completion_start",
+            "response_headers",
+            "first_body_line"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        },
+        {
+          "episode": "002",
+          "transport_phases": [
+            "completion_start",
+            "response_headers",
+            "first_body_line",
+            "request_settled",
+            "completion_start"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        }
+      ]
+    },
+    "without_task": {
+      "status": "running",
+      "completed": 0,
+      "success": 0,
+      "updates": 0,
+      "error": null,
+      "latest": [
+        {
+          "episode": "001",
+          "transport_phases": [
+            "completion_start",
+            "response_headers",
+            "first_body_line",
+            "request_settled",
+            "completion_start"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        },
+        {
+          "episode": "002",
+          "transport_phases": [
+            "first_body_line",
+            "request_settled",
+            "completion_start",
+            "response_headers",
+            "first_body_line"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        }
+      ]
+    },
+    "without_collaboration": {
+      "status": "running",
+      "completed": 40,
+      "success": 24,
+      "updates": 4,
+      "error": null,
+      "latest": [
+        {
+          "episode": "041",
+          "transport_phases": [
+            "first_body_line",
+            "request_settled",
+            "completion_start",
+            "response_headers",
+            "first_body_line"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        },
+        {
+          "episode": "042",
+          "transport_phases": [
+            "first_body_line",
+            "request_settled",
+            "completion_start",
+            "response_headers",
+            "first_body_line"
+          ],
+          "gui_batches": null,
+          "outcome": null
+        }
+      ]
+    }
+  },
+  "processes": [
+    "275847       1 Ssl  /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python -u /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/stream_runner.py /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106 --arms full without_local without_task --resume",
+    "275848       1 Ssl  /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python -u /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/stream_runner.py /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105 --arms without_collaboration --resume",
+    "275925  275847 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/full/episodes/002.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/full/episodes/002.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/full/episodes/002 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275926  275847 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/full/episodes/001.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/full/episodes/001.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/full/episodes/001 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275927  275847 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_local/episodes/002.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_local/episodes/002.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_local/episodes/002 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275928  275847 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_task/episodes/002.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_task/episodes/002.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_task/episodes/002 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275929  275847 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_task/episodes/001.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_task/episodes/001.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_task/episodes/001 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275930  275847 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_local/episodes/001.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_local/episodes/001.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-restart-20261106/arms/without_local/episodes/001 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275933  275848 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/arms/without_collaboration/episodes/041.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/arms/without_collaboration/episodes/041.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/arms/without_collaboration/episodes/041 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node",
+    "275934  275848 Sl   /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/python /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/runtime/ablation/online/run.py worker /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/arms/without_collaboration/episodes/042.config.json /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/arms/without_collaboration/episodes/042.task.json /data/share/lizh639/jz-live-validation-20261104/miniwob-online-20261105/arms/without_collaboration/episodes/042 /data/share/lizh639/gui-seed-selection-20261030/environments/osworld/yz/.venv/bin/node"
+  ],
+  "budget": {
+    "limits": {
+      "total": 300.0,
+      "bucket:ablation": 300.0
+    },
+    "totals": [
+      [
+        "reserved",
+        56,
+        65.3520896
+      ],
+      [
+        "settled",
+        4699,
+        34.467266
+      ]
+    ]
+  }
+}

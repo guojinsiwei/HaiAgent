@@ -1,0 +1,130 @@
+{
+  "osworld_verified": {
+    "candidate_id": "c-044b815c3fc97da689582ce12d37e56482ecd912fac82a25891de5944dc45fdd",
+    "arm": "/data/share/lizh639/zh-fullgraph-paired-20261111/B/osworld_verified/arms/without_memory",
+    "lane": "/data/share/lizh639/zh-fullgraph-paired-20261111/B/osworld_verified",
+    "selected": [
+      {
+        "task_id": "fragment-6b81ceb03b43160f89bdcce220f23a2ed88d1f90e3db23156cd17f0abc45013f",
+        "split": "fragment"
+      }
+    ],
+    "directory": "/data/share/lizh639/zh-fullgraph-paired-20261111/B/osworld_verified/arms/without_memory/fragment-evaluation-audit-20261112/1794458218014644994",
+    "rejections": [],
+    "model_calls": 0,
+    "gui_actions": 0
+  },
+  "webarena_verified": {
+    "candidate_id": "c-4ceb98083aab6e493c83a9d89cd8f95b241bd7c128ecb7f73c1c47644c9fc1a3",
+    "arm": "/data/share/lizh639/zh-fullgraph-paired-20261111/B/webarena_verified/arms/without_memory",
+    "lane": "/data/share/lizh639/zh-fullgraph-paired-20261111/B/webarena_verified",
+    "selected": [
+      {
+        "task_id": "fragment-5b7d3d0353603ccafa1634a8b7012e129b13b93d1025ffd372ef50d2c42a1a9c",
+        "split": "fragment"
+      }
+    ],
+    "directory": "/data/share/lizh639/zh-fullgraph-paired-20261111/B/webarena_verified/arms/without_memory/fragment-evaluation-audit-20261112/1794458220891579605",
+    "rejections": [],
+    "model_calls": 0,
+    "gui_actions": 0
+  },
+  "A/osworld_verified": {
+    "version": "v-b862f9f23ff013af086edc8f34cd2754d964ff15729e5ea348fd1f15c899fd10",
+    "admission": {
+      "status": "rejected",
+      "reason": "Graph admission: no state-feasible completion path from a fresh task; Monitor has no first-call path; monitor-derived conditions cannot bootstrap it; Critic cannot run: establish contract and verification prerequisites first"
+    }
+  },
+  "A/webarena_verified": {
+    "version": "v-45d1dec1b95c773243ea30c3357881ede111ee3baa7982fa6055c4860ad4c49b",
+    "admission": {
+      "status": "rejected",
+      "reason": "Graph admission: no state-feasible completion path from a fresh task; Monitor has no first-call path; monitor-derived conditions cannot bootstrap it; Critic cannot run: establish contract and verification prerequisites first"
+    }
+  },
+  "B/osworld_verified": {
+    "version": "v-008f07aaa06645e30cd2eb420f0082f3e5e48ca371e55c9ff285b3d1b5758548",
+    "admission": {
+      "status": "passed",
+      "scope": "state_feasibility_only",
+      "quality_gain_proven": false,
+      "states_checked": 481,
+      "feasible_roles": [
+        [
+          "converter",
+          null
+        ],
+        [
+          "critic",
+          "audit"
+        ],
+        [
+          "critic",
+          "check"
+        ],
+        [
+          "critic",
+          "review"
+        ],
+        [
+          "critic",
+          "verify"
+        ],
+        [
+          "monitor",
+          null
+        ],
+        [
+          "planner",
+          "contract"
+        ],
+        [
+          "planner",
+          null
+        ]
+      ],
+      "completion_nodes": [
+        "finish_success"
+      ]
+    }
+  },
+  "B/webarena_verified": {
+    "version": "v-aefefe54a63c0079feae71f57d2714fe61ad0e88a0924905067d3345fb43879a",
+    "admission": {
+      "status": "passed",
+      "scope": "state_feasibility_only",
+      "quality_gain_proven": false,
+      "states_checked": 457,
+      "feasible_roles": [
+        [
+          "converter",
+          null
+        ],
+        [
+          "critic",
+          "verdict"
+        ],
+        [
+          "critic",
+          "verify"
+        ],
+        [
+          "monitor",
+          null
+        ],
+        [
+          "planner",
+          "contract"
+        ],
+        [
+          "planner",
+          null
+        ]
+      ],
+      "completion_nodes": [
+        "finish_success"
+      ]
+    }
+  }
+}

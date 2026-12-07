@@ -1,0 +1,40 @@
+{
+  "sites": [
+    "shopping"
+  ],
+  "task_id": 274,
+  "intent_template_id": 212,
+  "start_urls": [
+    "__SHOPPING__"
+  ],
+  "intent": "Open the search results for \"usb wifi\"",
+  "intent_template": "Open the search results for \"{{keyword}}\"",
+  "instantiation_dict": {
+    "keyword": "usb wifi"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__SHOPPING__/catalogsearch/result/",
+        "query_params": {
+          "q": [
+            "usb wifi"
+          ]
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

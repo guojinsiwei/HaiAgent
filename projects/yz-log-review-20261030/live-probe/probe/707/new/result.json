@@ -1,0 +1,98 @@
+{
+  "task": "707",
+  "variant": "new",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento admin Orders Report (Reports > Sales > Orders) at shopping-admin/admin/reports/report_sales/sales",
+      "requested_effect": "Display the sales order report filtered to last year (2022-01-01 to 2022-12-31)",
+      "observed_effect": "F11 shows the admin Orders Report page with a populated grid of 2022 order dates (Nov 3, 2022 through Dec 24, 2022) and a Total row (116 orders, $15,475.46); F10/T10_0 show the filter fields From 1/1/22 and To 12/31/22 after the Show Report click (E9) with the filtered URL",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F11",
+        "F10",
+        "T10_0"
+      ],
+      "reason": "Both the report view and the full last-year date range are visible in raw screenshots; the grid dates confirm the filter was applied",
+      "next_step": "None"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F11",
+          "F10"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "G1 and G2 are both satisfied with raw visual evidence, covering the full original task",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F11"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "F11 shows the Magento admin 'Orders Report' page with a rendered report table (2022 date rows, order/sales columns, Total row 116 / $15,475.46), not the storefront or dashboard",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F10",
+          "T10_0",
+          "F11"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "F10/T10_0 show filter fields From 1/1/22 and To 12/31/22 (full last-year range) after the Show Report click; F11's grid lists only 2022 dates with a computed Total row, confirming the report was refreshed for that range",
+        "next_step": "None"
+      }
+    ]
+  },
+  "seconds": 14.4254066250287,
+  "frames": [
+    "F11",
+    "F0",
+    "T9_0",
+    "T9_1",
+    "T9_2",
+    "F10",
+    "T10_0",
+    "T10_1",
+    "F8",
+    "F9"
+  ],
+  "payload_sha256": "d74d64e30b2da3faaa4053c7d7b9cc940c0293bc3f510ffe28ceaae6fafbe958"
+}

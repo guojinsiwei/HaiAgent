@@ -1,0 +1,123 @@
+{
+  "raw": "```json\n{\n  \"decision\": \"accept\",\n  \"task_audit\": {\n    \"decision\": \"supported\",\n    \"target\": \"Magento admin Orders Report (Reports > Sales > Orders) at shopping-admin/admin/reports/report_sales/sales\",\n    \"requested_effect\": \"Display the sales order report filtered to last year (2022-01-01 to 2022-12-31)\",\n    \"observed_effect\": \"F11 shows the admin Orders Report page with a populated grid of 2022 order dates (Nov 3, 2022 through Dec 24, 2022) and a Total row (116 orders, $15,475.46); F10/T10_0 show the filter fields From 1/1/22 and To 12/31/22 after the Show Report click (E9) with the filtered URL\",\n    \"equivalent\": true,\n    \"unverified\": [],\n    \"frame_ids\": [\"F11\", \"F10\", \"T10_0\"],\n    \"reason\": \"Both the report view and the full last-year date range are visible in raw screenshots; the grid dates confirm the filter was applied\",\n    \"next_step\": \"None\"\n  },\n  \"assessments\": [\n    {\n      \"id\": \"G0\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F11\", \"F10\"],\n      \"basis\": \"goal_coverage\",\n      \"check_ids\": [\"K1_1\", \"K1_2\"],\n      \"evidence_ids\": [\"E9\", \"E10\", \"E11\"],\n      \"reason\": \"G1 and G2 are both satisfied with raw visual evidence, covering the full original task\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G1\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F11\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K1_1\"],\n      \"evidence_ids\": [\"E9\", \"E10\", \"E11\"],\n      \"reason\": \"F11 shows the Magento admin 'Orders Report' page with a rendered report table (2022 date rows, order/sales columns, Total row 116 / $15,475.46), not the storefront or dashboard\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G2\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F10\", \"T10_0\", \"F11\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K1_2\"],\n      \"evidence_ids\": [\"E9\", \"E10\", \"E11\"],\n      \"reason\": \"F10/T10_0 show filter fields From 1/1/22 and To 12/31/22 (full last-year range) after the Show Report click; F11's grid lists only 2022 dates with a computed Total row, confirming the report was refreshed for that range\",\n      \"next_step\": \"None\"\n    }\n  ],\n  \"evaluation_status\": \"success\"\n}\n```",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento admin Orders Report (Reports > Sales > Orders) at shopping-admin/admin/reports/report_sales/sales",
+      "requested_effect": "Display the sales order report filtered to last year (2022-01-01 to 2022-12-31)",
+      "observed_effect": "F11 shows the admin Orders Report page with a populated grid of 2022 order dates (Nov 3, 2022 through Dec 24, 2022) and a Total row (116 orders, $15,475.46); F10/T10_0 show the filter fields From 1/1/22 and To 12/31/22 after the Show Report click (E9) with the filtered URL",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F11",
+        "F10",
+        "T10_0"
+      ],
+      "reason": "Both the report view and the full last-year date range are visible in raw screenshots; the grid dates confirm the filter was applied",
+      "next_step": "None"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F11",
+          "F10"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "G1 and G2 are both satisfied with raw visual evidence, covering the full original task",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F11"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "F11 shows the Magento admin 'Orders Report' page with a rendered report table (2022 date rows, order/sales columns, Total row 116 / $15,475.46), not the storefront or dashboard",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F10",
+          "T10_0",
+          "F11"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "F10/T10_0 show filter fields From 1/1/22 and To 12/31/22 (full last-year range) after the Show Report click; F11's grid lists only 2022 dates with a computed Total row, confirming the report was refreshed for that range",
+        "next_step": "None"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F8",
+        "T9_0",
+        "T9_1",
+        "T9_2",
+        "F9",
+        "T10_0",
+        "T10_1",
+        "F10",
+        "F11"
+      ],
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E11"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "```json\n{\n  \"decision\": \"accept\",\n  \"task_audit\": {\n    \"decision\": \"supported\",\n    \"target\": \"Magento admin Orders Report (Reports > Sales > Orders) at shopping-admin/admin/reports/report_sales/sales\",\n    \"requested_effect\": \"Display the sales order report filtered to last year (2022-01-01 to 2022-12-31)\",\n    \"observed_effect\": \"F11 shows the admin Orders Report page with a populated grid of 2022 order dates (Nov 3, 2022 through Dec 24, 2022) and a Total row (116 orders, $15,475.46); F10/T10_0 show the filter fields From 1/1/22 and To 12/31/22 after the Show Report click (E9) with the filtered URL\",\n    \"equivalent\": true,\n    \"unverified\": [],\n    \"frame_ids\": [\"F11\", \"F10\", \"T10_0\"],\n    \"reason\": \"Both the report view and the full last-year date range are visible in raw screenshots; the grid dates confirm the filter was applied\",\n    \"next_step\": \"None\"\n  },\n  \"assessments\": [\n    {\n      \"id\": \"G0\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F11\", \"F10\"],\n      \"basis\": \"goal_coverage\",\n      \"check_ids\": [\"K1_1\", \"K1_2\"],\n      \"evidence_ids\": [\"E9\", \"E10\", \"E11\"],\n      \"reason\": \"G1 and G2 are both satisfied with raw visual evidence, covering the full original task\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G1\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F11\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K1_1\"],\n      \"evidence_ids\": [\"E9\", \"E10\", \"E11\"],\n      \"reason\": \"F11 shows the Magento admin 'Orders Report' page with a rendered report table (2022 date rows, order/sales columns, Total row 116 / $15,475.46), not the storefront or dashboard\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G2\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F10\", \"T10_0\", \"F11\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K1_2\"],\n      \"evidence_ids\": [\"E9\", \"E10\", \"E11\"],\n      \"reason\": \"F10/T10_0 show filter fields From 1/1/22 and To 12/31/22 (full last-year range) after the Show Report click; F11's grid lists only 2022 dates with a computed Total row, confirming the report was refreshed for that range\",\n      \"next_step\": \"None\"\n    }\n  ],\n  \"evaluation_status\": \"success\"\n}\n```"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

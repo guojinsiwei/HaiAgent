@@ -1,0 +1,109 @@
+{
+  "experiment": "thld-longcli3-20261125",
+  "commit": "2015f37b5c458f2562354de6b415e9182c91af64",
+  "tasks": [
+    {
+      "task": "cs61_fa24_ants",
+      "family": "make-pytest",
+      "project": "cs61_fa24_ants",
+      "index": 1,
+      "image": "thld-longcli3-20261125/cs61_fa24_ants:2015f37",
+      "image_id": "sha256:07eeb4c43d8e81b0591a8a4f88a7e64bb15b4fa2271fbe0d580627ef3e45c3b0",
+      "wall_seconds": 7200.0,
+      "test_seconds": 300.0,
+      "instruction": "Open and follow the detailed project specification at INSTRUCTION.md. Implement the project tasks accordingly in folder cs61_fa24_ants.",
+      "historical_image_id": "sha256:f70193fe482ca64985cd404b208e96d5f3ee1be0c5432fa063365c3334333e38",
+      "starter_path": "/mnt/sdb/home/lizh639/longcli-hld-full20-20261022/starter-cs61_fa24_ants.tar.gz",
+      "starter_sha256": "278a69e0cff802e285ce9e9db0adfd42b3aee4fc0225174d022a25e8ae0628db"
+    },
+    {
+      "task": "cs61_fa24_hog",
+      "family": "make-pytest",
+      "project": "cs61-hog",
+      "index": 3,
+      "image": "thld-longcli3-20261125/cs61_fa24_hog:2015f37",
+      "image_id": "sha256:f0dd84f1ea1eddb4ca64f223ce4d4ce01d963d256a221e405325414ac24dba39",
+      "wall_seconds": 7200.0,
+      "test_seconds": 300.0,
+      "instruction": "Open and follow the detailed project specification at INSTRUCTION.md. Implement the CS61A Hog project tasks accordingly in folder cs61-hog.",
+      "historical_image_id": "sha256:0f2d4695c20c01464217cdbfbfab0339714375b0d4fe59eb465a32c2f995de7e",
+      "starter_path": "/mnt/sdb/home/lizh639/longcli-hld-full20-20261022/starter-cs61_fa24_hog.tar.gz",
+      "starter_sha256": "e150a5a9739cf75d575667d5014fc178b7c907af59f8ab67351518127f123000"
+    },
+    {
+      "task": "cs61_fa24_hw08",
+      "family": "make-pytest",
+      "project": "cs61_fa24_hw08",
+      "index": 4,
+      "image": "thld-longcli3-20261125/cs61_fa24_hw08:2015f37",
+      "image_id": "sha256:2e838bc6b201cf04181c6e4ba87b20f50fe8083f2e6834bf36bccfaf780192dd",
+      "wall_seconds": 7200.0,
+      "test_seconds": 300.0,
+      "instruction": "Open and follow the detailed project specification at INSTRUCTION.md. Implement the project tasks accordingly in folder cs61_fa24_hw08.",
+      "historical_image_id": "sha256:99351896a35e1b0c8d172fe768b2685fa1ef5c4d56762c3ebf2997aaeb80e946",
+      "starter_path": "/mnt/sdb/home/lizh639/longcli-hld-full20-20261022/starter-cs61_fa24_hw08.tar.gz",
+      "starter_sha256": "ebb862c531b19d1f7a9bad2f253d40085076cada681b138cbce48dfea516ba00"
+    }
+  ],
+  "methods": [
+    "thld"
+  ],
+  "total_trials": 20,
+  "model": "deepseek-flash",
+  "version": "HLD v8",
+  "concurrency": 10,
+  "cpu_per_task": 2,
+  "memory_gib_per_task": 8,
+  "wall_seconds": 7200,
+  "requests_per_task": 400,
+  "tools_per_task": 600,
+  "thinking": false,
+  "temperature": 0,
+  "task_budget_cny": 24,
+  "campaign_budget_cny": 480,
+  "all_auxiliary_calls_included": true,
+  "automatic_paid_retries": false,
+  "official_feedback_to_solver": false,
+  "cross_task_memory": false,
+  "scoring": "official f2p is_pass AND p2p is_pass; separate fresh grader",
+  "restored_bases": {
+    "make-pytest": {
+      "tag": "longcli-hld-full20-20261022/make-pytest:2015f37",
+      "archive_sha256": "a642b686382f71ba27006b2a99102b4e009474225940a5d00f7910ac3b5776f0",
+      "id": "sha256:abe03360493e3ab374ba7bad229dd565573ddd0f3f2be2265859a5121d4aa64b"
+    },
+    "c-env": {
+      "tag": "longcli-hld-full20-20261022/c-env:2015f37",
+      "archive_sha256": "c22d8c551946f7208da76d1fc530abd059997c0ee304fec3a2bb3079c4e37ad2",
+      "id": "sha256:c6122df373df57b931ce5e095e1a9f7005d0a55c1ec98525dbce0e120d8ce9c9"
+    }
+  },
+  "replaces_voided_experiment": "longcli-hld-full20-20261022",
+  "budget_multiplier": 3,
+  "resource_limit_overrides": {
+    "hld--61810_fs": {
+      "requests_per_task": 800,
+      "max_output_tokens": 32768,
+      "task_budget_cny": 24,
+      "reason": "user_matched_historical_limits_for_unstarted_tasks"
+    },
+    "hld--61810_lock": {
+      "requests_per_task": 800,
+      "max_output_tokens": 32768,
+      "task_budget_cny": 24,
+      "reason": "user_matched_historical_limits_for_unstarted_tasks"
+    },
+    "hld--61810_mmap": {
+      "requests_per_task": 800,
+      "max_output_tokens": 32768,
+      "task_budget_cny": 24,
+      "reason": "user_matched_historical_limits_for_unstarted_tasks"
+    },
+    "hld--61810_net": {
+      "requests_per_task": 800,
+      "max_output_tokens": 32768,
+      "task_budget_cny": 24,
+      "reason": "user_matched_historical_limits_for_unstarted_tasks"
+    }
+  }
+}

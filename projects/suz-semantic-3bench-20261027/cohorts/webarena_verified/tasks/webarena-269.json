@@ -1,0 +1,44 @@
+{
+  "sites": [
+    "shopping"
+  ],
+  "task_id": 269,
+  "intent_template_id": 139,
+  "start_urls": [
+    "__SHOPPING__"
+  ],
+  "intent": "Open the \"women shoes\" category page filtered to under $25",
+  "intent_template": "Open the \"{{product_category}}\" category page filtered to {{price_range}}",
+  "instantiation_dict": {
+    "price_range": "under $25",
+    "product_category": "women shoes"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        "^(?!price$).+$"
+      ],
+      "expected": {
+        "url": "__SHOPPING__/clothing-shoes-jewelry/women/shoes.html",
+        "query_params": {
+          "price": [
+            "0-25"
+          ]
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

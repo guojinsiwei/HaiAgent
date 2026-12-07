@@ -1,0 +1,46 @@
+SUZ 0.3 五角色语义版本验证记录
+日期：2026-10-26
+基线来源：../SUZ-repair5
+后续扩展验证：54 项 Node + 68 项 Python + 10 个闭环情景全部通过；详见
+LOCAL_TEST_REPORT.txt。下文保留首次实现验证记录。
+
+最终结果
+Node 测试：35/35 通过（runs/node-tests.log）。
+Python 测试：48/48 通过（runs/python-tests.log）。
+源码完整性：冻结 HLD 的 76 个文件、官方 OpenCUA 的 5 个文件全部匹配锁文件。
+离线演示：runs/five-role-final/summary.json，完整运行通过。
+新增真实模型调用、真实桌面操作、真实花费均为 0。
+
+已验证行为
+1. 实际角色为 Converter、Planner、Solver、Monitor、Critic，运行入口无 Advisor 调用。
+2. 初始、周期及异常触发保持原有规则，周期复查可保留路线，异常计划仍换到其他路线。
+3. 原 Advisor 的诊断与裁剪并入异常 Planner 请求，诊断标记 source_route 和 selected_route。
+4. Converter 逐条覆盖本批 E，前后 F 必须与实际记录一致，片段必须连续、无重复地分区。
+   伪造引用、缺漏记录、未知字段、越权输出、过长文本与错误 checkpoint 均拒绝。
+5. 转换失败保留原图和待处理记录；本帧不再额外调用，后续监测重试。
+   不完整历史、旧状态与未转换 E 显式传递，不自动把点击、界面重复当作任务进展。
+6. 语义记录上限 96 条、片段 32 个；上下文默认 8 条记录和 6 段，按证据引用补充至
+   最多 16 条记录。当前界面描述与历史转换 watermark 独立，F/E 跳号可正常恢复。
+7. Converter 的两次协议尝试均计费；普通步骤无需转换；同一帧 Monitor 触发 Planner
+   时复用已有转换。baseline 的模型调用仍只有 Solver。
+8. Critic 保留原始截图和独立审计，缺少当前证据时不放行，语义摘要不直接进入验收。
+9. 合并计划的记忆复核与路线状态原子提交；Converter 校验完整后才更新共享记录。
+10. Windows 快照替换遇到临时 EPERM/EBUSY/EACCES 时最多尝试 5 次原子替换，旧快照
+    保留至替换成功。持续失败会作为控制器故障停止，不触发模型协议修复或重复操作。
+
+离线演示使用脚本模型响应和合成截图，通过真实 ControllerBridge 与冻结 Solver：
+Converter 4 次，Planner 2 次，Solver 4 次，Monitor 3 次，Critic 2 次，共 15 次脚本请求。
+累计转换 3 条真实演示动作记录，形成 3 段摘要，完成 1 次路线切换。
+记忆 2 条，记忆关联路线 1 次；保留 1 个视觉警告和 2 个 Planner 诊断裁剪。
+最终动作 DONE，official_score=null。以上仅说明机制接通，不能据此推断真实GUI成功率。
+
+复现环境
+Node：系统 node.exe。
+Python：../SUZ/.venv/Scripts/python.exe（复用已有依赖，未修改环境）。
+在本目录执行：
+  创建 runs/test-tmp，将当前进程 TEMP 和 TMP 指向该目录，PYTHONUTF8=1。
+  node --test tests/*.test.mjs
+  ../SUZ/.venv/Scripts/python.exe -m unittest discover -s tests -p "test_*.py" -v
+  node scripts/preflight.mjs
+  ../SUZ/.venv/Scripts/python.exe -m python.offline_demo --output runs/<fresh-name>
+演示输出目录必须为空，已完成目录不得覆盖。

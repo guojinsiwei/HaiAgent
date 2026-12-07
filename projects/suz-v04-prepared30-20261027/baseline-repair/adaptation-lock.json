@@ -1,0 +1,99 @@
+{
+  "changes": {
+    "vlaa_gui/core/mllm.py": {
+      "reason": "Uniform GLM transport; complete cost and request logging; upstream conversation-method interface retained",
+      "before_sha256": "e2984d125c812587597ecb8285d11c121a82b4d8ad698cab81338e24b7bbbd9c",
+      "after_sha256": "91823db8753edde34ac10acc7a81ee4d9e1ff8de06f336a3b432d37af60ae1db"
+    },
+    "gui_agents/s1/mllm/MultimodalAgent.py": {
+      "reason": "Uniform GLM transport; complete cost and request logging; upstream conversation-method interface retained",
+      "before_sha256": "4752de49563bd2091cbf842921f4e777b9ec6003ba4dbcc2e5e0cf1ea848e79e",
+      "after_sha256": "91823db8753edde34ac10acc7a81ee4d9e1ff8de06f336a3b432d37af60ae1db"
+    },
+    "vlaa_gui/core/engine.py": {
+      "reason": "No provider clients instantiated; VLAA memory_type=null does not use embeddings",
+      "before_sha256": "8d19467f0f901fdaa2e5f4cc9806d090c26a48e07978ad12ddd60b24c7db10a1",
+      "after_sha256": "ec315a46140c7961cc67cbd637eacb12beb98b0884bc8224ce897c2a7121a73e"
+    },
+    "gui_agents/s1/mllm/MultimodalEngine.py": {
+      "reason": "CPU-only MiniLM embedding replaces external OpenAI embedding endpoint; semantic cosine retrieval preserved",
+      "before_sha256": "855f38cd1b55ee72c28b4be194e48edebaa00adc600d33f78212e9d1bc7dc617",
+      "after_sha256": "f2e5461f72c87fe7a152987eceebe707ed4c1ff94945ea89c9b2cb647cf06aad"
+    },
+    "vlaa_gui/agents/grounding.py": {
+      "reason": "Screenshot-only GLM grounding and GUI actions; optional coding/search absent in this restricted-interface comparison",
+      "before_sha256": "376357da066f0338c4978187148b21a84fc0f5a4731ec1703eadbf4276bb4fce",
+      "after_sha256": "b2a1aa2fa0e45d77b54ace6cbf9f251ef76e0638c75b89c5af8a1916ba81107a"
+    },
+    "vlaa_gui/utils/common_utils.py": {
+      "reason": "Parse literal allowlisted agent call instead of evaluating arbitrary model Python on host",
+      "before_sha256": "1300b43d5e16b39e988e04bbdf450c09529370589c64f27610be647cda395ebe",
+      "after_sha256": "b2bf2894ecfdad2fcb3bb69fa8de398fbb5fcc84b55c1ac1f8f7bf6febf52fa7"
+    },
+    "gui_agents/s1/core/Worker.py": {
+      "reason": "Parse literal allowlisted agent calls before GUI execution; unchanged task planning and reflection",
+      "before_sha256": "cb2795c19d3ca93aab9898348d0da676980cba6ea4f793030fd3b24df5039fc1",
+      "after_sha256": "80d5631c2fbf9f5f63ab79a918c5d49a4a292f70814b08360d2ea5b343df12f5"
+    },
+    "gui_agents/s1/core/Knowledge.py": {
+      "reason": "Preserve exact-self exclusion while handling a one-entry preparation memory bank without IndexError",
+      "before_sha256": "2e1b91c7e14fcc9a63e1e89cb8f1f24a4e5bba77ed92d8a063f906a7c236b44d",
+      "after_sha256": "b627e1e02c5d2be7e947cb159b5b4d6ca023639e739543ded5a005a311535650"
+    }
+  },
+  "files": {
+    "asm_official/prompts.py": "ed655fc1a0c28c9f640c0a253b5975eb02ebcdbb3ab791b9b0b4e40b8067339c",
+    "asm_official/utils.py": "ddd23218061130bace407dcc8d51e7770e3f1bf7f7b46552d1187075208ce397",
+    "asm_official/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/utils.py": "d6c404b0b0a84d810fa483282c8b8a059fb7026e08051da32792b8de21d92f16",
+    "gui_agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vlaa_gui/run_agent.py": "0559e57986579d46548b78385c9c64e0a775c7fc2521bc2340f8df6784879b5c",
+    "vlaa_gui/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/s1/cli_app.py": "82a6383035eaa0b185790add9bd766b54b71aa2ea26633063325a376c3071268",
+    "gui_agents/s1/README.md": "e9be6725b7262862e14415013e4a276f922b0c3acfe86aaf460969b356c3250a",
+    "gui_agents/s1/WindowsAgentArena.md": "c5e56105824fb0b3e1393c6e450662370dde05d14ce89f8d89617a355e5b35c5",
+    "gui_agents/s1/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/s1/aci/ACI.py": "1931df6d03fa2d093410336dbdd1fb61daf4158f1e3c1eb0853f3327b7dcc10b",
+    "gui_agents/s1/aci/LinuxOSACI.py": "187d8bd673faf7e2b95078ff3ef007c0b303539eb24597c75cb79161c281a722",
+    "gui_agents/s1/aci/MacOSACI.py": "d86ba96f330a519df8d3e36ee05e321e3a47f64f9b6f599ecfbc1daabd997e14",
+    "gui_agents/s1/aci/WindowsOSACI.py": "9c7cbb9cc6ff991f9a7bc48cb3ba6b882102963ce3db87853221c8fe0406baf4",
+    "gui_agents/s1/aci/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/s1/core/AgentS.py": "1134c8f514486497ed307ff27b0c28eec20656a7660a63c4ad206541d7b0be32",
+    "gui_agents/s1/core/BaseModule.py": "9c6eee9b27f6e55be00a92069de8784817fc324f0d43a61f6ea22762542f4f3d",
+    "gui_agents/s1/core/Knowledge.py": "b627e1e02c5d2be7e947cb159b5b4d6ca023639e739543ded5a005a311535650",
+    "gui_agents/s1/core/Manager.py": "3c35620f2b9c865f580472d670c28e6e36fe69e9a269c17c51073ac11382e57f",
+    "gui_agents/s1/core/ProceduralMemory.py": "db188db58474853e7d63d62fd6755bde127cbe0809ef144dad7a8ce9b984f0ec",
+    "gui_agents/s1/core/Worker.py": "80d5631c2fbf9f5f63ab79a918c5d49a4a292f70814b08360d2ea5b343df12f5",
+    "gui_agents/s1/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/s1/mllm/MultimodalAgent.py": "91823db8753edde34ac10acc7a81ee4d9e1ff8de06f336a3b432d37af60ae1db",
+    "gui_agents/s1/mllm/MultimodalEngine.py": "f2e5461f72c87fe7a152987eceebe707ed4c1ff94945ea89c9b2cb647cf06aad",
+    "gui_agents/s1/mllm/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/s1/utils/common_utils.py": "9a1b16fd5eff424a3e4accf80964e03b81bb90a8193dc499faf026645f337fb7",
+    "gui_agents/s1/utils/ocr_server.py": "811c27006a965a13fb04124b292661bb3784264451d2b84e959b56c217cc5cbb",
+    "gui_agents/s1/utils/query_perplexica.py": "a31019a8b56f22b33c2ea50aafa43c7bc3dacf5d853195aff1e60514c4cada58",
+    "gui_agents/s1/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gui_agents/s1/aci/windowsagentarena/GroundingAgent.py": "09e12213662a4f552a96697d2304b42894c6ed871c9839881ec5c04664861eda",
+    "vlaa_gui/agents/agent.py": "ef7125872f0a60c19beb5467ba8c5d9fc5fa6af345989b53fe1c94b5fc06af1b",
+    "vlaa_gui/agents/coding_agent.py": "cf7fd910b0692e10d71dc4b09beb11036b5eab7c4ece421c90f6d6ca2f0165a1",
+    "vlaa_gui/agents/gate_agent.py": "4da2b66593d8a0f74c9cfc207e0fd50f18bcc4d0b306f1645141004c2b18a016",
+    "vlaa_gui/agents/grounding.py": "b2a1aa2fa0e45d77b54ace6cbf9f251ef76e0638c75b89c5af8a1916ba81107a",
+    "vlaa_gui/agents/MacOSACI.py": "1ef57e08eb9de35612c34092451b839756abc7967a71614f79a1c58411211f3a",
+    "vlaa_gui/agents/search_agent.py": "173a9b376ed092c030987203207b3efc75c4794899535ba2d15426771a212737",
+    "vlaa_gui/agents/verifier_agent.py": "a207b135e9dc0ee0ac10627db54fc498c5ec62afeed1f0409c03a0054bd73b85",
+    "vlaa_gui/agents/WindowsOSACI.py": "c03492b2cc93cd2b82122070bb0cd8077b238239275d63e769715ac9a651b8e0",
+    "vlaa_gui/agents/worker.py": "ff1bdb000edecae401922a63bd82f42aa6d1bb16fbca4fe24296453f0dc4ea3e",
+    "vlaa_gui/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vlaa_gui/core/engine.py": "ec315a46140c7961cc67cbd637eacb12beb98b0884bc8224ce897c2a7121a73e",
+    "vlaa_gui/core/knowledge.py": "be507116ef8c205f46eb82840bccbde43e8688820c31088ad63ea95e4107977a",
+    "vlaa_gui/core/mllm.py": "91823db8753edde34ac10acc7a81ee4d9e1ff8de06f336a3b432d37af60ae1db",
+    "vlaa_gui/core/module.py": "0a30989b833c8b964c81fe5f002872e8478773e563e945fd50c00cfae80035e3",
+    "vlaa_gui/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vlaa_gui/memory/procedural_memory.py": "ad7d498d23e71d0ad6c397d69268a1222c7ae88e962f46d94dfee5af04dcf007",
+    "vlaa_gui/memory/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vlaa_gui/utils/common_utils.py": "b2bf2894ecfdad2fcb3bb69fa8de398fbb5fcc84b55c1ac1f8f7bf6febf52fa7",
+    "vlaa_gui/utils/formatters.py": "c695acb8326a9c125dec3e804f64031852656f009145ecbb8a5de2762b5ea639",
+    "vlaa_gui/utils/local_env.py": "9a97602e063dc4b508c9cd76fa78138d5c8082ddee4b219072fb943c733171d0",
+    "vlaa_gui/utils/token_tracker.py": "b50584a9850b750981e04a6236661e378c8204896dbe144875431dec848a7c57",
+    "vlaa_gui/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

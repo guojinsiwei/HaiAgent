@@ -1,0 +1,337 @@
+{
+  "time": 1793256271.466577,
+  "configs": {
+    "osworld": {
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 32768,
+      "initial_output_tokens": 16384,
+      "role_max_tokens": 8192,
+      "history_type": "action_history"
+    },
+    "webarena_verified": {
+      "max_input_tokens": 1000000,
+      "max_output_tokens": 32768,
+      "initial_output_tokens": 16384,
+      "role_max_tokens": 8192,
+      "history_type": "action_history"
+    }
+  },
+  "calls": 561,
+  "role_stats": {
+    "converter": {
+      "input": {
+        "n": 90,
+        "median": 8711.5,
+        "p95": 17690,
+        "maximum": 18898,
+        "average": 7749.533333333334
+      },
+      "output": {
+        "n": 90,
+        "median": 768.5,
+        "p95": 1315,
+        "maximum": 1462,
+        "average": 659.8444444444444
+      }
+    },
+    "critic": {
+      "input": {
+        "n": 27,
+        "median": 21981,
+        "p95": 32151,
+        "maximum": 35914,
+        "average": 22384.11111111111
+      },
+      "output": {
+        "n": 27,
+        "median": 453,
+        "p95": 936,
+        "maximum": 1391,
+        "average": 477.2962962962963
+      }
+    },
+    "monitor": {
+      "input": {
+        "n": 74,
+        "median": 16545.0,
+        "p95": 31444,
+        "maximum": 32870,
+        "average": 18099.162162162163
+      },
+      "output": {
+        "n": 74,
+        "median": 464.5,
+        "p95": 739,
+        "maximum": 1145,
+        "average": 494.5405405405405
+      }
+    },
+    "planner": {
+      "input": {
+        "n": 92,
+        "median": 4503.5,
+        "p95": 23480,
+        "maximum": 32125,
+        "average": 5685.369565217391
+      },
+      "output": {
+        "n": 92,
+        "median": 539.0,
+        "p95": 1187,
+        "maximum": 1830,
+        "average": 606.5326086956521
+      }
+    },
+    "solver": {
+      "input": {
+        "n": 278,
+        "median": 12897.0,
+        "p95": 29482,
+        "maximum": 33165,
+        "average": 14871.823741007194
+      },
+      "output": {
+        "n": 278,
+        "median": 641.5,
+        "p95": 9463,
+        "maximum": 47974,
+        "average": 1999.4856115107914
+      }
+    }
+  },
+  "max_input_calls": [
+    {
+      "benchmark": "osworld",
+      "task": "ce88f674-ab7a-43da-9201-468d38539e4a",
+      "id": 21,
+      "role": "critic",
+      "input": 35914,
+      "output": 578,
+      "reasoning": 91,
+      "cost": 0.0303496
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "638",
+      "id": 49,
+      "role": "solver",
+      "input": 33165,
+      "output": 827,
+      "reasoning": 414,
+      "cost": 0.028847599999999998
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "638",
+      "id": 36,
+      "role": "monitor",
+      "input": 32870,
+      "output": 622,
+      "reasoning": 12,
+      "cost": 0.0280376
+    },
+    {
+      "benchmark": "osworld",
+      "task": "e246f6d8-78d7-44ac-b668-fcf47946cb50",
+      "id": 14,
+      "role": "solver",
+      "input": 32855,
+      "output": 1459,
+      "reasoning": 1203,
+      "cost": 0.030369200000000002
+    },
+    {
+      "benchmark": "osworld",
+      "task": "ce88f674-ab7a-43da-9201-468d38539e4a",
+      "id": 17,
+      "role": "solver",
+      "input": 32714,
+      "output": 1363,
+      "reasoning": 1096,
+      "cost": 0.0299876
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "638",
+      "id": 26,
+      "role": "solver",
+      "input": 32272,
+      "output": 918,
+      "reasoning": 583,
+      "cost": 0.028388
+    },
+    {
+      "benchmark": "osworld",
+      "task": "77b8ab4d-994f-43ac-8930-8ca087d7c4b4",
+      "id": 15,
+      "role": "critic",
+      "input": 32151,
+      "output": 248,
+      "reasoning": 36,
+      "cost": 0.026415200000000003
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "638",
+      "id": 47,
+      "role": "planner",
+      "input": 32125,
+      "output": 1777,
+      "reasoning": 19,
+      "cost": 0.030675599999999997
+    }
+  ],
+  "longest_solver_histories": [
+    {
+      "benchmark": "webarena_verified",
+      "task": "638",
+      "requests": 29,
+      "first_input": 5616,
+      "last_input": 25215,
+      "max_input": 33165
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "635",
+      "requests": 18,
+      "first_input": 5210,
+      "last_input": 28191,
+      "max_input": 29911
+    },
+    {
+      "benchmark": "osworld",
+      "task": "035f41ba-6653-43ab-aa63-c86d449d62e5",
+      "requests": 14,
+      "first_input": 5696,
+      "last_input": 29542,
+      "max_input": 29542
+    },
+    {
+      "benchmark": "osworld",
+      "task": "1954cced-e748-45c4-9c26-9855b97fbc5e",
+      "requests": 12,
+      "first_input": 5291,
+      "last_input": 18601,
+      "max_input": 29501
+    },
+    {
+      "benchmark": "osworld",
+      "task": "ce88f674-ab7a-43da-9201-468d38539e4a",
+      "requests": 11,
+      "first_input": 6678,
+      "last_input": 25909,
+      "max_input": 32714
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "399",
+      "requests": 10,
+      "first_input": 5148,
+      "last_input": 22336,
+      "max_input": 23519
+    },
+    {
+      "benchmark": "osworld",
+      "task": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+      "requests": 9,
+      "first_input": 5487,
+      "last_input": 23311,
+      "max_input": 23311
+    },
+    {
+      "benchmark": "osworld",
+      "task": "2a729ded-3296-423d-aec4-7dd55ed5fbb3",
+      "requests": 9,
+      "first_input": 6353,
+      "last_input": 29903,
+      "max_input": 29903
+    }
+  ],
+  "stops": [
+    {
+      "benchmark": "osworld",
+      "task": "a9f325aa-8c05-4e4f-8341-9e4358565f4f",
+      "status": "visually_accepted",
+      "score": 0.0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "2bd59342-0664-4ccb-ba87-79379096cc08",
+      "status": "provider exceeded configured token bound; stop and reconcile pricing/caps",
+      "score": 0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "b148e375-fe0b-4bec-90e7-38632b0d73c2",
+      "status": "visually_accepted",
+      "score": 1.0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "21760ecb-8f62-40d2-8d85-0cee5725cb72",
+      "status": "critic_recovery_protocol: two repaired proposals produced no usable action; checkpoint preserved",
+      "score": 1.0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "30e3e107-1cfb-46ee-a755-2cd080d7ba6a",
+      "status": "provider exceeded configured token bound; stop and reconcile pricing/caps",
+      "score": 0.0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "7a4e4bc8-922c-4c84-865c-25ba34136be1",
+      "status": "provider exceeded configured token bound; stop and reconcile pricing/caps",
+      "score": 0.0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "ce88f674-ab7a-43da-9201-468d38539e4a",
+      "status": "visually_accepted",
+      "score": 1
+    },
+    {
+      "benchmark": "osworld",
+      "task": "af630914-714e-4a24-a7bb-f9af687d3b91",
+      "status": "visually_accepted",
+      "score": 1.0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "e8172110-ec08-421b-a6f5-842e6451911f",
+      "status": "provider exceeded configured token bound; stop and reconcile pricing/caps",
+      "score": 0
+    },
+    {
+      "benchmark": "osworld",
+      "task": "3720f614-37fd-4d04-8a6b-76f54f8c222d",
+      "status": "controller unavailable",
+      "score": 0
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "399",
+      "status": "visually_accepted",
+      "score": 1.0
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "638",
+      "status": "visually_accepted",
+      "score": 0.0
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "693",
+      "status": "visually_accepted",
+      "score": 0.0
+    },
+    {
+      "benchmark": "webarena_verified",
+      "task": "635",
+      "status": "visually_accepted",
+      "score": 1.0
+    }
+  ],
+  "context_errors": []
+}

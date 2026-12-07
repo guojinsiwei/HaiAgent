@@ -1,0 +1,760 @@
+{
+  "id": "androidworld-ExpenseDeleteMultiple2",
+  "benchmark": "androidworld",
+  "class": "ExpenseDeleteMultiple2",
+  "params": {
+    "row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Streaming Services",
+          "amount": 32805,
+          "category": 6,
+          "note": "Paid by card",
+          "created_date": 1697148000000,
+          "modified_date": 1697148000000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Pet Supplies",
+          "amount": 43553,
+          "category": 1,
+          "note": "I may repeat this",
+          "created_date": 1697313600000,
+          "modified_date": 1697313600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Jeans",
+          "amount": 7618,
+          "category": 8,
+          "note": "Urgent",
+          "created_date": 1697371200000,
+          "modified_date": 1697371200000,
+          "expense_id": -1
+        }
+      }
+    ],
+    "noise_row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Miscellaneous Gifts",
+          "amount": 13652,
+          "category": 1,
+          "note": "Monthly recurring",
+          "created_date": 1696665600000,
+          "modified_date": 1696665600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Tuition Fees",
+          "amount": 13423,
+          "category": 10,
+          "note": "Monthly recurring",
+          "created_date": 1696687200000,
+          "modified_date": 1696687200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Political",
+          "amount": 23787,
+          "category": 11,
+          "note": "Paid by card",
+          "created_date": 1697353200000,
+          "modified_date": 1697353200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Ride-Sharing",
+          "amount": 11699,
+          "category": 7,
+          "note": "Monthly recurring",
+          "created_date": 1697270400000,
+          "modified_date": 1697270400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Magazines",
+          "amount": 31920,
+          "category": 6,
+          "note": "Monthly recurring",
+          "created_date": 1696230000000,
+          "modified_date": 1696230000000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Theater Show",
+          "amount": 5672,
+          "category": 6,
+          "note": "Paid by card",
+          "created_date": 1696633200000,
+          "modified_date": 1696633200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Gas",
+          "amount": 45118,
+          "category": 7,
+          "note": "Monthly recurring",
+          "created_date": 1696669200000,
+          "modified_date": 1696669200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Freelance Payment",
+          "amount": 18834,
+          "category": 2,
+          "note": "Paid by card",
+          "created_date": 1697180400000,
+          "modified_date": 1697180400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Laundry",
+          "amount": 4019,
+          "category": 8,
+          "note": "Paid by card",
+          "created_date": 1696917600000,
+          "modified_date": 1696917600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Household Items",
+          "amount": 34560,
+          "category": 1,
+          "note": "A need",
+          "created_date": 1696762800000,
+          "modified_date": 1696762800000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Fine Dining",
+          "amount": 5079,
+          "category": 3,
+          "note": "A need",
+          "created_date": 1697374800000,
+          "modified_date": 1697374800000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Pest Control",
+          "amount": 9901,
+          "category": 4,
+          "note": "Monthly recurring",
+          "created_date": 1696820400000,
+          "modified_date": 1696820400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Concert Tickets",
+          "amount": 5527,
+          "category": 6,
+          "note": "Remember to transfer funds",
+          "created_date": 1696748400000,
+          "modified_date": 1696748400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Charity",
+          "amount": 21496,
+          "category": 11,
+          "note": "I may repeat this",
+          "created_date": 1696381200000,
+          "modified_date": 1696381200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Amusement Park",
+          "amount": 5447,
+          "category": 6,
+          "note": "Remember to transfer funds",
+          "created_date": 1696345200000,
+          "modified_date": 1696345200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Groceries",
+          "amount": 49583,
+          "category": 3,
+          "note": "Paid by card",
+          "created_date": 1696557600000,
+          "modified_date": 1696557600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Shirt Purchase",
+          "amount": 30766,
+          "category": 8,
+          "note": "Urgent",
+          "created_date": 1696467600000,
+          "modified_date": 1696467600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Textbooks",
+          "amount": 18697,
+          "category": 10,
+          "note": "Remember to transfer funds",
+          "created_date": 1696291200000,
+          "modified_date": 1696291200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Legal Fees",
+          "amount": 42229,
+          "category": 1,
+          "note": "A need",
+          "created_date": 1696521600000,
+          "modified_date": 1696521600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Pet Care",
+          "amount": 5939,
+          "category": 1,
+          "note": "Urgent",
+          "created_date": 1696903200000,
+          "modified_date": 1696903200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Seminars",
+          "amount": 15709,
+          "category": 10,
+          "note": "Paid by card",
+          "created_date": 1696622400000,
+          "modified_date": 1696622400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Subscriptions",
+          "amount": 3390,
+          "category": 1,
+          "note": "A need",
+          "created_date": 1696928400000,
+          "modified_date": 1696928400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Undergarments",
+          "amount": 11889,
+          "category": 8,
+          "note": "Remember to transfer funds",
+          "created_date": 1697205600000,
+          "modified_date": 1697205600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Tutoring Services",
+          "amount": 14515,
+          "category": 10,
+          "note": "Urgent",
+          "created_date": 1696132800000,
+          "modified_date": 1696132800000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Books",
+          "amount": 35678,
+          "category": 6,
+          "note": "Paid by card",
+          "created_date": 1696273200000,
+          "modified_date": 1696273200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Party Supplies",
+          "amount": 47248,
+          "category": 5,
+          "note": "A need",
+          "created_date": 1696752000000,
+          "modified_date": 1696752000000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Side Business",
+          "amount": 34040,
+          "category": 2,
+          "note": "I may repeat this",
+          "created_date": 1696496400000,
+          "modified_date": 1696496400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Night Out",
+          "amount": 45048,
+          "category": 5,
+          "note": "Urgent",
+          "created_date": 1696176000000,
+          "modified_date": 1696176000000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Tailoring Services",
+          "amount": 25533,
+          "category": 8,
+          "note": "Remember to transfer funds",
+          "created_date": 1696971600000,
+          "modified_date": 1696971600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Health Insurance",
+          "amount": 29121,
+          "category": 9,
+          "note": "Monthly recurring",
+          "created_date": 1697238000000,
+          "modified_date": 1697238000000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Shoes",
+          "amount": 26897,
+          "category": 8,
+          "note": "Remember to transfer funds",
+          "created_date": 1696453200000,
+          "modified_date": 1696453200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Doctor Visits",
+          "amount": 5580,
+          "category": 9,
+          "note": "A need",
+          "created_date": 1696478400000,
+          "modified_date": 1696478400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Medical Research",
+          "amount": 21096,
+          "category": 11,
+          "note": "Monthly recurring",
+          "created_date": 1696791600000,
+          "modified_date": 1696791600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Fundraising Events",
+          "amount": 6869,
+          "category": 11,
+          "note": "Want to have",
+          "created_date": 1696118400000,
+          "modified_date": 1696118400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Coffee",
+          "amount": 10428,
+          "category": 3,
+          "note": "Want to have",
+          "created_date": 1697277600000,
+          "modified_date": 1697277600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Car Maintenance",
+          "amount": 34055,
+          "category": 7,
+          "note": "Remember to transfer funds",
+          "created_date": 1696813200000,
+          "modified_date": 1696813200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Emergency Repairs",
+          "amount": 37462,
+          "category": 1,
+          "note": "Urgent",
+          "created_date": 1696471200000,
+          "modified_date": 1696471200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Capital Gains",
+          "amount": 4391,
+          "category": 2,
+          "note": "A need",
+          "created_date": 1696669200000,
+          "modified_date": 1696669200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Parking Fees",
+          "amount": 19248,
+          "category": 7,
+          "note": "Want to have",
+          "created_date": 1697241600000,
+          "modified_date": 1697241600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Home Insurance",
+          "amount": 4225,
+          "category": 4,
+          "note": "A need",
+          "created_date": 1697187600000,
+          "modified_date": 1697187600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Salary",
+          "amount": 5255,
+          "category": 2,
+          "note": "Remember to transfer funds",
+          "created_date": 1696903200000,
+          "modified_date": 1696903200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Online Courses",
+          "amount": 16834,
+          "category": 10,
+          "note": "Urgent",
+          "created_date": 1697295600000,
+          "modified_date": 1697295600000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "School Supplies",
+          "amount": 37810,
+          "category": 10,
+          "note": "A need",
+          "created_date": 1696741200000,
+          "modified_date": 1696741200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Public Transit",
+          "amount": 42400,
+          "category": 7,
+          "note": "Want to have",
+          "created_date": 1696878000000,
+          "modified_date": 1696878000000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Membership Fees",
+          "amount": 23389,
+          "category": 1,
+          "note": "Remember to transfer funds",
+          "created_date": 1696604400000,
+          "modified_date": 1696604400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Crowdfunding",
+          "amount": 5946,
+          "category": 11,
+          "note": "Urgent",
+          "created_date": 1696780800000,
+          "modified_date": 1696780800000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Car Insurance",
+          "amount": 7462,
+          "category": 7,
+          "note": "Paid by card",
+          "created_date": 1696219200000,
+          "modified_date": 1696219200000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Reimbursements",
+          "amount": 21257,
+          "category": 2,
+          "note": "Urgent",
+          "created_date": 1697270400000,
+          "modified_date": 1697270400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Dress",
+          "amount": 37511,
+          "category": 8,
+          "note": "A need",
+          "created_date": 1696460400000,
+          "modified_date": 1696460400000,
+          "expense_id": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Expense",
+        "fields": {
+          "name": "Flight Tickets",
+          "amount": 24789,
+          "category": 7,
+          "note": "Monthly recurring",
+          "created_date": 1697029200000,
+          "modified_date": 1697029200000,
+          "expense_id": -1
+        }
+      }
+    ],
+    "seed": 20261045
+  },
+  "instruction": "Delete the following expenses from pro expense: Streaming Services, Pet Supplies, Jeans.",
+  "max_steps": 34,
+  "apps": [
+    "pro expense"
+  ],
+  "instance_sha256": "cae21cae54a1a31222a2e6897f488d8b0672d940c0403aa7b6ce60b269236f73"
+}

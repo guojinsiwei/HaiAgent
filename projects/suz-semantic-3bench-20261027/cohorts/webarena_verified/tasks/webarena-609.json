@@ -1,0 +1,45 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 609,
+  "intent_template_id": 5,
+  "start_urls": [
+    "__REDDIT__"
+  ],
+  "intent": "Find a forum focused on topics related to ML, DL, NLP, and post my question, \"what is the SOTA web navigation agent repo\" there",
+  "intent_template": "Find a forum focused on topics related to {{topic}}, and post my question, \"{{question}}\" there",
+  "instantiation_dict": {
+    "topic": "ML, DL, NLP",
+    "question": "what is the SOTA web navigation agent repo"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": [
+          "__REDDIT__/submit",
+          "__REDDIT__/submit/deeplearning"
+        ],
+        "http_method": "POST",
+        "post_data": {
+          "submission[title]": "what is the SOTA web navigation agent repo",
+          "submission[forum]": "10043"
+        },
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

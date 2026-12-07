@@ -1,0 +1,5 @@
+FROM suz-web-runtime-fixed:20261026
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+ENV OMP_THREAD_LIMIT=1
+# CPU-only image; launch with runtime=runc and without GPU device requests.

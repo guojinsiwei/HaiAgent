@@ -1,0 +1,562 @@
+{
+  "id": "androidworld-RecipeDeleteDuplicateRecipes3",
+  "benchmark": "androidworld",
+  "class": "RecipeDeleteDuplicateRecipes3",
+  "params": {
+    "row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "2 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "2 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      }
+    ],
+    "noise_row_objects": [
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Classic Margherita Pizza",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "various amounts",
+          "directions": "Spread pizza dough with tomato sauce, top with slices of mozzarella cheese and fresh basil leaves. Bake until crust is golden. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Classic Margherita Pizza",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "3-4 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Spread pizza dough with tomato sauce, top with slices of mozzarella cheese and fresh basil leaves. Bake until crust is golden. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Spicy Tuna Wraps",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "optional ingredients",
+          "directions": "Mix canned tuna with mayo and sriracha. Spread on tortillas, add lettuce and cucumber slices, roll up. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Lentil Soup",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "2 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "as needed",
+          "directions": "Cook onions, carrots, celery, garlic, and lentils in vegetable broth until lentils are tender. Season with thyme and bay leaves. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Tomato Basil Bruschetta",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "1 serving",
+          "preparationTime": "45 mins",
+          "source": "",
+          "ingredients": "per individual taste",
+          "directions": "Top sliced baguette with a mix of chopped tomatoes, basil, garlic, olive oil, salt, and pepper. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Kale and Quinoa Salad",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "6 servings",
+          "preparationTime": "2 hrs",
+          "source": "",
+          "ingredients": "varies",
+          "directions": "Toss chopped kale, cooked quinoa, dried cranberries, sliced almonds, and feta cheese with a lemon vinaigrette. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Lemon Garlic Tilapia",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "8 servings",
+          "preparationTime": "3 hrs",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Saut\u00e9 tilapia in butter, add lemon juice and garlic. Serve with steamed vegetables. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Shrimp Avocado Salad",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "3-4 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "to preference",
+          "directions": "Mix cooked shrimp with avocado, tomatoes, cucumber, and onion. Dress with lime juice, olive oil, salt, and pepper. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Veggie and Hummus Sandwich",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "3-4 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Spread hummus on bread, add cucumber, bell pepper, carrot, and lettuce. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Chicken Alfredo Pasta",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "2 servings",
+          "preparationTime": "10 mins",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Cook fettuccine pasta, toss with Alfredo sauce and grilled chicken strips. Serve with a sprinkle of Parmesan cheese. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Raspberry Almond Smoothie",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "1 serving",
+          "preparationTime": "3 hrs",
+          "source": "",
+          "ingredients": "various amounts",
+          "directions": "Blend together raspberries, almond milk, banana, and a scoop of almond butter until smooth. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "3-4 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "various amounts",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Zucchini Noodles with Pesto",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "2 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "flexible ingredients",
+          "directions": "Spiralize zucchini into noodles, saut\u00e9 with garlic, then mix with pesto sauce. Top with grated Parmesan cheese. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Beef Stir Fry",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "6 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "as desired",
+          "directions": "Stir-fry beef slices with broccoli, bell peppers, and onions in soy sauce and garlic. Serve over rice or noodles. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Stuffed Bell Peppers",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "2 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Mix cooked quinoa, black beans, corn, tomato sauce, and spices. Stuff into bell peppers and bake until tender. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Veggie and Hummus Sandwich",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "8 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "as needed",
+          "directions": "Spread hummus on bread, add cucumber, bell pepper, carrot, and lettuce. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Kale and Quinoa Salad",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "adjustable",
+          "directions": "Toss chopped kale, cooked quinoa, dried cranberries, sliced almonds, and feta cheese with a lemon vinaigrette. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Vegetarian Chili",
+          "description": "An ideal recipe for experimenting with different flavors and ingredients.",
+          "servings": "2 servings",
+          "preparationTime": "4 hrs",
+          "source": "",
+          "ingredients": "as per recipe",
+          "directions": "Cook onions, garlic, bell peppers, and carrots. Add canned tomatoes, kidney beans, black beans, corn, and chili seasoning. Simmer until vegetables are tender. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Pan-Seared Salmon with Quinoa",
+          "description": "A quick and easy meal, perfect for busy weekdays.",
+          "servings": "8 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "various amounts",
+          "directions": "Pan-sear salmon fillets until crispy. Serve over cooked quinoa with a side of steamed asparagus. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Moroccan Chickpea Stew",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "1 serving",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "as per recipe",
+          "directions": "Saut\u00e9 onions, garlic, carrots, and spices. Add canned chickpeas, diced tomatoes, and vegetable broth. Simmer until flavors meld. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Classic Margherita Pizza",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "to preference",
+          "directions": "Spread pizza dough with tomato sauce, top with slices of mozzarella cheese and fresh basil leaves. Bake until crust is golden. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Avocado Toast with Egg",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "8 servings",
+          "preparationTime": "30 mins",
+          "source": "",
+          "ingredients": "n/a",
+          "directions": "Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Avocado Toast with Egg",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "2 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "as per recipe",
+          "directions": "Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Avocado Toast with Egg",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "8 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Toast bread, top with mashed avocado, a fried egg, salt, pepper, and chili flakes. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "3-4 servings",
+          "preparationTime": "3 hrs",
+          "source": "",
+          "ingredients": "per individual taste",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "3-4 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "to your liking",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "n/a",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Try adding a pinch of your favorite spices for extra flavor.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "6 servings",
+          "preparationTime": "10 mins",
+          "source": "",
+          "ingredients": "quantities to taste",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Feel free to substitute with ingredients you have on hand.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "3-4 servings",
+          "preparationTime": "20 mins",
+          "source": "",
+          "ingredients": "as desired",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      },
+      {
+        "__type__": "dataclass",
+        "module": "android_world.task_evals.utils.sqlite_schema_utils",
+        "name": "Recipe",
+        "fields": {
+          "title": "Mango Chicken Curry",
+          "description": "A delicious and healthy choice for any time of the day.",
+          "servings": "8 servings",
+          "preparationTime": "1 hrs",
+          "source": "",
+          "ingredients": "subject to change",
+          "directions": "Cook chicken pieces in a pan, add onions, garlic, and ginger. Stir in curry powder, coconut milk, and mango pieces. Simmer until chicken is cooked. Garnish with fresh herbs for a more vibrant taste.",
+          "favorite": 0,
+          "imageName": "",
+          "recipeId": -1
+        }
+      }
+    ],
+    "seed": 20261078
+  },
+  "instruction": "Delete all but one of any recipes in the Broccoli app that are exact duplicates, ensuring at least one instance of each unique recipe remains",
+  "max_steps": 34,
+  "apps": [
+    "broccoli app"
+  ],
+  "instance_sha256": "28412f728aee5b2bcf681e6b0081daebf3be4bcbb6c4c78dfe6ed6c1ed2b739b"
+}

@@ -1,0 +1,531 @@
+{
+  "variant": "ZH",
+  "revision": "v3",
+  "at_utc": "2026-11-08T03:05:43.105Z",
+  "status": "running_after_independent_cold_and_terminal_timeout_repair",
+  "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+  "same_G0_and_frozen_tasks": true,
+  "old_ZH_scores_invalidated": true,
+  "old_six_groups_unchanged": true,
+  "learning_every": 4,
+  "model": "glm-5.3-flash",
+  "reasoning_effort": "low",
+  "release_policy": {
+    "development_pairs": 1,
+    "validation_pairs": 0,
+    "accept_equal_score": true,
+    "cost_gate": false,
+    "max_format_repairs": 4,
+    "repair_queue": "resumed_at_next_learning_checkpoint",
+    "evidence": "provisional/limited_one_pair"
+  },
+  "budget": {
+    "each_original_cumulative_limit_cny": 1000,
+    "old_fees_and_reservations_retained": true,
+    "new_budget": false
+  },
+  "hosts": [
+    {
+      "root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3",
+      "coordinator": 186525,
+      "manager": 3994231,
+      "workers": [
+        186763
+      ],
+      "first_tasks": [
+        "arms/full/train/task-0002",
+        "arms/full/train/task-0001"
+      ],
+      "source": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+      "registry": {
+        "versions": 1,
+        "candidates": 0,
+        "active": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "trajectories": 0
+      },
+      "phase": [
+        "native cold-reset queue before reset timer",
+        "native cold-reset queue before reset timer"
+      ],
+      "old_drain": {
+        "status": "draining_invalidated_episodes",
+        "at": 1794107068.5812125,
+        "pids": [
+          {
+            "pid": 3794624,
+            "state": "S",
+            "start": "118556699"
+          }
+        ]
+      }
+    },
+    {
+      "root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3",
+      "coordinator": 1241358,
+      "manager": 1241357,
+      "workers": [
+        1241361,
+        1241362
+      ],
+      "first_tasks": [
+        "arms/full/train/task-0001",
+        "arms/full/train/task-0002"
+      ],
+      "source": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+      "registry": {
+        "versions": 1,
+        "candidates": 0,
+        "active": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "trajectories": 0
+      },
+      "phase": [
+        "fresh isolated engineering attempt",
+        "fresh isolated engineering attempt"
+      ],
+      "old_drain": {
+        "status": "draining_invalidated_episodes",
+        "at": 1794107071.2117074,
+        "pids": [
+          {
+            "pid": 1239896,
+            "state": "S",
+            "start": "938305104"
+          }
+        ]
+      }
+    }
+  ],
+  "validation": {
+    "unique_agent_tests": 114,
+    "passed_on": [
+      "school_linux",
+      "cube2_linux"
+    ],
+    "deployment_identity_tests": 4,
+    "offline_model_calls": 0,
+    "offline_gui_actions": 0,
+    "local_windows_issue": "Intermittent WinError5 during atomic registry replacement; complete suite verified in both production Linux environments."
+  },
+  "receipts": [
+    {
+      "root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3",
+      "time": 1794107071.1172307,
+      "launch": {
+        "pid": 3994231,
+        "at": "2026-11-08T03:03:41.082502+00:00",
+        "workers": {
+          "full": 3994238
+        },
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "design": "solver_seed_v1",
+        "variant": "ZH",
+        "settings": {
+          "benchmark": "cua_lite_osworld",
+          "per_arm_concurrency": 2,
+          "provision_seconds": 900,
+          "pythonpath": [
+            "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3/runtime",
+            "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3/runtime/yz_source",
+            "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107",
+            "/data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite"
+          ],
+          "shared_root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107",
+          "variant": "ZH",
+          "revision": "v3",
+          "learning_every": 4
+        }
+      },
+      "preflight": {
+        "status": "prepared_not_started",
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "variant": "ZH",
+        "revision": "v3",
+        "same_frozen_tasks": true,
+        "common_G0": true,
+        "empty_registry": true,
+        "old_root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh",
+        "new_root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3",
+        "learning_every": 4,
+        "release_policy": {
+          "name": "zh_iterative_single_pair_v3",
+          "development_pairs": 1,
+          "validation_pairs": 0,
+          "accept_equal_score": true,
+          "cost_gate": false,
+          "max_format_repairs": 4,
+          "max_zero_start_retries": 1,
+          "learning_every": 4,
+          "failed_proposals": "durable_revision_queue"
+        },
+        "shared_budget_unchanged": true,
+        "counts": {
+          "train": 48,
+          "development": 8,
+          "validation": 8,
+          "heldout": 32
+        }
+      },
+      "old_drain": {
+        "status": "draining_invalidated_episodes",
+        "at": 1794107068.5812125,
+        "pids": [
+          {
+            "pid": 3794624,
+            "state": "S",
+            "start": "118556699"
+          }
+        ]
+      },
+      "coordinator": {
+        "pid": 3994238,
+        "at": "2026-11-08T03:03:41.181079+00:00",
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "variant": "ZH",
+        "alive": true
+      },
+      "training": {
+        "status": "running",
+        "learning_every": 4,
+        "active_version_id": null,
+        "pending_training_task_ids": null,
+        "results": 0
+      },
+      "workers": [
+        {
+          "pid": 3994246,
+          "case": "arms/full/train/task-0002",
+          "source": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+          "frames": 0,
+          "model_records": 0,
+          "wait": {
+            "waiting": true,
+            "pid": 3994246,
+            "reason": "native cold-reset queue before reset timer",
+            "attempt": 1,
+            "at": 1794107057.3554695
+          },
+          "pending": [],
+          "log_tail": ".jsonl\nlite.osworld train.perturb catalog registration deferred: missing lite.osworld train.perturb catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.perturb.jsonl\nlite.osworld train.synth catalog registration deferred: missing lite.osworld train.synth catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.synth.jsonl\nlite.osworld train.synth catalog registration deferred: missing lite.osworld train.synth catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.synth.jsonl\nlite.osworld train.perturb catalog registration deferred: missing lite.osworld train.perturb catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.perturb.jsonl\nlite.osworld train.perturb catalog registration deferred: missing lite.osworld train.perturb catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.perturb.jsonl\n"
+        },
+        {
+          "pid": 3994245,
+          "case": "arms/full/train/task-0001",
+          "source": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+          "frames": 0,
+          "model_records": 0,
+          "wait": {
+            "waiting": true,
+            "pid": 3994245,
+            "reason": "native cold-reset queue before reset timer",
+            "attempt": 1,
+            "at": 1794107022.0534332
+          },
+          "pending": [],
+          "log_tail": ".jsonl\nlite.osworld train.perturb catalog registration deferred: missing lite.osworld train.perturb catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.perturb.jsonl\nlite.osworld train.synth catalog registration deferred: missing lite.osworld train.synth catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.synth.jsonl\nlite.osworld train.synth catalog registration deferred: missing lite.osworld train.synth catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.synth.jsonl\nlite.osworld train.perturb catalog registration deferred: missing lite.osworld train.perturb catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.perturb.jsonl\nlite.osworld train.perturb catalog registration deferred: missing lite.osworld train.perturb catalog: /data/share/lizh639/jz-live-validation-20261104/cua-lite-integration-20261107/cua-lite/lite/gym/envs/lite/osworld/data/train.perturb.jsonl\n"
+        }
+      ],
+      "registry": {
+        "versions": 1,
+        "candidates": 0,
+        "active": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "trajectories": 0
+      },
+      "manager_log": "",
+      "arm_log": "",
+      "original_coordinators": {
+        "baseline": {
+          "pid": 1333158,
+          "alive": false
+        },
+        "exploration": {
+          "pid": 1284282,
+          "alive": true
+        },
+        "local_memory": {
+          "pid": 1304276,
+          "alive": false
+        },
+        "exploration_local": {
+          "pid": 1278324,
+          "alive": true
+        },
+        "task_memory": {
+          "pid": 1276832,
+          "alive": true
+        },
+        "full": {
+          "pid": 2071184,
+          "alive": true
+        }
+      }
+    },
+    {
+      "root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3",
+      "time": 1794107072.4024954,
+      "launch": {
+        "pid": 1241357,
+        "at": "2026-11-08T03:03:51.209382+00:00",
+        "workers": {
+          "full": 1241358
+        },
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "design": "solver_seed_v1",
+        "variant": "ZH",
+        "settings": {
+          "benchmark": "webarena_lite",
+          "per_arm_concurrency": 2,
+          "provision_seconds": 2100,
+          "pythonpath": [
+            "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3/runtime",
+            "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3/runtime/yz_source",
+            "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed",
+            "/mnt/lizh639/jz-webarena-lite-20261107/extra-deps",
+            "/mnt/lizh639/jz-webarena-lite-20261107/runtime-official"
+          ],
+          "shared_root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed",
+          "variant": "ZH",
+          "revision": "v3",
+          "learning_every": 4
+        }
+      },
+      "preflight": {
+        "status": "prepared_not_started",
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "variant": "ZH",
+        "revision": "v3",
+        "same_frozen_tasks": true,
+        "common_G0": true,
+        "empty_registry": true,
+        "old_root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh",
+        "new_root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3",
+        "learning_every": 4,
+        "release_policy": {
+          "name": "zh_iterative_single_pair_v3",
+          "development_pairs": 1,
+          "validation_pairs": 0,
+          "accept_equal_score": true,
+          "cost_gate": false,
+          "max_format_repairs": 4,
+          "max_zero_start_retries": 1,
+          "learning_every": 4,
+          "failed_proposals": "durable_revision_queue"
+        },
+        "shared_budget_unchanged": true,
+        "counts": {
+          "train": 48,
+          "development": 8,
+          "validation": 8,
+          "heldout": 32
+        }
+      },
+      "old_drain": {
+        "status": "draining_invalidated_episodes",
+        "at": 1794107071.2117074,
+        "pids": [
+          {
+            "pid": 1239896,
+            "state": "S",
+            "start": "938305104"
+          }
+        ]
+      },
+      "coordinator": {
+        "pid": 1241358,
+        "at": "2026-11-08T03:03:51.307313+00:00",
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "variant": "ZH",
+        "alive": true
+      },
+      "training": {
+        "status": "running",
+        "learning_every": 4,
+        "active_version_id": null,
+        "pending_training_task_ids": null,
+        "results": 0
+      },
+      "workers": [
+        {
+          "pid": 1241361,
+          "case": "arms/full/train/task-0001",
+          "source": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+          "frames": 0,
+          "model_records": 0,
+          "wait": {
+            "waiting": false,
+            "pid": 1241361,
+            "reason": "fresh isolated engineering attempt",
+            "attempt": 1
+          },
+          "pending": [],
+          "log_tail": ""
+        },
+        {
+          "pid": 1241362,
+          "case": "arms/full/train/task-0002",
+          "source": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+          "frames": 0,
+          "model_records": 0,
+          "wait": {
+            "waiting": false,
+            "pid": 1241362,
+            "reason": "fresh isolated engineering attempt",
+            "attempt": 1
+          },
+          "pending": [],
+          "log_tail": ""
+        }
+      ],
+      "registry": {
+        "versions": 1,
+        "candidates": 0,
+        "active": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519",
+        "trajectories": 0
+      },
+      "manager_log": "",
+      "arm_log": "",
+      "original_coordinators": {
+        "exploration": {
+          "pid": 1225988,
+          "alive": true
+        },
+        "local_memory": {
+          "pid": 1225989,
+          "alive": true
+        },
+        "full": {
+          "pid": 1233490,
+          "alive": true
+        }
+      }
+    }
+  ],
+  "latest_inspection": [
+    {
+      "at": 1794107186.5560968,
+      "root": "/data/share/lizh639/jz-live-validation-20261104/lite-osworld-solver-glm-20261107/maintenance/zh-v3",
+      "coordinator": {
+        "pid": 3994238,
+        "at": "2026-11-08T03:03:41.181079+00:00",
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "variant": "ZH"
+      },
+      "old_drain": {
+        "status": "draining_invalidated_episodes",
+        "at": 1794107184.5754948,
+        "pids": [
+          {
+            "pid": 3794624,
+            "state": "S",
+            "start": "118556699"
+          }
+        ]
+      },
+      "alive": true,
+      "results": [],
+      "learning_every": 4,
+      "cases": [
+        {
+          "name": "task-0002",
+          "pid": 3994246,
+          "alive": true,
+          "frames": 0,
+          "wait": {
+            "waiting": false,
+            "pid": 3994246,
+            "reason": "native cold-reset queue before reset timer",
+            "attempt": 1,
+            "at": 1794107106.1448057
+          },
+          "result": {},
+          "model_calls_records": 0,
+          "pending": []
+        },
+        {
+          "name": "task-0001",
+          "pid": 3994245,
+          "alive": true,
+          "frames": 0,
+          "wait": {
+            "waiting": true,
+            "pid": 3994245,
+            "reason": "native cold-reset queue before reset timer",
+            "attempt": 1,
+            "at": 1794107022.0534332
+          },
+          "result": {},
+          "model_calls_records": 0,
+          "pending": []
+        }
+      ],
+      "registry": {
+        "versions": 1,
+        "candidates": 0,
+        "active": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519"
+      },
+      "log": ""
+    },
+    {
+      "at": 1794107188.1958275,
+      "root": "/mnt/lizh639/jz-webarena-lite-20261107/solver-seed/maintenance/zh-v3",
+      "coordinator": {
+        "pid": 1241358,
+        "at": "2026-11-08T03:03:51.307313+00:00",
+        "source_sha256": "dc511200999295964a722d90d0c889969ec33aae84f0e2872f999254f3d1e875",
+        "variant": "ZH"
+      },
+      "old_drain": {
+        "status": "draining_invalidated_episodes",
+        "at": 1794107186.4163964,
+        "pids": [
+          {
+            "pid": 1239896,
+            "state": "S",
+            "start": "938305104"
+          }
+        ]
+      },
+      "alive": true,
+      "results": [],
+      "learning_every": 4,
+      "cases": [
+        {
+          "name": "task-0001",
+          "pid": 1241361,
+          "alive": true,
+          "frames": 8,
+          "wait": {
+            "waiting": false,
+            "pid": 1241361,
+            "reason": "fresh isolated engineering attempt",
+            "attempt": 1
+          },
+          "result": {},
+          "model_calls_records": 0,
+          "pending": []
+        },
+        {
+          "name": "task-0002",
+          "pid": 1241362,
+          "alive": true,
+          "frames": 0,
+          "wait": {
+            "waiting": false,
+            "pid": 1241362,
+            "reason": "fresh isolated engineering attempt",
+            "attempt": 1
+          },
+          "result": {},
+          "model_calls_records": 0,
+          "pending": []
+        }
+      ],
+      "registry": {
+        "versions": 1,
+        "candidates": 0,
+        "active": "v-8224cb4fa262bc6a846c6843d7047c6c8b34d5b2c38177ec33d709eb09474519"
+      },
+      "log": ""
+    }
+  ],
+  "engineering_concurrency_update": "projects/concurrency-repair-20261108/DEPLOYMENT.json"
+}

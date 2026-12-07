@@ -1,0 +1,14 @@
+{
+  "database": ".sage-addon/experience.sqlite",
+  "scope": "osworld-verified-development-v1",
+  "split": "test",
+  "monitor_every": 5,
+  "max_context_chars": 6000,
+  "max_adviser_calls": 24,
+  "graph": {
+    "begin": ["converter", "planner", "solver"],
+    "advance": ["monitor", "solver"],
+    "recover": ["monitor", "planner", "solver"],
+    "finish": ["critic"]
+  }
+}

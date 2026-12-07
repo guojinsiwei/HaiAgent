@@ -1,0 +1,144 @@
+2026-11-07 Solver-seed dual benchmark deployment
+
+User authorized stopping the old cohort, switching all six arms to the common
+Solver-only starting graph, starting Lite.OSWorld and WebArena-Lite together,
+and changing the existing heartbeat to7 minutes. Earlier independent1000 CNY
+limits remain in force; old OS GLM charges and unknown reservations are retained.
+
+The previous VM GLM root has USER-STOP.json. Its24 owned processes and18
+containers were stopped, with evidence in maintenance/user-switch-solver-seed-
+1794043227. No old Qwen/MiniWoB/native JZ queue was restored.
+
+Both new cohorts use source18ead4d526e55dffbaa3f4cf60fb3fb8cbad1fd425eb387a777d2ac6df60d475
+and solver_seed_v1. All six initial graphs have exactly one Solver. Inline E/M
+do not invoke hidden helper roles. Only full may publish graph changes through
+the existing validation gate. Each benchmark freezes48 train/8 development/
+8 validation/32 heldout cases; per-arm registries are empty at startup. Every8
+valid training traces trigger learning. Development and validation are disjoint
+from training and heldout. Native benchmark score data stay outside Solver inputs.
+
+Lite.OSWorld is the CUA-Lite GNOME-container variant, not the original VM-backed
+leaderboard environment. The exact repository/image pins and roots are in
+DEPLOYMENT.json. Published mirror image freshness hash matched the repository.
+The forked evaluator was downloaded at its required commit, installed without
+GPU dependencies, and uses the existing torch2.5.1+cpu evaluator dependencies.
+NumPy was pinned1.26.4 to match those native modules. Only the public eval
+catalog is used; its generated369 rows match the official catalog lock. Rows
+with any official exclude_reason were removed before selecting the96 cases.
+
+OS CPU reset/screenshot/move/evaluation smoke passed on a fresh real container;
+zero model calls, one GUI action,70.41s. Twelve official task workers were then
+started, and all six arms received real model responses. Native default
+extra_tools=[] made early done claims inactive, so early missing-reward attempts
+were correctly recorded as engineering failures. Native defaults now expose
+terminate/response for new episode processes. Existing processes are retained.
+First-wave compatibility failures must not support mechanism-gain conclusions.
+
+The server also has fs.inotify.max_user_instances=128 and max_user_watches=65536.
+GNOME cold boots and Docker operations developed capacity/timeout failures.
+Cold boot admission was bounded to3 and Docker run timeout180s; new desktop
+admission queues at6 until explicit host-level adjustment is approved. This
+does not interrupt existing paid requests or desktops. Two owned orphan stop
+attempts and one kill attempt timed out; preserve their evidence and do not
+blindly repeat or claim cleanup succeeded. A pending user question requests
+temporary8192/1048576 limits. Automatic approval rejected the sudo change as
+shared-host scope; it has NOT been executed. Actual new task recovery and
+finite official rewards still require verification.
+
+WebArena-Lite uses the pinned official VAB environment and scorer, a documented
+shopping/shopping_admin/reddit subset, fresh private Verified-derived backend
+containers, and the same GLM through centrally metered RPC. Fuzzy scoring keeps
+the official prompt/decision and uses metered GLM; disclose this difference.
+Both CubeStudio browser/scorer probes passed on a real private website:
+wrong answer0, known correct answer1, actual pixel action1, model calls0.
+The dedicated RPC token transfer was explicitly authorized by the user;
+vendor API key stays in the school credential wrapper. The real four-arm
+image/protocol probe subsequently returned legal actions for all four arms.
+
+Cube1 manager1426920 owns baseline/exploration_local/task_memory. Cube2
+manager1189189 owns exploration/local_memory/full. Actual PIDs must be checked
+on the owning Cube, because they share files but not PID namespaces. All six
+coordinators were alive in the final per-host inspection. All six received
+real screenshots/model responses. Five observed second-task results were1.0;
+other cases were still in progress or engineering failures. These are early
+task results, not evidence of workflow evolution or overall accuracy.
+
+OS last inspected cumulative ledger: settled2.08536 CNY, reserved33.8430464.
+Lite last inspected ledger: settled0.0587048 CNY, reserved14.0040192.
+Amounts are historical snapshots; later in-flight calls can settle. Preserve
+both ledgers and every reservation. The shared32-slot GLM transport gate has
+all required files, a2-second start interval, and bounded explicit-rate-limit
+recovery. It is separate from the two independent monetary limits.
+
+Heartbeat jz-qwen is ACTIVE every7 minutes for both cohorts. Read its current
+prompt and DEPLOYMENT.json. Repair first, isolate only the affected work, do
+not hot-edit Agent source or restart an entire cohort. Engineering failures
+and skips are not model failures. Old experiments stay stopped.
+
+Heartbeat2026-11-07T10:16: all twelve group coordinators remained alive.
+Lite new private backends repeatedly hit Docker read120s timeouts, affecting
+otherwise healthy subsequent tasks. New side-by-side service-v3.py/21981 now
+queues new backend creation behind backend-admission.json; Cube broker.json
+points FUTURE factories to v3. Existing21980 clients, model calls and private
+leases are untouched. Both endpoints verified running; model transport still
+reports fresh successful responses and zero consecutive transport failures.
+No model calls or GUI actions were added for this deployment. Docker root
+cause remains unresolved, host inotify approval still pending. Latest snapshot:
+OS settled2.7036824/reserved22.1730304; Lite settled0.2294328/reserved4.6680064.
+Remote receipts: Lite maintenance/backend-admission-repair.json and
+maintenance/heartbeat-20261107-1016.json, Cube backend-admission-handover.json.
+Do not clear the admission hold without repair and a clean backend preflight.
+
+Heartbeat2026-11-07T10:23: shared host approval still pending; all group
+coordinators alive. Found an independent evaluator HF connection-reset error
+for Students_Class_Subject_Marks_gold.xlsx. Reused132 existing immutable OSWorld
+assets at revision1e112283c4ecb08d6fed8069bca7de74fa2f12aa. New native setup and
+expected-file reads validate length+SHA256 before using cached bytes. Native
+scoring functions unchanged. Four helper integrity checks and the actual native
+expected-file getter passed with external networking disabled. Zero model calls,
+zero GUI actions for this repair. Applies to newly imported episode processes;
+existing paid tasks were not interrupted or replayed. Large setup assets retain
+the original download path. Docker/inotify capacity remains unresolved. Receipt:
+OS maintenance/verified-cache-repair.json. Last snapshot OS2.7156804 settled,
+22.1730304 reserved; Lite0.355586 settled,10.5030144 reserved; no Graph updates.
+
+Heartbeat2026-11-07T10:30: all twelve group coordinators still alive, but fresh
+environments remain unavailable. OS processed6/8/6/4/8/6 attempted tasks with
+zero successes, dominated by engineering failures; no learning/Graph update.
+Lite processed4/4/2/8/8/8 attempts (arm order baseline/exploration/local_memory/
+exploration_local/task_memory/full), with successes0/1/1/1/1/1. Both Lite services
+had zero active backend slots; new jobs were queueing. Host sysctl approval
+has not arrived and no host changes were performed. Added OS launch.py startup
+admission outside native reset600s, with admission-wait.json evidence, to avoid
+continually consuming frozen task IDs as environment timeouts. Agent source
+unchanged; no paid requests/actions replayed, no in-flight task killed. This
+is protective queueing, not recovery. GateOS capacity-admission.json remains
+paused until safe repair and actual preflight. Receipt maintenance/capacity-
+admission-repair.json. OS ledger2.7156804 settled/22.1730304 reserved; Lite
+0.5786504 settled/4.6680064 reserved; both hard limits1000 remain intact.
+
+2026-11-07 low2 user-authorized recovery supersedes pending-host-approval state. User declined host changes. No sysctl modified. Nine individually verified orphan desktops stopped, data retained. OS live desktop cap2/FIFO, 12 submitted slots; native terminal finite reward0, admission peak2 and six-arm resume checks passed. launch-low2.py supervision532034, six workers alive; retained results baseline10/exploration10/local_memory10/exploration_local8/task_memory10/full8. Only never-started zero-request/action attempts requeued. Two new containers in setup, no new OS responses yet at inspection. Web private HTTP200 preflight48.34s passed and gate released; actual new browser/model work observed. Agent source and both original ledgers unchanged. Seven-minute automation updated to respect host refusal and latest low2 state.
+
+2026-11-07T11:20: low2 first two desktops failed GNOME and timed out before model requests; native cleanup completed. Subsequent two desktops now GNOME-ready; exploration task12 has5 real frames and response artifact, OS ledger832 settled calls/2.732848CNY, proving actual interaction resumed. Six OS and six Web coordinators alive. Web settled1.089838CNY; ongoing backend/page timeouts remain and one route_verdict format failure observed, not all engineering issues resolved. No host changes, no added manual model/GUI calls, no replay. No learning/Graph updates yet. Receipt maintenance/heartbeat-20261107-1117.json.
+
+2026-11-07 user requested8-12 desktops. Dynamic cap raised2 to8; three cold-start slots retained. No host change, Agent code change, restart or ledger reset. launch-low2.py name is historical. Automation remains20min and now follows cap8. Receipt maintenance/eight-desktop-concurrency.json.
+
+2026-11-07T11:44 heartbeat: OS six alive, first official Writer success in exploration_local;8-desktop cap retained. Web six alive but many cold backend init/HTTP readiness failures; model services21980/21981 healthy. Added side-by-side service-v4.py/21982 (PID681885 historical), two startup initializers and bounded read-only HTTP polling; compile and fake transient/timeout tests passed. Real private shopping_admin preflight pending, no model or GUI calls; DO NOT activate new endpoint before maintenance/backend-v4-preflight.json reports passed. Old sessions and Agent code preserved; no replay.
+
+2026-11-07T11:57 snapshot: all12 coordinators alive. OS76 attempted,15 valid official scores,2 successes; Web156 attempted,32 valid,8 successes. Counts include historical engineering skips; do not treat attempts as valid completed evaluations. No group yet8 valid training trajectories, no learning/Graph update. Web21982 real private preflight passed277.92s and future shared Cube broker switched from21981 to21982, verified service HTTP200. Old models/leases retained; new startup2 concurrency and bounded readiness only apply new factories. Receipt Cube backend-v4-handover.json, school service-v4-launch.json. Benefit on formal subsequent tasks pending.
+
+2026-11-07T12:19 engineering-v2 deployed. Fixed private Admin scoring API routing; verified official helper. Official auto_login new contexts navigation120s/operation90s, no form retry. OS native cold-reset FIFO3 moved outside reset timer and marks coordinator waiting; read-only image inspect40s with one transient retry, reset900s/step180s. Agent source/scoring criteria unchanged. All123 declared frozen-task config/evaluator URLs hash-verified locally,45 fetched through workstation and reverified on server. Two previously failing native golden-file getters passed offline and corrupt cache rejected. All12 coordinators alive; new OS markers prove inheritance, Web live frames continue. Original results, registries, ledgers retained; prior engineering skips not replayed. Local engineering/VALIDATION.json and remote maintenance/engineering-v2 receipts provide evidence. Remaining physical-host capacity and any new protocol failures require actual follow-up; do not claim all formal faults eliminated.
+
+2026-11-07T12:22 heartbeat: all12 coordinators alive, service21982 healthy9 backend slots. OS30 valid scores8 successes; Web37 valid scores12 successes, no learning-enabled arm8 valid yet, Graph updates0. Latest Cube2 full/exploration JSON errors came from12:00 episode starts before12:04 Admin fix; local-memory connection-refused case11:56. No repeat patch/replay/restart. Both1000 caps retained; ledgers OS5.0420904 settled28.0080384 reserved, Web1.9720416 settled12.8370176 reserved. No material new intervention; routine quiet.
+
+2026-11-07T12:40 status: all12 coordinators alive; OS48 valid/17 successful, Web46 valid/15 successful. OS task_memory reached8 valid and created first task experience candidate in update-0020; registry active still G0, evaluations0 when inspected. No Graph update. summary.json count0 while a checkpoint is in progress must not be reported as no learning. Errors still include protocol failures and Web grading/transport JSON failure; formal stability not fully resolved.
+
+2026-11-07T12:42 heartbeat: no material change from user12:40 report. All12 coordinators alive, model fees advancing, service21982 healthy7 backends. First OS task-memory candidate remains pending validation, activeG0 unchanged. No repeat patch or unknown request replay. OS settled6.1971748/reserved28.0080384; Web settled2.5075116/reserved12.8370176, original1000CNY limits retained. Quiet routine inspection.
+
+2026-11-07 protocol-v3 correction authorized by user. Fixed complete inline repair schema and explicit accepted source IDs; strict validation remains.107 offline checks passed. Frozen real-frame regression: failures old3/4 new4/4, normals2/2 both;13 model calls0.0405768CNY from original OS budget, zero GUI. Final source9d0da96b50d3c7637324970f71780805cabb6f902c1e953fc5561d314e04f886. School driver1153241 sequentially drains/archives/replays; read maintenance/protocol-v3/migration-school.json. Old good G0 grades retained by SHA256, old protocol grades and derived candidates invalidated; no uncertain request replay, new model scope protocol-v3. Cube bundle transfer was auto-review rejected: explicit private-code destination authorization missing; async approval requested, do not bypass. Web original processes continue.
+
+2026-11-07T13:14 heartbeat: driver1153241 healthy, full has existing paid evaluation case-00002 PID1125844 started13:04:30UTC before hold; waiting is planned, no restart or kill. All12 coordinators alive and other groups progress. All runtime sources still old18ead until first boundary, do not claim protocol migration active. Cube explicit private-code approval pending unchanged, no repeat prompt/upload. Ledgers OS7.870078 settled25.6740352 reserved; Web3.2924996 settled7.0020096 reserved. Routine quiet, no new intervention.
+
+2026-11-07 user explicitly authorized source upload to both CubeStudio hosts specified shared path. Bundle uploaded, source lock9d0da96b verified; both venv311 smoke checks passed reused2/replayed1 zero live calls. Old Cube launcher lacked resume, prepared canonical external recovery launcher and conditional school-admission import; Agent source hash unchanged. Cube1 driver1452430 and Cube2 driver1213648 alive, waiting each first arm safe boundary. School five arms already new protocol/replaying; archived19 old protocol attempts total, baseline pending. Other arms alive, original budgets and all reserves retained. Approval resolved; do not re-ask or treat Cube deployment as blocked.
+
+2026-11-07T13:43 heartbeat:12 coordinators alive, Cube1 task_memory now new protocol, school5 arms new source; other migration waits planned. Found new Web init failure logs: Redis LOADING/ConnectionRefused and MySQL refusal before init; inspected container cgroups OOM0. Added side-by-side service-v5/21983 with read-only dependency readiness before one official initializer. Actual owned-container probe and exact guest-code transient/deadline tests pass, no model/GUI calls. Fresh Shopping preflight pending in tool session22986; first pre-bind TCP refusal proved zero initialization and was archived, only one retry after health. Formal Cube broker remains21982 until passed. Keep old services, no duplicate preflight. Evidence school Web maintenance/backend-v5-*.json.

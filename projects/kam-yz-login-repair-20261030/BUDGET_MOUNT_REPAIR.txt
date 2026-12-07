@@ -1,0 +1,14 @@
+YZ 六道 WebArena 预算挂载故障修复
+2026-10-30
+
+任务：313、793、697、492、301、247。此前已获用户逐题累计 16 元授权，实验总上限为 800 元。
+
+根因：新发布目录 control/task-budget-overrides.json 是指向其他宿主机目录的绝对符号链接。Web worker 只挂载该发布目录下的 control 到 /control，容器不能解析链接目标。Path.exists() 返回 false 后，worker 回退到默认 8 元，但共享账本已经按授权记为 16 元。SharedBudget 初始化检查拒绝不一致配置，在首次模型调用前退出。
+
+修复：把新发布目录的该文件替换为与中央授权配置内容完全一致的普通文件。共享账本、历史消费、未知请求预留和所有已授权额度均未修改。调度器在 Web 任务启动前增加检查：配置必须是容器可见的普通文件，并且该题额度必须与中央授权和账本一致。发布准备脚本同步改为复制授权配置。
+
+验证：在正式相同 CPU 镜像、/control 挂载方式下，真实复现修复前六题读到 8 元、账本 16 元；修复后六题均读到 16 元。在真实账本的临时副本上，六次 SharedBudget 初始化均通过，全部历史调用及额度保持一致；故意传入旧 8 元仍被拒绝。容器验证未发起模型调用，未写真实账本。另有四项准入回归测试通过，覆盖有效配置、宿主机可解析的绝对链接、过期普通配置和账本不一致。
+
+恢复：六个旧故障目录整体归档到服务器 history/web-budget-mount-failed-attempts。使用干净环境重新运行原任务，未向 agent 提供旧轨迹、答案或评分。只交接调度器，保留八个运行中 OSWorld 子进程的 PID 和 start_ticks。并发上限仍为总 30、每 benchmark 15。
+
+证据：receipts/web-budget-config-repair.json、receipts/web-budget-admission-guard.json、receipts/web-budget-six-resume.json。实际进入模型调用的逐题确认另保存在 receipts/web-budget-six-model-entry.json。

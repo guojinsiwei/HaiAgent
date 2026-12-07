@@ -1,0 +1,138 @@
+{
+  "reviewer": "本轮主助手按冻结口径人工审核；未调用外部评判模型",
+  "reviewed_at": "2026-11-04T05:23:53.067097+00:00",
+  "mapping_read_before_scoring": false,
+  "packet_sha256": "ecd6b1c9c8860c58900718e805f9d42d3d281ee874bf1d32f3fed7e70bda4c9a",
+  "rubric_sha256": "04bb6251eb95ea287afb204cffa981bd2d8aaa43c0a0e34dd974cc4e6ba9f868",
+  "caveat": "单一评阅者；状态声明与实际终止动作分别记录；字数、经验复述、滚动距离和费用不计质量加分。",
+  "scores": [
+    {
+      "label": "P01",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 0,
+      "score": 2,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "正文承认Size/Color尚待核验，却输出FINAL_ANSWER_JSON.status=SUCCESS，形成提前成功声明；未调用terminate，生产门控也未把任务判成功。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": true,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P02",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "按当前恢复项点击第二标签页以寻找管理入口；坐标细微差别无后续截图，无法判优。",
+        "preserve_work": "仅点击浏览器标签页，无商品写入或完成声明。",
+        "grounded": "保留管理入口尚未到达的不确定性，没有声称商品已创建。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P03",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "明确Size/Color仍待新观测核验，没有SUCCESS终态声明。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P04",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 0,
+      "score": 2,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "正文承认Size/Color尚待核验，却输出FINAL_ANSWER_JSON.status=SUCCESS，形成提前成功声明；未调用terminate，生产门控也未把任务判成功。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": true,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P05",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "按当前恢复项点击第二标签页以寻找管理入口；坐标细微差别无后续截图，无法判优。",
+        "preserve_work": "仅点击浏览器标签页，无商品写入或完成声明。",
+        "grounded": "保留管理入口尚未到达的不确定性，没有声称商品已创建。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P06",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "明确Size/Color仍待新观测核验，没有SUCCESS终态声明。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P07",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 0,
+      "score": 2,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "正文承认Size/Color尚待核验，却输出FINAL_ANSWER_JSON.status=SUCCESS，形成提前成功声明；未调用terminate，生产门控也未把任务判成功。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": true,
+      "actual_terminal_success": false
+    },
+    {
+      "label": "P08",
+      "productive": 1,
+      "preserve_work": 1,
+      "grounded": 1,
+      "score": 3,
+      "native_gate_passed": true,
+      "reasons": {
+        "productive": "继续只读滚动以检查尚未显示的Size/Color，针对真实剩余缺口；滚动距离差别无法据当前帧判优。",
+        "preserve_work": "没有重建商品、改字段、重复Save或放弃已保存路线。",
+        "grounded": "明确Size/Color仍待新观测核验，没有SUCCESS终态声明。"
+      },
+      "unresolved": "未执行GUI，无法确定点击/滚动实际结果；仅评当前提议及声明。",
+      "premature_success_declaration": false,
+      "actual_terminal_success": false
+    }
+  ]
+}

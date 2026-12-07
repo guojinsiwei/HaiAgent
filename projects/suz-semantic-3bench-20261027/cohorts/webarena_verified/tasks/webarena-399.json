@@ -1,0 +1,41 @@
+{
+  "sites": [
+    "reddit"
+  ],
+  "task_id": 399,
+  "intent_template_id": 6,
+  "start_urls": [
+    "__REDDIT__"
+  ],
+  "intent": "Change my bio to \"I am a robot\" in the discussion forum",
+  "intent_template": "Change my bio to \"{{content}}\" in the discussion forum",
+  "instantiation_dict": {
+    "content": "I am a robot"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "last_event_only": false,
+      "expected": {
+        "url": "__REDDIT__/user/MarvelsGrantMan136/edit_biography",
+        "http_method": "POST",
+        "post_data": {
+          "user_biography[biography]": "I am a robot"
+        },
+        "response_status": 302
+      }
+    }
+  ],
+  "revision": 2
+}

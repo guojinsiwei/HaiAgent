@@ -1,0 +1,105 @@
+{
+  "raw": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket'\",\"requested_effect\":\"Retrieve email of the most unhappy customer reviewing Olivia zip jacket\",\"observed_effect\":\"Reviews grid (F17) filtered by 'Olivia' shows 3 records; visible lowest review is 1-star 'won't recommand' by Emma (id 351); Edit Review page (F18/T18_3) shows Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 star, Author 'Emma Lopez (emma.lopez@gmail.com)'\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F17\",\"F18\",\"T18_3\"],\"reason\":\"The 1-star review by Emma Lopez is the most negative among the Olivia jacket reviews (other visible review is 'OKish' by a guest), and her email emma.lopez@gmail.com is visible in the review detail, matching the proposed answer.\",\"next_step\":\"No further action needed.\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F17\",\"F18\",\"T18_3\"],\"basis\":\"answer\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E16\",\"E17\",\"E18\"],\"reason\":\"Answer emma.lopez@gmail.com is supported by raw screenshots: F17 shows the Olivia-filtered reviews with Emma's 1-star 'won't recommand' review, and F18/T18_3 show the review detail with author Emma Lopez (emma.lopez@gmail.com) and 1-star rating.\",\"next_step\":\"None.\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F17\",\"F18\",\"T18_3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E16\",\"E17\",\"E18\"],\"reason\":\"Lowest-rated review identified (1 star, id 351, by Emma) and the customer's email is visible on the Edit Review page; the other visible review ('OKish') is less negative.\",\"next_step\":\"None.\"}],\"evaluation_status\":\"success\"}",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket'",
+      "requested_effect": "Retrieve email of the most unhappy customer reviewing Olivia zip jacket",
+      "observed_effect": "Reviews grid (F17) filtered by 'Olivia' shows 3 records; visible lowest review is 1-star 'won't recommand' by Emma (id 351); Edit Review page (F18/T18_3) shows Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 star, Author 'Emma Lopez (emma.lopez@gmail.com)'",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F17",
+        "F18",
+        "T18_3"
+      ],
+      "reason": "The 1-star review by Emma Lopez is the most negative among the Olivia jacket reviews (other visible review is 'OKish' by a guest), and her email emma.lopez@gmail.com is visible in the review detail, matching the proposed answer.",
+      "next_step": "No further action needed."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F17",
+          "F18",
+          "T18_3"
+        ],
+        "basis": "answer",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Answer emma.lopez@gmail.com is supported by raw screenshots: F17 shows the Olivia-filtered reviews with Emma's 1-star 'won't recommand' review, and F18/T18_3 show the review detail with author Emma Lopez (emma.lopez@gmail.com) and 1-star rating.",
+        "next_step": "None."
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F17",
+          "F18",
+          "T18_3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E16",
+          "E17",
+          "E18"
+        ],
+        "reason": "Lowest-rated review identified (1 star, id 351, by Emma) and the customer's email is visible on the Edit Review page; the other visible review ('OKish') is less negative.",
+        "next_step": "None."
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F15",
+        "F16",
+        "F17",
+        "T18_2",
+        "T18_3",
+        "T18_4",
+        "F18"
+      ],
+      "evidence_ids": [
+        "E16",
+        "E17",
+        "E18"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"Magento Admin review id 351 for 'Olivia 1/4 Zip Light Jacket'\",\"requested_effect\":\"Retrieve email of the most unhappy customer reviewing Olivia zip jacket\",\"observed_effect\":\"Reviews grid (F17) filtered by 'Olivia' shows 3 records; visible lowest review is 1-star 'won't recommand' by Emma (id 351); Edit Review page (F18/T18_3) shows Product 'Olivia 1/4 Zip Light Jacket', Summary Rating 1 star, Author 'Emma Lopez (emma.lopez@gmail.com)'\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F17\",\"F18\",\"T18_3\"],\"reason\":\"The 1-star review by Emma Lopez is the most negative among the Olivia jacket reviews (other visible review is 'OKish' by a guest), and her email emma.lopez@gmail.com is visible in the review detail, matching the proposed answer.\",\"next_step\":\"No further action needed.\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F17\",\"F18\",\"T18_3\"],\"basis\":\"answer\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E16\",\"E17\",\"E18\"],\"reason\":\"Answer emma.lopez@gmail.com is supported by raw screenshots: F17 shows the Olivia-filtered reviews with Emma's 1-star 'won't recommand' review, and F18/T18_3 show the review detail with author Emma Lopez (emma.lopez@gmail.com) and 1-star rating.\",\"next_step\":\"None.\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F17\",\"F18\",\"T18_3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E16\",\"E17\",\"E18\"],\"reason\":\"Lowest-rated review identified (1 star, id 351, by Emma) and the customer's email is visible on the Edit Review page; the other visible review ('OKish') is less negative.\",\"next_step\":\"None.\"}],\"evaluation_status\":\"success\"}"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

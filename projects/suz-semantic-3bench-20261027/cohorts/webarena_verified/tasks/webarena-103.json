@@ -1,0 +1,54 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 103,
+  "intent_template_id": 349,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Navigate to the page showing the list of closed issues in the kkroening/ffmpeg-python repository that have labels related to question",
+  "intent_template": "Navigate to the page showing the list of {{state}} issues in the {{repo}} repository that have labels related to {{label}}",
+  "instantiation_dict": {
+    "label": "question",
+    "repo": "kkroening/ffmpeg-python",
+    "state": "closed"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "navigate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        ".*"
+      ],
+      "expected": {
+        "url": "^__GITLAB__/kkroening/ffmpeg-python/-/issues.*$"
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "ignored_query_params_patterns": [
+        "page",
+        "sort"
+      ],
+      "expected": {
+        "url": "__GITLAB__/api/graphql",
+        "http_method": "POST",
+        "headers": {
+          "referer": "__GITLAB__/kkroening/ffmpeg-python/-/issues/?state=closed&label_name%5B%5D=question"
+        }
+      }
+    }
+  ],
+  "revision": 2
+}

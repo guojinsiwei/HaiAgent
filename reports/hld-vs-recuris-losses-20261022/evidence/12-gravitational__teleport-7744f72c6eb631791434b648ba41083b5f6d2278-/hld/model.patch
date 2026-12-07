@@ -1,0 +1,383 @@
+diff --git a/go.mod b/go.mod
+index 5c5633992..5dc9e1319 100644
+--- a/go.mod
++++ b/go.mod
+@@ -249,6 +249,7 @@ require (
+ 	github.com/mattn/go-ieproxy v0.0.1 // indirect
+ 	github.com/mattn/go-runewidth v0.0.10 // indirect
+ 	github.com/matttproud/golang_protobuf_extensions v1.0.2-0.20181231171920-c182affec369 // indirect
++	github.com/mdlayher/netlink v1.6.0
+ 	github.com/mdp/rsc v0.0.0-20160131164516-90f07065088d // indirect
+ 	github.com/miekg/pkcs11 v1.0.3-0.20190429190417-a667d056470f // indirect
+ 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
+diff --git a/lib/auditd/auditd.go b/lib/auditd/auditd.go
+new file mode 100644
+index 000000000..8b1d6c53b
+--- /dev/null
++++ b/lib/auditd/auditd.go
+@@ -0,0 +1,29 @@
++// Copyright 2022 Gravitational, Inc
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//go:build !linux
++// +build !linux
++
++package auditd
++
++// SendEvent is a no-op on platforms without the Linux audit subsystem.
++func SendEvent(event EventType, result ResultType, msg Message) error {
++	return nil
++}
++
++// IsLoginUIDSet always returns false on platforms without the Linux audit
++// subsystem.
++func IsLoginUIDSet() bool {
++	return false
++}
+diff --git a/lib/auditd/auditd_linux.go b/lib/auditd/auditd_linux.go
+new file mode 100644
+index 000000000..5b5066a19
+--- /dev/null
++++ b/lib/auditd/auditd_linux.go
+@@ -0,0 +1,217 @@
++// Copyright 2022 Gravitational, Inc
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//go:build linux
++// +build linux
++
++package auditd
++
++import (
++	"bytes"
++	"encoding/binary"
++	"fmt"
++	"os"
++	"unsafe"
++
++	"github.com/mdlayher/netlink"
++)
++
++// nativeEndian is the byte order used by the host for decoding the kernel's
++// audit_status struct.
++var nativeEndian binary.ByteOrder = func() binary.ByteOrder {
++	buf := [2]byte{}
++	*(*uint16)(unsafe.Pointer(&buf[0])) = uint16(0xABCD)
++
++	switch buf {
++	case [2]byte{0xCD, 0xAB}:
++		return binary.LittleEndian
++	case [2]byte{0xAB, 0xCD}:
++		return binary.BigEndian
++	default:
++		return binary.LittleEndian
++	}
++}()
++
++const (
++	// auditGet is the netlink message type used to query the audit status.
++	auditGet = AuditGet
++
++	// netlinkFlags is the combination of NLM_F_REQUEST and NLM_F_ACK, used to
++	// request a reply and an acknowledgement from the kernel.
++	netlinkFlags = 0x5
++)
++
++// Client sends events to the Linux audit subsystem over netlink.
++type Client struct {
++	// conn is the netlink connection. It may be nil if the client has not
++	// connected yet, or if it was closed.
++	conn NetlinkConnector
++	// dial is used to create the netlink connection on first use. Its
++	// signature is func(family int, config *netlink.Config) (NetlinkConnector, error).
++	dial func(family int, config *netlink.Config) (NetlinkConnector, error)
++	// enabled caches whether the audit subsystem reported itself as enabled.
++	enabled bool
++
++	// Message fields, captured at client construction time.
++	execName     string
++	hostname     string
++	systemUser   string
++	teleportUser string
++	address      string
++	ttyName      string
++}
++
++// auditStatus mirrors the subset of the kernel's struct audit_status whose
++// fields have a fixed width. Only Enabled is used.
++type auditStatus struct {
++	Mask            uint32
++	Enabled         uint32
++	Failure         uint32
++	PID             uint32
++	RateLimit       uint32
++	BacklogLimit    uint32
++	Lost            uint32
++	Backlog         uint32
++	FeatureBitmap   uint32
++	BacklogWaitTime uint32
++}
++
++// NewClient returns a new auditd Client configured with the given Message. The
++// returned client is not connected to auditd; a connection is established
++// lazily on the first call to SendMsg.
++func NewClient(msg Message) *Client {
++	msg.SetDefaults()
++
++	execName, err := os.Executable()
++	if err != nil {
++		execName = UnknownValue
++	}
++
++	hostname, err := os.Hostname()
++	if err != nil {
++		hostname = UnknownValue
++	}
++
++	return &Client{
++		conn: nil,
++		dial: func(family int, config *netlink.Config) (NetlinkConnector, error) {
++			return netlink.Dial(family, config)
++		},
++		execName:     execName,
++		hostname:     hostname,
++		systemUser:   msg.SystemUser,
++		teleportUser: msg.TeleportUser,
++		address:      msg.Address,
++		ttyName:      msg.TTYName,
++	}
++}
++
++// Close closes the underlying netlink connection. It is safe to call on a
++// client that was never connected.
++func (c *Client) Close() error {
++	if c.conn == nil {
++		return nil
++	}
++
++	err := c.conn.Close()
++	c.conn = nil
++	c.enabled = false
++	return err
++}
++
++// SendMsg sends an audit event of the given type and result to auditd. It
++// returns ErrAuditdDisabled when auditd is disabled, and an error beginning
++// with "failed to get auditd status: " when the status cannot be determined.
++func (c *Client) SendMsg(event EventType, result ResultType) error {
++	enabled, err := c.isEnabled()
++	if err != nil {
++		return fmt.Errorf("failed to get auditd status: %v", err)
++	}
++	if !enabled {
++		return ErrAuditdDisabled
++	}
++
++	msg := netlink.Message{
++		Header: netlink.Header{
++			Type:  netlink.HeaderType(event),
++			Flags: netlink.HeaderFlags(netlinkFlags),
++		},
++		Data: []byte(formatAuditMsg(event, result, c)),
++	}
++
++	if _, err := c.conn.Execute(msg); err != nil {
++		return err
++	}
++	return nil
++}
++
++// isEnabled connects to auditd if necessary and reports whether it is enabled.
++func (c *Client) isEnabled() (bool, error) {
++	if c.conn == nil {
++		conn, err := c.dial(netlink.NetlinkAudit, nil)
++		if err != nil {
++			return false, err
++		}
++		c.conn = conn
++	}
++
++	// Query the audit subsystem status.
++	statusMsg := netlink.Message{
++		Header: netlink.Header{
++			Type:  netlink.HeaderType(auditGet),
++			Flags: netlink.HeaderFlags(netlinkFlags),
++		},
++	}
++
++	if _, err := c.conn.Execute(statusMsg); err != nil {
++		return false, err
++	}
++
++	msgs, err := c.conn.Receive()
++	if err != nil {
++		return false, err
++	}
++	if len(msgs) == 0 {
++		return false, fmt.Errorf("no response received from auditd")
++	}
++
++	var status auditStatus
++	if err := binary.Read(bytes.NewReader(msgs[0].Data), nativeEndian, &status); err != nil {
++		return false, err
++	}
++
++	c.enabled = status.Enabled != 0
++	return c.enabled, nil
++}
++
++// formatAuditMsg formats the audit event as the space separated key=value list
++// expected by the audit subsystem, matching the format used by OpenSSH.
++func formatAuditMsg(event EventType, result ResultType, c *Client) string {
++	op := UnknownValue
++	switch event {
++	case AuditUserLogin:
++		op = "login"
++	case AuditUserEnd:
++		op = "session_close"
++	case AuditUserErr:
++		op = "invalid_user"
++	}
++
++	msg := fmt.Sprintf("op=%s acct=%q exe=%q hostname=%s addr=%s terminal=%s ", op, c.systemUser, c.execName, c.hostname, c.address, c.ttyName)
++	if c.teleportUser != "" {
++		msg += fmt.Sprintf("teleportUser=%s ", c.teleportUser)
++	}
++	msg += fmt.Sprintf("res=%s", result)
++	return msg
++}
+diff --git a/lib/auditd/common.go b/lib/auditd/common.go
+new file mode 100644
+index 000000000..09ac6df58
+--- /dev/null
++++ b/lib/auditd/common.go
+@@ -0,0 +1,107 @@
++// Copyright 2022 Gravitational, Inc
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++// Package auditd integrates Teleport with the Linux audit subsystem. It allows
++// Teleport to report security relevant events, such as logins, session ends and
++// failed authentications, to auditd so they show up in the host audit log
++// alongside the events recorded by the rest of the system.
++package auditd
++
++import (
++	"errors"
++
++	"github.com/mdlayher/netlink"
++)
++
++// EventType is an audit event type from the Linux audit interface. The values
++// below are the kernel message types used when communicating with the audit
++// subsystem over netlink.
++type EventType uint16
++
++const (
++	// AuditGet is the AUDIT_GET message type, used to query the current status
++	// of the audit subsystem.
++	AuditGet EventType = 1000
++
++	// AuditUserEnd is the AUDIT_USER_END message type, used to report that a
++	// user session has ended.
++	AuditUserEnd EventType = 1106
++
++	// AuditUserErr is the AUDIT_USER_ERR message type, used to report a failed
++	// or otherwise invalid user authentication.
++	AuditUserErr EventType = 1109
++
++	// AuditUserLogin is the AUDIT_USER_LOGIN message type, used to report that a
++	// user has logged in.
++	AuditUserLogin EventType = 1112
++)
++
++// ResultType is the result of an audited operation.
++type ResultType string
++
++const (
++	// Success is the result of a successful operation.
++	Success ResultType = "success"
++
++	// Failed is the result of a failed operation.
++	Failed ResultType = "failed"
++)
++
++// UnknownValue is substituted for values that are not available, matching the
++// placeholder used by OpenSSH when it records audit events.
++const UnknownValue = "?"
++
++// ErrAuditdDisabled is returned when the Linux audit subsystem is not enabled on
++// the host, in which case no audit events should be sent.
++var ErrAuditdDisabled = errors.New("auditd is disabled")
++
++// NetlinkConnector abstracts the netlink connection used to communicate with
++// the kernel audit subsystem. *netlink.Conn satisfies this interface.
++type NetlinkConnector interface {
++	// Execute sends a single message and returns any resulting messages.
++	Execute(m netlink.Message) ([]netlink.Message, error)
++	// Receive returns the messages currently available on the connection.
++	Receive() ([]netlink.Message, error)
++	// Close closes the connection.
++	Close() error
++}
++
++// Message carries the information about the user and their connection that is
++// used to compose an audit event payload.
++type Message struct {
++	// SystemUser is the operating system user that owns the process.
++	SystemUser string
++	// TeleportUser is the Teleport user that initiated the event.
++	TeleportUser string
++	// Address is the address of the remote connection.
++	Address string
++	// TTYName is the name of the terminal associated with the session.
++	TTYName string
++}
++
++// SetDefaults fills in the fields that are absent from the message with the
++// values OpenSSH uses when it emits audit events. The system user and connection
++// address are left as UnknownValue and the terminal is named "teleport" when no
++// TTY name is given.
++func (m *Message) SetDefaults() {
++	if m.SystemUser == "" {
++		m.SystemUser = UnknownValue
++	}
++	if m.Address == "" {
++		m.Address = UnknownValue
++	}
++	if m.TTYName == "" {
++		m.TTYName = "teleport"
++	}
++}

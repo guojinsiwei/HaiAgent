@@ -1,0 +1,263 @@
+{
+  "version": 3,
+  "taskId": "webarena-433",
+  "instruction": "Add the product with the lowest per unit price from my open tabs to the shopping cart",
+  "step": 0,
+  "current": "F0",
+  "frames": [
+    {
+      "id": "F0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "c5fa70c6353facc1cdb1a1c66055ea1b1fefb2903f1b24ec80fa66dba870e911",
+      "mime": "image/png",
+      "pixel_sha256": "f41d050576681d3160cb14d220e18a54f7302995957c590bc26628e2cd8c6437"
+    },
+    {
+      "id": "T0_0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "421ae842796cf9c9a8a9d4f3bc79d97d72828609f8144ea3f3e928d9ae48caed",
+      "mime": "image/png"
+    },
+    {
+      "id": "T0_1",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "698d7cc6f9fa3494bf36e0f53f1db9dbb7927b17a72f7f6c591434053ba8477c",
+      "mime": "image/png"
+    }
+  ],
+  "transitions": [],
+  "evidence": {},
+  "pendingAction": null,
+  "recent": [],
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "Add the product with the lowest per unit price from my open tabs to the shopping cart",
+      "predicate": "Add the product with the lowest per unit price from my open tabs to the shopping cart"
+    },
+    {
+      "id": "G1",
+      "quote": "from my open tabs",
+      "predicate": "Compare the per-unit prices of the products in the open browser tabs (e.g., 'Tazrigo 5pcs White Dental Resin Brush Pens...' at $8.99 and the 'Stylus pens for Touch Screen...' tab) and identify the product with the lowest per-unit price.",
+      "evidence_requirement": "Raw screenshot evidence from frame F0 (and subsequent frames as tabs are visited) showing the open product tabs and their displayed per-unit prices, establishing which product has the lowest per-unit price.",
+      "temporal_scope": "historical_event",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "Add the product with the lowest per unit price from my open tabs to the shopping cart",
+      "predicate": "The identified lowest per-unit-price product is added to the shopping cart (default quantity), confirmed by cart state such as an incremented cart counter or a visible success message 'You added ... to your shopping cart'.",
+      "evidence_requirement": "Final-state raw screenshot showing the cart reflecting the added product (cart count updated and/or success toast); toast evidence must be captured immediately after the add action without repeating the add.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    }
+  ],
+  "contractReady": true,
+  "review": null,
+  "diagnosis": null,
+  "lastMonitor": -1,
+  "lastPlan": -1,
+  "lastConverterAttemptFrame": "F0",
+  "roleErrors": [],
+  "events": [
+    {
+      "type": "observation",
+      "step": 0,
+      "frame_id": "F0",
+      "sha256": "c5fa70c6353facc1cdb1a1c66055ea1b1fefb2903f1b24ec80fa66dba870e911",
+      "keyframes": 2
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 0,
+      "frame_id": "F0",
+      "evidence_ids": [],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 0,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "active": null
+    },
+    {
+      "type": "acceptance_checklist_frozen",
+      "step": 0,
+      "version": 1,
+      "author": "planner",
+      "hash": "a7393136e4b10e70f0e3400967e2baba4466a72bff55797aa91ba048654cff15",
+      "obligations": [
+        {
+          "id": "G0",
+          "quote": "Add the product with the lowest per unit price from my open tabs to the shopping cart",
+          "predicate": "Add the product with the lowest per unit price from my open tabs to the shopping cart"
+        },
+        {
+          "id": "G1",
+          "quote": "from my open tabs",
+          "predicate": "Compare the per-unit prices of the products in the open browser tabs (e.g., 'Tazrigo 5pcs White Dental Resin Brush Pens...' at $8.99 and the 'Stylus pens for Touch Screen...' tab) and identify the product with the lowest per-unit price.",
+          "evidence_requirement": "Raw screenshot evidence from frame F0 (and subsequent frames as tabs are visited) showing the open product tabs and their displayed per-unit prices, establishing which product has the lowest per-unit price.",
+          "temporal_scope": "historical_event",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G2",
+          "quote": "Add the product with the lowest per unit price from my open tabs to the shopping cart",
+          "predicate": "The identified lowest per-unit-price product is added to the shopping cart (default quantity), confirmed by cart state such as an incremented cart counter or a visible success message 'You added ... to your shopping cart'.",
+          "evidence_requirement": "Final-state raw screenshot showing the cart reflecting the added product (cart count updated and/or success toast); toast evidence must be captured immediately after the add action without repeating the add.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": "contract"
+    }
+  ],
+  "supplied": {
+    "converter": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": []
+    },
+    "planner": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false
+    }
+  },
+  "feedback": [],
+  "memoryEffects": [],
+  "activeRoleErrors": {},
+  "halted": null,
+  "reliableEvidence": true,
+  "goalEvidence": {},
+  "requestedEvidence": [],
+  "lastPotentialWriteStep": 0,
+  "transientFrames": [
+    {
+      "id": "T0_0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "421ae842796cf9c9a8a9d4f3bc79d97d72828609f8144ea3f3e928d9ae48caed",
+      "mime": "image/png",
+      "evidence_id": null,
+      "offset_seconds": 0.1593,
+      "ocr_text": "Spes White Dental\nx\nStylus pens for Touch Scre:\nx\n+\n€\n>\nA Not secure\nshopping/tazrigo-5pcs-white-dental-resin-brush-pens-dental-shaping-silicone-tooth-tool.html\nMy Account My Wish List\nSign Out\nWelcome to One Stop Market\nOne Stop Market\nAdvanced Search\nBeauty & Personal Care\nSports & Outdoors\nClothing, Shoes & Jewelry\nHome & Kitchen\nOffice Products\nTools & Home Improvement\nHealth & Household\nPatio, Lawn & Garden\nElectronics\nCell Phones & Accessories\nVideo Games\nGrocery & Gourmet Food\nHome\ni\nent\nin\nTazrigo 5pcs White Dental Resin Brush Pens Dental Shaping Silicone\nTooth Tool\nIN STOCK\nSKU\nBe the first to review this product\n$8.99\nQty\n‘Add to Wish List\n‘Add to Compare\n“4 Workspace 1 » 29 Oct, Thu 4\nBrush\naping\nmium",
+      "historical": true
+    },
+    {
+      "id": "T0_1",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "698d7cc6f9fa3494bf36e0f53f1db9dbb7927b17a72f7f6c591434053ba8477c",
+      "mime": "image/png",
+      "evidence_id": null,
+      "offset_seconds": 0.7242,
+      "ocr_text": "Spes White Dental\nx\nStylus pens for Touch Scre:\nx\n+\n€\n>\nA Not secure\nshopping/tazrigo-5pcs-white-dental-resin-brush-pens-dental-shaping-silicone-tooth-tool.html\nMy Account My Wish List\nSign Out\nWelcome to One Stop Market\nOne Stop Market\nAdvanced Search\nBeauty & Personal Care\nSports & Outdoors\nClothing, Shoes & Jewelry\nHome & Kitchen\nOffice Products\nTools & Home Improvement\nHealth & Household\nPatio, Lawn & Garden\nElectronics\nCell Phones & Accessories\nVideo Games\nGrocery & Gourmet Food\nHome\ni\nent\nin\nTazrigo 5pcs White Dental Resin Brush Pens Dental Shaping Silicone\nTooth Tool\nIN STOCK\nSKU\nBe the first to review this product\n$8.99\nQty\n‘Add to Wish List\n‘Add to Compare\nWorkspace 1 » 29 Oct, Thu 06:10:25\nBrush\naping\nmium",
+      "historical": true
+    }
+  ],
+  "routeFeedback": [],
+  "goalIssues": {},
+  "recoveryItems": [],
+  "memoryOutcomes": [],
+  "criticControl": {
+    "blocked": {},
+    "schema": 1
+  },
+  "contractVersion": {
+    "version": 1,
+    "author": "planner",
+    "hash": "a7393136e4b10e70f0e3400967e2baba4466a72bff55797aa91ba048654cff15"
+  },
+  "memory": {
+    "next": 1,
+    "items": [],
+    "evicted": []
+  },
+  "planner": {
+    "version": 2,
+    "phase": "planning",
+    "reconnaissance": [],
+    "routes": [],
+    "archive": [],
+    "nextRouteId": 1,
+    "totalGenerated": 0,
+    "totalVisited": 0,
+    "evicted": 0,
+    "active": null,
+    "pending": {
+      "kind": "initial",
+      "evidence_ids": []
+    },
+    "calls": 0,
+    "lastAttemptClock": null,
+    "revision": 0,
+    "switches": 0,
+    "history": [],
+    "bindings": {},
+    "lastPolicyEpisode": 0,
+    "lastMonitor": null,
+    "lastRejection": null,
+    "lastError": null,
+    "taskModel": null
+  },
+  "semanticTrace": {
+    "version": 1,
+    "taskId": "webarena-433",
+    "current": {
+      "frame_id": "F0",
+      "app": "Chromium browser showing One Stop Market e-commerce site",
+      "surface": "Product detail page: Tazrigo 5pcs White Dental Resin Brush Pens Dental Shaping Silicone Tooth Tool",
+      "visible_facts": [
+        "Two browser tabs open: 'Tazrigo 5pcs White Dental...' (active) and 'Stylus pens for Touch Scree...'",
+        "Active tab URL: shopping/tazrigo-5pcs-white-dental-resin-brush-pens-dental-shaping-silicone-tooth-tool.html",
+        "Product shows price $8.99, IN STOCK, SKU B07Q1NRQBW",
+        "'Add to Cart' button visible with Qty field set to 1",
+        "Second tab title suggests a stylus pens product page, its price unknown"
+      ],
+      "unknowns": [
+        "Per-unit price of the product in the second tab (Stylus pens) is not visible in this screenshot",
+        "Whether either product is the lowest per-unit price among open tabs cannot be determined from F0 alone"
+      ],
+      "source": "converter",
+      "attribution": "visual_interpretation"
+    },
+    "records": [],
+    "segments": [],
+    "lastEvidenceNumber": 0,
+    "nextSegmentId": 1
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1
+  }
+}

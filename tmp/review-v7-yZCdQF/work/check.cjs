@@ -1,0 +1,1 @@
+const f=require('fs');console.log(f.readFileSync('result.txt','utf8').trim());

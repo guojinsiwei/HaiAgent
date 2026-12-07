@@ -1,0 +1,18 @@
+test_serialized_cold_start_releases_after_failure (test_environment_start.LifecycleTests.test_serialized_cold_start_releases_after_failure) ... Executing <Task pending name='Task-3' coro=<install.<locals>.prepare() running at /mnt/sdb/home/lizh639/thld-tb2-full89-matched-20261126/environment-recovery-20261126/environment_start.py:37> wait_for=<Future pending cb=[_chain_future.<locals>._call_check_cancel() at /usr/lib/python3.12/asyncio/futures.py:387, Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[gather.<locals>._done_callback() at /usr/lib/python3.12/asyncio/tasks.py:767] created at /usr/lib/python3.12/asyncio/tasks.py:695> took 0.182 seconds
+ok
+Executing <Task pending name='Task-7' coro=<BaseEventLoop.shutdown_default_executor() running at /usr/lib/python3.12/asyncio/base_events.py:601> wait_for=<Future pending cb=[Task.task_wakeup()] created at /usr/lib/python3.12/asyncio/base_events.py:449> cb=[_run_until_complete_cb() at /usr/lib/python3.12/asyncio/base_events.py:182] created at /usr/lib/python3.12/asyncio/tasks.py:695> took 0.161 seconds
+test_failure_resets_streak (test_environment_start.ReadinessTests.test_failure_resets_streak) ... ok
+test_three_consecutive (test_environment_start.ReadinessTests.test_three_consecutive) ... ok
+test_unhealthy_is_bounded (test_environment_start.ReadinessTests.test_unhealthy_is_bounded) ... ok
+test_adopts_workers_prioritizes_zero_call_repairs_and_preserves_batch_capacity (test_environment_start.SchedulerTests.test_adopts_workers_prioritizes_zero_call_repairs_and_preserves_batch_capacity) ... /mnt/sdb/home/lizh639/thld-tb2-full89-matched-20261126/environment-recovery-20261126/resume.py:34: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpd1laaiw8/recovery/started.json' mode='x' encoding='UTF-8'>
+  (R/'started.json').open('x').write(json.dumps(dict(time=time.time(),adopted=adopted,repair_tasks=repair,paid_retries=0)))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/sdb/home/lizh639/thld-tb2-full89-matched-20261126/environment-recovery-20261126/test_environment_start.py:77: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpd1laaiw8/dispatch.lock' mode='a' encoding='UTF-8'>
+  resume.main()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.410s
+
+OK

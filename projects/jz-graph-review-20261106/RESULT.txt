@@ -1,0 +1,18 @@
+2026-11-06 JZ MiniWoB++ 强制真实轨迹复盘
+
+结论：已由真实模型生成并入库一个新 Graph 候选。四组共6次实际请求，全部结算，合计0.3895224元，计入原MiniWoB++累计1000元硬上限。本轮零GUI。没有发布新Graph，也没有证明完整任务收益。
+
+四组模型均为glm-5.3-flash，low思考强度。每组直接输入8条该组同父版本、已评分、已封存的真实训练轨迹，并保留其余历史供检索。样本选择用于问题诊断，不能视为无偏成功率对照。
+
+full：1次调用，0.064492元。实际搜索67条历史，命中2条。候选入库，明确no_change，认为已有Monitor到Planner再到Solver的衔接，优先提炼任务与协作经验。
+without_local：1次调用，0.074566元。实际搜索113条历史，命中1条。候选入库，明确no_change，主要将失败归为目标定位和状态验证问题。
+without_task：2次调用，0.1421888元。实际搜索118条历史，命中2条。提出workflow_patch，新增monitor_stall_gate节点，将monitor.on_success接入该分支。当前动作被接受的Monitor反馈判为无效且恢复仍pending时转入plan_semantics，否则进入原plan_needed。首次经验引用把E4无效和E6有效合并声明effective，被正确拦截；同一输入的一次模型协议修复后，Graph和经验候选通过来源/结构校验，入库ID为557cba69215cb32063e298be552e3f817c353eb6378d9a188f7dc7d7b4050c2f。
+without_collaboration：2次调用，0.1082756元。保持任务经验限定和固定Graph。两次任务经验提案均触发“可复用经验含可执行动作或坐标”校验，未入库。本轮没有放宽该校验或继续追加调用。
+
+模型实际Graph候选的哈希为80385a4a4aa050ed5fa16ebc5784fac7d0e964bdf745d3821fdbac2781d3812c。独立解释器检查直接读取真实候选JSON，以相同的合成原生控制器状态配对运行原图与新图。4种场景通过：ineffective_action下原图Solver、新图Planner；same_pixel_focus_uncertain、effective_action、resolved_recovery均保持Solver。模型调用0、GUI动作0。该层验证图确实改变调用，不替代大嗨测试或独立任务收益验证。
+
+修复包括两个语义恢复分支条件、显式workflow_decision、绑定父图的workflow_patch、主动历史检索。初始图未修改。学习Python60项、相关Node33项、语义图执行48项、复盘脚本8项、交接脚本3项分别通过。候选额外通过4种合成状态配对检查。
+
+修复版先部署于服务器graph-review-20261106/runtime，源码锁8d84df96bb35e89539d06a23ace0374f89317f967b85992aa143a70366d5dd9d。随后完成线上三学习组安全交接，新调度PID1576109，原在途题自然完成并分别被接回为84、124、134题，未重复执行。三个注册表只迁移源码锁，活动版本、全部历史经验和成绩保持；去协作组仍用65dd1c98源码独立继续。八题学习节奏、每组两路并发、原SQLite累计1000元上限保留。独立复盘库中的候选未导入在线活动库，验证发布门控保持。交接记录见online-deployment.json，后续真实学习核验见online-verification.json。
+
+证据：final-summary.json、model-graph-proposal.json、candidate-execution.json。完整请求、响应、冻结轨迹、检索记录、账本及独立注册表保存在服务器/data/share/lizh639/jz-live-validation-20261104/graph-review-20261106/run-1。线上解题和OSWorld实验不与本轮重复计分。

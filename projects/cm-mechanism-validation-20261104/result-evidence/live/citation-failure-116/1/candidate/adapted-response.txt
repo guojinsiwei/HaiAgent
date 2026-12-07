@@ -1,0 +1,16 @@
+# Step: 38
+## Thought:
+- Reflection on previous action: E37 scrolled the saved edit page (id/2041) from the top section down to the start of the attribute section (F37 now shows Visibility, Set Product as New From/To, Country of Manufacture, Activity, Style General, Material). The scroll worked correctly and read-only; no fields were modified.
+- Step by Step Progress Assessment: The product "Energy-Bulk Women Shirt" (ID 2041, Simple Product, Attribute Set Top, $60.00, Quantity 50, In Stock) is confirmed saved via the grid row (F35) and the edit page top section (F36). The only remaining verification gap is a fresh on-page read of the Size and Color dropdown values (expect S and Blue), which sit below the fold in F37 (after Sleeve, Pattern, Climate per the earlier form layout). Per M31, roughly 5–7 more wheel notches are needed.
+- Next Action Prediction: Continue scrolling down in small steps over an empty area right of the form fields to bring the Size [global] and Color [global] dropdowns into view, then read their selected values without modifying anything or saving.
+- This is a read-only scroll inspection; no text input involved.
+
+## Action:
+Move the mouse to the empty area right of the form fields at (640, 450), scroll down 6 wheel clicks to reveal the Size and Color dropdowns in the attribute section, then wait for the view to settle.
+
+## Code:
+```python
+pyautogui.moveTo(640, 450)
+pyautogui.scroll(-6)
+pyautogui.sleep(1.5)
+```

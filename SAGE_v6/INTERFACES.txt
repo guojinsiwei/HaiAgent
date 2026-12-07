@@ -1,0 +1,34 @@
+SAGE_v6 接口核验与实验回执
+
+版本边界：独立包sage6、独立src/tests/experiments/runs、独立服务器根与检查点。
+Workflow仅接受schema version2，拒绝把v5候选静默解释为v6。
+公共run/run_case参数保持graph=Workflow；仅此兼容参数名称，不依赖其他SAGE包。
+
+固定职责：
+Workflow验证全局流程、角色局部程序及策略数据。
+procedures.execute解释局部程序；角色白名单限制操作权限；状态只在本次角色调用内存在。
+Goals.revise以原子方式改变子目标；原始义务不变，依赖保持无环，关联完成状态失效。
+Session统一计量所有角色及局部调用，维护调用单列，未知使用量不重放。
+真实动作仅经Solver的既有GUI解析器和Environment执行；局部步骤没有桌面执行权限。
+Critic criteria始终从原题独立生成，局部程序仅作用于review；引用只限实际展示截图。
+
+验证：23项单元/接口测试在本地及服务器生产解释器通过。
+覆盖：全流程run_case/评分/清理、无效候选拒绝、原始义务保护、拆分合并原子回滚、
+依赖失效传播、局部循环上限、错误分支、真实局部调用计数、证据实际展示、核验独立性。
+服务器campaign --check额外调用实际PreparedDesktop.reset验证environment_seed=0。
+任务抽样/学习seed=2302，原生环境seed=0，两个参数独立。
+方法源码v5部署前后哈希相同。v6不存在对sage3/sage5的运行时导入。
+
+真实启动证据：runs/learning93-20261125/START-VERIFY.txt。
+首个快照4个环境ready，19个模型reply，15条GUI receipt；尚无终态成绩，尚未生成学习候选。
+默认局部程序是invoke；支持非平凡局部流程的离线测试通过，不等于真实候选已采用它们。
+后续以search/v6/round-*/proposal.json、review.json及local_node/local_operation事件判断是否有效进化。
+
+部署根：/data/share/lizh639/sage-v6-learning93-20261125
+Python包：dist/sage_v6-6.0.0-py3-none-any.whl
+包SHA256：433cca43651854727b90fe8e7989bbc60fc654e8c85dd2b42a85b41f504c7a3f
+
+同期发现并纠正的外部接入问题：v4/v5旧matched93把抽样种子传入只接受0的原生reset。
+已逐轨迹和账本核验该批零模型请求/零计费，保留失败现场并停止新派发。
+算法源码未改；新目录/data/share/lizh639/sage-v4-v5-matched93-envfix-20261125在旧worker清理后
+沿原93题、验证/测试清单接续。具体回执在SAGE_v5/runs/matched93-20261125/ENVIRONMENT-SEED-FIX.json。

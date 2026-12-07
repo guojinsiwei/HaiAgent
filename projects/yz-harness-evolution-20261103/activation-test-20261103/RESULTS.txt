@@ -1,0 +1,49 @@
+2026-11-03 第一版 Harness 作用测试
+
+结论：当前调度候选在随附的 OSWorld 运行链中无作用，应撤下。
+这是策略条件与运行器接口不兼容。原型的代码测试通过没有证明策略有实际收益。
+
+候选：schedule-a51ac7a92e027bc6
+基线：本地 YZ 0.6.0+delivery1；与候选源码锁一致。
+未修改策略条件、正式运行版本、原题成绩和原始日志。
+
+真实历史必要条件检查
+独立复制109份终态控制器快照，来自100个任务身份、多个历史版本与尝试。
+全体1793条E证据；其中候选OSWorld作用域55份尝试、50个任务、891条E证据。
+OSWorld范围内明确success回执为0，因此候选必要条件匹配为0。
+OSWorld中有30次周期规划排队，其中4次同一步出现Monitor progress/effective。
+另有25次原生productive_route_continued，说明原系统已经能延续部分有效路线。
+终态快照不能精确恢复这些历史调用现场；本轮未将它们当作逐调用模型输入。
+来源、独立副本、SHA256见results-final/input-manifest.json。
+
+实际运行器接线验证
+使用未修改的python.run_osworld.run_task，注入3种明确标注为合成的环境返回：
+success=True、success=False及空信息。三者传给Agent的回执均为unknown。
+环境和Agent均为受控替身，评分器未运行，真实GUI动作0，模型调用0。
+这验证了源码中无条件record_feedback('unknown', ...)的实际行为。
+
+实际控制器对照
+将上述接线得到的unknown回执用于合成生产协议状态，以原版为基线，分别比较
+shadow和enforce，共6组。全部调度字段相同，候选拒绝理由均为execution_unconfirmed。
+另外一个success合成正对照能够将plan从true变为false，证明策略代码本身可达；
+该正对照不代表真实环境能产生该输入。该分歧立即停止，不喂后续历史截图。
+
+根因
+运行器每次动作后固定给unknown，候选同时要求E记录和transition回执为success。
+因此沿该运行链新增模型调用、重复任务或延长运行均无法激活策略。
+原生observe在近期Monitor确认有效时已经跳过周期规划；路线执行审查supported时
+还会清除route_window。新策略潜在增量仅剩“同一步新Monitor反馈”的窄窗口。
+
+边界和处理
+本轮属于大嗨测试之前的适用性与运行器预检，未完成真实模型大嗨A/B。
+由于没有可能发生的调度分歧，不追加无效付费调用。费用0，真实模型调用0，GUI动作0。
+不能报告调用节省、端到端加速、成功率提升或整体无回退。
+候选标记为rejected_current_runner，撤销本地shadow登记；保留原候选和全部输入。
+下一候选需要依据真实可得证据重新设计，并与已有productive-route机制明确区分。
+不能把unknown改成success来制造触发。
+
+测试工程记录
+首次受控运行使用旧测试中的1x1 PNG常量，PIL完整性检查拒绝该图，停止于截图恢复。
+失败产物保留在results/。测试替身改用PIL生成的有效16x16 PNG后，三种接线场景通过。
+此修复只修改测试素材，未修改运行器、截图检查或候选策略。
+最终机器可读结果见results-final/RESULTS.json。

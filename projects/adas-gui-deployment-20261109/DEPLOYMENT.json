@@ -1,0 +1,78 @@
+{
+  "at": 1794240659.6273315,
+  "state": "launched",
+  "entry": "/data/share/lizh639/adas-gui-live-20261109/releases/v1/adas_live.py",
+  "original_source": "/data/share/lizh639/adas-gui-reproduction-20261109",
+  "protocol": {
+    "at": 1794239601.1703684,
+    "method": "ADAS / Meta Agent Search GUI adaptation",
+    "upstream_commit": "2702bee8fefda42255efc5be9f60e3bd3db96ae4",
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "splits": {
+      "osworld_verified": {
+        "manifest_sha256": "95dc21842b27af628dd50043b6390c9322cf5d86a4d58fdab2f0624c31a13e4a",
+        "counts": {
+          "test": 276,
+          "evolution": 93
+        },
+        "evolution_repeats": 3,
+        "test_repeats": 1
+      },
+      "webarena_verified": {
+        "manifest_sha256": "b9a264d3666f03ff6ee68441671f93becf2b9c1295cb11737939cfe0b2e7b3b6",
+        "counts": {
+          "evolution": 198,
+          "test": 614
+        },
+        "evolution_repeats": 3,
+        "test_repeats": 1
+      }
+    },
+    "new_candidates": 20,
+    "initial_designs": 7,
+    "debug_total_attempts": 3,
+    "separate_selection": false,
+    "final_version": "last_valid_evaluated_candidate",
+    "test_feedback_used": false,
+    "optimization_concurrency_per_benchmark": 4,
+    "os_task_capacity_shared": 16,
+    "web_task_capacity_shared": 20,
+    "independent_cold": {
+      "os": 4,
+      "web": 4
+    },
+    "model_seats": 32,
+    "model_start_interval_seconds": 2,
+    "limits": {
+      "os_gui_actions": 50,
+      "web_gui_actions": 30,
+      "all_role_calls_per_episode": 150,
+      "effective_seconds_per_episode": 7200
+    },
+    "budget": "Existing cumulative per-benchmark 1000 CNY SQLite ledgers; all old charges and reservations retained; no increases",
+    "sandbox_image": "sha256:f06d01d4ba3f8ad5af45a3ec87df19c1d317d8e8961edc0fabda61811af6f7cf",
+    "sandbox_python": "3.11 in isolated minimal image; parent Python3.12",
+    "synthetic": false
+  },
+  "preflight": {
+    "at": 1794240659.62714,
+    "passed": true,
+    "checks": {
+      "original_51_tests": true,
+      "seven_real_kernel_sandboxes": true,
+      "osworld_verified_native_gui_official_score": true,
+      "webarena_verified_native_gui_official_score": true,
+      "production_model_contract_zero_paid_calls": true,
+      "external_image_urls_rejected": true,
+      "common_gui_coordinates_waits": true,
+      "peer_source_unchanged": true
+    },
+    "real_model_calls": 0,
+    "diagnostic_GUI_actions": 2,
+    "source_lock_sha256": "4beda277fae86b8de473606dafa46ce45008a06eb712b88a41606afc3d941d0f"
+  },
+  "AFlow": "not present in peer reproduction; not launched",
+  "pid": 2016624,
+  "at_launch": 1794240776.190713
+}

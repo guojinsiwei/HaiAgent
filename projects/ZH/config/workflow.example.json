@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "hook": "before_solver",
+  "entry": "planner_failed",
+  "max_steps": 8,
+  "max_role_calls": 1,
+  "nodes": [
+    {"id": "planner_failed", "type": "branch", "condition": {"kind": "role_failed", "role": "planner"}, "on_true": "retrieve", "on_false": "done"},
+    {"id": "retrieve", "type": "retrieve_evidence", "source": "missing_role_evidence", "role": "planner", "max_items": 4, "next": "retrieved"},
+    {"id": "retrieved", "type": "branch", "condition": {"kind": "evidence_retrieved"}, "on_true": "retry", "on_false": "done"},
+    {"id": "retry", "type": "role", "role": "planner", "on_success": "done", "on_failure": "done"},
+    {"id": "done", "type": "end"}
+  ]
+}

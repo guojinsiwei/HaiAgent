@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "scope": "synthetic_native_interpreter",
+  "model_calls": 0,
+  "gui_actions": 0,
+  "real_task_benefit_proven": false,
+  "candidate_input_sha256": "5075cac595d722c7822f7029cfbcca14bbfb32356a6df0dc6b288fdf8368c02d",
+  "parent_graph_sha256": "d50a29ca0d8e619de64ca0c2baafd8e06fc8e26c63fc6337d48a5618cbf40ad1",
+  "candidate_graph_sha256": "80385a4a4aa050ed5fa16ebc5784fac7d0e964bdf745d3821fdbac2781d3812c",
+  "results": [
+    {
+      "scenario": "ineffective_action",
+      "passed": true,
+      "parent": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "dd9cf398c06d228a38e5d9e656c5416de1f5b225f051db8b88defb2aaa97782a",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      },
+      "candidate": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "dd9cf398c06d228a38e5d9e656c5416de1f5b225f051db8b88defb2aaa97782a",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "role",
+          "node_id": "planner",
+          "role": "planner",
+          "stage": null,
+          "retry_after_retrieval": false,
+          "evidence_ids": []
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "monitor_stall_gate",
+            "matched": true,
+            "next": "plan_semantics"
+          },
+          {
+            "node_id": "plan_semantics",
+            "matched": false,
+            "next": "planner"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "same_pixel_focus_uncertain",
+      "passed": true,
+      "parent": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "0cc37869d6077c7cb05cb8eb2d39292ffa038a36d0e59997fa027906aafa31ca",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      },
+      "candidate": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "0cc37869d6077c7cb05cb8eb2d39292ffa038a36d0e59997fa027906aafa31ca",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "monitor_stall_gate",
+            "matched": false,
+            "next": "plan_needed"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "effective_action",
+      "passed": true,
+      "parent": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "74025987f5e75ad1419a85008058e566ccdb8daf269045871c58acd7e5ec9cde",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      },
+      "candidate": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "74025987f5e75ad1419a85008058e566ccdb8daf269045871c58acd7e5ec9cde",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "monitor_stall_gate",
+            "matched": false,
+            "next": "plan_needed"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      }
+    },
+    {
+      "scenario": "resolved_recovery",
+      "passed": true,
+      "parent": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "2fd53086cae477a146391fb19d79ed51ce3b718d297a5e02e1d4df5102c1d7ce",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      },
+      "candidate": {
+        "before_native_sha256": "735a05df8cbabf4d0bea61523250e2aa9ed5c1fd647d4f5a8e5b219922b76c29",
+        "after_monitor_native_sha256": "2fd53086cae477a146391fb19d79ed51ce3b718d297a5e02e1d4df5102c1d7ce",
+        "native_schedule": {
+          "step": 2,
+          "contract": false,
+          "monitor": false,
+          "plan": false,
+          "trigger": null,
+          "halted": null,
+          "converter": false
+        },
+        "next_operation": {
+          "type": "solver",
+          "node_id": "solver"
+        },
+        "branch_events": [
+          {
+            "node_id": "observe_entry",
+            "matched": false,
+            "next": "contract_needed"
+          },
+          {
+            "node_id": "contract_needed",
+            "matched": false,
+            "next": "monitor_needed"
+          },
+          {
+            "node_id": "monitor_needed",
+            "matched": true,
+            "next": "monitor"
+          },
+          {
+            "node_id": "monitor_stall_gate",
+            "matched": false,
+            "next": "plan_needed"
+          },
+          {
+            "node_id": "plan_needed",
+            "matched": false,
+            "next": "review_pending"
+          },
+          {
+            "node_id": "review_pending",
+            "matched": false,
+            "next": "solver"
+          }
+        ]
+      }
+    }
+  ]
+}

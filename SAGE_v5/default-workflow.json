@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "routes": {
+    "begin": [
+      {
+        "role": "converter",
+        "when": "always",
+        "yes": 1,
+        "no": 1
+      },
+      {
+        "role": "planner",
+        "when": "always",
+        "yes": 2,
+        "no": 2
+      },
+      {
+        "role": "solver",
+        "when": "always",
+        "yes": null,
+        "no": null
+      }
+    ],
+    "advance": [
+      {
+        "role": "monitor",
+        "when": "always",
+        "yes": 1,
+        "no": 1
+      },
+      {
+        "role": "planner",
+        "when": "replan",
+        "yes": 2,
+        "no": 2
+      },
+      {
+        "role": "solver",
+        "when": "always",
+        "yes": null,
+        "no": null
+      }
+    ],
+    "recover": [
+      {
+        "role": "monitor",
+        "when": "always",
+        "yes": 1,
+        "no": 1
+      },
+      {
+        "role": "planner",
+        "when": "always",
+        "yes": 2,
+        "no": 2
+      },
+      {
+        "role": "solver",
+        "when": "always",
+        "yes": null,
+        "no": null
+      }
+    ],
+    "finish": [
+      {
+        "role": "critic",
+        "when": "always",
+        "yes": null,
+        "no": null
+      }
+    ]
+  },
+  "strategies": {},
+  "memory": {
+    "recent_frames": 6,
+    "evidence_frames": 16,
+    "context": {
+      "planner": [
+        "failures",
+        "monitor",
+        "plan",
+        "recent",
+        "subgoals",
+        "task"
+      ],
+      "monitor": [
+        "failures",
+        "monitor",
+        "plan",
+        "recent",
+        "subgoals",
+        "task"
+      ],
+      "critic": [
+        "failures",
+        "monitor",
+        "plan",
+        "recent",
+        "subgoals",
+        "task"
+      ],
+      "solver": [
+        "failures",
+        "monitor",
+        "plan",
+        "recent",
+        "subgoals",
+        "task"
+      ],
+      "converter": [
+        "failures",
+        "monitor",
+        "plan",
+        "recent",
+        "subgoals",
+        "task"
+      ]
+    }
+  }
+}

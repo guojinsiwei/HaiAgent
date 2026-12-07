@@ -1,0 +1,48 @@
+KM：Agent-Eval-Refine Critic 接入与适配
+日期：2026-10-29
+
+已经接入
+
+在独立副本 projects/KM-agent-eval-critic-20261029 中，最终验收判断改用 Agent-Eval-Refine/KM 适配版，配置项 critic_backend=agent_eval_refine_km。example配置和本副本WebArena worker均启用此后端。已有实验、旧版副本和服务器队列没有修改；本次没有部署、没有付费模型调用、没有使用GPU。
+
+原生代码以BSD-3-Clause许可引入，冻结提交为0eef6eba80d91d99d99133c319f464d7adf47abe。evaluator.py、prompts.py及LICENSE与GitHub blob逐字节一致，启动加载时校验指纹。运行时实际调用上游Evaluator.final_eval_v3_gpt4v、build_final_eval_v3_final_prompt_gpt4v和状态解析函数。为避免引入训练和供应商依赖，仅加载所需定义；第三方源文件保持不变，改动集中在python/agent_eval_critic.py。
+
+借用范围与选择理由
+
+复用上游对信息查询、页面导航、内容修改三类任务的验收标准和原生评估入口；模型继续由现有role_model配置选择，预计实验沿用已授权GLM。原生代码中的gpt-4v是其客户端接口分支标签，在本适配中映射到MeteredClient，不会请求GPT模型。该版本是公开方法的KM适配，未引入专门训练的Critic权重。
+
+本次同时核对VAGEN和IRA的论文及公开代码目录。二者通过主动交互和环境状态检查提升验收能力；其完整工具权限包含shell、Python或应用内部状态，超过当前KM的截图/键鼠实验范围。检索到的两仓库树中也没有明确LICENSE文件。当前直接落地选择Agent-Eval-Refine，依据是许可明确、视觉验收入口可执行、模型接口可替换和对Web任务的适配性；没有在同模型、同权限数据上给这些方法排出统一名次，不宣称本接入版为SOTA。
+
+来源：
+https://github.com/Berkeley-NLP/Agent-Eval-Refine
+https://arxiv.org/abs/2404.06474
+https://arxiv.org/abs/2602.00575
+https://github.com/CcQunResearch/VAGEN
+https://arxiv.org/abs/2607.25904
+https://github.com/kendrick-stein/InteractiveRewardAgent-OfficialRepo
+
+针对KM的实际适配
+
+输入：原生入口的最后一张截图扩展为带ID、时间顺序和动作引用的多张原图，包含已保存的瞬态关键帧和按需取回的旧图。当前截图必须存在；图片hash、格式和清单必须一致；不接受远程图片链接。输入只允许原始任务、Planner验收条件、客观动作、截图及答案对象，禁止主观完成总结和评测器信息。上游gpt4v提示构造函数虽然接收response参数，但原版用户提示未实际拼入该参数；此处通过独立proposed_answer对象补齐，用于信息查询验收。
+
+输出：二元Status适配为结构化accept/revise/insufficient/retrieve，并添加evaluation_status一致性校验。未知保持开放，缺图可请求原始图片，不默认失败或成功。最终仍由Node检查逐目标证据、G0原任务覆盖、截图/动作/检查编号、答案版本和证据时效。仅有success字样、相互矛盾的状态、伪造证据都不能提交。
+
+流程：保留Planner生成验收清单及已有检查规划。正常最终判断调用一次模型；格式错误最多修复一次，修复使用同一证据；历史图片请求沿用上一版有界检索流程。取证不重放GUI动作，禁止为了验收再发送、再购买或再写入。输入不含DOM、Accessibility Tree、后台接口、数据库和官方评分器。
+
+费用与传输：所有调用统一通过既有MeteredClient，以critic角色计费，模型、API入口、共享预算和传输保护沿用运行配置。适配层不增加独立传输重试；发生传输异常时保留未知消费预留，不自动退款。任务预算不足时不启动下一请求。没有修改任何任务步数或总时长政策。
+
+本地测试结果
+
+Node：89项通过；Python：73项通过；合计162项。Python中新增16项外部Critic专项，确认原生Evaluator确实执行，覆盖：正常验收、仅success无法放行、结构化冲突、伪造证据、未知目标、一次格式修复及账本完整性、传输异常、预算不足、错误后端、缺失契约、第三方代码指纹、防止基线启用、坏图/远程链接/主观字段、图序和答案保留、短暂关键帧、主动取回旧图后验收、发布包保持运行政策。
+
+实际执行命令：
+node --test tests/*.test.mjs
+python -X utf8 scripts/test_offline_windows.py
+
+测试采用真实OpenCUA解析器、真实Python/Node桥接、原生外部评估入口和真实KM门控；模型输出与GUI环境使用脚本夹具。没有测量GLM实际视觉判断准确率或在线成功率。Windows测试沿用上一版明确隔离的Linux fcntl锁和SIGALRM评分计时器；生产实现未替换，实际Linux环境验证仍属于后续部署验收。
+
+使用方式
+
+可以用scripts/stage_critic_release.py --config <现有运行配置> --destination <新目录>生成独立发布包。它复制完整执行代码和第三方许可，新增Critic所需配置，保留现有模型、费用、传输和步骤/时长配置，拒绝覆盖旧目录或将裸基线配置改为KM。脚本不访问服务器、不发模型请求、不启动实验。离线example配置禁止live调用，不能直接当作已授权实验配置。
+
+最新验证见VALIDATION.json、offline-python.log、offline-node.log；来源与修改hash见agent-eval-source-lock.json和INTEGRATION_MANIFEST.json。上一版记录保存在pre-integration-validation目录，已有代码保留在原独立副本。

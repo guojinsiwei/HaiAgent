@@ -1,0 +1,15 @@
+THLD三题历史对照，2026-11-25
+
+HLD总Token 60,003,113；THLD总Token 3,758,805；减少 93.74%。双方官方全项通过均3/3。Token包含全角色输入、输出和缓存输入。
+
+cs61_fa24_ants: HLD 19,642,898 / THLD 1,713,182; 减少 91.28%; 官方成功 True; 方法终态 engineering_failure; THLD request/token budget exhausted
+cs61_fa24_hog: HLD 22,744,624 / THLD 1,727,513; 减少 92.40%; 官方成功 True; 方法终态 engineering_failure; THLD request/token budget exhausted
+cs61_fa24_hw08: HLD 17,615,591 / THLD 318,110; 减少 98.19%; 官方成功 True; 方法终态 completed; None
+
+Ants和Hog均在Token准入上限退出后经官方评分通过；HW08正常完成。前两题的产物成功与方法收尾失败分别记录。
+本轮使用未训练的冻结THLD初始策略，无自动付费重跑，未知用量0。三题共101次模型请求，历史HLD共929次。
+
+比较条件：同题/原starter/同官方评分/同deepseek-flash路由/2CPU8GiB。原rootfs核验恢复镜像，原始答案不进入新工作区。新200万Token上限、400请求、7200秒；历史24元上限、400请求、7200秒。THLD采样沿新DSH默认，历史temperature=0；两批运行时间不同，属于历史探索比较，不能单独归因滤网或自进化。
+
+发现：短输出结构化字段可能扩大文本；成功产物未及时触发完成审查。保留运行代码和结果，未热改或补跑。
+服务器 /mnt/sdb/home/lizh639/thld-longcli3-20261125

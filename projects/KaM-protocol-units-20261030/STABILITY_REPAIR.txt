@@ -1,0 +1,108 @@
+KaM 稳定性修复记录（2026-10-29）
+
+本次结果
+
+独立候选版：projects/KaM-stability-repair-20261029。
+基于 KaM-structured-context-20261029，保留五角色、结构化上下文、换路执行校验和 HLD 控制迁移。
+本地完整回归 Python 170 项、Node 140 项通过。随后新增发布配置测试，稳定性专项 18 项通过。
+Linux 隔离预检 29 项通过，覆盖真实 curl、回环 HTTP 服务、Node RPC、文件锁和 SQLite。
+这几个测试集合存在重叠，不合计为互不重复的测试数量。
+129 个生产文件与 Linux 预检版本逐字节一致；84 个 vendor/frozen 文件保持原样。
+没有外部模型调用，没有修改线上实验代码、并发配置、队列、费用上限或已有结果。
+
+异常归因
+
+证据来自 kam-matched100-20261029/receipts/stability-attribution.json，约为 10 月 29 日 17:35 的记录，不能当作当前实时实验统计。
+
+1. 传输异常：python/curl_transport.py 与 python/runtime.py。
+   旧 curl 配置将 request_timeout=480 传给 --max-time，限制整次请求。
+   样本存在 completion_start 后约 480 秒报错，也存在第 388 秒才收到 HTTP 200 和首条数据、随后在第 480 秒结束的情况。
+   旧传输层没有持续保存 stderr 的诊断码，runtime 再将异常压缩为 OSError，丢失了阶段和 curl 退出码。
+   480 秒硬截止是已定位的问题。旧证据无法继续区分上游排队、慢推理与网络拥塞；不能将所有延迟都归咎于供应商。
+
+2. 传输恢复终止：python/runtime.py / MeteredClient.complete。
+   旧默认 transport_recoveries=1，初次失败后只容许一次传输恢复；再次失败就终止。
+   候选发布策略提高到 3 次恢复，指数退避仍受累计费用上限约束。
+   每次逻辑请求、每次尝试和每笔费用都有关联 ID。DNS、连接和 TLS 握手等明确未提交 POST 的失败释放预留；已发送但结果不明的费用继续保留。
+   curl 不自动重放 POST。恢复由单一计费入口发起，未知请求可能已经计费，因此不能承诺供应商侧不重复收费；本地会为每次尝试单独预留并记账。
+
+3. Critic/Solver 恢复终止：python/suz_agent.py。
+   线上旧分支在两次修复后仍无可用动作时抛 critic_recovery_protocol，直接结束任务。
+   记录中的 6 个此类终止有 4 个官方得分为 1，说明操作目标与终止验证流程存在脱节。
+   本次候选继承已经实现的 hld_controls：通过 ControlYield、拒绝时钟和 Planner 调整继续恢复。
+   发布脚本 --stability 同时开启 hld_controls、adaptive_recovery、structured_context、route_execution 等依赖。
+   Critic 的成功判定仍然必须成立；不插入虚构执行记录，不以伪造 WAIT 绕过验证。
+   这属于控制策略变化，后续实验应与纯传输修复分别记录。
+
+4. 控制器不可用：python/runtime.py / ControllerBridge、src/rpc.mjs、src/snapshot-file.mjs。
+   旧 RPC 统一等 30 秒，标准错误被直接丢弃，超时被统一命名为 controller unavailable。
+   那个零模型调用、零执行步的样本无法从现存日志进一步确定是初始化响应迟到还是写盘等故障。
+   新版有无状态 ping 握手、递增请求 ID、启动/RPC 独立超时、进程退出码与错误类别记录。
+   只有无状态握手失败可以重启一次。初始化或状态变更的响应不明时关闭该通信通道，要求状态核对，不重放动作或状态更新。
+   检查点原子替换对短暂文件占用增加退避；仍然失败时保留旧检查点，明确报告持久化失败。
+
+5. token 上界误判：python/runtime.py / MeteredClient._complete_once。
+   旧版把请求 max_tokens 同时当作实际计费 completion_tokens 的绝对上界。
+   真实样本存在 completion_tokens=47974、其中 reasoning_tokens=47174；请求初始生成额度为 16384。
+   这能证明请求额度与实际 usage 不一致，无法据此断言中转服务只对可见文本限制 max_tokens。
+   新版分离 requested_output_tokens 和 reserved_output_tokens，按完整计费上界预留；usage 在预留内且输出完整时可以继续。
+   无 usage、实际计费超出预留上界仍停止并保留证据。完整响应在校验前进入原有受限响应归档，便于核对，避免丢掉已经付费的答案。
+   GLM-5.3-Flash 的作者文档标明最大输出 128K，候选策略按 131072 预留。
+   来源：https://docs.z.ai/guides/vlm/glm-5.3-flash
+   这采用模型公开上界；Taotoken 对较小请求额度的实际执行语义仍未验证，已在配置中显式标注。
+
+等待与容量策略
+
+以下数值由 stage_critic_release.py --stability 应用；已经更宽的时间值继续保留。
+
+项目                           旧值                         候选值
+单次模型请求总截止             480 秒                       7200 秒
+建立连接                       20 秒                        120 秒
+等待首条正文                   与 480 秒混在一起            1800 秒
+流中连续无数据                 没有独立计时                 600 秒
+模型 metadata 查询             20 秒                        120 秒
+控制器启动 / RPC               30 秒                        分别 180 秒
+账本写锁等待                   180 秒                       600 秒
+SQLite 锁等待                  30 秒                        120 秒
+GUI 稳定等待兜底               12 秒                        60 秒
+OCR 子进程                     3 秒                         15 秒
+传输恢复次数                   默认 1 次                    3 次
+Solver 初始生成额度            16384                        65536
+辅助角色生成额度               8192                         32768
+输出恢复额度 / 计费预留上界     32768 / 请求额度             131072 / 131072
+
+分阶段网络等待实现针对当前实验使用的 curl_http2 路径。保留的 urllib 兼容路径只有 socket 等待语义。
+任务步数、模型调用总次数、任务总时长沿用实验原值，现有实验这些值已经非常大。
+语义路线窗口、证据判断、动作校验等算法条件不随超时策略一起放宽。
+每题 8 元、实验 800 元保持原值。使用当前配置中的输入 1000000 token、输入价 0.8、输出价 2.8 时，每笔最保守预留为 1.1670016 元，结算后按真实 usage 释放差额。
+
+并发与诊断
+
+request_gate.py 会让等待中的请求重新读取并发设置；降低上限只阻止新增，不终止已开始的请求。
+prepare_stability_gates.py 可以在新目录创建独立的模型池和控制器启动池，默认 12 个模型名额、4 个启动名额，均可配置。
+启动池只覆盖握手和初始化，不占满整个任务生命周期。环境并发继续由实验 dispatcher 管理。
+审查过的 dispatcher 已经按 target-active 计算可新增名额：目标 26、已有 30 时应显示 draining，新增为 0。
+本次提供池创建和配置挂接工具，未给现有线上 worker 加锁或修改其并发设置。
+
+controller-events.jsonl：任务、操作、请求 ID、耗时、进程退出码、错误类别。
+transport-events.jsonl：任务、角色、逻辑请求 ID、尝试序号、阶段、curl 码、字节数、usage 和结算。
+recovery-events.jsonl：恢复原因及此前费用是否保留。
+普通诊断不保存请求正文、图片、Authorization 或原样 stderr；完整答案继续存放在原有 model-responses.jsonl 响应归档中。
+
+验证材料
+
+validation/python-all.log：完整本地 Python 回归 170/170。
+validation/node-all.log：完整 Node 回归 140/140。
+validation/stability.log：最终稳定性专项 18/18，包含新增发布配置测试。
+validation/linux.log 与 linux-receipt.json：Linux 预检 29/29，外部模型调用 0。
+Linux 测试日志内两处 BrokenPipeError 来自故意超时后回环测试服务向已关闭连接写入，相关用例成功。
+STABILITY_VALIDATION.json：差异清单、文件哈希和冻结依赖核对。
+
+候选发布方式
+
+python scripts/stage_critic_release.py --config <现有授权配置.json> --destination <全新独立发布目录> --stability
+
+该命令只创建新发布目录。不会开始模型调用、SSH 部署或改队列。
+需要独立启动池时，在目标机器的新目录运行 prepare_stability_gates.py，将生成的 runtime-overlay.json 合并进新发布配置；保留各池和名额文件的 worker 读写权限。
+config/stability-offline-example.json 是关闭 live、预算为 0 的离线配置示例，不能直接作为付费实验配置。
+线上效果仍需后续小规模试跑检验；本次验证证明工程行为与控制流满足离线断言。

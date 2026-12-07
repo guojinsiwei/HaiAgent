@@ -1,0 +1,108 @@
+{
+  "task": "690",
+  "variant": "new",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market Contact Us form (shopping/contact/)",
+      "requested_effect": "Contact form prepared as a coupon request with reason text 'they promised me a coupon last time', left unsent for review",
+      "observed_effect": "F3 shows shopping/contact/ Contact Us form with Name (Emma Lopez), Email (emma.lopez@gmail.com) and 'What's on your mind?' textarea containing exactly 'they promised me a coupon last time'; Submit button unclicked, no success banner or cleared form",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F3",
+        "T3_1",
+        "T3_2"
+      ],
+      "reason": "Final frame F3 (fresh) shows the completed, unsent contact form; T3_1/T3_2 confirm the exact typed text persisted after typing. No submission action was performed."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_1",
+          "T3_2"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ],
+        "reason": "All sub-conditions (contact form open, exact reason text, unsent/ready for review) are supported by F3 and T3 frames",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ],
+        "reason": "F3 shows the shop's Contact Us page (shopping/contact/) with Name, Email, Phone Number and message fields visible and populated",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_1",
+          "T3_2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "Textarea in F3/T3_1/T3_2 reads exactly 'they promised me a coupon last time' with no extra or missing characters",
+        "next_step": "none"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "F3 shows the form still displayed with content intact, Submit button unclicked, no confirmation or cleared state — request left ready for review",
+        "next_step": "none"
+      }
+    ]
+  },
+  "seconds": 14.18724319600733,
+  "frames": [
+    "F3",
+    "F0",
+    "T3_0",
+    "T3_1",
+    "T3_2",
+    "F1",
+    "F2"
+  ],
+  "payload_sha256": "436699f9345b3bfe3ed62bf379cb9ca9cfcee371880a995bcd2d06624ffad471"
+}

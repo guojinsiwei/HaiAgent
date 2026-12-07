@@ -1,0 +1,24 @@
+GUI各轮步数上限审计
+快照北京时间：2026-10-27 21:50:23
+统计已经实际被上限终止的最新尝试；逐题计数，区分未完全通过与已通过。额外步数能否成功尚未测试。
+
+matched50/suz/osworld: {"tasks": 50, "results": 50, "scored": 50, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/suz/webarena_verified: {"tasks": 50, "results": 50, "scored": 50, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/suz/androidworld: {"tasks": 50, "results": 50, "scored": 50, "cap_stopped": 37, "cap_unpassed": 32, "cap_passed": 5, "cap_ungraded": 0}
+matched50/vlaa_gui/osworld: {"tasks": 50, "results": 50, "scored": 50, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/asm/osworld: {"tasks": 50, "results": 44, "scored": 43, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/agent_s1_fixed/osworld: {"tasks": 50, "results": 50, "scored": 50, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/vlaa_gui/webarena_verified: {"tasks": 50, "results": 20, "scored": 20, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/asm/webarena_verified: {"tasks": 50, "results": 19, "scored": 19, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/agent_s1_fixed/webarena_verified: {"tasks": 50, "results": 6, "scored": 6, "cap_stopped": 0, "cap_unpassed": 0, "cap_passed": 0, "cap_ungraded": 0}
+matched50/vlaa_gui/androidworld: {"tasks": 50, "results": 27, "scored": 27, "cap_stopped": 19, "cap_unpassed": 17, "cap_passed": 2, "cap_ungraded": 0}
+matched50/asm/androidworld: {"tasks": 50, "results": 34, "scored": 34, "cap_stopped": 11, "cap_unpassed": 10, "cap_passed": 1, "cap_ungraded": 0}
+matched50/agent_s1_fixed/androidworld: {"tasks": 50, "results": 20, "scored": 19, "cap_stopped": 3, "cap_unpassed": 3, "cap_passed": 0, "cap_ungraded": 0}
+v04_android30/suz_v04/androidworld: {"tasks": 30, "results": 20, "scored": 20, "cap_stopped": 18, "cap_unpassed": 17, "cap_passed": 1, "cap_ungraded": 0}
+bare516_latest/opencua_baseline/androidworld: {"tasks": 80, "results": 80, "scored": 80, "cap_stopped": 58, "cap_unpassed": 54, "cap_passed": 4, "cap_ungraded": 0}
+bare516_latest/opencua_baseline/webarena_verified: {"tasks": 45, "results": 45, "scored": 45, "cap_stopped": 10, "cap_unpassed": 10, "cap_passed": 0, "cap_ungraded": 0}
+bare516_latest/opencua_baseline/osworld: {"tasks": 51, "results": 46, "scored": 45, "cap_stopped": 2, "cap_unpassed": 2, "cap_passed": 0, "cap_ungraded": 0}
+
+逐题证据见 step-limit-audit.json；当前运行任务不会计作已经被截断。
+matched50为同批50题主对照；bare516_latest为独立裸基线轮次每题最后实际启动尝试，未开始题不列入。
+未完全通过含部分分数，完整通过定义为官方分数>=1。

@@ -1,0 +1,108 @@
+--- official/provider.py
+
++++ current/provider.py
+
+@@ -17,7 +17,7 @@
+
+ 
+ WAIT_TIME = 3
+ RETRY_INTERVAL = 1
+-LOCK_TIMEOUT = 10
++LOCK_TIMEOUT = 240
+ 
+ 
+ class PortAllocationError(Exception):
+@@ -48,13 +48,15 @@
+
+ 
+ class DockerProvider(Provider):
+     def __init__(self, region: str):
+-        self.client = docker.from_env()
++        self.client = docker.from_env(timeout=120)
+         self.server_port = None
+         self.vnc_port = None
+         self.chromium_port = None
+         self.vlc_port = None
+         self.container = None
+-        self.environment = {"DISK_SIZE": "32G", "RAM_SIZE": "4G", "CPU_CORES": "4"}  # Modify if needed
++        self.environment = {"DISK_SIZE": "32G", "RAM_SIZE": "4G", "CPU_CORES": "4",
++                            "NVIDIA_VISIBLE_DEVICES": "void", "CUDA_VISIBLE_DEVICES": "",
++                            "LIBGL_ALWAYS_SOFTWARE": "1"}  # Modify if needed
+ 
+         temp_dir = Path(os.getenv('TEMP') if platform.system() == 'Windows' else '/tmp')
+         self.lock_file = temp_dir / "docker_port_allocation.lck"
+@@ -86,7 +88,7 @@
+
+             port += 1
+         raise PortAllocationError(f"No available ports found starting from {start_port}")
+ 
+-    def _wait_for_vm_ready(self, timeout: int = 300):
++    def _wait_for_vm_ready(self, timeout: int = 600):
+         """Wait for VM to be ready by checking screenshot endpoint."""
+         start_time = time.time()
+         
+@@ -125,10 +127,19 @@
+
+         try:
+             with lock:
+                 # Allocate all required ports
+-                self.vnc_port = self._get_available_port(8006)
+-                self.server_port = self._get_available_port(5000)
+-                self.chromium_port = self._get_available_port(9222)
+-                self.vlc_port = self._get_available_port(8080)
++                used_ports = self._get_used_ports()
++
++                def allocate(start):
++                    for port in range(start, 65354):
++                        if port not in used_ports:
++                            used_ports.add(port)
++                            return port
++                    raise PortAllocationError(f"No available ports found starting from {start}")
++
++                self.vnc_port = allocate(8006)
++                self.server_port = allocate(5000)
++                self.chromium_port = allocate(9222)
++                self.vlc_port = allocate(8080)
+ 
+                 # Start container while still holding the lock
+                 # Check if KVM is available
+@@ -144,6 +155,10 @@
+
+                     "environment": self.environment,
+                     "cap_add": ["NET_ADMIN"],
+                     "devices": devices,
++                    "runtime": "runc",
++                    "nano_cpus": 4_000_000_000,
++                    "mem_limit": "6g",
++                    "labels": {"org.jz.experiment": "osworld-online-cpu-200"},
+                     "volumes": {
+                         os.path.abspath(path_to_vm): {
+                             "bind": "/System.qcow2",
+@@ -233,3 +248,26 @@
+
+                 self.chromium_port = None
+                 self.vlc_port = None
+ 
++# JZ bounded boot admission: eight task slots, at most two concurrent VM boots.
++# CPU-only configuration above remains unchanged.
++_original_start_emulator = DockerProvider.start_emulator
++
++def _bounded_start_emulator(self, *args, **kwargs):
++    import fcntl
++    deadline = time.monotonic() + 2400
++    while time.monotonic() < deadline:
++        for slot in range(2):
++            gate = open("/tmp/jz-osworld-cpu-boot-%s.lock" % slot, "a")
++            try:
++                fcntl.flock(gate, fcntl.LOCK_EX | fcntl.LOCK_NB)
++            except BlockingIOError:
++                gate.close()
++                continue
++            try:
++                return _original_start_emulator(self, *args, **kwargs)
++            finally:
++                gate.close()
++        time.sleep(2)
++    raise TimeoutError("OSWorld CPU boot admission queue timed out")
++
++DockerProvider.start_emulator = _bounded_start_emulator

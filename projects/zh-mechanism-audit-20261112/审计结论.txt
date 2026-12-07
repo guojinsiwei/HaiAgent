@@ -1,0 +1,112 @@
+ZH_A / ZH_B 双 Benchmark 错题与机制审计
+日期：2026-11-12
+
+结论
+
+当前实现存在确定的控制流和学习闭环缺陷。A 的进化 Graph 已经破坏正常完成路径，新增 Monitor 和 Critic 没有真正运行；维护接续引入的目录层级错误又让四路片段验证找不到任何题目，使后续进化停在无结论状态。B 的原生多角色机制有实际运行，但补证和同帧恢复存在状态协议冲突，Critic 也会放行语义错误。继续按现状扩大样本会持续消耗费用，并混合算法能力、控制流缺陷和环境故障。
+
+本次只读采集生产记录，在本地分析，没有修改生产代码、成绩、Graph、Registry、账本或任务状态，没有调用模型、重放GUI或启动补测。ZH_A 的用户停止标记保持。以下证据是本次采集快照，后续状态不自动外推。
+
+一、覆盖范围与统计口径
+
+读取四路全部358份终态result及可用trajectory/native_state/events、官方Web评分、Registry版本和候选、73个学习检查点目录。有效官方评分299份，完整成功77份，部分得分5份，零分217份，工程/非有效终态59份。完整成功为score=1；正常0分保留在分母，null不混入成功率。统计直接来自本轮fullgraph主记录，不将旧实验及独立补测混入。
+
+组别        完整成功/有效评分   成功率   部分得分  零分  非有效
+A OSWorld       32/66          48.48%      3       31     23
+B OSWorld       27/56          48.21%      2       27      9
+A WebArena       7/134          5.22%      0      127     16
+B WebArena      11/43          25.58%      0       32     11
+
+这些是在线进化侧记录，尚不能当成完整测试集成绩。全量任务进度不同。双方均有有效评分的同题子集：OS42题，A17成功、B18成功；Web37题，A5成功、B9成功。其历史接触、Graph版本及基础设施时点仍不同，不据此给出干净的算法优劣因果结论。
+
+二、P0：A的正常完成通道被进化破坏
+
+A OS最新活动版本v-b862f9f23ff013af086edc8f34cd2754d964ff15729e5ea348fd1f15c899fd10加入critic_verify，但没有创建目标契约的节点。实际路径是Solver DONE -> capture -> stall_gate(false) -> verify_gate(false) -> critic_verify，被native roleGuard以contract_required跳过 -> recover -> Solver。单帧循环到4次Solver后停止。
+
+原始native events共有240次critic:contract_required跳过。该版本77份终态、54份有效评分，54份全部以外部上限结束（31份局部Solver上限，23份runner步数上限），正常Graph完成为0。原始全组17份solver-call-limit工程null与后续资源终态评分仍保留，不能把修正归因等同于消除死循环。
+
+OSWorld会对停止时的真实环境评分。A OS的31份局部Solver上限有效评分中，25份仍获得1分。因此较高OS成功率掩盖了完成控制流损坏：GUI可能已做对，但Agent无法正常结束。不能把这些分数删除或改判，也不能称其为Critic有效验收。
+
+A Web最新活动版本v-45d1dec1b95c773243ea30c3357881ede111ee3baa7982fa6055c4860ad4c49b的verify_gate检查verification_ready；false回Solver，true才调用critic.verify。verify本来负责创建核验计划，图却等核验已就绪才允许它启动。没有其他节点建立该状态；同样没有目标契约。由初始状态正常执行时，完成通道无法启动。
+
+该Web版本126份终态、114份有效评分、0成功；84份runner步数上限，30份局部Solver上限。全部114份有效记录都没有正常完成提交。例题690、692中Solver已经输出FINAL_ANSWER_JSON并多次请求DONE，Graph将其绕回Solver，最终官方AgentResponseEvaluator的actual仍为null。例题还存在network-event缺失，修复终态并不能保证这些题必然得到1分。
+
+整个A Web127份零分中，123份官方答案缺失，另4份提交了SUCCESS空列表而答错；不能把所有缺失都叫作Solver忘了回答。控制流阻止提交是已经证实的重要原因。
+
+三、P0：A的Monitor存在自我依赖，能力接入与实际使用脱节
+
+A两平台学出的Monitor入口都受monitor_stalled控制。该条件要求已有本帧Monitor的ineffective反馈、有效route及未解决recovery item；图里唯一的Monitor却藏在这个条件成立的分支后。没有首次Monitor，就没有触发它的反馈，而且A没有Planner建立完整route。
+
+全量真实模型调用：A OS 1758次均为Solver；A Web 2587次均为Solver。Converter、Planner、Monitor、Critic调用全为0。A的最初单Solver起点符合实验设计；后续图中新增节点持续不执行属于进化结果失效。A有158/210次loop_candidate事件（OS/Web），但检测提示没有变成Monitor诊断与路线恢复。局部截图/历史仍存在，不能据此说所有局部记忆都关闭；依赖Monitor的结构化memory_admitted事件则为0。
+
+四、P0：四路维护接续把真实片段目录推导错了一层
+
+FragmentEvaluator.__init__设置armroot=directory.parent；select再用armroot.parents[1]推导平台根。旧目录为lane/arms/without_memory/fragment-evaluation-v2，这个推导成立。
+
+外部zh_pair_maintenance接续改成lane/arms/without_memory/fragment-evaluation-v2-continuations/<timestamp-pid>。选择器未同步改变路径推导，得到lane/arms，然后去找lane/arms/cases/evolution。真实轨迹在lane/cases/evolution。
+
+只读实测四路所有17个接续验证目录，实际搜索路径均不存在，目录内验证产物合计0；真实case数依次89、150、65、54。详见fragment-root-proof.jsonl。旧正常层级A Web还存在22份非入口游标冻结拒绝，见fragment-rejections.jsonl；这些旧拒绝与当前路径错误分开记录。
+
+学习检查点：A OS16、A Web33、B OS14、B Web10。累计评估记录中no_available_real_fragment为64、153、37、37次，共291次；这是重复评估返回次数，不是291个独立候选或291次付费验证。当前待评估proposed候选分别7、11、7、7个。B Web新图发布数0，仍用初始完整YZ图。后续学习调用和提案生成并不意味着执行器采用了改进。
+
+五、P0：发布门槛无法验证被修改的机制，也不验证任务质量
+
+真实发布政策是local_executable_trial。evolution._evaluate_fragment仅检查每个candidate.score==1，不要求相对父版本收益，也不设置成本门槛；score的语义是协议可执行，不是官方任务成功。
+
+本轮7个已发布候选（A OS2、A Web4、B OS1）各仅用1对真实片段。A的6个候选每侧通常1次Solver调用，到下一GUI动作边界为止，GUI实际执行0次；B OS候选2次模型调用、GUI0次。它们修改了完成/监测分支，验证选择的却是普通点击或滚动片段，关键变化分支没有被执行。A的死门控、缺契约Critic和Web不可完成路径因此获准发布。
+
+validateMainWorkflow校验节点字段、引用、图论可达及路径到end，不验证带状态条件的可达性、角色前置条件、首个状态生产者和完成后的活性。一个图可以在连线上到达end，却在所有真实状态下都到不了end。当前发布策略与静态校验一起构成核心设计缺口。
+
+六、P0/P1：B补证与恢复的实现协议存在硬错误
+
+B的角色实际运行。OS调用Converter293、Planner336、Monitor517、Critic418、Solver1048；Web分别267、319、410、136、839。日志有实际路线切换（OS53/Web63）、局部记忆入库（557/433），不能笼统说B机制全无效。入库和换路本身也不证明提高成功率。
+
+Planner显式补证节点触发OS27次、Web42次，实际非空取回分别0和2次。这个节点仅匹配“unknown or missing evidence IDs”这一类错误并查已有归档；大量失败来自route、memory、goal/check协议，进入补证节点也取不到东西。应将缺证、协议错、路线逻辑错分别处理，不能都挂同一补证出口。上述69次不包括所有底层Critic证据供给事件。
+
+Web243的Critic verdict正确要求取回F9–F12客户邮箱截图。controller接受请求并记录critic_evidence_requested，随后提前return，未发普通role_applied。Python host据apply成功回报success，mainRecord却只认可role_applied/contract_proposed，报role result differs from native acceptance。任务以工程null结束；这是有效补证请求被错误拒绝，不能归因模型不会核验。
+
+B OS的e2dd0213、0bf05a7d、1e8df695三题报role failure requires native error。同帧Critic review曾失败，后续其它Critic stage成功；Python failed_role_frames仍阻止同帧review并回failure，native errorAt又因同角色后续成功认为旧错误已失效，二者状态不一致。错误发生于Graph record门，不等同于任务环境失败。
+
+B OS唯一新图还把verify.on_success从review_pending改为check，绕过原hld_critic分流，转入check/audit/review链。此修改未覆盖完整终态测试。当前图出现61次closure needs current visual evidence协议拒绝，存在重复审同一帧的额外负担。具体修复需同时统一角色/阶段/帧/核验修订的状态身份。
+
+七、P1：Critic运行了，但语义核验仍会接受错误
+
+B OS有20份visually_accepted有效记录，其中12份完整成功、1份部分得分、7份零分。B Web有14份visually_accepted，其中11成功、3零分。这些数字证明核验与官方目标仍有差距；零分本身不能逐题证明视觉结论必错，需要结合原始证据和评估目标。
+
+明确例子：
+1. Web29：DIY论坛提取用户名，输出ziosfracette，官方目标ziostraccette；标题与count=0均吻合，Critic仍放行拼写错误。需要关键字段逐字对照和局部放大证据。
+2. Web123/215：shopping_admin题在前台商品页看见“Be the first to review”，推断没有评论，返回空列表。后台实际有4星“Good but not perfect”和1星“Bad!”对应记录。已知后台初始化落到前台是工程因素；Critic把局部前台未显示视为全局不存在，又放大了该错误。
+3. OS9f3f70fc：A把$50–100价格桶视为over $60，放宽目标；B接受商品实际是tops/hoodies却称满足jerseys。B原始Solver末条说明已经承认商品类型不符，仍visually_accepted。
+4. OS045bf3ff：GIMP转CMYK要求，执行Decompose生成cyan/magenta/yellow/black图层，声称等价完成；106次模型调用、41 GUI调用、3.163元，最终0。应核验目标表示与实际编辑操作的等价性，不以相关操作替代目标。
+5. OS3720f614：虚构语言Xenothian，A/B都观察到语言不可用，却用SUCCESS提交“无法更改”的说明。禁止主动放弃仍需保留；该限制不能被实现为把未实现目标包装成成功。不可行性应单独记录，由外部终止/评估策略处理，不恢复模型FAIL权限。
+
+航班日期、药物页面等OS零分同时存在官方环境/目标匹配因素，本次未逐题检查隐藏评分实现，报告保留为完成判定与官方评分不一致，不武断归入同一种原因。
+
+八、为什么慢
+
+在共同有效的OS42题上：A平均21.60次模型调用、0.425元、632.9秒有效执行；B42.26次、1.006元、1135.8秒。完整成功A17/B18。B调用约1.96倍、成本2.36倍、有效时间1.79倍。同题GUI调用平均30.19/29.60，额外开销主要在角色与核验。
+
+Web共同37题：A平均18.19调用、0.258元；B39.97调用、0.715元，约2.20倍调用和2.77倍成本，成功A5/B9。Web结果字段是wall_seconds，不能把缺失effective_seconds统计出的0当实际耗时；共享初始化/IO等待需与算法执行时间分开。
+
+外层四条有效轨迹的学习波次会等待慢题，学习格式修复和无片段反复评估也增加周转时间。工程I/O缓慢仍存在；B多角色成本、A无法正常完成、学习不落地均有独立原始证据。
+
+九、建议修复顺序（本次未执行部署或恢复）
+
+优先修复片段目录的显式lane绑定；目录不存在必须报配置错误，禁止静默当无样本。随后为Graph加入状态前置条件校验：Monitor首次可达、契约先于Critic、verify先于ready、成功出口真实可达，同帧失败应有可推进的恢复转移。
+
+统一native/host角色结果协议，显式区分applied、evidence_requested、skipped、rejected；给补证请求和同帧多阶段恢复做原始轨迹零模型回放。恢复不能只重复同一状态下的Solver/DONE。终态答案应有持久候选和真实提交回执，资源截止时保留候选及未完成状态，不把它自动改判为SUCCESS。
+
+发布必须覆盖候选改动的实际分支，至少包含正常动作、完成核验、缺证检索、恢复和预算边界；补充小规模真实完整任务对照与成本约束。建立独立于模型意愿的退化检测和候选隔离/回滚机制，保护活动Graph不被无完成路径的候选替换。任何付费新增验证仍须遵守现有停止、预算、补测及未知预留规则。
+
+在这些阻断修完且验证前，A应保持停止，B也不宜扩大规模。B目前状态不因本报告改变。不能据当前受缺陷影响的A/B结果否定“单Solver可以演化成成熟流程”，也不能用“B有Critic”宣称具备可靠核验。
+
+证据文件
+
+evidence.json.gz：本次远端只读快照，含原始轨迹、Registry、更新摘要和源文件。
+analysis.json：逐题结果、角色/恢复/协议计数、活动版本Graph。
+details.json：逐题终态与官方Web评分、补证记录、历史。
+focus.json：关键错题完整轨迹与评分。
+metrics.json：终态分布、缺失答案和示例。
+fragment-root-proof.jsonl：四路片段目录错误的现场路径证明。
+fragment-rejections.jsonl：旧层级非入口游标冻结拒绝。
+source-v4：采集时v4关键源文件快照；生产历史运行版本以每题version_id/source_runtime_sha256为准。

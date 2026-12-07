@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "project": "T-HLD",
+  "version": "0.5.0",
+  "recordedDate": "2026-11-30",
+  "localPathBase": "parent of the T-HLD directory",
+  "selectedHistoricalBaseline": {
+    "name": "THLD tb2-regression6b",
+    "experimentRoot": "/mnt/sdb/home/lizh639/thld-tb2-regression6b-20261126",
+    "sourceSnapshot": "THLD/experiments/tb2-regression6b/source.json",
+    "snapshotBytes": 62897,
+    "snapshotSha256": "ee5a3618bd4feefd4e3a9b9e591e19d81408000f64aacea812dc6bcdfbddcdf2",
+    "snapshotFormat": "JSON object mapping six module names to their original UTF-8 source text",
+    "moduleHashDefinition": "SHA-256 of each decoded JSON string encoded as UTF-8, without newline conversion",
+    "deploymentEvidence": "THLD/experiments/tb2-regression6b/deploy.py verifies exactly six replacements under thld/src/ in the prior runtime archive",
+    "scope": "This pins the historical six-file method snapshot. It does not identify an unchanged complete historical runtime or imply the new code has the same behavior.",
+    "modules": [
+      {
+        "snapshotEntry": "cli.mjs",
+        "historicalArchivePath": "thld/src/cli.mjs",
+        "bytes": 3254,
+        "sha256": "eb25311547a228ea91cc228887f29ed71455d63b6643dbc2b4d4128adbdcab33",
+        "currentPath": "T-HLD/src/cli.mjs",
+        "currentSourceDiffers": true
+      },
+      {
+        "snapshotEntry": "core.mjs",
+        "historicalArchivePath": "thld/src/core.mjs",
+        "bytes": 13951,
+        "sha256": "81a51299f3091053da8b8f0ced1f09997354cbb0b4809bf62034d369b06b4a3d",
+        "currentPath": "T-HLD/src/core.mjs",
+        "currentSourceDiffers": true
+      },
+      {
+        "snapshotEntry": "dsh.mjs",
+        "historicalArchivePath": "thld/src/dsh.mjs",
+        "bytes": 15532,
+        "sha256": "0dd0f881a77051f4f6781a0f2d9618847058c25b396ebfad002f86e305ee2fbd",
+        "currentPath": "T-HLD/src/dsh.mjs",
+        "currentSourceDiffers": true
+      },
+      {
+        "snapshotEntry": "evolution.mjs",
+        "historicalArchivePath": "thld/src/evolution.mjs",
+        "bytes": 13535,
+        "sha256": "8575a53d00716a01d87aa452ca2b70e625ecc0812826058b48c4fb0e52d85760",
+        "currentPath": "T-HLD/src/evolution.mjs",
+        "currentSourceDiffers": true
+      },
+      {
+        "snapshotEntry": "filter.mjs",
+        "historicalArchivePath": "thld/src/filter.mjs",
+        "bytes": 11895,
+        "sha256": "29bb5455a8d4896b6293f1f465ea5a0a6fbe6dd5cfcd6ca89ddf5385aa458aaf",
+        "currentPath": "T-HLD/src/filter.mjs",
+        "currentSourceDiffers": true
+      },
+      {
+        "snapshotEntry": "policy.mjs",
+        "historicalArchivePath": "thld/src/policy.mjs",
+        "bytes": 3475,
+        "sha256": "fa80aa35af8460155d63cde2ae420c47e9b3170ad243776c227e550f6d722bc5",
+        "currentPath": "T-HLD/src/policy.mjs",
+        "currentSourceDiffers": true
+      }
+    ]
+  },
+  "selectionRationale": [
+    "The six-file snapshot preserves the compact DSH-based architecture and evidence-backed route changes before the later repair version added its more restrictive candidate-ranking protocol.",
+    "The historical batch has six settled externally graded runs, five successes, and mean usage of 307436.5 Tokens. It is a useful development starting point, while its headless-terminal failure remains explicit.",
+    "The complete historical audit identifies repeated execution, short-output metadata inflation, protocol recovery and unbounded cached-token loops that the new version addresses in code and offline checks."
+  ],
+  "historicalResultVerification": {
+    "verifiedDate": "2026-11-30",
+    "method": "Read-only SSH scan of existing files using THLD/analysis/audit_all_trajectories.py remote_scan, restricted to the selected experiment root",
+    "hostLabel": "old236",
+    "scannerErrors": [],
+    "gradingSource": "Existing external verifier/reward.txt files; method status is listed separately",
+    "tokenDefinition": "inputTokens + outputTokens + cacheReadTokens + cacheWriteTokens from settled request records",
+    "gradedRuns": 6,
+    "successes": 5,
+    "totalTokens": 1844619,
+    "meanTokens": 307436.5,
+    "unknownRequests": 0,
+    "policyId": "a4f1a9d327d848d0ce3b589d9ed8e8ba6e73e4d3c1ddda89aa09ab3f2381143f",
+    "trialPathBase": "/mnt/sdb/home/lizh639/thld-tb2-regression6b-20261126/jobs",
+    "rewardPathWithinTrial": "verifier/reward.txt",
+    "rows": [
+      {
+        "task": "headless-terminal",
+        "trial": "thld-headless-terminal/headless-terminal__9iavsv3",
+        "reward": 0,
+        "methodStatus": "engineering_failure",
+        "tokens": 118134,
+        "sessionSha256": "72322cff96903870d92b70a770c28d5c0760a93461de186a3c491d4d8ba51310",
+        "requestsSha256": "96390318540e28dc603a9d7aa53c6e052b68f037ccc0cce808f9a17e1894699e"
+      },
+      {
+        "task": "openssl-selfsigned-cert",
+        "trial": "thld-openssl-selfsigned-cert/openssl-selfsigned-cert__KeQJxbk",
+        "reward": 1,
+        "methodStatus": "completed",
+        "tokens": 39151,
+        "sessionSha256": "c62e4f9924c06033b65075bb2b2018284cda6014f1b6756d7bb5e2bb56621b53",
+        "requestsSha256": "eff8c3304179f1cdc1988d2dcda5b35ec88251fe0eb8d522ec28b7cd5bbcba5a"
+      },
+      {
+        "task": "password-recovery",
+        "trial": "thld-password-recovery/password-recovery__VFccMmy",
+        "reward": 1,
+        "methodStatus": "completed",
+        "tokens": 394769,
+        "sessionSha256": "b6c01f63dada1e5abde7da505b71d158c0f7a116ca70130ae42d01506a898579",
+        "requestsSha256": "991985be9ad4647999cf102f5a2742e9127a2e049662d349c79677c89dfbb1ec"
+      },
+      {
+        "task": "portfolio-optimization",
+        "trial": "thld-portfolio-optimization/portfolio-optimization__J5rgVUs",
+        "reward": 1,
+        "methodStatus": "completed",
+        "tokens": 876749,
+        "sessionSha256": "01005a74279c6824a0cea53de8b24640464df88b42f58d87183f417cf9be4b79",
+        "requestsSha256": "ef87970e162e0843a44081f7f4e34e1fb576a7906866ade6d4350cf82c52a6da"
+      },
+      {
+        "task": "pytorch-model-recovery",
+        "trial": "thld-pytorch-model-recovery/pytorch-model-recovery__XzFynSd",
+        "reward": 1,
+        "methodStatus": "completed",
+        "tokens": 277076,
+        "sessionSha256": "6c2dce22c025567b54b21de52fdb980c693b2b6c5d028a9b7e6cd49b33aa96ff",
+        "requestsSha256": "677543bc19f47e369ccdebee4395587223284071aa3c81dc0d6e530c1f01255e"
+      },
+      {
+        "task": "regex-log",
+        "trial": "thld-regex-log/regex-log__z6eFPm6",
+        "reward": 1,
+        "methodStatus": "completed",
+        "tokens": 138740,
+        "sessionSha256": "eab7f80661620d9388d394af2be713eabc9588f3625c4168a6d7f4b615874e6d",
+        "requestsSha256": "f8b9d8c9cb507d414be0cdd85ed7c823e1f8ec0dc61116b873cc33e0d8acdd95"
+      }
+    ],
+    "interpretation": "These are historical results on this six-task batch. They do not establish a best historical version across unequal task sets or a success rate or Token saving for T-HLD."
+  },
+  "newVersionLineage": {
+    "developmentMode": "A new project derived from the selected historical scaffold, with all six original modules changed and an added campaign module",
+    "changedAreas": [
+      "Bounded terminal previews, immutable raw evidence, exact duplicate and timing-only delta handling",
+      "Advisory repetition and progress reviews, nonfatal role protocol recovery and semantic route guidance; no heuristic early termination",
+      "HLD-matched default host allowance, shared request and tool admission, cost reservation and distinct submission status",
+      "Policy publication verification, explicit baseline activation and frozen synthetic learning provenance"
+    ],
+    "auditReference": "THLD/analysis/full-trajectory-audit-20261130.md",
+    "parentExperiment": "T-HLD/experiments/matched15-20261130 (version 0.2.0; kept frozen)",
+    "paidExperimentsStartedForThisVersion": 0,
+    "deployedByThisWork": false
+  },
+  "currentDependencies": {
+    "source": "T-HLD/package.json",
+    "deepseekHarnessPackages": "0.2.0-rc.2",
+    "cordis": "4.0.5",
+    "nodeEngine": ">=24",
+    "note": "All declared @deepseek-ai/dsh-* dependencies are pinned to 0.2.0-rc.2. The current package-lock.json records dependency resolution."
+  }
+}

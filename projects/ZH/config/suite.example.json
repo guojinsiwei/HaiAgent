@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "local_cases": [
+    {
+      "case_id": "normal-monitor",
+      "task_id": "REPLACE_WITH_REAL_FROZEN_TASK_ID",
+      "kind": "normal",
+      "role": "monitor",
+      "fixture_dir": "/ABS/normal-frozen-fixture",
+      "expect": {"checks": [{"path": "answer.latest_action.outcome", "equals": "effective"}]}
+    },
+    {
+      "case_id": "failure-monitor",
+      "task_id": "REPLACE_WITH_ANOTHER_FROZEN_TASK_ID",
+      "kind": "failure",
+      "role": "monitor",
+      "fixture_dir": "/ABS/failure-frozen-fixture",
+      "expect": {"checks": [{"path": "answer.latest_action.outcome", "equals": "ineffective"}]}
+    }
+  ],
+  "task_cases": [
+    {
+      "case_id": "heldout-task",
+      "task_id": "REPLACE_WITH_REAL_HELDOUT_TASK_ID",
+      "adapter": "osworld",
+      "task_file": "/ABS/heldout-task.json",
+      "config_file": "/ABS/authorized-model-config.json",
+      "environment": {"provider_name": "docker", "path_to_vm": "/ABS/isolated-evaluation-vm"},
+      "interaction_authorized": false
+    }
+  ]
+}

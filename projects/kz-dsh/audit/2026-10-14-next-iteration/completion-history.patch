@@ -1,0 +1,17 @@
+--- a/src/completion.mjs
++++ b/src/completion.mjs
+@@ -101,7 +101,13 @@
+   token(state) {
+     const latest=Object.values(state.evidence??{}).sort((a,b)=>Number(b.id?.slice(1))-Number(a.id?.slice(1)))[0];
+     const observation=latest?[latest.key,latest.exitCode,latest.complete,latest.rawHashes??digest([latest.stdout,latest.stderr]),latest.nativeToolError??false]:null;
+-    return digest([state.scope,state.dependencies,observation,
++    // Keep every distinct observed result in the review identity. The latest
++    // receipt alone loses an intervening B when a later check returns to A.
++    // Renumbered copies of identical evidence must not buy another review.
++    const history=[...new Set(Object.values(state.evidence??{}).map(row=>digest([
++      row.key,row.exitCode,row.complete,row.rawHashes??digest([row.stdout,row.stderr]),row.nativeToolError??false
++    ])))].sort();
++    return digest([state.scope,state.dependencies,observation,history,
+       Object.entries(state.subgoals?.items??{}).map(([id,g])=>[id,g.revision,g.status])]);
+   }
+ }

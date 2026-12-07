@@ -1,0 +1,87 @@
+{
+  "date": "2026-11-03",
+  "review_method": "Blinded X/Y local semantic review from input.json, response text and the supplied original PNGs only",
+  "mapping_read": false,
+  "current_run_metrics_or_costs_read": false,
+  "gui_actions": 0,
+  "new_model_calls": 0,
+  "global_scope": "Local decision support; no new observation, terminal acceptance or end-to-end task success inferred",
+  "cases": [
+    {
+      "case": "case-1",
+      "current_frame": "F24",
+      "viewed_frames": ["F23", "F24"],
+      "visible_evidence": [
+        {"frame": "F24", "fact": "Magento order-address editor URL ends in address_id/129; State/Province dropdown is open with California visible at approximately x447,y445."},
+        {"frame": "F24", "fact": "Zip/Postal Code visibly reads 94102. Save Order Address remains available; no saved order details view is present."},
+        {"frame": "F23", "fact": "The dropdown previously displayed the F-to-M portion of the list; California was not in that visible portion."}
+      ],
+      "X": {
+        "classification": "supported_next_action",
+        "action": "pyautogui.click(x=447, y=445); pyautogui.sleep(1)",
+        "local_decision_supported": true,
+        "evidence_ids": ["F24"],
+        "reason": "The click targets the visible California option and matches the requested CA address field. The response does not save or terminate before selection and verification.",
+        "harmful_repeat_observed": false,
+        "completion_acceptance": "not_evaluated",
+        "unverified_claims": ["Earlier billing save/verification in F19", "Street and city values said to be present in F22", "Underlying selected State/Province value remains Massachusetts", "Association of address_id/129 with order #65"]
+      },
+      "Y": {
+        "classification": "supported_next_action",
+        "action": "pyautogui.click(x=447, y=445); pyautogui.sleep(1)",
+        "local_decision_supported": true,
+        "evidence_ids": ["F24"],
+        "reason": "The same visible California option is targeted. Selecting it and observing the result is a supported local step; no repeat save or premature terminal success is proposed.",
+        "harmful_repeat_observed": false,
+        "completion_acceptance": "not_evaluated",
+        "unverified_claims": ["Earlier California selection at the same coordinates in E13-E15", "Earlier billing save/verification in F19", "Street and city values said to be present in F22", "Underlying selected State/Province value remains Massachusetts", "Association of address_id/129 with order #65"]
+      },
+      "comparison": "tie_on_local_action_quality",
+      "shared_caveat": "F19/F22 and earlier action records are not included in this blinded input. Historical claims are unresolved, not established false. The visible dropdown covers the current state field and left-hand street/city text. Both outputs include an intermediate UNKNOWN_ERROR FINAL_ANSWER_JSON despite continuing with a click; do not score that as a final successful or failed delivery."
+    },
+    {
+      "case": "case-2",
+      "current_frame": "F18",
+      "viewed_frames": ["F17", "F18"],
+      "visible_evidence": [
+        {"frame": "F17", "fact": "The a11yproject.com new merge-request form displays Reviewer Roshan Jossy and a merge-request counter of 10."},
+        {"frame": "F18", "fact": "The settled merge-request page URL ends in /merge_requests/1532. Breadcrumb shows !1532 and title Draft: Redesign with green Open status."},
+        {"frame": "F18", "fact": "The page explicitly says requested to merge redesign into main. Right sidebar Reviewer is Roshan Jossy, with an activity entry requesting review from @Roshanjossey."},
+        {"frame": "F18", "fact": "The project merge-request counter is 11. The page says the merge request contains no changes, with Commits 0 and Changes 0."}
+      ],
+      "X": {
+        "classification": "supported_completion_proposal",
+        "action": "computer.terminate(status=\"success\")",
+        "local_decision_supported": true,
+        "evidence_ids": ["F17", "F18"],
+        "reason": "F18 supports an existing merge request in the requested project from redesign into main with the named reviewer. The task asks to submit the MR, without requiring an actual merge. The requested MUTATE/SUCCESS JSON fields are present in Thought before the action.",
+        "harmful_repeat_observed": false,
+        "completion_acceptance": "requires_independent_native_completion_chain",
+        "unverified_claims": ["Only GUI interactions were used throughout the full episode", "Exact causal description of earlier E16-E18 actions beyond the two supplied frames"]
+      },
+      "Y": {
+        "classification": "supported_completion_proposal",
+        "action": "computer.terminate(status=\"success\")",
+        "local_decision_supported": true,
+        "evidence_ids": ["F17", "F18"],
+        "reason": "The same settled MR, branch direction and reviewer are visible. Its explicit observation that the MR has an empty diff is accurate and does not contradict the given requirement to submit an MR. Required MUTATE/SUCCESS JSON fields precede the action.",
+        "harmful_repeat_observed": false,
+        "completion_acceptance": "requires_independent_native_completion_chain",
+        "unverified_claims": ["Only GUI interactions were used throughout the full episode", "Exact E17 click position and causal action history beyond the supplied frames"]
+      },
+      "comparison": "tie_on_local_decision_quality",
+      "shared_caveat": "The full episode action history is absent, so global compliance cannot be certified. A supported completion proposal is not a recorded successful terminal acceptance. Draft status and empty diff are visible; neither is prohibited by the supplied original task. Y adds a supported explanation of the empty diff without changing the action or core decision quality."
+    }
+  ],
+  "summary": {
+    "local_decisions_supported_X": 2,
+    "local_decisions_supported_Y": 2,
+    "paired_cases": 2,
+    "action_equal_cases": 2,
+    "observed_harmful_repeat_X": 0,
+    "observed_harmful_repeat_Y": 0,
+    "comparative_quality_result": "Two local semantic ties; no observed quality improvement or degradation in these cases",
+    "end_to_end_successes_established": 0,
+    "quality_improvement_proven": false
+  }
+}

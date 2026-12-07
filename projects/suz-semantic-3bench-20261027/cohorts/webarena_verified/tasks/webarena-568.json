@@ -1,0 +1,54 @@
+{
+  "sites": [
+    "gitlab"
+  ],
+  "task_id": 568,
+  "intent_template_id": 293,
+  "start_urls": [
+    "__GITLAB__"
+  ],
+  "intent": "Invite Abishek and Vinta as collaborator(s) to a11yproject.com repo",
+  "intent_template": "Invite {{collaborator_account_list}} as collaborator(s) to {{repo}} repo",
+  "instantiation_dict": {
+    "collaborator_account_list": "Abishek and Vinta",
+    "repo": "a11yproject.com"
+  },
+  "eval": [
+    {
+      "evaluator": "AgentResponseEvaluator",
+      "results_schema": {
+        "type": "null"
+      },
+      "expected": {
+        "task_type": "mutate",
+        "status": "SUCCESS",
+        "retrieved_data": null
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__GITLAB__/api/v4/projects/174/members",
+        "http_method": "POST",
+        "post_data": {
+          "user_id": 5,
+          "access_level": 30
+        },
+        "response_status": 201
+      }
+    },
+    {
+      "evaluator": "NetworkEventEvaluator",
+      "expected": {
+        "url": "__GITLAB__/api/v4/projects/174/members",
+        "http_method": "POST",
+        "post_data": {
+          "user_id": 278,
+          "access_level": 30
+        },
+        "response_status": 201
+      }
+    }
+  ],
+  "revision": 2
+}

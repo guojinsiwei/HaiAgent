@@ -1,0 +1,169 @@
+{
+  "raw": "```json\n{\n  \"decision\": \"accept\",\n  \"task_audit\": {\n    \"decision\": \"supported\",\n    \"target\": \"Magento admin order #000000302 for customer Jane Doe\",\n    \"requested_effect\": \"Notify Jane Doe on her most recent Pending order with message 'sorry we are out of stock, please reorder'\",\n    \"observed_effect\": \"Order #000000302 (Jane Doe, Pending, Apr 19 2023) shows a Comments History entry dated Oct 30, 2026 4:33:08 AM with status Pending, 'Customer Notified', and the exact text 'sorry we are out of stock, please reorder'; comment field is now empty (submitted).\",\n    \"equivalent\": true,\n    \"unverified\": [],\n    \"frame_ids\": [\"F15\", \"T15_0\", \"T15_1\", \"T14_0\", \"F13\", \"F9\"],\n    \"reason\": \"F13 grid (keyword filter 'Jane Doe', 37 records, page 1 of 1 at 200/page) shows Jane Doe's orders: 000000302 Pending Apr 19 2023 and 00000116 Complete Mar 20 2023; the only newer row 00000025 (May 14 2023) is John Doe/Canceled, so 000000302 is Jane Doe's most recent Pending order. T14_0 confirms Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Order Status Pending on #000000302. F9 shows the pre-submit state with the typed comment and 'Notify Customer by Email' checked; F15/T15_0/T15_1 show the submitted history entry with exact message text and 'Customer Notified', comment field cleared — submission succeeded, not merely typed.\",\n    \"next_step\": \"None; all requirements verified with raw evidence.\"\n  },\n  \"assessments\": [\n    {\n      \"id\": \"G0\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F15\", \"T14_0\", \"F13\", \"F9\"],\n      \"basis\": \"goal_coverage\",\n      \"check_ids\": [\"K3_1\", \"K3_2\"],\n      \"evidence_ids\": [\"E13\", \"E14\", \"E15\", \"E10\"],\n      \"reason\": \"All sub-goals G1-G4 are met with raw GUI evidence; the full original task (correct customer, correct most-recent Pending order, exact message, successful submission with notification) is covered.\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G1\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"T14_0\", \"T14_1\", \"F13\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_1\"],\n      \"evidence_ids\": [\"E14\", \"E13\"],\n      \"reason\": \"T14_0 shows Account Information Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Bill-to/Ship-to Jane Doe on order #000000302; F13 grid confirms the notification was made on her order.\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G2\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F13\", \"T14_0\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_1\"],\n      \"evidence_ids\": [\"E13\", \"E14\"],\n      \"reason\": \"F13 shows Jane Doe's orders sorted by date: 000000302 Pending (Apr 19, 2023) is her most recent Pending order; the newer 00000025 (May 14, 2023) belongs to John Doe with status Canceled, and 00000116 is Complete. T14_0 confirms Order Status Pending on #000000302.\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G3\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F15\", \"T15_0\", \"T15_1\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_2\"],\n      \"evidence_ids\": [\"E15\"],\n      \"reason\": \"The Comments History entry on #000000302 reads exactly 'sorry we are out of stock, please reorder' (visible in F15/T15_0/T15_1).\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G4\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F15\", \"T15_0\", \"T15_1\", \"F9\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_2\"],\n      \"evidence_ids\": [\"E15\", \"E10\"],\n      \"reason\": \"F9 shows the pre-submit state (typed comment, 'Notify Customer by Email' checked, 'Please wait...' spinner); F15/T15_0/T15_1 show the persisted history entry dated Oct 30, 2026 4:33:08 AM with 'Customer Notified' and the message text, and the comment field is now empty — the notification was submitted successfully.\",\n      \"next_step\": \"None\"\n    }\n  ],\n  \"evaluation_status\": \"success\"\n}\n```",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento admin order #000000302 for customer Jane Doe",
+      "requested_effect": "Notify Jane Doe on her most recent Pending order with message 'sorry we are out of stock, please reorder'",
+      "observed_effect": "Order #000000302 (Jane Doe, Pending, Apr 19 2023) shows a Comments History entry dated Oct 30, 2026 4:33:08 AM with status Pending, 'Customer Notified', and the exact text 'sorry we are out of stock, please reorder'; comment field is now empty (submitted).",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F15",
+        "T15_0",
+        "T15_1",
+        "T14_0",
+        "F13",
+        "F9"
+      ],
+      "reason": "F13 grid (keyword filter 'Jane Doe', 37 records, page 1 of 1 at 200/page) shows Jane Doe's orders: 000000302 Pending Apr 19 2023 and 00000116 Complete Mar 20 2023; the only newer row 00000025 (May 14 2023) is John Doe/Canceled, so 000000302 is Jane Doe's most recent Pending order. T14_0 confirms Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Order Status Pending on #000000302. F9 shows the pre-submit state with the typed comment and 'Notify Customer by Email' checked; F15/T15_0/T15_1 show the submitted history entry with exact message text and 'Customer Notified', comment field cleared — submission succeeded, not merely typed.",
+      "next_step": "None; all requirements verified with raw evidence."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F15",
+          "T14_0",
+          "F13",
+          "F9"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K3_1",
+          "K3_2"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E14",
+          "E15",
+          "E10"
+        ],
+        "reason": "All sub-goals G1-G4 are met with raw GUI evidence; the full original task (correct customer, correct most-recent Pending order, exact message, successful submission with notification) is covered.",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "T14_0",
+          "T14_1",
+          "F13"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_1"
+        ],
+        "evidence_ids": [
+          "E14",
+          "E13"
+        ],
+        "reason": "T14_0 shows Account Information Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Bill-to/Ship-to Jane Doe on order #000000302; F13 grid confirms the notification was made on her order.",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F13",
+          "T14_0"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_1"
+        ],
+        "evidence_ids": [
+          "E13",
+          "E14"
+        ],
+        "reason": "F13 shows Jane Doe's orders sorted by date: 000000302 Pending (Apr 19, 2023) is her most recent Pending order; the newer 00000025 (May 14, 2023) belongs to John Doe with status Canceled, and 00000116 is Complete. T14_0 confirms Order Status Pending on #000000302.",
+        "next_step": "None"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F15",
+          "T15_0",
+          "T15_1"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_2"
+        ],
+        "evidence_ids": [
+          "E15"
+        ],
+        "reason": "The Comments History entry on #000000302 reads exactly 'sorry we are out of stock, please reorder' (visible in F15/T15_0/T15_1).",
+        "next_step": "None"
+      },
+      {
+        "id": "G4",
+        "status": "met",
+        "frame_ids": [
+          "F15",
+          "T15_0",
+          "T15_1",
+          "F9"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K3_2"
+        ],
+        "evidence_ids": [
+          "E15",
+          "E10"
+        ],
+        "reason": "F9 shows the pre-submit state (typed comment, 'Notify Customer by Email' checked, 'Please wait...' spinner); F15/T15_0/T15_1 show the persisted history entry dated Oct 30, 2026 4:33:08 AM with 'Customer Notified' and the message text, and the comment field is now empty — the notification was submitted successfully.",
+        "next_step": "None"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F9",
+        "T10_0",
+        "F10",
+        "F12",
+        "F13",
+        "T14_0",
+        "T14_1",
+        "F14",
+        "T15_0",
+        "T15_1",
+        "F15"
+      ],
+      "evidence_ids": [
+        "E10",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "```json\n{\n  \"decision\": \"accept\",\n  \"task_audit\": {\n    \"decision\": \"supported\",\n    \"target\": \"Magento admin order #000000302 for customer Jane Doe\",\n    \"requested_effect\": \"Notify Jane Doe on her most recent Pending order with message 'sorry we are out of stock, please reorder'\",\n    \"observed_effect\": \"Order #000000302 (Jane Doe, Pending, Apr 19 2023) shows a Comments History entry dated Oct 30, 2026 4:33:08 AM with status Pending, 'Customer Notified', and the exact text 'sorry we are out of stock, please reorder'; comment field is now empty (submitted).\",\n    \"equivalent\": true,\n    \"unverified\": [],\n    \"frame_ids\": [\"F15\", \"T15_0\", \"T15_1\", \"T14_0\", \"F13\", \"F9\"],\n    \"reason\": \"F13 grid (keyword filter 'Jane Doe', 37 records, page 1 of 1 at 200/page) shows Jane Doe's orders: 000000302 Pending Apr 19 2023 and 00000116 Complete Mar 20 2023; the only newer row 00000025 (May 14 2023) is John Doe/Canceled, so 000000302 is Jane Doe's most recent Pending order. T14_0 confirms Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Order Status Pending on #000000302. F9 shows the pre-submit state with the typed comment and 'Notify Customer by Email' checked; F15/T15_0/T15_1 show the submitted history entry with exact message text and 'Customer Notified', comment field cleared — submission succeeded, not merely typed.\",\n    \"next_step\": \"None; all requirements verified with raw evidence.\"\n  },\n  \"assessments\": [\n    {\n      \"id\": \"G0\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F15\", \"T14_0\", \"F13\", \"F9\"],\n      \"basis\": \"goal_coverage\",\n      \"check_ids\": [\"K3_1\", \"K3_2\"],\n      \"evidence_ids\": [\"E13\", \"E14\", \"E15\", \"E10\"],\n      \"reason\": \"All sub-goals G1-G4 are met with raw GUI evidence; the full original task (correct customer, correct most-recent Pending order, exact message, successful submission with notification) is covered.\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G1\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"T14_0\", \"T14_1\", \"F13\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_1\"],\n      \"evidence_ids\": [\"E14\", \"E13\"],\n      \"reason\": \"T14_0 shows Account Information Customer Name 'Jane Doe' (jane.doe@hotmail.com) and Bill-to/Ship-to Jane Doe on order #000000302; F13 grid confirms the notification was made on her order.\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G2\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F13\", \"T14_0\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_1\"],\n      \"evidence_ids\": [\"E13\", \"E14\"],\n      \"reason\": \"F13 shows Jane Doe's orders sorted by date: 000000302 Pending (Apr 19, 2023) is her most recent Pending order; the newer 00000025 (May 14, 2023) belongs to John Doe with status Canceled, and 00000116 is Complete. T14_0 confirms Order Status Pending on #000000302.\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G3\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F15\", \"T15_0\", \"T15_1\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_2\"],\n      \"evidence_ids\": [\"E15\"],\n      \"reason\": \"The Comments History entry on #000000302 reads exactly 'sorry we are out of stock, please reorder' (visible in F15/T15_0/T15_1).\",\n      \"next_step\": \"None\"\n    },\n    {\n      \"id\": \"G4\",\n      \"status\": \"met\",\n      \"frame_ids\": [\"F15\", \"T15_0\", \"T15_1\", \"F9\"],\n      \"basis\": \"visible_result\",\n      \"check_ids\": [\"K3_2\"],\n      \"evidence_ids\": [\"E15\", \"E10\"],\n      \"reason\": \"F9 shows the pre-submit state (typed comment, 'Notify Customer by Email' checked, 'Please wait...' spinner); F15/T15_0/T15_1 show the persisted history entry dated Oct 30, 2026 4:33:08 AM with 'Customer Notified' and the message text, and the comment field is now empty — the notification was submitted successfully.\",\n      \"next_step\": \"None\"\n    }\n  ],\n  \"evaluation_status\": \"success\"\n}\n```"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

@@ -1,0 +1,1492 @@
+--- a/README.txt
++++ b/README.txt
+@@ -1,52 +1,47 @@
+-KZ-on-DSH 0.3.1 / evidence-control-2
+-完成日期：2026-10-15（目录沿用开始日期 20261014）
++KZ-on-DSH 0.3.1 / evidence-control-2 / engineering-1
++独立工程修复副本，2026-10-15
+ 
+-结果
+-已完成独立修复和离线验收。Linux 371 项算法/DSH 测试、15 项收尾/调度测试、2 项进程时限测试全部通过。
+-真实 TerminalBench payments-pipeline-fix 无模型验收：收集 -> 官方评分 -> 清理完整通过，Harbor 退出 0、无异常、日志可读。
+-空解题器官方得分为 0；这是工程验收结果，不是算法成绩。本轮模型 API 调用为 0。
++原项目：../kz-dsh-ec2（只读参照；未部署、未停止其正在运行的实验）
++当前目录：kz-dsh-ec2-engineering-20261015
++算法行为仍为 evidence-control-2；新 storageRevision=engineering-1 不接受旧存储协议的检查点。
++node_modules 为实体副本，不是指向原项目的链接。
+ 
+-路径
+-本地：C:/Users/54177/Documents/ChatGPT/mcts/projects/kz-dsh-ec2
+-学院服务器：/mnt/sdb/home/lizh639/tb4-kz-dsh-ec2-offline-20261014
+-补丁与验收记录：audit/ec2/。离线封存清单：audit/ec2/ready.json。
+-原 projects/kz-dsh、历史实验、正在运行的原生 KZ / 原生 DSH 对照未修改。
++修复
++1. 必须有完整且顺序正确的 schema v2 生命周期收据；缺失、损坏、未完成、试次 ID 不匹配均不能算工程通过。
++2. 清理分别记录 started/succeeded/failed；写审计失败仍尝试官方清理，不伪造成功。
++3. 调度增加独立 trial_runner 收据；正在运行或结果不明的已派发试次暂停派发，不能自动重放。
++4. 支持 inspect/reconcile/drain 和显式 resume；鉴权故障可先排空调度器，再以新凭据恢复剩余队列。
++5. 检查点与事件日志使用可恢复事务；原始证据先持久化，内存事件提交成功后才清空；写盘失败后阻止新动作。
++6. experiment.json 是冻结实验策略的唯一配置来源；协议生成/校验拒绝旧重试字段冲突。
++7. 构建时显式指定 baseline release，将任务与代理复制入候选 dependencies；运行时不再引用历史 /var/tmp 目录。
++8. 封存要求当前源码对应的 Linux 测试、新 schema 生命周期和对应 runtime 哈希；不能复用旧验收结论。
+ 
+-修复内容
+-1. 完成证据：A -> B -> A 不再丢掉中间 B。语义摘要在最近 64 条证据移入归档前保存，并随检查点恢复；摘要不占模型提示窗口。
+-2. 提前结束：真实工具重新执行、后台作业完成、有效历史读取与“仅改写最终答案”分别识别。同结果不额外购买 Critic 审查，但实际推进不会被当成无动作交卷。
+-   保留既有规则：明确诊断后仍无动作原样交卷，可以记录 incomplete_repeated_submission；绝不记作成功或不可解。
+-3. 子目标验收：字面绝对路径 cd /path && 简单命令可对应同一命令的 workdir=/path；展示描述变化不影响匹配。
+-   原始命令不重写。目录、环境、参数、时限不同不能混同；复杂 shell、变量、管道、子 shell、含 .. 的路径不猜等价，继续使用显式更新/绑定。
+-   新失败会撤销旧成功，旧 E ID 不能覆盖更新的检查结果；仍需真实执行、完整结果、输出断言与当前文件指纹。
+-4. 容器收尾：停主容器前完成日志归属交接；sidecar 收集完再评分、清理。收集失败保留工程错误，不重启服务伪造评分。
+-   只在官方 collect-hook 边界判断钩子失败，不把 test -d 返回 1 当作失败；按官方 artifacts/ 前缀解释清单路径。
+-5. 调度：候选首轮全部推进，最后统一重试一次工程故障题；正常零分和有守护收据的 3 小时预算耗尽不重试。
+-   磁盘/持久化问题保持调度器存活并暂停新派发，鉴权问题保持存活等待处理；不对全题重复烧认证错误。
+-   30 题推进策略已有故障注入验证。当前未来小测题单仍为冻结 30 题的前 10 题，未擅自启动。
++保持
++前 10 题、并行 1、3 小时、首轮完成后工程故障统一重试一次、正常零分/有效预算耗尽不重试。
++模型、门控、记忆、角色、冷却、压缩、请求/工具计数规则不变。所有已产生的试次和成本留在 admissions 中。
+ 
+-保留内容
+-沿用官方 DSH 0.2.0-rc.2 的请求、循环、工具、会话、压缩、权限管理。
+-保留 KZ 原有门控、记忆、Monitor/Advisor/Critic 和冷却机制；没有增加角色、恢复次数或提前杀任务的阈值。
+-回溯默认冻结不变。behaviorRevision 参与恢复指纹，旧行为检查点不能混入新版本。
+-模型、上下文、压缩、传输、共享计数配置与冻结 DSH 运行包逐项比对，哈希见 protocol.json。
+-所有角色和压缩的请求仍计入共享账本；底层 HTTP 尝试单独记录。shared.jsonl 保留工具名，可区分原生工具调用与 kz_ 元数据调用。
+-工具调用次数不等同实际执行成功次数；拒绝、执行回执和元数据分别有原始日志，失败尝试不能从成本统计里删除。
++验收与发布
++本目录的 deploy/terminalbench/ready.json 保持 passed=false。
++audit/baseline-ec2 仅是旧版验收参考，不证明本版已通过真实 Harbor 验收。
++最终本地 Linux 验证：377 项 Node、36 项 Python、2 项 deadline 全部通过，无跳过。
++当前测试结论与原目录哈希核对记录见 audit/engineering/REPORT.txt。
++付费启动和学院服务器部署均未执行。
+ 
+-验收证据与限制
+-- node-tests-final.log：371/371 通过，无跳过；含官方 AgentLoop 的脚本模型、真实 Linux shell、压缩与隔离测试。
+-- python-tests-final.log：15/15 通过；包含真实调度器循环的 30 题故障注入。
+-- deadline-tests.log：2/2 通过；磁盘写失败仍截止、PID 复用不误杀。
+-- ec2-lifecycle-final-result.json：真实官方容器生命周期 188.5 秒完成，Kafka 快照与私有日志交接验证通过。
+-- 保留首轮失败日志：Linux 首轮未把冻结 Node 加入 PATH 导致旧 shell 测试失败；修正测试环境后全过。
+-  首轮 Harbor 验收揭示两个新守护层接口误判，修复后重新完整验收；未删掉断言或重写评分使其通过。
+-- 旧 EC10 的主解题进程为何 exit 1，仍缺充分证据；本轮不能宣称已经解释或消除所有历史失败。
+-- 模拟模型与工程验收不证明真实模型采纳、准确率或效率提升；尚未进行付费小测。
+-- 自动审批拦截了 campaign.py 入口预检查，理由是它是调度器入口、可能启动模型实验。该入口未调用。
+-  已用不启动调度器的源码/运行包/测试证据校验完成封存；付费端到端启动尚未验证。
++后续独立部署（这些步骤不是本次已执行操作）
++1. 本地 pack.py 生成 deployment.tar.gz，只含源码与部署脚本，不含凭据、历史会话或依赖。
++2. 在新的 Linux 目录解包，为该目录单独准备 venv/bin/python 及与冻结版本一致的 Harbor 依赖。
++3. prepare.py --baseline-release <显式指定的冻结基线目录> 生成本地任务/代理/运行包；基线只读。
++4. 使用冻结 Node 执行 validate_offline.py --project runtime/kz --node runtime/node/bin/node。
++5. 在该独立目录运行 accept_harbor.py（无模型验收），成功后 seal.py 才能给出 passed=true。
++6. 任何付费试验启动需另行明确授权，凭据按原协议由启动进程标准输入提供，不写入命令行或文件。
+ 
+-后续小测方案
+-确认后，在上述独立候选目录用新会话和隐藏输入的新凭据启动冻结前 10 题；单题独立容器、工作区、运行记忆，最多并行 1 题。
+-首轮 10 题后仅对工程故障统一重试一次，最多 20 个试次；每次新解题进程 10800 秒，所有尝试成本保留。
+-入口为 deploy/terminalbench/campaign.py（服务器目录根部同名），凭据仅通过启动进程标准输入传入，不读取其他任务密钥。
+-将来做 KZ-on-DSH 与 DSH 的新对照时，两组应使用同一工程收尾/计数/环境版本；不能把本候选与历史不同工程版本直接归因为算法差异。
++运行中恢复操作（仅作用于这个部署目录）
++campaign_admin.py inspect：只读查看状态。
++campaign_admin.py drain：请求停止新派发，已在运行的试次继续到结束，不杀任务。
++campaign_admin.py reconcile：持有调度锁核对退出收据，仅写对账报告，不启动任务。
++campaign.py --resume：在新凭据通过标准输入提供且对账无歧义后启动新的调度进程；不会重放已完成试次。
++未知状态的试次保持 blocked，需要查明外部实际状态；本版没有“强行当作失败再烧一次”的绕过入口。
++
++限制
++尚未证明真实模型效果或效率提升，也不解释旧 EC10 的所有失败。
++本地 WSL 回归与真实官方容器生命周期验收是不同层级；只有后者及封存全部通过，才满足部署门禁。
+--- a/deploy/terminalbench/accept_harbor.py
++++ b/deploy/terminalbench/accept_harbor.py
+@@ -1,13 +1,16 @@
+ """Real keyless TerminalBench/Harbor lifecycle acceptance; never launch DSH model."""
+-import json,os,subprocess,time,sys
++import json,os,subprocess,time,sys,uuid,hashlib
++from validate_offline import source_hashes
+ from pathlib import Path
+ from campaign import command,ROOT,trial
+ def main():
+-    label=sys.argv[1] if len(sys.argv)>1 else 'ec2-lifecycle-payments'
++    label=sys.argv[1] if len(sys.argv)>1 else 'engineering-lifecycle'
+     if not label.replace('-','').isalnum():raise ValueError('Invalid local run label')
+-    row=dict(task='payments-pipeline-fix',arm='kz-dsh',job=label)
+-    env=dict(os.environ,PYTHONPATH=str(ROOT),PAIRED_TASK=row['task'],PYTHONDONTWRITEBYTECODE='1')
++    row=dict(task='payments-pipeline-fix',arm='kz-dsh',job=label,preflight_attempt_id=uuid.uuid4().hex)
++    env=dict(os.environ,PYTHONPATH=str(ROOT),PAIRED_TASK=row['task'],PAIRED_ATTEMPT_ID=row['preflight_attempt_id'],PYTHONDONTWRITEBYTECODE='1')
+     for name in ('TAOTOKEN_API_KEY','DEEPSEEK_API_KEY','ANTHROPIC_API_KEY','ANTHROPIC_AUTH_TOKEN'):env.pop(name,None)
++    sources=source_hashes(ROOT/'runtime/kz')
++    runtime_hash=hashlib.sha256((ROOT/'runtime-final.tar.gz').read_bytes()).hexdigest()
+     start=time.time()
+     with (ROOT/(label+'.log')).open('xb') as log:
+         result=subprocess.run(command(row,True),cwd=ROOT,env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=log)
+@@ -16,8 +19,10 @@
+         p=Path(outcome['trial']);lifecycle=json.loads((p/'lifecycle.json').read_text())
+         outcome['lifecycle']=lifecycle
+         outcome['private_log_readable']=(p/'agent/private-offline-probe.txt').read_text()=='offline probe'
+-        outcome['passed']=bool(outcome['engineering_clean'] and result.returncode==0 and outcome['private_log_readable'] and lifecycle['stage']=='finalized')
++        outcome['passed']=bool(outcome['engineering_clean'] and result.returncode==0 and outcome['private_log_readable'] and lifecycle['stage']=='cleanup_succeeded')
+     else:outcome['passed']=False
++    outcome.update(source_hashes=sources,runtime_sha256=runtime_hash)
++    outcome['passed']=bool(outcome.get('passed') and sources==source_hashes(ROOT/'runtime/kz') and runtime_hash==hashlib.sha256((ROOT/'runtime-final.tar.gz').read_bytes()).hexdigest())
+     (ROOT/(label+'-result.json')).write_text(json.dumps(outcome,indent=2))
+     print(json.dumps(outcome,indent=2));return 0 if outcome['passed'] else 1
+ if __name__=='__main__':raise SystemExit(main())
+--- a/deploy/terminalbench/campaign.py
++++ b/deploy/terminalbench/campaign.py
+@@ -1,22 +1,27 @@
+ """Independent KZ-on-DSH candidate; per-task faults continue, final fault-only retry."""
+-import collections,datetime,fcntl,hashlib,json,os,shutil,subprocess,sys,threading,time
++import collections,datetime,hashlib,importlib.util,json,os,shutil,subprocess,sys,threading,time,uuid
++try:
++    import fcntl
++except ImportError:
++    fcntl=None  # Pure receipt/queue tests work on Windows; supervision is Linux-only.
+ from pathlib import Path
++from receipts import read_receipt, lifecycle_status, valid_reward
++from storage import atomic_json, supervisor_lock
++from recovery import process_identity, reconcile, completed_attempt
++from experiment import validate_protocol
+ from queue_policy import TERMINAL,initial_rows,append_retry_batch,candidates,finish,first_finished,summary
+ ROOT=Path(__file__).resolve().parent
+-BASE=Path('/var/tmp/lizh639-tb4-kz-dsh-unlimited-repair-20261014')
+-PY='/var/tmp/lizh639-tb4-taotoken-smoke-20261011/venv/bin/python'
+-PORT=28484
++BASE=ROOT/'dependencies'
++PY=str(ROOT/'venv/bin/python')
++PORT=28485
+ 
+ def read(p):
+     try:return json.loads(Path(p).read_text())
+     except (FileNotFoundError,ValueError):return {}
+ 
+ def save(name,value):
+-    p=ROOT/name;p.parent.mkdir(parents=True,exist_ok=True)
+-    tmp=p.with_suffix(p.suffix+'.tmp')
+-    with tmp.open('w') as f:
+-        json.dump(value,f,indent=2);f.flush();os.fsync(f.fileno())
+-    tmp.replace(p)
++    atomic_json(ROOT/name,value)
++
+ 
+ def durable(name,value,sleep=time.sleep):
+     while True:
+@@ -26,6 +31,7 @@
+             print(json.dumps(dict(state='held_checkpoint_io',errno=e.errno)),flush=True);sleep(10)
+ 
+ def validate():
++    validate_protocol(ROOT)
+     for base in (ROOT,BASE):
+         seal=read(base/'ready.json')
+         if not seal.get('files'):raise RuntimeError('Missing seal: '+str(base))
+@@ -44,7 +50,7 @@
+ 
+ def command(row,offline):
+     agent='OfflineDSH' if offline else 'DSH'
+-    return [PY,str(ROOT/'entry_harbor.py'),'run','-p',str(BASE/'official/tasks'/row['task']),'-a','agents:'+agent,
++    return [PY,str(ROOT/'trial_runner.py'),PY,str(ROOT/'entry_harbor.py'),'run','-p',str(BASE/'official/tasks'/row['task']),'-a','agents:'+agent,
+         '--env','docker','--no-delete','-n','1','-k','1','-r','0','--verifier-timeout-multiplier','1',
+         '--job-name',('preflight-' if offline else '')+row['job'],'-o',str(ROOT/('preflight' if offline else 'jobs'))]
+ 
+@@ -53,37 +59,52 @@
+     folder=ROOT/('preflight' if offline else 'jobs')/job
+     paths=list(folder.glob('*/config.json')) or list(folder.glob('*/result.json'))
+     if len(paths)!=1:return dict(engineering_clean=False,reason='missing_unique_trial')
+-    t=paths[0].parent;res=read(t/'result.json');exc=(res.get('exception_info') or {}).get('exception_type')
+-    reward=(res.get('verifier_result') or {}).get('rewards',{}).get('reward')
+-    out=dict(trial=str(t),reward=reward,exception_type=exc,engineering_clean=bool(res.get('verifier_result')) and not exc)
+-    lifecycle=read(t/'lifecycle.json')
+-    out['collection_failures']=lifecycle.get('failures',[])
+-    out['engineering_clean']=out['engineering_clean'] and not out['collection_failures']
++    t=paths[0].parent
++    res,result_status=read_receipt(t/'result.json');res=res or {}
++    exception=res.get('exception_info')
++    exc=exception.get('exception_type') if isinstance(exception,dict) else exception
++    verifier=res.get('verifier_result')
++    rewards=verifier.get('rewards') if isinstance(verifier,dict) else None
++    reward=rewards.get('reward') if isinstance(rewards,dict) else None
++    attempt_id=row.get('preflight_attempt_id' if offline else 'attempt_id')
++    lifecycle,failures=lifecycle_status(t/'lifecycle.json',attempt_id)
++    clean=result_status=='present' and not exception and valid_reward(reward) and lifecycle=='succeeded'
++    out=dict(trial=str(t),reward=reward,exception_type=exc,engineering_clean=clean,
++             result_status=result_status,lifecycle_status=lifecycle,collection_failures=failures)
+     if offline:return out
+-    live=t/'agent/live';ex=read(live/'agent-exit.json');transport=read(t/'agent/transport-result.json')
+-    code=ex.get('exit_code',transport.get('agent_return_code'))
+-    out.update(solver_exit=code,timed_out=ex.get('timed_out',False))
+-    out['engineering_clean']=out['engineering_clean'] and code==0 and not out['timed_out'] and reward is not None
+-    usage=read(live/'shared-state.json');statuses=collections.Counter();attempts=0
++    live=t/'agent/live'
++    ex,exit_status=read_receipt(live/'agent-exit.json');ex=ex or {}
++    code=ex.get('exit_code')
++    exit_valid=(exit_status=='present' and type(code) is int and type(ex.get('timed_out')) is bool
++                and (attempt_id is None or ex.get('attempt_id')==attempt_id))
++    out.update(solver_exit=code,timed_out=ex.get('timed_out'),exit_receipt_status=exit_status)
++    out['engineering_clean']=clean and exit_valid and code==0 and not ex.get('timed_out')
++    usage,usage_status=read_receipt(live/'shared-state.json');usage=usage or {}
++    statuses=collections.Counter();attempts=0;malformed=0
+     p=live/'route.jsonl'
+     if p.exists():
+         with p.open() as f:
+             for line in f:
+                 try:item=json.loads(line)
+-                except ValueError:continue
++                except ValueError:malformed+=1;continue
++                if not isinstance(item,dict):malformed+=1;continue
+                 if item.get('event')=='response':statuses[str(item.get('status'))]+=1
+                 if item.get('event')=='request_shape':attempts+=1
+     out.update(requests=usage.get('requests'),actual_http_attempts=attempts if p.exists() else None,
+-               tools=usage.get('tools'),usage=usage,http_status_counts=dict(statuses))
+-    statuses=out.get('http_status_counts') or {}
++               tools=usage.get('tools'),usage=usage,usage_status=usage_status,
++               http_status_counts=dict(statuses),malformed_route_records=malformed)
+     out['auth_failure']=bool(statuses.get('401') or statuses.get('402') or (statuses.get('403') and not statuses.get('200')))
+-    wall=read(live/'wall-limit.json')
+-    out['budget_exhausted']=bool(ex.get('timed_out') and wall.get('reason')=='solver_wall_limit_3h' and wall.get('limit_seconds')==10800)
+-    if out['budget_exhausted'] and not exc and reward is not None and not out['auth_failure'] and not out['collection_failures']:
+-        # The common solver budget is an experimental outcome, not a free retry.
++    wall,_=read_receipt(live/'wall-limit.json');wall=wall or {}
++    out['budget_exhausted']=bool(exit_valid and ex.get('timed_out') and
++        wall.get('reason')=='solver_wall_limit_3h' and wall.get('limit_seconds')==10800 and
++        wall.get('state') in ('terminating','enforced') and
++        (attempt_id is None or wall.get('attempt_id')==attempt_id))
++    if out['budget_exhausted'] and clean:
+         out.update(engineering_clean=True,completion='budget_exhausted')
+-    if out['auth_failure']:out['engineering_clean']=False
++    # Preserve all observed cost counters even when the engineering receipt is incomplete.
++    if out['auth_failure'] or malformed:out['engineering_clean']=False
+     return out
++
+ 
+ def live_snapshot(row):
+     paths=list((ROOT/'jobs'/row['job']).glob('*/agent/live'))
+@@ -91,24 +112,36 @@
+     p=paths[0];state=read(p/'shared-state.json')
+     return {k:state.get(k) for k in ('requests','tools','updated_utc','time','http_status_counts') if k in state}
+ 
+-def supervise():
++def proxy_module():
++    spec=importlib.util.spec_from_file_location('candidate_network_proxy',BASE/'network_proxy.py')
++    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
++    return module
++
++
++def supervise(resume=False):
+     validate()
+-    with (ROOT/'supervisor.lock').open('a') as lock:
+-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+-        if (ROOT/'admissions.json').exists():raise RuntimeError('Explicit reconciliation required before restart; no implicit replay')
+-        sys.path.append(str(BASE));import network_proxy
++    with supervisor_lock(ROOT):
++        restored=None
++        if (ROOT/'admissions.json').exists():
++            if not resume:raise RuntimeError('Use explicit reconciliation and --resume; no implicit replay')
++            restored,problems=reconcile(ROOT,read(ROOT/'admissions.json'),trial)
++            if problems:raise RuntimeError('Recovery blocked: '+repr(problems))
++        elif resume:raise RuntimeError('No campaign to resume')
++        network_proxy=proxy_module()
+         proxy=network_proxy.ThreadingHTTPServer((network_proxy.HOST,PORT),network_proxy.Handler)
+         threading.Thread(target=proxy.serve_forever,daemon=True).start()
+-        rows=initial_rows([t['name'] for t in read(ROOT/'tasks.json')['tasks']],read(ROOT/'history.json'))
+-        active={};retry_built=False;auth_pause=False
++        rows=restored['rows'] if restored else initial_rows([t['name'] for t in read(ROOT/'tasks.json')['tasks']],read(ROOT/'history.json'))
++        active={};retry_built=bool(restored and restored['phase']=='retry');auth_pause=False;draining=False;recovery_pause=False
+         def checkpoint(state):
+-            h=dict(state=state,updated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),pid=os.getpid(),
++            h=dict(state=state,updated_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),pid=os.getpid(),supervisor_identity=process_identity(os.getpid()),auth_paused=auth_pause,
+                 phase='retry' if retry_built else 'first',summary=summary(rows),rows=rows,
+                 active=[dict(job=v['row']['job'],pid=v['process'].pid,offline=v['offline']) for v in active.values()])
+             durable('admissions.json',h);durable('health.json',h)
+         checkpoint('starting')
+         try:
+             while True:
++                control=read(ROOT/'control.json')
++                if control.get('command')=='drain' and control.get('supervisor_identity')==process_identity(os.getpid()):draining=True
+                 for job,entry in list(active.items()):
+                     row=entry['row'];process=entry['process']
+                     if process.poll() is None:
+@@ -116,6 +149,12 @@
+                         except (OSError,ValueError):pass
+                         continue
+                     entry['log'].close();del active[job]
++                    receipt=completed_attempt(ROOT,row,entry['offline'])
++                    if receipt is None:
++                        row.update(state='reconciliation_required',reason='missing_or_active_runner_receipt')
++                        recovery_pause=True
++                        checkpoint('held_reconciliation')
++                        continue
+                     try:
+                         result=trial(row,entry['offline']);result['harbor_exit']=process.returncode
+                         if process.returncode!=0:result['engineering_clean']=False
+@@ -128,6 +167,8 @@
+                     except Exception as e:
+                         finish(row,dict(engineering_clean=False,reason='result_collection_error',error_type=type(e).__name__))
+                     checkpoint('running')
++                if draining and not active:
++                    checkpoint('drained');break
+                 if not retry_built and first_finished(rows) and not active:
+                     append_retry_batch(rows);retry_built=True
+                     durable('retry-batch.json',dict(rows=[r.copy() for r in rows if r['stage']=='retry']))
+@@ -137,16 +178,18 @@
+                     checkpoint('finished');break
+                 held_disk=False
+                 for row in candidates(rows,{v['row']['arm'] for v in active.values()}):
+-                    if auth_pause:break
++                    if auth_pause or draining or recovery_pause:break
+                     if any(v['row']['arm']==row['arm'] for v in active.values()):continue
+                     try:
+                         if not space_ready(row['task'],active):held_disk=True;continue
+                         offline=not row.get('preflight_ok')
+                         # Commit intent BEFORE process creation. Never silently repeat a paid admission.
++                        row['preflight_attempt_id' if offline else 'attempt_id']=uuid.uuid4().hex
++                        row['admission_offline']=offline
+                         row.update(state='preflight_admitted' if offline else 'paid_admitted',admitted_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+                         checkpoint('running')
+                         env=dict(os.environ,PYTHONPATH=str(ROOT)+':'+str(BASE),PYTHONDONTWRITEBYTECODE='1',
+-                            PAIRED_TASK=row['task'],PAIRED_PROXY_URL=f'http://10.123.0.1:{PORT}')
++                            PAIRED_TASK=row['task'],PAIRED_ATTEMPT_ID=row['preflight_attempt_id' if offline else 'attempt_id'],PAIRED_PROXY_URL=f'http://10.123.0.1:{PORT}')
+                         if offline:env.pop('TAOTOKEN_API_KEY',None)
+                         log=(ROOT/(('preflight-' if offline else '')+row['job']+'.log')).open('xb')
+                         try:p=subprocess.Popen(command(row,offline),env=env,stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
+@@ -156,32 +199,41 @@
+                     except Exception as e:
+                         finish(row,dict(engineering_clean=False,reason='dispatch_error',error_type=type(e).__name__))
+                     checkpoint('running')
+-                checkpoint('held_authentication' if auth_pause else 'held_low_disk' if held_disk and not active else 'running')
++                checkpoint('draining' if draining else 'held_reconciliation' if recovery_pause else 'held_authentication' if auth_pause else 'held_low_disk' if held_disk and not active else 'running')
+                 time.sleep(10)
+         finally:
+             # Unexpected supervisor termination must not break an already admitted solver's proxy.
+             for v in active.values():v['process'].wait();v['log'].close()
+             proxy.shutdown()
+ 
+-def precheck():
++def precheck(resume=False):
++    if sys.platform!='linux':raise RuntimeError('Campaign launch requires Linux')
+     validate()
+-    if (ROOT/'launch-once.marker').exists():raise RuntimeError('Already launched')
++    if not resume and (ROOT/'launch-once.marker').exists():raise RuntimeError('Already launched')
++    if resume:
++        with supervisor_lock(ROOT):
++            _,problems=reconcile(ROOT,read(ROOT/'admissions.json'),trial)
++            if problems:raise RuntimeError('Recovery blocked: '+repr(problems))
+     p=subprocess.run(['docker','info','--format','{{.DockerRootDir}}'],capture_output=True,text=True,timeout=20)
+     if p.returncode or p.stdout.strip()!='/var/lib/docker':raise RuntimeError('Docker unavailable or root changed')
+     print('READY',flush=True)
+ 
+-def launch():
+-    precheck();bundle=json.loads(sys.stdin.readline());key=bundle.pop('key')
++def launch(resume=False):
++    precheck(resume);bundle=json.loads(sys.stdin.readline());key=bundle.pop('key')
+     if not isinstance(key,str) or not key.strip():raise ValueError('Fresh key required')
+-    with (ROOT/'launch-once.marker').open('x') as f:f.write(str(time.time()))
+-    with (ROOT/'supervisor.log').open('xb') as log:
+-        p=subprocess.Popen([PY,__file__,'--supervise'],env=dict(os.environ,TAOTOKEN_API_KEY=key,PYTHONDONTWRITEBYTECODE='1'),
++    if not resume:
++        with (ROOT/'launch-once.marker').open('x') as f:f.write(str(time.time()))
++    name='supervisor-resume-'+uuid.uuid4().hex+'.log' if resume else 'supervisor.log'
++    with (ROOT/name).open('xb') as log:
++        p=subprocess.Popen([PY,__file__,'--resume-supervise' if resume else '--supervise'],env=dict(os.environ,TAOTOKEN_API_KEY=key,PYTHONDONTWRITEBYTECODE='1'),
+             stdin=subprocess.DEVNULL,stdout=log,stderr=log,start_new_session=True)
+     time.sleep(2)
+     if p.poll() is not None:raise RuntimeError('Supervisor failed before acknowledgement; inspect before retry')
+     print(json.dumps(dict(pid=p.pid,detached=True,kz_dsh_tasks=len(read(ROOT/'tasks.json')['tasks']),retry_batches=1,per_arm_concurrency=1)))
+ 
+ if __name__=='__main__':
+-    if '--supervise' in sys.argv:supervise()
++    if '--resume-supervise' in sys.argv:supervise(resume=True)
++    elif '--resume' in sys.argv:launch(resume=True)
++    elif '--supervise' in sys.argv:supervise()
+     elif '--launch' in sys.argv:launch()
+     else:precheck()
+--- a/deploy/terminalbench/campaign_admin.py
++++ b/deploy/terminalbench/campaign_admin.py
+@@ -0,0 +1,29 @@
++"""Explicit read-only inspection/reconciliation and drain requests; no model launch."""
++import argparse
++import json
++from pathlib import Path
++from receipts import read_receipt
++from recovery import reconcile
++from storage import atomic_json, supervisor_lock
++
++
++def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument('action',choices=['inspect','reconcile','drain'])
++    args=parser.parse_args();root=Path(__file__).resolve().parent
++    state,status=read_receipt(root/'admissions.json')
++    if status!='present':raise RuntimeError('No valid campaign checkpoint: '+status)
++    if args.action=='inspect':
++        print(json.dumps(state,indent=2));return
++    if args.action=='drain':
++        atomic_json(root/'control.json',dict(command='drain',supervisor_identity=state.get('supervisor_identity')))
++        print('Drain requested. Active trial will finish; new dispatches will pause.');return
++    from campaign import trial
++    with supervisor_lock(root):
++        restored,problems=reconcile(root,state,trial)
++        # A report is reviewable; it is not authorization to dispatch a trial.
++        atomic_json(root/'reconciliation.json',dict(resumable=not problems,problems=problems,state=restored))
++        print(json.dumps(dict(resumable=not problems,problems=problems),indent=2))
++
++
++if __name__=='__main__':main()
+--- a/deploy/terminalbench/container-run.mjs
++++ b/deploy/terminalbench/container-run.mjs
+@@ -24,12 +24,12 @@
+ const child=spawn('/opt/node/bin/node',args,{cwd,env,stdio:['pipe',out,err],detached:true});
+ bundle.key='';delete env.TAOTOKEN_API_KEY;
+ child.stdin.end(bundle.instruction);
+-const guard=deadline(child,10800,r=>fs.writeFileSync(logs+'/wall-limit.json',JSON.stringify(r)));
++const guard=deadline(child,10800,r=>fs.writeFileSync(logs+'/wall-limit.json',JSON.stringify({...r,attempt_id:bundle.attempt_id})));
+ // Same three-hour solver budget as native KZ; no protocol-error early stop.
+ for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>{try{process.kill(-child.pid,signal);}catch{}});
+ child.stdin.on('error',()=>{});
+ const result=await new Promise(resolve=>{child.on('error',()=>resolve({exit_code:127,signal:null}));child.on('exit',(c,s)=>resolve({exit_code:c??(s==='SIGKILL'?137:s==='SIGTERM'?143:1),signal:s}));});
+ guard.finish();fs.closeSync(out);fs.closeSync(err);
+-fs.writeFileSync(logs+'/agent-exit.json',JSON.stringify({...result,timed_out:guard.expired,arm:bundle.arm,budget_mode:'unlimited'}));
++fs.writeFileSync(logs+'/agent-exit.json',JSON.stringify({...result,attempt_id:bundle.attempt_id,timed_out:guard.expired,arm:bundle.arm,budget_mode:'unlimited'}));
+ console.log(JSON.stringify(result));
+ process.exitCode=result.exit_code;
+--- a/deploy/terminalbench/experiment.json
++++ b/deploy/terminalbench/experiment.json
+@@ -0,0 +1,11 @@
++{
++  "schema_version": 1,
++  "selection": "first_10_of_frozen_30",
++  "task_count": 10,
++  "concurrency": 1,
++  "solver_seconds": 10800,
++  "engineering_retry_batches": 1,
++  "preflight_attempts_per_trial": 1,
++  "retry_score_zero": false,
++  "retry_valid_budget_exhaustion": false
++}
+--- a/deploy/terminalbench/experiment.py
++++ b/deploy/terminalbench/experiment.py
+@@ -0,0 +1,39 @@
++"""One source for the frozen queue contract and its protocol description."""
++import json
++from pathlib import Path
++
++
++def load(root):
++    config = json.loads((Path(root)/'experiment.json').read_text())
++    # This engineering revision cannot silently change the experimental design.
++    expected = dict(schema_version=1, selection='first_10_of_frozen_30', task_count=10,
++                    concurrency=1, solver_seconds=10800, engineering_retry_batches=1,
++                    preflight_attempts_per_trial=1, retry_score_zero=False,
++                    retry_valid_budget_exhaustion=False)
++    if config != expected or any(type(config[k]) is not type(v) for k,v in expected.items()):
++        raise ValueError('Unsupported experiment contract; explicit design revision required')
++    return config
++
++
++def protocol_fields(config):
++    return dict(total_trials=config['task_count'], max_trials_with_retry=config['task_count']*2,
++                paid_attempts_per_arm_task=2, no_automatic_paid_retries=False,
++                task_preflight='One unpaid preflight per trial; one final engineering-fault retry batch.',
++                retry_policy='finish first pass; one final engineering-fault-only retry batch; no score-zero or valid wall-budget retries',
++                concurrency={'total':config['concurrency'],'per_arm':config['concurrency']},
++                experiment=config)
++
++
++def validate_protocol(root):
++    config=load(root)
++    protocol=json.loads((Path(root)/'protocol.json').read_text())
++    expected=protocol_fields(config)
++    for key,value in expected.items():
++        if protocol.get(key)!=value:
++            raise ValueError('Protocol disagrees with experiment.json: '+key)
++    if protocol.get('budget',{}).get('server_solver_seconds')!=config['solver_seconds']:
++        raise ValueError('Solver deadline disagrees with experiment.json')
++    tasks=json.loads((Path(root)/'tasks.json').read_text())['tasks']
++    if len(tasks)!=config['task_count'] or len({t['name'] for t in tasks})!=len(tasks):
++        raise ValueError('Task manifest disagrees with frozen selection')
++    return config
+--- a/deploy/terminalbench/host_agent.py
++++ b/deploy/terminalbench/host_agent.py
+@@ -4,7 +4,7 @@
+ from harbor.agents.installed.base import BaseInstalledAgent
+ from harbor.environments.docker.docker import DockerEnvironment
+ ROOT=Path(__file__).resolve().parent
+-BASE=Path('/var/tmp/lizh639-tb4-kz-dsh-unlimited-repair-20261014')
++BASE=ROOT/'dependencies'
+ 
+ class PairAgent(BaseInstalledAgent):
+     arm='dsh'
+@@ -56,7 +56,7 @@
+         if not key:raise RuntimeError('Fresh hidden key input required')
+         services=await env._run_docker_compose_command(['config','--services'],check=True,timeout_sec=30)
+         no_proxy=','.join(['localhost','127.0.0.1','::1']+(services.stdout or '').splitlines())
+-        payload=dict(key=key,arm=self.arm,instruction=instruction,proxy=os.environ['PAIRED_PROXY_URL'],no_proxy=no_proxy)
++        payload=dict(key=key,arm=self.arm,instruction=instruction,proxy=os.environ['PAIRED_PROXY_URL'],no_proxy=no_proxy,attempt_id=os.environ['PAIRED_ATTEMPT_ID'])
+         command=['exec','-T','-w',self.cwd]
+         if env.default_user is not None:command+=['-u',str(env.default_user)]
+         result=await env._run_docker_compose_command(command+['main','/opt/node/bin/node','/opt/kz/container-run.mjs'],
+--- a/deploy/terminalbench/lifecycle_guard.py
++++ b/deploy/terminalbench/lifecycle_guard.py
+@@ -1,6 +1,7 @@
+ """Observe/guard official Harbor boundaries; never replace its verifier or hooks."""
+ import contextvars,json,os
+ from pathlib import Path
++from storage import atomic_json
+ CURRENT=contextvars.ContextVar('kz_trial_collection',default=None)
+ IN_COLLECT_HOOK=contextvars.ContextVar('kz_in_collect_hook',default=False)
+ 
+@@ -8,10 +9,9 @@
+ 
+ def record(trial,stage,**detail):
+     state=getattr(trial,'_kz_lifecycle',None)
+-    if state is None:state=trial._kz_lifecycle={'events':[],'failures':[]}
++    if state is None:state=trial._kz_lifecycle={'schema_version':2,'attempt_id':os.environ.get('PAIRED_ATTEMPT_ID'),'events':[],'failures':[]}
+     state['stage']=stage;state['events'].append(dict(stage=stage,**detail))
+-    p=trial.paths.trial_dir/'lifecycle.json';tmp=p.with_suffix('.tmp')
+-    tmp.write_text(json.dumps(state,indent=2));tmp.replace(p)
++    atomic_json(trial.paths.trial_dir/'lifecycle.json',state)
+ 
+ def failure(trial,kind,**detail):
+     trial._kz_lifecycle['failures'].append(dict(kind=kind,**detail))
+@@ -29,7 +29,13 @@
+ 
+ def install(Trial,DockerEnvironment,ArtifactHandler):
+     if getattr(Trial,'_kz_guard_installed',False):return
+-    Trial._kz_guard_installed=True
++    # Check the entire adapter contract before mutating any upstream class.
++    for cls,names in ((Trial,('_collect_artifacts_phased','_run_collect_hooks','_verify_with_timeout','_finalize')),
++                      (DockerEnvironment,('stop_service','_run_docker_compose_command','service_exec','prepare_logs_for_host')),
++                      (ArtifactHandler,('_download_artifact',))):
++        for name in names:
++            if not callable(getattr(cls,name,None)):
++                raise RuntimeError(f'Unsupported Harbor interface: {cls.__name__}.{name}')
+     collect=Trial._collect_artifacts_phased
+     collect_hooks=Trial._run_collect_hooks
+     verify=Trial._verify_with_timeout
+@@ -106,16 +112,30 @@
+ 
+     async def guarded_verify(self,*a,**kw):
+         state=getattr(self,'_kz_lifecycle',{})
+-        if state.get('failures'):raise CollectionFailure('Verification refused after trusted collection failure')
++        if state.get('failures') or state.get('stage')!='artifacts_collected':
++            raise CollectionFailure('Verification requires successful trusted collection')
+         record(self,'verifying')
+         try:
+             result=await verify(self,*a,**kw);record(self,'verifier_finished');return result
+         except Exception as error:record(self,'verifier_failed',error_type=type(error).__name__);raise
+ 
+     async def observed_finalize(self,*a,**kw):
+-        record(self,'cleanup')
+-        try:return await finalize(self,*a,**kw)
+-        finally:record(self,'finalized')
++        # A broken audit disk must not prevent the official cleanup attempt.
++        audit_error=None
++        try:record(self,'cleanup_started')
++        except OSError as error:audit_error=error
++        try:
++            result=await finalize(self,*a,**kw)
++        except BaseException as error:
++            try:
++                state=getattr(self,'_kz_lifecycle',None)
++                if state is not None:state['failures'].append(dict(kind='cleanup_failed',error_type=type(error).__name__))
++                record(self,'cleanup_failed',error_type=type(error).__name__)
++            except OSError:pass  # Preserve the actual cleanup exception.
++            raise
++        if audit_error is not None:raise audit_error
++        record(self,'cleanup_succeeded')
++        return result
+ 
+     Trial._collect_artifacts_phased=guarded_collect
+     Trial._run_collect_hooks=observed_hooks
+@@ -125,3 +145,4 @@
+     DockerEnvironment._run_docker_compose_command=guarded_compose
+     DockerEnvironment.service_exec=observed_exec
+     ArtifactHandler._download_artifact=observed_download
++    Trial._kz_guard_installed=True
+--- a/deploy/terminalbench/pack.py
++++ b/deploy/terminalbench/pack.py
+@@ -10,7 +10,7 @@
+     names.extend(PROJECT/n for n in ('package.json','package-lock.json'))
+     with tarfile.open(ROOT/'source.tar.gz','w:gz') as archive:
+         for p in sorted(names):archive.add(p,arcname=p.relative_to(PROJECT),recursive=False)
+-    files=[p for p in ROOT.iterdir() if p.suffix in ('.py','.mjs')]+[ROOT/'source.tar.gz']
++    files=[p for p in ROOT.iterdir() if p.suffix in ('.py','.mjs')]+[ROOT/'source.tar.gz',ROOT/'experiment.json']
+     manifest={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
+     (ROOT/'source-lock.json').write_text(json.dumps(manifest,indent=2))
+     with tarfile.open(ROOT/'deployment.tar.gz','w:gz') as archive:
+--- a/deploy/terminalbench/prepare.py
++++ b/deploy/terminalbench/prepare.py
+@@ -1,10 +1,16 @@
+ """Keyless preparation only, in a fresh directory on the existing test server."""
+-import hashlib,json,shutil,subprocess,tarfile
++import argparse,hashlib,json,shutil,subprocess,tarfile
++from experiment import load,protocol_fields
++from storage import atomic_json
+ from pathlib import Path
+ ROOT=Path(__file__).resolve().parent
+-BASE=Path('/var/tmp/lizh639-tb4-kz-dsh-unlimited-repair-20261014')
+ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+ def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument('--baseline-release',required=True,type=Path)
++    args=parser.parse_args();BASE=args.baseline_release.resolve()
++    if BASE==ROOT:raise RuntimeError('Baseline and candidate must differ')
++    config=load(ROOT)
+     assert not (ROOT/'runtime').exists(),'Refuse to overwrite prepared candidate'
+     seal=json.loads((BASE/'ready.json').read_text())
+     for name,h in seal['files'].items():assert sha(BASE/name)==h,name
+@@ -15,21 +21,38 @@
+     assert json.loads((kz/'package.json').read_text())['version']=='0.3.1'
+     for name in ('container-run.mjs','deadline.mjs'):shutil.copy2(ROOT/name,kz/name)
+     patch=kz/'.runtime/kz.patch.yml';text=patch.read_text()
+-    assert text.count('        budgetDisabled: true')==1 and 'serverWallSeconds' not in text
+-    patch.write_text(text.replace('        budgetDisabled: true','        budgetDisabled: true\n        serverWallSeconds: 10800\n        artifactRoots: ["/results"]'))
++    assert text.count('        budgetDisabled: true')==1
++    if 'serverWallSeconds' not in text:
++        text=text.replace('        budgetDisabled: true','        budgetDisabled: true\n        serverWallSeconds: 10800\n        artifactRoots: ["/results"]')
++    else:
++        assert 'serverWallSeconds: 10800' in text and 'artifactRoots: ["/results"]' in text
++    patch.write_text(text)
+     # Configuration, transport, compression and shared accounting stay frozen.
+     common=['config/common.patch.yml','route.patch.yml','route-audit.mjs','shared-budget.mjs','boot-guard.mjs','.runtime/transport.patch.yml']
+-    tasks=json.loads((BASE/'tasks.json').read_text());tasks['tasks']=tasks['tasks'][:10]
++    tasks=json.loads((BASE/'tasks.json').read_text());tasks['tasks']=tasks['tasks'][:config['task_count']]
+     tasks['selection']='First ten of the frozen 30; no result-based reselection'
+     (ROOT/'tasks.json').write_text(json.dumps(tasks,indent=2));(ROOT/'history.json').write_text('{}')
++    dependencies=ROOT/'dependencies'
++    dependencies.mkdir()
++    shutil.copy2(BASE/'network_proxy.py',dependencies/'network_proxy.py')
++    for task in tasks['tasks']:
++        shutil.copytree(BASE/'official/tasks'/task['name'],dependencies/'official/tasks'/task['name'])
++    files={str(p.relative_to(dependencies)):sha(p) for p in dependencies.rglob('*') if p.is_file()}
++    atomic_json(dependencies/'ready.json',dict(files=files,source=str(BASE)))
+     from build_runtime import build
+     build()
+     protocol=json.loads((BASE/'protocol.json').read_text())
+     protocol.update(arms=['KZ-on-DSH 0.3.1 evidence-control-2'],parent_campaign=str(BASE),
+         status='offline_acceptance_pending',total_trials=10,paired_tasks=None,max_trials_with_retry=20,results_reused=False,
+         concurrency={'total':1,'per_arm':1},retry_policy='finish first pass; one final engineering-fault-only retry batch; no score-zero or valid wall-budget retries')
+-    protocol['budget']['server_solver_seconds']=10800
++    protocol.update(protocol_fields(config))
++    protocol['engineering_revision']='engineering-1'
++    protocol['budget']['server_solver_seconds']=config['solver_seconds']
+     protocol['common_hashes']={n:sha(kz/n) for n in common}
++    with tarfile.open(BASE/'runtime-final.tar.gz') as archive:
++        for name,digest in protocol['common_hashes'].items():
++            if hashlib.sha256(archive.extractfile('kz/'+name).read()).hexdigest()!=digest:
++                raise RuntimeError('Common runtime drift: '+name)
+     protocol['source_sha256']=sha(ROOT/'source.tar.gz')
+     protocol['tasks_sha256']=sha(ROOT/'tasks.json')
+     (ROOT/'protocol.json').write_text(json.dumps(protocol,indent=2))
+--- a/deploy/terminalbench/receipts.py
++++ b/deploy/terminalbench/receipts.py
+@@ -0,0 +1,45 @@
++"""Strict engineering receipts. Missing evidence is never successful evidence."""
++import json
++import math
++from pathlib import Path
++
++
++def read_receipt(path):
++    try:
++        value = json.loads(Path(path).read_text())
++    except FileNotFoundError:
++        return None, 'missing'
++    except (ValueError, UnicodeError):
++        return None, 'corrupt'
++    if not isinstance(value, dict):
++        return None, 'invalid_schema'
++    return value, 'present'
++
++
++def lifecycle_status(path, attempt_id=None):
++    value, status = read_receipt(path)
++    if value is None:
++        return status, []
++    if value.get('schema_version') != 2 or not isinstance(value.get('failures'), list):
++        return 'invalid_schema', []
++    if attempt_id is not None and value.get('attempt_id') != attempt_id:
++        return 'identity_mismatch', value['failures']
++    events = value.get('events')
++    if not isinstance(events, list) or not all(isinstance(e, dict) for e in events):
++        return 'invalid_schema', value['failures']
++    if value['failures']:
++        return 'failed', value['failures']
++    stages = [e.get('stage') for e in events]
++    required = ['collecting', 'artifacts_collected', 'verifying', 'verifier_finished',
++                'cleanup_started', 'cleanup_succeeded']
++    cursor = 0
++    for stage in stages:
++        if cursor < len(required) and stage == required[cursor]:
++            cursor += 1
++    if cursor != len(required) or value.get('stage') != 'cleanup_succeeded':
++        return 'incomplete', []
++    return 'succeeded', []
++
++
++def valid_reward(reward):
++    return type(reward) in (int, float) and math.isfinite(reward)
+--- a/deploy/terminalbench/recovery.py
++++ b/deploy/terminalbench/recovery.py
+@@ -0,0 +1,55 @@
++"""Quiescent recovery only. Ambiguous admissions never become free retries."""
++import copy
++import os
++from pathlib import Path
++from receipts import read_receipt
++from queue_policy import TERMINAL, finish
++
++
++def process_identity(pid, proc=Path('/proc')):
++    try:
++        fields=(proc/str(int(pid))/'stat').read_text().rsplit(')',1)[1].split()
++        if fields[0]=='Z':return None
++        return {'pid':int(pid),'start':fields[19],
++                'boot':(proc/'sys/kernel/random/boot_id').read_text().strip()}
++    except FileNotFoundError:
++        return None
++
++
++def owned_alive(identity):
++    return bool(identity and process_identity(identity['pid'])==identity)
++
++
++def completed_attempt(root,row,offline,alive=owned_alive):
++    attempt=row.get('preflight_attempt_id' if offline else 'attempt_id')
++    receipt,status=read_receipt(Path(root)/'attempts'/f'{attempt}.json')
++    if (status!='present' or not attempt or receipt.get('schema_version')!=1 or receipt.get('attempt_id')!=attempt or
++        receipt.get('state') not in ('completed','launch_failed') or
++        type(receipt.get('harbor_exit')) is not int or
++        alive(receipt.get('runner')) or alive(receipt.get('harbor'))):
++        return None
++    return receipt
++
++
++def reconcile(root, state, collect, alive=owned_alive):
++    out=copy.deepcopy(state);problems=[]
++    if alive(out.get('supervisor_identity')):
++        return None,['supervisor_still_running']
++    for row in out['rows']:
++        if row['state'] in TERMINAL or row['state']=='pending':continue
++        offline=row.get('admission_offline',row['state'] in ('preflight_admitted','preflighting'))
++        receipt=completed_attempt(root,row,offline,alive)
++        if receipt is None:
++            problems.append(row['job']+': ambiguous or active admission');continue
++        result=collect(row,offline)
++        result['harbor_exit']=receipt['harbor_exit']
++        if receipt['harbor_exit']!=0:result['engineering_clean']=False
++        if offline and result.get('engineering_clean'):
++            row.update(state='pending',preflight_ok=True,preflight=result)
++        else:
++            if offline:result.update(reason='preflight_failed',paid_calls=0)
++            finish(row,result)
++    if problems:return None,problems
++    out['active']=[]
++    out['state']='reconciled'
++    return out,[]
+--- a/deploy/terminalbench/seal.py
++++ b/deploy/terminalbench/seal.py
+@@ -1,31 +1,43 @@
+-"""Seal only after the Linux regressions AND real keyless Harbor trial pass."""
++"""Seal current sources, successful Linux suites and a new real lifecycle."""
+ import hashlib,json,tarfile
+ from pathlib import Path
++from experiment import validate_protocol
++from storage import atomic_json
++from validate_offline import source_hashes
+ ROOT=Path(__file__).resolve().parent
+-BASE=Path('/var/tmp/lizh639-tb4-kz-dsh-unlimited-repair-20261014')
+-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
++
++def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
++def require(condition,message):
++    if not condition:raise RuntimeError(message)
++
+ def main():
+-    node=(ROOT/'node-tests-final.log').read_text()
+-    assert 'tests 371' in node and 'pass 371' in node and 'fail 0' in node and 'skipped 0' in node
+-    assert 'Ran 15 tests' in (ROOT/'python-tests-final.log').read_text() and '\nOK\n' in (ROOT/'python-tests-final.log').read_text()
+-    assert 'pass 2' in (ROOT/'deadline-tests.log').read_text() and 'fail 0' in (ROOT/'deadline-tests.log').read_text()
+-    assert 'Pinned package versions match' in (ROOT/'host-check.log').read_text()
+-    result=json.loads((ROOT/'ec2-lifecycle-final-result.json').read_text());assert result['passed'] and result['paid_calls']==0
++    validate_protocol(ROOT)
++    report=json.loads((ROOT/'validation.json').read_text())
++    require(report.get('passed') and report.get('platform')=='linux','Current Linux acceptance required')
++    require(report['source_hashes']==source_hashes(ROOT/'runtime/kz'),'Source drift since tests')
++    require({s['suite'] for s in report['suites']}=={'node','python','deadline'},'Incomplete test suites')
++    for suite in report['suites']:
++        require(suite['exit_code']==0 and suite['counts'].get('tests',0)>0,'Failed or empty test suite')
++        require(not suite['counts'].get('skipped') and not suite['counts'].get('cancelled'),'Skipped/cancelled Linux tests')
++        require(sha(ROOT/suite['log'])==suite['log_sha256'],'Test log drift')
++    result=json.loads((ROOT/'engineering-lifecycle-result.json').read_text())
++    require(result.get('passed') and result.get('paid_calls')==0,'New official keyless lifecycle required')
++    require(result.get('lifecycle',{}).get('schema_version')==2 and result['lifecycle'].get('stage')=='cleanup_succeeded','Old lifecycle cannot seal new release')
++    require(result.get('source_hashes')==report['source_hashes'],'Lifecycle tested different source')
++    require(result.get('runtime_sha256')==sha(ROOT/'runtime-final.tar.gz'),'Lifecycle tested different runtime')
+     with tarfile.open(ROOT/'source.tar.gz') as archive:
+         for member in archive.getmembers():
+-            if member.isfile():assert (ROOT/'runtime/kz'/member.name).read_bytes()==archive.extractfile(member).read(),member.name
++            if member.isfile():require((ROOT/'runtime/kz'/member.name).read_bytes()==archive.extractfile(member).read(),'Source/runtime mismatch')
+     protocol=json.loads((ROOT/'protocol.json').read_text())
+-    with tarfile.open(BASE/'runtime-final.tar.gz') as archive:
+-        for name,h in protocol['common_hashes'].items():
+-            assert sha(ROOT/'runtime/kz'/name)==h
+-            assert hashlib.sha256(archive.extractfile('kz/'+name).read()).hexdigest()==h
+-    protocol.update(status='offline_accepted_model_not_started',paired_tasks=None,max_trials_with_retry=20,source_sha256=sha(ROOT/'source.tar.gz'),
+-        acceptance='371 Linux DSH/model-fixture tests; 15 Python fault/queue tests; 2 process deadline tests; real keyless official payments lifecycle')
+-    (ROOT/'protocol.json').write_text(json.dumps(protocol,indent=2))
++    for name,digest in protocol['common_hashes'].items():
++        require(sha(ROOT/'runtime/kz'/name)==digest,'Frozen common runtime drift')
++    protocol.update(status='offline_accepted_model_not_started',engineering_revision='engineering-1')
++    atomic_json(ROOT/'protocol.json',protocol)
+     names=[p for p in ROOT.iterdir() if p.suffix in ('.py','.mjs')]
+-    names += [ROOT/n for n in ('source.tar.gz','runtime-final.tar.gz','tasks.json','history.json','protocol.json','node-tests-final.log','python-tests-final.log','deadline-tests.log','host-check.log','ec2-lifecycle-final-result.json')]
++    names += [ROOT/n for n in ('source.tar.gz','runtime-final.tar.gz','tasks.json','history.json','protocol.json','experiment.json','validation.json','engineering-lifecycle-result.json')]
++    names += [ROOT/s['log'] for s in report['suites']]
+     names += sorted((ROOT/'environment-locks').glob('*.json'))
+-    ready=dict(passed=True,behavior='evidence-control-2',version='0.3.1',paid_calls=0,model_acceptance=False,
+-        files={str(p.relative_to(ROOT)):sha(p) for p in names})
+-    (ROOT/'ready.json').write_text(json.dumps(ready,indent=2));print(json.dumps(dict(passed=True,sealed_files=len(names),paid_calls=0)))
++    names += [ROOT/'dependencies/ready.json']
++    atomic_json(ROOT/'ready.json',dict(passed=True,behavior='evidence-control-2',engineering_revision='engineering-1',version='0.3.1',paid_calls=0,model_acceptance=False,files={p.relative_to(ROOT).as_posix():sha(p) for p in names}))
++
+ if __name__=='__main__':main()
+--- a/deploy/terminalbench/storage.py
++++ b/deploy/terminalbench/storage.py
+@@ -0,0 +1,39 @@
++"""Durable JSON replacement; callers decide how to hold on I/O errors."""
++import json
++import os
++import uuid
++from pathlib import Path
++from contextlib import contextmanager
++
++
++def atomic_json(path, value):
++    path = Path(path)
++    path.parent.mkdir(parents=True, exist_ok=True)
++    temporary = path.with_name(path.name + '.' + uuid.uuid4().hex + '.tmp')
++    try:
++        with temporary.open('x', encoding='utf-8') as stream:
++            json.dump(value, stream, indent=2, allow_nan=False)
++            stream.flush()
++            os.fsync(stream.fileno())
++        os.replace(temporary, path)
++        if os.name == 'posix':
++            fd = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY)
++            try:
++                os.fsync(fd)
++            finally:
++                os.close(fd)
++    finally:
++        temporary.unlink(missing_ok=True)
++
++
++@contextmanager
++def supervisor_lock(root):
++    with (Path(root)/'supervisor.lock').open('a+b') as lock:
++        if os.name=='posix':
++            import fcntl
++            fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        else:
++            import msvcrt
++            lock.seek(0);lock.write(b'0');lock.flush();lock.seek(0)
++            msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
++        yield
+--- a/deploy/terminalbench/test_campaign.py
++++ b/deploy/terminalbench/test_campaign.py
+@@ -2,6 +2,7 @@
+ from pathlib import Path
+ from unittest.mock import patch
+ import campaign as c
++from test_engineering import lifecycle
+ 
+ class CampaignTests(unittest.TestCase):
+     def test_enospc_checkpoint_holds_admission_until_durable(self):
+@@ -20,7 +21,8 @@
+                 p=Path(d)/'jobs/j/t';live=p/'agent/live';live.mkdir(parents=True)
+                 (p/'result.json').write_text('{"verifier_result":{"rewards":{"reward":0}}}')
+                 (live/'agent-exit.json').write_text('{"exit_code":143,"timed_out":true}')
+-                (live/'wall-limit.json').write_text('{"reason":"solver_wall_limit_3h","limit_seconds":10800}')
++                (live/'wall-limit.json').write_text('{"state":"enforced","reason":"solver_wall_limit_3h","limit_seconds":10800}')
++                (p/'lifecycle.json').write_text(json.dumps(lifecycle()))
+                 if failure=='collection':(p/'lifecycle.json').write_text('{"failures":[{"kind":"sidecar_collect_hook"}]}')
+                 if failure=='auth':(live/'route.jsonl').write_text('{"event":"response","status":401}')
+                 result=c.trial(dict(job='j'));self.assertEqual(result['engineering_clean'],failure=='none')
+@@ -43,9 +45,11 @@
+         def popen(cmd,**kw):
+             job=cmd[cmd.index('--job-name')+1];launched.append(job)
+             if len(launched)==1:raise OSError('per-task launch failure')
++            attempt=kw['env']['PAIRED_ATTEMPT_ID']
++            c.atomic_json(c.ROOT/'attempts'/(attempt+'.json'),dict(schema_version=1,attempt_id=attempt,state='completed',harbor_exit=0))
+             return Process()
+         proxy=types.SimpleNamespace(ThreadingHTTPServer=Proxy,HOST='127.0.0.1',Handler=None)
+-        with tempfile.TemporaryDirectory() as d,patch.object(c,'ROOT',Path(d)),patch.object(c,'validate'),patch.object(c,'space_ready',return_value=True),patch.object(c.time,'sleep'),patch.object(c.subprocess,'Popen',side_effect=popen),patch.object(c,'trial',return_value=dict(engineering_clean=True,reward=0)),patch.dict(sys.modules,network_proxy=proxy):
++        with tempfile.TemporaryDirectory() as d,patch.object(c,'ROOT',Path(d)),patch.object(c,'validate'),patch.object(c,'space_ready',return_value=True),patch.object(c.time,'sleep'),patch.object(c.subprocess,'Popen',side_effect=popen),patch.object(c,'trial',return_value=dict(engineering_clean=True,reward=0)),patch.object(c,'proxy_module',return_value=proxy):
+             Path(d,'tasks.json').write_text(json.dumps(dict(tasks=[dict(name=str(n)) for n in range(30)])))
+             Path(d,'history.json').write_text('{}');c.supervise();state=json.loads(Path(d,'health.json').read_text())
+             self.assertEqual(state['state'],'finished');self.assertEqual(state['summary']['kz-dsh']['first_finished'],30)
+@@ -53,4 +57,71 @@
+             first_retry=next(i for i,j in enumerate(launched) if 'retry-' in j)
+             self.assertTrue(all('first-' not in j for j in launched[first_retry:]))
+ 
++    def test_authentication_drain_and_resume_preserves_first_pass_and_costs(self):
++        launched=[]
++        class Process:
++            pid=123;returncode=0
++            def poll(self):return 0
++            def wait(self):return 0
++        class Proxy:
++            def __init__(self,*a):pass
++            def serve_forever(self):pass
++            def shutdown(self):pass
++        def popen(cmd,**kw):
++            job=cmd[cmd.index('--job-name')+1];launched.append(job)
++            attempt=kw['env']['PAIRED_ATTEMPT_ID']
++            c.atomic_json(c.ROOT/'attempts'/(attempt+'.json'),dict(schema_version=1,attempt_id=attempt,state='completed',harbor_exit=0))
++            return Process()
++        def collect(row,offline):
++            auth=not offline and row['task']=='a' and row['stage']=='first'
++            return dict(engineering_clean=not auth,reward=0,auth_failure=auth,requests=1)
++        def pause(_):
++            state=c.read(c.ROOT/'admissions.json')
++            if state['state']=='held_authentication':
++                c.atomic_json(c.ROOT/'control.json',dict(command='drain',supervisor_identity=None))
++        proxy=types.SimpleNamespace(ThreadingHTTPServer=Proxy,HOST='127.0.0.1',Handler=None)
++        with tempfile.TemporaryDirectory() as d,patch.object(c,'ROOT',Path(d)),patch.object(c,'validate'),patch.object(c,'process_identity',return_value=None),patch.object(c,'space_ready',return_value=True),patch.object(c.time,'sleep',side_effect=pause),patch.object(c.subprocess,'Popen',side_effect=popen),patch.object(c,'trial',side_effect=collect),patch.object(c,'proxy_module',return_value=proxy):
++            Path(d,'tasks.json').write_text(json.dumps(dict(tasks=[dict(name=n) for n in ('a','b')])))
++            Path(d,'history.json').write_text('{}')
++            c.supervise()
++            before=c.read(c.ROOT/'admissions.json')
++            self.assertEqual(before['state'],'drained')
++            self.assertEqual(before['rows'][0]['result']['requests'],1)
++            self.assertEqual(before['rows'][1]['state'],'pending')
++            # A real new supervisor has a different PID/start identity. The
++            # test explicitly removes its consumed synthetic drain request.
++            (c.ROOT/'control.json').unlink()
++            c.supervise(resume=True)
++            after=c.read(c.ROOT/'admissions.json')
++            self.assertEqual(after['state'],'finished')
++            self.assertEqual(after['rows'][0]['result']['requests'],1)
++            self.assertEqual(after['summary']['kz-dsh']['retry_total'],1)
++            self.assertEqual(launched.count('first-01-kz-dsh-a'),1)
++            self.assertEqual(launched.count('first-02-kz-dsh-b'),1)
++
++    def test_missing_runner_receipt_holds_dispatch_instead_of_retrying(self):
++        launched=[]
++        class Process:
++            pid=123;returncode=1
++            def poll(self):return 1
++            def wait(self):return 1
++        class Proxy:
++            def __init__(self,*a):pass
++            def serve_forever(self):pass
++            def shutdown(self):pass
++        def popen(cmd,**kw):launched.append(cmd);return Process()
++        def pause(_):
++            state=c.read(c.ROOT/'admissions.json')
++            if state['state']=='held_reconciliation':
++                c.atomic_json(c.ROOT/'control.json',dict(command='drain',supervisor_identity=None))
++        proxy=types.SimpleNamespace(ThreadingHTTPServer=Proxy,HOST='127.0.0.1',Handler=None)
++        with tempfile.TemporaryDirectory() as d,patch.object(c,'ROOT',Path(d)),patch.object(c,'validate'),patch.object(c,'process_identity',return_value=None),patch.object(c,'space_ready',return_value=True),patch.object(c.time,'sleep',side_effect=pause),patch.object(c.subprocess,'Popen',side_effect=popen),patch.object(c,'proxy_module',return_value=proxy):
++            Path(d,'tasks.json').write_text(json.dumps(dict(tasks=[dict(name=n) for n in ('a','b')])))
++            Path(d,'history.json').write_text('{}');c.supervise()
++            state=c.read(c.ROOT/'admissions.json')
++            self.assertEqual(len(launched),1)
++            self.assertEqual(state['rows'][0]['state'],'reconciliation_required')
++            self.assertEqual(state['rows'][1]['state'],'pending')
++            self.assertEqual(state['summary']['kz-dsh']['retry_total'],0)
++
+ if __name__=='__main__':unittest.main()
+--- a/deploy/terminalbench/test_engineering.py
++++ b/deploy/terminalbench/test_engineering.py
+@@ -0,0 +1,147 @@
++import copy
++import json
++import tempfile
++import sys
++import unittest
++from pathlib import Path
++from unittest.mock import patch
++import campaign
++import experiment
++from recovery import reconcile, owned_alive
++from receipts import lifecycle_status
++from storage import atomic_json
++from trial_runner import run
++
++
++def lifecycle(attempt='abc'):
++    return dict(schema_version=2,attempt_id=attempt,failures=[],stage='cleanup_succeeded',
++                events=[dict(stage=s) for s in ('collecting','artifacts_collected','verifying',
++                       'verifier_finished','cleanup_started','cleanup_succeeded')])
++
++
++class ReceiptTests(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
++        self.root=Path(self.temp.name)
++        self.patch=patch.object(campaign,'ROOT',self.root);self.patch.start();self.addCleanup(self.patch.stop)
++        self.trial=self.root/'jobs/j/t';self.live=self.trial/'agent/live';self.live.mkdir(parents=True)
++        atomic_json(self.trial/'result.json',dict(verifier_result=dict(rewards=dict(reward=0))))
++        atomic_json(self.live/'agent-exit.json',dict(attempt_id='abc',exit_code=0,timed_out=False))
++        self.row=dict(job='j',attempt_id='abc')
++
++    def test_missing_corrupt_unfinished_wrong_identity_cannot_be_clean(self):
++        cases=[None,'{',[],{},dict(lifecycle(),stage='collecting'),lifecycle('old')]
++        for value in cases:
++            with self.subTest(value=value):
++                path=self.trial/'lifecycle.json'
++                path.unlink(missing_ok=True)
++                if isinstance(value,str):path.write_text(value)
++                elif value is not None:atomic_json(path,value)
++                self.assertFalse(campaign.trial(self.row)['engineering_clean'])
++
++    def test_valid_zero_score_is_clean(self):
++        atomic_json(self.trial/'lifecycle.json',lifecycle())
++        self.assertTrue(campaign.trial(self.row)['engineering_clean'])
++
++    def test_budget_cannot_override_missing_lifecycle(self):
++        atomic_json(self.live/'agent-exit.json',dict(attempt_id='abc',exit_code=143,timed_out=True))
++        atomic_json(self.live/'wall-limit.json',dict(attempt_id='abc',state='enforced',reason='solver_wall_limit_3h',limit_seconds=10800))
++        result=campaign.trial(self.row)
++        self.assertTrue(result['budget_exhausted']);self.assertFalse(result['engineering_clean'])
++
++    def test_old_exit_receipt_does_not_belong_to_new_attempt(self):
++        atomic_json(self.trial/'lifecycle.json',lifecycle())
++        atomic_json(self.live/'agent-exit.json',dict(attempt_id='old',exit_code=0,timed_out=False))
++        self.assertFalse(campaign.trial(self.row)['engineering_clean'])
++
++    def test_malformed_route_preserves_known_cost_and_marks_incomplete(self):
++        atomic_json(self.trial/'lifecycle.json',lifecycle())
++        (self.live/'route.jsonl').write_text('{"event":"request_shape"}\n{')
++        result=campaign.trial(self.row)
++        self.assertEqual(result['actual_http_attempts'],1)
++        self.assertEqual(result['malformed_route_records'],1)
++        self.assertFalse(result['engineering_clean'])
++
++    def test_completed_stage_without_ordered_receipts_is_incomplete(self):
++        receipt=lifecycle();receipt['events'].reverse()
++        atomic_json(self.trial/'lifecycle.json',receipt)
++        self.assertEqual(lifecycle_status(self.trial/'lifecycle.json','abc')[0],'incomplete')
++
++
++class RecoveryTests(unittest.TestCase):
++    def setUp(self):
++        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
++        self.root=Path(self.temp.name)
++        self.state=dict(rows=[dict(job='j',state='running',attempt_id='abc',stage='first')],phase='first',active=[])
++        self.receipt=dict(schema_version=1,attempt_id='abc',state='completed',harbor_exit=0,runner={'pid':1},harbor={'pid':2})
++
++    def recover(self,alive=lambda _:False):
++        return reconcile(self.root,self.state,lambda *a:dict(engineering_clean=True,reward=0),alive)
++
++    def test_missing_admission_receipt_blocks_without_mutation(self):
++        original=copy.deepcopy(self.state)
++        state,problems=self.recover()
++        self.assertIsNone(state);self.assertTrue(problems);self.assertEqual(self.state,original)
++
++    def test_finished_attempt_is_reconciled_without_relaunch(self):
++        atomic_json(self.root/'attempts/abc.json',self.receipt)
++        state,problems=self.recover()
++        self.assertFalse(problems);self.assertEqual(state['rows'][0]['state'],'done')
++
++    def test_live_runner_or_harbor_blocks_resume(self):
++        atomic_json(self.root/'attempts/abc.json',self.receipt)
++        for pid in (1,2):
++            _,problems=self.recover(lambda x:bool(x and x.get('pid')==pid))
++            self.assertTrue(problems)
++
++    def test_harbor_nonzero_never_becomes_clean(self):
++        atomic_json(self.root/'attempts/abc.json',{**self.receipt,'harbor_exit':1})
++        state,_=self.recover()
++        self.assertEqual(state['rows'][0]['state'],'engineering_failure')
++
++    def test_resume_preserves_prior_trials_and_pending_queue(self):
++        self.state['rows']=[dict(job='done',state='done',result={'requests':23}),dict(job='next',state='pending')]
++        state,problems=self.recover()
++        self.assertFalse(problems);self.assertEqual(state['rows'],self.state['rows'])
++
++    def test_pid_reuse_is_not_owned(self):
++        with patch('recovery.process_identity',return_value={'pid':9,'start':'new','boot':'same'}):
++            self.assertFalse(owned_alive({'pid':9,'start':'old','boot':'same'}))
++
++    def test_real_child_exit_is_recorded_without_any_model_or_harbor(self):
++        self.assertEqual(run([sys.executable,'-c','raise SystemExit(7)'],self.root,'abc'),7)
++        receipt=json.loads((self.root/'attempts/abc.json').read_text())
++        self.assertEqual(receipt['schema_version'],1)
++        self.assertEqual(receipt['state'],'completed')
++        self.assertEqual(receipt['harbor_exit'],7)
++
++    def test_wrapper_persists_exit_and_never_reuses_attempt(self):
++        class Child:
++            pid=123
++            def wait(self):return 7
++        with patch('trial_runner.process_identity',return_value=None):
++            self.assertEqual(run(['fixture'],self.root,'abc',popen=lambda *a,**k:Child()),7)
++            result=json.loads((self.root/'attempts/abc.json').read_text())
++            self.assertEqual(result['harbor_exit'],7);self.assertEqual(result['state'],'completed')
++            with self.assertRaisesRegex(RuntimeError,'already'):
++                run(['fixture'],self.root,'abc',popen=lambda *a,**k:self.fail('relaunch'))
++
++
++class ProtocolTests(unittest.TestCase):
++    def test_generated_protocol_has_no_legacy_retry_contradictions(self):
++        config=experiment.load(Path(__file__).parent)
++        fields=experiment.protocol_fields(config)
++        self.assertFalse(fields['no_automatic_paid_retries'])
++        self.assertEqual(fields['paid_attempts_per_arm_task'],2)
++        self.assertEqual(fields['max_trials_with_retry'],20)
++
++    def test_stale_protocol_is_rejected(self):
++        with tempfile.TemporaryDirectory() as d:
++            root=Path(d);config=experiment.load(Path(__file__).parent)
++            atomic_json(root/'experiment.json',config)
++            atomic_json(root/'protocol.json',dict(experiment.protocol_fields(config),no_automatic_paid_retries=True))
++            with self.assertRaisesRegex(ValueError,'no_automatic_paid_retries'):
++                experiment.validate_protocol(root)
++
++
++if __name__=='__main__':unittest.main()
+--- a/deploy/terminalbench/test_lifecycle.py
++++ b/deploy/terminalbench/test_lifecycle.py
+@@ -70,4 +70,22 @@
+         with self.assertRaises(guard.CollectionFailure):await self.collect()
+         self.assertIsNone(guard.CURRENT.get())
+ 
++    async def test_cleanup_exception_never_writes_success(self):
++        async def broken(*a,**kw):raise RuntimeError('cleanup failed fixture')
++        self.t.agent_environment._run_docker_compose_command=broken
++        with self.assertRaisesRegex(RuntimeError,'cleanup failed'):
++            await self.t._finalize()
++        self.assertEqual(self.t._kz_lifecycle['stage'],'cleanup_failed')
++        self.assertTrue(self.t._kz_lifecycle['failures'])
++        self.assertNotIn('cleanup_succeeded',[e['stage'] for e in self.t._kz_lifecycle['events']])
++
++    async def test_audit_disk_failure_still_attempts_cleanup(self):
++        with patch.object(guard,'atomic_json',side_effect=OSError('disk fixture')):
++            with self.assertRaises(OSError):await self.t._finalize()
++        self.assertIn(('down','--volumes'),self.order)
++
++    async def test_verification_without_collection_is_refused(self):
++        with self.assertRaises(guard.CollectionFailure):await self.t._verify_with_timeout(None,1)
++        self.assertNotIn('verify',self.order)
++
+ if __name__=='__main__':unittest.main()
+--- a/deploy/terminalbench/trial_runner.py
++++ b/deploy/terminalbench/trial_runner.py
+@@ -0,0 +1,32 @@
++"""Record Harbor ownership/exit outside Harbor; never retry a child process."""
++import os
++import subprocess
++import sys
++from pathlib import Path
++from recovery import process_identity
++from storage import atomic_json
++
++
++def run(command, root, attempt, popen=subprocess.Popen):
++    if not attempt or any(c not in '0123456789abcdef' for c in attempt):
++        raise ValueError('Explicit attempt ID required')
++    path=Path(root)/'attempts'/(attempt+'.json')
++    if path.exists():raise RuntimeError('Attempt already has a runner receipt')
++    receipt=dict(schema_version=1,attempt_id=attempt,state='admitted',runner=process_identity(os.getpid()))
++    atomic_json(path,receipt)
++    try:
++        child=popen(command,stdin=subprocess.DEVNULL)
++    except Exception as error:
++        atomic_json(path,{**receipt,'state':'launch_failed','harbor_exit':127,'error_type':type(error).__name__})
++        raise
++    # If this write fails, keep waiting for the paid process; never kill or replay it.
++    receipt.update(state='running',harbor=process_identity(child.pid))
++    try:atomic_json(path,receipt)
++    except OSError:pass
++    code=child.wait()
++    atomic_json(path,{**receipt,'state':'completed','harbor_exit':code})
++    return code
++
++
++if __name__=='__main__':
++    raise SystemExit(run(sys.argv[1:],Path(__file__).resolve().parent,os.environ['PAIRED_ATTEMPT_ID']))
+--- a/deploy/terminalbench/validate_offline.py
++++ b/deploy/terminalbench/validate_offline.py
+@@ -0,0 +1,64 @@
++"""Offline suites only: never imports or invokes a campaign entry point."""
++import argparse
++import hashlib
++import json
++import os
++import re
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++from storage import atomic_json
++
++ROOT=Path(__file__).resolve().parent
++
++
++def source_hashes(project, deployment=ROOT):
++    files={}
++    for folder in ('src','scripts','tests','config'):
++        for path in (project/folder).rglob('*'):
++            if path.is_file() and '__pycache__' not in path.parts:
++                files['project/'+path.relative_to(project).as_posix()]=hashlib.sha256(path.read_bytes()).hexdigest()
++    for name in ('package.json','package-lock.json'):
++        files['project/'+name]=hashlib.sha256((project/name).read_bytes()).hexdigest()
++    for path in deployment.iterdir():
++        if path.suffix in ('.py','.mjs') or path.name=='experiment.json':
++            files['deployment/'+path.name]=hashlib.sha256(path.read_bytes()).hexdigest()
++    return files
++
++
++def main():
++    parser=argparse.ArgumentParser()
++    parser.add_argument('--project',required=True,type=Path)
++    parser.add_argument('--node',default=shutil.which('node'))
++    args=parser.parse_args();project=args.project.resolve()
++    if not args.node:raise RuntimeError('Explicit Linux Node >=24 runtime required')
++    before=source_hashes(project)
++    suites=[('node',[args.node,'--test','--test-reporter=tap',*[str(p) for p in sorted((project/'tests').glob('*.test.mjs'))]],project),
++            ('python',[sys.executable,'-m','unittest','discover','-s',str(ROOT),'-p','test_*.py','-v'],ROOT)]
++    if sys.platform=='linux':
++        suites.append(('deadline',[args.node,'--test','--test-reporter=tap',str(ROOT/'test_deadline.mjs')],ROOT))
++    env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1')
++    for key in list(env):
++        if key.endswith(('API_KEY','AUTH_TOKEN')):env.pop(key,None)
++    results=[]
++    for name,command,cwd in suites:
++        log=ROOT/(name+'-engineering.log')
++        with log.open('w') as output:
++            try:code=subprocess.run(command,cwd=cwd,env=env,stdout=output,stderr=subprocess.STDOUT,timeout=900).returncode
++            except subprocess.TimeoutExpired:code=124
++        text=log.read_text(errors='replace')
++        counts={k:int(v) for k,v in re.findall(r'^# (tests|pass|fail|skipped|cancelled) (\d+)$',text,re.M)}
++        if name=='python':
++            match=re.search(r'Ran (\d+) tests?',text)
++            counts={'tests':int(match.group(1)) if match else 0}
++        results.append(dict(suite=name,exit_code=code,counts=counts,log=log.name,
++                            log_sha256=hashlib.sha256(log.read_bytes()).hexdigest()))
++    report=dict(schema_version=1,platform=sys.platform,source_hashes=before,suites=results,
++                passed=all(r['exit_code']==0 and r['counts'].get('tests',0)>0 for r in results)
++                       and before==source_hashes(project),model_acceptance=False)
++    atomic_json(ROOT/'validation.json',report)
++    print(json.dumps(report,indent=2));return 0 if report['passed'] else 1
++
++
++if __name__=='__main__':raise SystemExit(main())
+--- a/src/full-integration.mjs
++++ b/src/full-integration.mjs
+@@ -1,4 +1,5 @@
+ import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
++import { writeEvidence } from './persistence.mjs';
+ import { fileURLToPath } from 'node:url';
+ import path from 'node:path';
+ import { createUserMessage } from '@deepseek-ai/dsh-llm';
+@@ -395,6 +396,6 @@
+     }
+   });
+   return { beforeStep, refresh, metadata, internalCalls,
+-    saveRaw(entry,row,raw) { const file=path.join(entry.rawDir,row.id+'.json');writeFileSync(file,JSON.stringify({evidence:row,native:raw}),{mode:0o600}); },
++    saveRaw(entry,row,raw) { const file=path.join(entry.rawDir,row.id+'.json');try {writeEvidence(file,{evidence:row,native:raw});} catch(error) {entry.persistenceError=error;throw error;} },
+   };
+ }
+--- a/src/persistence.mjs
++++ b/src/persistence.mjs
+@@ -1,4 +1,6 @@
+-import { renameSync } from 'node:fs';
++import fs, { renameSync } from 'node:fs';
++import path from 'node:path';
++import { createHash, randomUUID } from 'node:crypto';
+ 
+ // Windows indexers/AV can briefly lock the destination of atomic replace.
+ // Keep both files intact: never unlink the valid checkpoint to force a rename.
+@@ -13,3 +15,77 @@
+     }
+   }
+ }
++
++function syncDirectory(directory) {
++  if(process.platform==='win32')return; // Windows has no supported directory fsync.
++  const fd=fs.openSync(directory,'r');
++  try {fs.fsyncSync(fd);} finally {fs.closeSync(fd);}
++}
++
++export function durableWrite(file, text) {
++  const temporary=file+'.'+randomUUID()+'.tmp';
++  try {
++    const fd=fs.openSync(temporary,'wx',0o600);
++    try {fs.writeFileSync(fd,text);fs.fsyncSync(fd);} finally {fs.closeSync(fd);}
++    replaceCheckpoint(temporary,file);
++    syncDirectory(path.dirname(file));
++  } finally {if(fs.existsSync(temporary))fs.unlinkSync(temporary);}
++}
++
++const hash=text=>createHash('sha256').update(text).digest('hex');
++
++// A durable pending transaction is authoritative until both projections are
++// materialized. Recovery is idempotent even after a partial JSONL append.
++export function recoverCommit(file, log, fault=()=>{}) {
++  const pending=file+'.txn';
++  if(!fs.existsSync(pending))return;
++  const tx=JSON.parse(fs.readFileSync(pending,'utf8'));
++  if(tx.version!==1||!Number.isSafeInteger(tx.offset)||tx.offset<0||
++     typeof tx.events!=='string'||typeof tx.checkpoint!=='string'||
++     hash(tx.checkpoint)!==tx.checkpointHash)throw Error('Invalid pending checkpoint transaction');
++  const prefix=fs.existsSync(log)?fs.readFileSync(log):Buffer.alloc(0);
++  if(prefix.length<tx.offset||hash(prefix.subarray(0,tx.offset))!==tx.prefixHash)
++    throw Error('Audit prefix differs from pending transaction; explicit reconciliation required');
++  const suffix=prefix.subarray(tx.offset),expected=Buffer.from(tx.events);
++  if(suffix.length>expected.length||!expected.subarray(0,suffix.length).equals(suffix))
++    throw Error('Unexpected audit suffix; refusing to overwrite independent records');
++  const fd=fs.openSync(log,fs.existsSync(log)?'r+':'w',0o600);
++  try {
++    fs.ftruncateSync(fd,tx.offset);
++    fs.writeFileSync(fd,Buffer.alloc(0));
++    // writeSync can return a short write, especially on injected I/O failures.
++    let n=0;while(n<expected.length) {
++      const count=fs.writeSync(fd,expected,n,expected.length-n,tx.offset+n);
++      if(count===0)throw Error('Zero-length audit write');n+=count;
++    }
++    fs.fsyncSync(fd);
++  } finally {fs.closeSync(fd);}
++  fault('events');
++  durableWrite(file,tx.checkpoint);
++  fault('checkpoint');
++  fs.unlinkSync(pending);syncDirectory(path.dirname(file));
++}
++
++export function commitCheckpoint(file, log, data, events, fault=()=>{}) {
++  // A live process must stop after a failed commit. Only restoration may replay
++  // the pending transaction; never commit a new tool admission over it.
++  if(fs.existsSync(file+'.txn'))throw Error('Pending checkpoint transaction; restore before continuing');
++  const prior=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
++  const seq=(prior?.commitSeq??0)+1;
++  const checkpoint=JSON.stringify({...data,commitSeq:seq});
++  const prefix=fs.existsSync(log)?fs.readFileSync(log):Buffer.alloc(0);
++  const text=events.map((e,i)=>JSON.stringify({...e,commitSeq:seq,eventIndex:i})+'\n').join('');
++  durableWrite(file+'.txn',JSON.stringify({version:1,offset:prefix.length,prefixHash:hash(prefix),
++    events:text,checkpoint,checkpointHash:hash(checkpoint)}));
++  fault('intent');
++  recoverCommit(file,log,fault);
++}
++
++export function writeEvidence(file, value) {
++  const text=JSON.stringify(value);
++  if(fs.existsSync(file)) {
++    if(fs.readFileSync(file,'utf8')!==text)throw Error('Evidence ID already belongs to another receipt');
++    return;
++  }
++  durableWrite(file,text);
++}
+--- a/src/plugin.mjs
++++ b/src/plugin.mjs
+@@ -6,7 +6,7 @@
+ import { fingerprint, resolveWorkspace, bashObservation, dependencyState, commandTargets, nativeObservation, nativeTargets, unobservedCommandState } from './workspace.mjs';
+ import { FullTask, reconnaissance } from './full-task.mjs';
+ import { installFull, FULL_INSTRUCTION } from './full-integration.mjs';
+-import { replaceCheckpoint } from './persistence.mjs';
++import { commitCheckpoint, recoverCommit } from './persistence.mjs';
+ import { readTaskInstruction } from './task-instruction.mjs';
+ import { prepareShellReceipt, consumeShellReceipt } from './shell-receipts.mjs';
+ import { extractOutcome } from './terminal.mjs';
+@@ -77,29 +77,36 @@
+   const states = new WeakMap(), byScope = new Map(), executing = new Map(), entries = new Map();
+   const fullEnabled = input.full !== false;
+   // Semantic revisions must not silently resume an older algorithm checkpoint.
+-  const configId = digest({config,behaviorRevision:'evidence-control-2'});
++  const configId = digest({config,behaviorRevision:'evidence-control-2',storageRevision:'engineering-1'});
+ 
+   function persist(entry, event, detail) {
+-    const memoryEvents=entry.full?.effects.drain()??[];
++    if(entry.persistenceError)throw entry.persistenceError;
++    const memoryEvents=entry.full?.effects.state.events.slice()??[];
+     // Atomic checkpoint; pending permissions are intentionally invalidated on resume.
+     const data = { version: 1, configId, session: entry.id, workspace: root,
+       hostSeq: entry.agent.session.seq, state: entry.policy.state, full: entry.full?.snapshot() };
+-    const temporary = entry.file + '.tmp';
+-    writeFileSync(temporary, JSON.stringify(data), { mode: 0o600 });
+-    replaceCheckpoint(temporary, entry.file);
+-    appendFileSync(entry.log, JSON.stringify({ time: new Date().toISOString(), event,
+-      session: entry.id, hostSeq: entry.agent.session.seq, ...detail }) + '\n', { mode: 0o600 });
+-    for(const row of memoryEvents)appendFileSync(entry.log,JSON.stringify({time:new Date().toISOString(),session:entry.id,hostSeq:entry.agent.session.seq,...row})+'\n',{mode:0o600});
++    const snapshot=structuredClone(data);
++    if(snapshot.full)snapshot.full.memoryEffects.events=[];
++    const base={time:new Date().toISOString(),session:entry.id,hostSeq:entry.agent.session.seq};
++    try {
++      commitCheckpoint(entry.file,entry.log,snapshot,[{...base,event,...detail},...memoryEvents.map(row=>({...base,...row}))]);
++      entry.full?.effects.state.events.splice(0,memoryEvents.length);
++    } catch(error) {entry.persistenceError=error;throw error;}
+   }
+   function stateFor(agent) {
+     if (!agent) return null;
+-    if (states.has(agent)) return states.get(agent);
++    if (states.has(agent)) {
++      const entry=states.get(agent);
++      if(entry.persistenceError)throw entry.persistenceError;
++      return entry;
++    }
+     const id = String(agent.session.id);
+     // One local workspace per plugin instance. Do not silently fingerprint the
+     // wrong host directory for remote workspaces or delegated agents.
+     const cwd = agent.session.header?.cwd;
+     if (cwd && path.resolve(cwd) !== root) throw new Error('KZ workspace differs from agent workspace');
+     const file = path.join(audit, digest([id, root]) + '.json');
++    recoverCommit(file,file+'l');
+     let saved = null;
+     if (existsSync(file)) {
+       saved = JSON.parse(readFileSync(file, 'utf8'));
+--- a/tests/persistence-engineering.test.mjs
++++ b/tests/persistence-engineering.test.mjs
+@@ -0,0 +1,55 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import path from 'node:path';
++import {commitCheckpoint,recoverCommit,writeEvidence} from '../src/persistence.mjs';
++
++function fixture(t) {
++  const root=new URL('../.runtime/',import.meta.url);
++  fs.mkdirSync(root,{recursive:true});
++  const dir=fs.mkdtempSync(new URL('persistence-',root));
++  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
++  return {file:path.join(dir,'state.json'),log:path.join(dir,'state.jsonl'),dir};
++}
++
++for(const boundary of ['intent','events','checkpoint'])test(`recover commit interrupted after ${boundary} exactly once`,t=>{
++  const {file,log}=fixture(t);
++  commitCheckpoint(file,log,{state:'old'},[{event:'old'}]);
++  assert.throws(()=>commitCheckpoint(file,log,{state:'new'},[{event:'new'},{event:'memory'}],stage=>{
++    if(stage===boundary)throw Object.assign(Error('disk fault'),{code:'ENOSPC'});
++  }),/disk fault/);
++  assert.throws(()=>commitCheckpoint(file,log,{state:'unsafe'},[]),/restore/);
++  recoverCommit(file,log);recoverCommit(file,log);
++  const checkpoint=JSON.parse(fs.readFileSync(file));
++  const rows=fs.readFileSync(log,'utf8').trim().split('\n').map(JSON.parse);
++  assert.equal(checkpoint.state,'new');assert.equal(checkpoint.commitSeq,2);
++  assert.deepEqual(rows.map(r=>r.event),['old','new','memory']);
++  assert.deepEqual(rows.map(r=>r.commitSeq),[1,2,2]);
++});
++
++test('recover a partial final JSONL record without losing committed prefix',t=>{
++  const {file,log}=fixture(t);
++  commitCheckpoint(file,log,{state:'old'},[{event:'old'}]);
++  assert.throws(()=>commitCheckpoint(file,log,{state:'new'},[{event:'new'}],()=>{throw Error('stop');}));
++  const tx=JSON.parse(fs.readFileSync(file+'.txn'));
++  fs.appendFileSync(log,tx.events.slice(0,13));
++  recoverCommit(file,log);
++  assert.equal(fs.readFileSync(log,'utf8').trim().split('\n').length,2);
++});
++
++test('independent audit modifications block recovery instead of being overwritten',t=>{
++  const {file,log}=fixture(t);
++  commitCheckpoint(file,log,{state:'old'},[{event:'old'}]);
++  assert.throws(()=>commitCheckpoint(file,log,{state:'new'},[{event:'new'}],()=>{throw Error('stop');}));
++  fs.appendFileSync(log,'unexpected\n');
++  assert.throws(()=>recoverCommit(file,log),/Unexpected audit suffix/);
++  assert.equal(JSON.parse(fs.readFileSync(file)).state,'old');
++});
++
++test('archived evidence is immutable and repeated identical writes are idempotent',t=>{
++  const {dir}=fixture(t),file=path.join(dir,'E1.json');
++  writeEvidence(file,{evidence:{id:'E1'},native:{exit:0}});
++  writeEvidence(file,{evidence:{id:'E1'},native:{exit:0}});
++  assert.throws(()=>writeEvidence(file,{evidence:{id:'E1'},native:{exit:1}}),/another receipt/);
++  assert.equal(JSON.parse(fs.readFileSync(file)).native.exit,0);
++});

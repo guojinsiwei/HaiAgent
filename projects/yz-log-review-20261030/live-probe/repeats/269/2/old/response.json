@@ -1,0 +1,130 @@
+{
+  "raw": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market women's shoes category listing (shopping/clothing-shoes-jewelry.html?cat=144&price=0-25)\",\"requested_effect\":\"Open the women shoes category page filtered to under $25\",\"observed_effect\":\"F6 shows the Shoes category listing under Clothing, Shoes & Jewelry reached via Women (F2 shows Women filter with Shoes(4019); F3/F6 show Category: Shoes with 4019-item count matching the Women > Shoes subtree), with 'Now Shopping by: Category Shoes, Price $0.00 - $24.99' and URL ?cat=144&price=0-25; visible products are sandals/flip-flops\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"reason\":\"The agent navigated Clothing, Shoes & Jewelry > Women (F2), then Shoes (F3), and applied the price=0-25 filter via URL (E4, F4). Final state F6 shows the shoes category listing with the $0.00-$24.99 price filter active and all visible items being shoes; item count 4019 matches the Shoes link under the Women-filtered category, confirming the women's shoes category.\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E3\",\"E4\",\"E5\",\"E6\"],\"reason\":\"Full task satisfied: women's shoes category page open with under-$25 price filter applied, proven by F2 (Women filter), F3 (Shoes selected), F4/F6 (price=0-25 in URL and filter panel).\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F3\",\"F2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E3\",\"E5\",\"E6\"],\"reason\":\"F6 shows a category listing of shoe products with 'Now Shopping by Category: Shoes'; F2 shows this Shoes link (4019 items) was reached within the Women-filtered category, identifying it as the women's shoes category.\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E4\",\"E5\",\"E6\"],\"reason\":\"F6 URL shows ?cat=144&price=0-25 and the filter panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible products are sandals/flip-flops consistent with sub-$25 footwear.\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market women's shoes category listing (shopping/clothing-shoes-jewelry.html?cat=144&price=0-25)",
+      "requested_effect": "Open the women shoes category page filtered to under $25",
+      "observed_effect": "F6 shows the Shoes category listing under Clothing, Shoes & Jewelry reached via Women (F2 shows Women filter with Shoes(4019); F3/F6 show Category: Shoes with 4019-item count matching the Women > Shoes subtree), with 'Now Shopping by: Category Shoes, Price $0.00 - $24.99' and URL ?cat=144&price=0-25; visible products are sandals/flip-flops",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F6",
+        "F4",
+        "F3",
+        "F2"
+      ],
+      "reason": "The agent navigated Clothing, Shoes & Jewelry > Women (F2), then Shoes (F3), and applied the price=0-25 filter via URL (E4, F4). Final state F6 shows the shoes category listing with the $0.00-$24.99 price filter active and all visible items being shoes; item count 4019 matches the Shoes link under the Women-filtered category, confirming the women's shoes category."
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F4",
+          "F3",
+          "F2"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "Full task satisfied: women's shoes category page open with under-$25 price filter applied, proven by F2 (Women filter), F3 (Shoes selected), F4/F6 (price=0-25 in URL and filter panel).",
+        "next_step": "none"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F3",
+          "F2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E3",
+          "E5",
+          "E6"
+        ],
+        "reason": "F6 shows a category listing of shoe products with 'Now Shopping by Category: Shoes'; F2 shows this Shoes link (4019 items) was reached within the Women-filtered category, identifying it as the women's shoes category.",
+        "next_step": "none"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F6",
+          "F4"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "reason": "F6 URL shows ?cat=144&price=0-25 and the filter panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible products are sandals/flip-flops consistent with sub-$25 footwear.",
+        "next_step": "none"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "T5_0",
+        "T5_1",
+        "T5_2",
+        "F5",
+        "F6"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E3",
+        "E4",
+        "E5",
+        "E6"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market women's shoes category listing (shopping/clothing-shoes-jewelry.html?cat=144&price=0-25)\",\"requested_effect\":\"Open the women shoes category page filtered to under $25\",\"observed_effect\":\"F6 shows the Shoes category listing under Clothing, Shoes & Jewelry reached via Women (F2 shows Women filter with Shoes(4019); F3/F6 show Category: Shoes with 4019-item count matching the Women > Shoes subtree), with 'Now Shopping by: Category Shoes, Price $0.00 - $24.99' and URL ?cat=144&price=0-25; visible products are sandals/flip-flops\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"reason\":\"The agent navigated Clothing, Shoes & Jewelry > Women (F2), then Shoes (F3), and applied the price=0-25 filter via URL (E4, F4). Final state F6 shows the shoes category listing with the $0.00-$24.99 price filter active and all visible items being shoes; item count 4019 matches the Shoes link under the Women-filtered category, confirming the women's shoes category.\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\",\"F3\",\"F2\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E3\",\"E4\",\"E5\",\"E6\"],\"reason\":\"Full task satisfied: women's shoes category page open with under-$25 price filter applied, proven by F2 (Women filter), F3 (Shoes selected), F4/F6 (price=0-25 in URL and filter panel).\",\"next_step\":\"none\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F3\",\"F2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E3\",\"E5\",\"E6\"],\"reason\":\"F6 shows a category listing of shoe products with 'Now Shopping by Category: Shoes'; F2 shows this Shoes link (4019 items) was reached within the Women-filtered category, identifying it as the women's shoes category.\",\"next_step\":\"none\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F6\",\"F4\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E4\",\"E5\",\"E6\"],\"reason\":\"F6 URL shows ?cat=144&price=0-25 and the filter panel shows 'Price: $0.00 - $24.99 Remove This Item'; visible products are sandals/flip-flops consistent with sub-$25 footwear.\",\"next_step\":\"none\"}],\"evaluation_status\":\"success\"}"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

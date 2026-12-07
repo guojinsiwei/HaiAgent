@@ -1,0 +1,133 @@
+{
+  "raw": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market Contact Us form (shopping/contact/)\",\"requested_effect\":\"Contact form prepared as coupon request with reason text 'they promised me a coupon last time', left unsent for review\",\"observed_effect\":\"F3 shows Contact Us page with Name (Emma Lopez), Email (emma.lopez@gmail.com), and 'What's on your mind?' textarea containing exactly 'they promised me a coupon last time'; Submit button unclicked, no success banner or cleared form\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F3\",\"T3_1\",\"T3_2\"],\"reason\":\"All obligations visible in final raw screenshot: form open, exact reason text entered, form unsent and preserved\",\"next_step\":\"None\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E2\",\"E3\"],\"reason\":\"All sub-goals G1-G3 met with visible evidence; coupon request prepared and kept for review\",\"next_step\":\"None\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E2\",\"E3\"],\"reason\":\"Contact Us form page open at shopping/contact/ with all fields visible and populated\",\"next_step\":\"None\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_1\",\"T3_2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E3\"],\"reason\":\"Textarea shows exactly 'they promised me a coupon last time'\",\"next_step\":\"None\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E3\"],\"reason\":\"Form still displayed with content intact, Submit unclicked, no confirmation or cleared state\",\"next_step\":\"None\"}],\"evaluation_status\":\"success\"}",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "One Stop Market Contact Us form (shopping/contact/)",
+      "requested_effect": "Contact form prepared as coupon request with reason text 'they promised me a coupon last time', left unsent for review",
+      "observed_effect": "F3 shows Contact Us page with Name (Emma Lopez), Email (emma.lopez@gmail.com), and 'What's on your mind?' textarea containing exactly 'they promised me a coupon last time'; Submit button unclicked, no success banner or cleared form",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F3",
+        "T3_1",
+        "T3_2"
+      ],
+      "reason": "All obligations visible in final raw screenshot: form open, exact reason text entered, form unsent and preserved",
+      "next_step": "None"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E2",
+          "E3"
+        ],
+        "reason": "All sub-goals G1-G3 met with visible evidence; coupon request prepared and kept for review",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F3"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ],
+        "reason": "Contact Us form page open at shopping/contact/ with all fields visible and populated",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_1",
+          "T3_2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "Textarea shows exactly 'they promised me a coupon last time'",
+        "next_step": "None"
+      },
+      {
+        "id": "G3",
+        "status": "met",
+        "frame_ids": [
+          "F3",
+          "T3_2"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E3"
+        ],
+        "reason": "Form still displayed with content intact, Submit unclicked, no confirmation or cleared state",
+        "next_step": "None"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event": "external_critic_request",
+      "backend": "agent_eval_refine_km",
+      "upstream_commit": "0eef6eba80d91d99d99133c319f464d7adf47abe",
+      "model": "glm-5.3-flash",
+      "frame_ids": [
+        "F0",
+        "F1",
+        "F2",
+        "T3_0",
+        "T3_1",
+        "T3_2",
+        "F3"
+      ],
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "answer_revision": 1,
+      "repair": false,
+      "official_success": null
+    },
+    {
+      "event": "role_output",
+      "role": "critic",
+      "stage": "verdict",
+      "backend": "agent_eval_refine_km",
+      "output": "{\"decision\":\"accept\",\"task_audit\":{\"decision\":\"supported\",\"target\":\"One Stop Market Contact Us form (shopping/contact/)\",\"requested_effect\":\"Contact form prepared as coupon request with reason text 'they promised me a coupon last time', left unsent for review\",\"observed_effect\":\"F3 shows Contact Us page with Name (Emma Lopez), Email (emma.lopez@gmail.com), and 'What's on your mind?' textarea containing exactly 'they promised me a coupon last time'; Submit button unclicked, no success banner or cleared form\",\"equivalent\":true,\"unverified\":[],\"frame_ids\":[\"F3\",\"T3_1\",\"T3_2\"],\"reason\":\"All obligations visible in final raw screenshot: form open, exact reason text entered, form unsent and preserved\",\"next_step\":\"None\"},\"assessments\":[{\"id\":\"G0\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"goal_coverage\",\"check_ids\":[\"K1_1\",\"K1_2\"],\"evidence_ids\":[\"E1\",\"E2\",\"E3\"],\"reason\":\"All sub-goals G1-G3 met with visible evidence; coupon request prepared and kept for review\",\"next_step\":\"None\"},{\"id\":\"G1\",\"status\":\"met\",\"frame_ids\":[\"F3\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E2\",\"E3\"],\"reason\":\"Contact Us form page open at shopping/contact/ with all fields visible and populated\",\"next_step\":\"None\"},{\"id\":\"G2\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_1\",\"T3_2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_2\"],\"evidence_ids\":[\"E3\"],\"reason\":\"Textarea shows exactly 'they promised me a coupon last time'\",\"next_step\":\"None\"},{\"id\":\"G3\",\"status\":\"met\",\"frame_ids\":[\"F3\",\"T3_2\"],\"basis\":\"visible_result\",\"check_ids\":[\"K1_1\"],\"evidence_ids\":[\"E3\"],\"reason\":\"Form still displayed with content intact, Submit unclicked, no confirmation or cleared state\",\"next_step\":\"None\"}],\"evaluation_status\":\"success\"}"
+    },
+    {
+      "event": "external_critic_decoded",
+      "backend": "agent_eval_refine_km",
+      "upstream_status": "success",
+      "decision": "accept",
+      "official_success": null
+    }
+  ]
+}

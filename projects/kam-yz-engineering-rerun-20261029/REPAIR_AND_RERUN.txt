@@ -1,0 +1,43 @@
+YZ 工程故障修复与重跑记录（2026-10-29）
+
+发布目录：/data/share/lizh639/kam-yz-engineering-rerun-20261029
+发布锁 SHA256：a1c1ccc686d33ee75f3e26f9e375293a473107d87df0c0f59395436cee682804
+本地源码：projects/KaM-stability-repair-20261029
+
+执行范围
+按“通过的不管”保留旧批次已通过的 6 题。故障筛选清单包含 32 个未通过且出现工程异常的任务，另接续 18 个尚未启动的任务，合计 50 题进入新队列。24 个故障旧尝试经 SIGINT 退出，环境清理由各 worker 的 finally 完成。6 个正常旧尝试继续运行。每题新尝试使用新的环境和输出目录，不复制旧 agent 上下文。旧结果、费用和未确认预留全部保留。
+
+本次修复
+1. GUI 终止答案归一化：支持与原答案严格等价的 JSON 对象、列表和标量表示，消除同一答案因包装不同被反复拒绝的问题；冲突答案仍拒绝。
+2. Critic 结构交接：缺失 answer_revision 时绑定当前请求已有的修订号；已有但错误的修订号仍由校验器拒绝。缺失冗余 evaluation_status 时从已有结构化 decision 推导，记录推导事件；明确矛盾仍拒绝。
+3. 换路证据引用：控制停滞分支允许引用当前最新执行证据 E 或当前控制回执 R，修正只接受 R 的误拒路径。
+4. 流式传输：EOF 时处理仍在缓冲区的最后一条 SSE 事件，支持末尾无空行的 DONE；仍严格要求 DONE、finish 和 usage，不把截断响应当成功。
+5. 诊断：补充 JSON 解析错误位置和安全的流协议错误原因，Critic 协议退出记录实际错误。
+6. Docker：请求超时提高到 1800 秒，创建结果核对窗口 7200 秒；只发起一次唯一名称创建，核对本身暂时超时可继续重试。已经退出的 worker 不自动重启，避免重复付费调用和 GUI 操作。
+
+同时部署此前完成的目标证据契约与转换调度修复：Planner 的换路契约绑定原任务目标和待补证据；Monitor 分开报告动作落实、假设检验、目标进展。普通 Planner 调用前补齐转换器语义轨迹，失败时明确使用原始证据降级。具体协议见源码目录 GOAL_CONTRACT_CHANGE.txt。
+
+验证
+服务器 Node 全套 144 项通过；服务器 Python 全套 207 项通过；实际 Web Docker 镜像内选取 80 项回归通过（与全套存在重叠，不能相加作为独立测试总数）。
+OSWorld 真实 CPU 虚拟机完成 reset、截图、三次原生桌面操作、官方评分调用和清理。WebArena 完成真实网站容器、浏览器初始化与官方评分器正反例检查。上述预检均未调用付费模型，两份环境 gate 对应同一发布锁。
+
+预算与并发
+累计实验总上限仍为 800 元，默认每题累计 8 元。用户分两次明确批准以下四题改为累计 16 元：
+osworld/suz/a5bbbcd5-b398-4c91-83d4-55e1e31bbb81
+webarena_verified/suz/782
+osworld/suz/4c26e3f3-3a14-4d86-b44a-d3cedebbb487
+webarena_verified/suz/127
+两次变更都在原共享记账库中进行，保留所有历史费用和预留。后两题由 budget_held 恢复为 pending，调度器重启时接管原有 24 个 worker PID，没有终止任务进程。
+新旧合计任务并发 30，OSWorld 与 WebArena 各最多 15，模型请求名额 30，环境同时初始化名额 2。活动任务数包含正在等待环境初始化的进程。
+
+启动后快照
+旧批次 14 题出分，其中 OSWorld 7 题出分、5 题通过；WebArena 7 题出分、1 题通过。
+新队列 24 个活动尝试、26 个待跑，另有 6 个旧任务继续运行；无 budget_held。已观察到 WebArena 492 的网站与 worker 容器进入 running，其他任务处于初始化或排队。新批次尚无评分，不能据此报告修复后的成功率。
+
+凭据
+receipts/rollout-plan.json：逐题故障筛选与旧结果保留依据。
+receipts/budget-change.json、budget-change-second.json：两次明确授权额度变更。
+receipts/runtime-regression.json、web-container-regression.json：服务器与容器回归结果。
+receipts/osworld.json、webarena_verified.json：真实环境预检 gate。
+receipts/status.json、latest-inspection.json：启动后的进度快照。
+receipts/release-lock.json：发布文件哈希；初始源码压缩包后另应用了已授权的两题额度配置支持，最终以此发布锁为准。

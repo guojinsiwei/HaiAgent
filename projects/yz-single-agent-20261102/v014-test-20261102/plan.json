@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "id": "android-no-effect",
+      "source": "androidworld-SystemBrightne-085421-16",
+      "kind": "feedback"
+    },
+    {
+      "id": "verified-wrong-product",
+      "source": "webarena_verified-376-016fe3-14",
+      "kind": "feedback"
+    }
+  ],
+  "physical_call_limit": 2,
+  "concurrency": 4,
+  "model": "original frozen glm-5.3-flash",
+  "output_tokens": 16384,
+  "reasoning": "original provider default",
+  "cold_history": "empty original first screenshot",
+  "feedback_history": "one actual archived transition, empty semantic memory; attributed archived executor history",
+  "memory_probe": "same actual screenshot/transition, use only primary semantic state; do not dispatch primary action or append it to history",
+  "gui_actions": 0,
+  "no_full_episodes": true,
+  "stop_on_unknown_billing": true,
+  "stop_after_two_protocol_failures": true,
+  "no_formal_results_modified": true,
+  "version": "single-semantic-0.1.4",
+  "scope": "fresh retest of two feedback slices after same-turn experience reference fix; no additional memory probes; combined v013+v014 at most8 calls"
+}

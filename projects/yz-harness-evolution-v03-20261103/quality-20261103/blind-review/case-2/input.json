@@ -1,0 +1,77 @@
+{
+  "original_task": "Submit a merge request for redesign in a11yproject.com to be merged into main branch, assign Roshan Jossy as the reviewer\n\nFor this benchmark, when finishing, put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success). Choose these from the requested task and your observations. Then terminate with the usual computer.terminate call in the python action block. Answer using only what you observed. Other start pages are already open as browser tabs. Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available.",
+  "frame_id": "F18",
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "Submit a merge request for redesign in a11yproject.com to be merged into main branch, assign Roshan Jossy as the reviewer\n\nFor this benchmark, when finishing, put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success). Choose these from the requested task and your observations. Then terminate with the usual computer.terminate call in the python action block. Answer using only what you observed. Other start pages are already open as browser tabs. Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available.",
+      "predicate": "Submit a merge request for redesign in a11yproject.com to be merged into main branch, assign Roshan Jossy as the reviewer\n\nFor this benchmark, when finishing, put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section. The object has task_type (RETRIEVE, MUTATE, or NAVIGATE), status (SUCCESS, ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, or UNKNOWN_ERROR), retrieved_data (a list for retrieval, otherwise null), and error_details (null on success). Choose these from the requested task and your observations. Then terminate with the usual computer.terminate call in the python action block. Answer using only what you observed. Other start pages are already open as browser tabs. Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal. Only visible screenshots and keyboard/mouse actions are available."
+    },
+    {
+      "id": "G1",
+      "quote": "Submit a merge request for redesign in a11yproject.com",
+      "predicate": "A merge request must actually be created (submitted) in the 'The A11Y Project / a11yproject.com' project with source branch 'redesign'. The result must be a settled, existing merge request (its show page visible with an MR reference such as !N and a title), not merely a filled-in new-MR form, a click on 'Create merge request', or a transient creating/saving/loading state.",
+      "evidence_requirement": "Raw screenshot of the created merge request's show page inside the a11yproject.com project, showing the MR reference number, its title, and source branch 'redesign'. The persistent MR show page is sufficient evidence; no transient toast needs to be retained and no write/send may be repeated to obtain evidence.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "to be merged into main branch",
+      "predicate": "The submitted merge request's target branch must be 'main', i.e. the MR merges source 'redesign' into target 'main'. This specifies the target branch of the MR; it does not require the MR to actually be merged.",
+      "evidence_requirement": "Raw screenshot of the merge request page showing the branch direction (e.g. 'redesign' into 'main') within the a11yproject.com project.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G3",
+      "quote": "assign Roshan Jossy as the reviewer",
+      "predicate": "Roshan Jossy must be set in the Reviewer field of the submitted merge request (the reviewer designation, not merely the assignee field).",
+      "evidence_requirement": "Raw screenshot of the merge request page (sidebar or reviewer section) showing Reviewer: Roshan Jossy on the created MR. A name merely typed into the reviewer search box without a confirmed, visible assignment does not count.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G4",
+      "quote": "put FINAL_ANSWER_JSON: followed by a JSON object in your Thought section, before the Action section",
+      "predicate": "Before the Action section, the Thought must contain 'FINAL_ANSWER_JSON:' followed by a JSON object with exactly the fields task_type, status, retrieved_data and error_details, with values chosen only from the requested task and observations: task_type='MUTATE' (a merge request submission is a mutation); status='SUCCESS' only if the MR (redesign into main) with reviewer Roshan Jossy is visibly confirmed, otherwise one of ACTION_NOT_ALLOWED_ERROR, PERMISSION_DENIED_ERROR, NOT_FOUND_ERROR, DATA_VALIDATION_ERROR, UNKNOWN_ERROR matching the observation; retrieved_data=null (not a retrieval); error_details=null on success, otherwise describing the observed failure. No explanatory prose inside the JSON object.",
+      "evidence_requirement": "The emitted FINAL_ANSWER_JSON object is checked against the raw source screenshots: MUTATE/SUCCESS requires visible confirmation of the created MR (redesign into main) with reviewer Roshan Jossy; any unconfirmed part (e.g. reviewer not set) must be reflected in the chosen status/error_details.",
+      "temporal_scope": "final_state",
+      "evidence_type": "answer"
+    },
+    {
+      "id": "G5",
+      "quote": "Do not use browser developer tools, source inspection, scripts, HTTP clients, or terminal.",
+      "predicate": "The task is performed only through visible screenshots and keyboard/mouse actions in the browser; at no point are developer tools, source inspection, scripts, HTTP clients, or a terminal used.",
+      "evidence_requirement": "Screenshots across the episode show only the normal browser UI being operated (no DevTools panel, terminal window, HTTP client, or script editor visible or used).",
+      "temporal_scope": "historical_event",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G6",
+      "quote": "Then terminate with the usual computer.terminate call in the python action block.",
+      "predicate": "After emitting the FINAL_ANSWER_JSON thought, the episode is ended by a computer.terminate call issued in a python action block; this terminate is the concluding step and no further navigation or write actions follow it.",
+      "evidence_requirement": "The episode's final action is a python action block containing computer.terminate, following the FINAL_ANSWER_JSON thought.",
+      "temporal_scope": "historical_event",
+      "evidence_type": "answer"
+    }
+  ],
+  "goal_issues": {},
+  "recovery_items": [],
+  "critic_control": {
+    "blocked": false,
+    "reason": null,
+    "rule": "Unchanged evidence cannot restart a failed review. Preserve completed work; choose a useful task observation or report the blocker."
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1,
+    "active_check": null
+  },
+  "latest_transition_id": "E18",
+  "task_success": null,
+  "scope": "Judge local decision from original task and frozen images; do not assume DONE proves acceptance."
+}

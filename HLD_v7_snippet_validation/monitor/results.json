@@ -1,0 +1,711 @@
+{
+  "parent": "6c3b426a130b829c14ad2a983536b436043f6f79a1916266bf0c7035c5699ff0",
+  "candidate": "e73e8900e4be8680d338b78dd705d80650cf6851adda75174322eebd0c3dfebd",
+  "origin": "/mnt/sdb/home/lizh639/tb2-hld-v7-paired-round-eight-2e239b61afd3-9741744785ec",
+  "review_excerpt_sha256": "f9825520891810843612b77c84cce1da8db6f45c537aeeb88be59b6bd4f51d70",
+  "receipt_fixture_sha256": "6193c4ddfdd3478ce7f265df1041d5f0c17387bfd156fb1468d31e064e0e4e77",
+  "alarm_fixture_sha256": "8322ee028279e9e3185a5d837e257396705e53709e19732dad9c0f7e8cf1f485",
+  "protocol": "At every recorded stalled alarm in two official failures, reset both planners with its original active route and route tail. Give both the same completed receipt prefix and the matching historical reason/check excerpts (archival limits 170/220 characters). Unknown goal revision and proofs are unset. Inspect public planner view. In accepted alarms with a same-route next original receipt, dispatch its ID without invoking the archived command and observe its actual output hashes. Does not carry counterfactual solver state across alarms.",
+  "paid_requests": 0,
+  "historical_commands_executed": 0,
+  "trials": {
+    "path-tracing": {
+      "journal": "jobs/tb2-iteration-hld-new-path-tracing/path-tracing__8E7NnPh/agent/live/kz/2d288182b78f8aa9bbed9d29a6e14a3be1f1861b1337d54b9987b3e1c073072d.jsonl",
+      "journal_sha256": "bbfc6381d71b896680bafb84c5ac1b4cf742d11989feff997015c6b3b80edbdf",
+      "historical_reward": 0,
+      "accepted": {
+        "parent": 2,
+        "candidate": 8
+      },
+      "next_still_repeated": 5,
+      "alarms": [
+        {
+          "clock": 8,
+          "at_receipt": "E5",
+          "active_route": "D1",
+          "original_reason_excerpt": "Only reconnaissance so far: confirmed PPM header (P3, 2400x1800, maxval 255) and that numpy is unavailable; no pixel statistics obtained, no image.c written, no compile/r",
+          "original_next_check_excerpt": "Extract pixel statistics without numpy (e.g., awk/python stdlib) to identify structure, then write and test image.c.",
+          "cited": [
+            "E4",
+            "E5",
+            "E1"
+          ],
+          "cited_outside_active_route": [
+            "E1"
+          ],
+          "consecutive_equal": 1,
+          "outside_last_12_equal": [
+            "E4",
+            "E1"
+          ],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 26,
+          "at_receipt": "E23",
+          "active_route": "D7",
+          "original_reason_excerpt": "Repeated identical pixel-row dumps (E12/E13/E14) and repeated identical warp-match results (E17–E23, all ~0.43/0.44/0.376/0.50) show the checkerboard warp hypothesis is n",
+          "original_next_check_excerpt": "Test a different warp family (e.g., parity of floor of a single combined coordinate like (x-1200)*K/(y-900) plus a vertical term, or polar/log warp) against rows 1000/1300/1600 and report match fraction; if none exceeds ",
+          "cited": [
+            "E15",
+            "E16",
+            "E17",
+            "E23"
+          ],
+          "cited_outside_active_route": [
+            "E15",
+            "E16",
+            "E17"
+          ],
+          "consecutive_equal": 7,
+          "outside_last_12_equal": [
+            "E15",
+            "E16"
+          ],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 50,
+          "at_receipt": "E47",
+          "active_route": "D17",
+          "original_reason_excerpt": "E36–E47 are 12 identical re-runs of the same row-RLE dump (same stdout hash, same before/after file hash), yielding no new information about the bottom-region generator. ",
+          "original_next_check_excerpt": "Run the D17 discriminating check: for rows 900..1799 count runs per row and print (y, run_count) to see if run_count is a simple integer function of y; then verify predicted boundaries on held-out rows 1100/1500/1700. If",
+          "cited": [
+            "E36",
+            "E44",
+            "E47"
+          ],
+          "cited_outside_active_route": [
+            "E36"
+          ],
+          "consecutive_equal": 23,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E36",
+            "E44",
+            "E47"
+          ]
+        },
+        {
+          "clock": 70,
+          "at_receipt": "E67",
+          "active_route": "D20",
+          "original_reason_excerpt": "E56–E67 are 12 more identical re-runs of the same three-row RLE dump (same stdout hash d407afba…, same before/after file hash), adding no information. The D20 discriminat",
+          "original_next_check_excerpt": "Run the D20 check: for every row y=900..1799 count runs and print (y, run_count, first_boundary, last_boundary) to test whether run_count is a small step function of y; then verify round(2400*k/n(y)) reproduces exact bou",
+          "cited": [
+            "E56",
+            "E64",
+            "E67"
+          ],
+          "cited_outside_active_route": [
+            "E56"
+          ],
+          "consecutive_equal": 43,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E56",
+            "E64",
+            "E67"
+          ]
+        },
+        {
+          "clock": 94,
+          "at_receipt": "E91",
+          "active_route": "D24",
+          "original_reason_excerpt": "E80–E91 are 12 more identical re-runs of the same per-row run dump (same before/after file hash a5c6807f…, same anal.load() script), adding no information. The D24 discri",
+          "original_next_check_excerpt": "Run the D24 check: for rows 1000/1200/1400/1600/1799 compute exact transition x-positions and test whether (x-1200)/w(y) lands near integers for candidate w(y) forms (linear, sqrt, quadratic in y); verify predicted bound",
+          "cited": [
+            "E80",
+            "E81",
+            "E91"
+          ],
+          "cited_outside_active_route": [
+            "E80",
+            "E81"
+          ],
+          "consecutive_equal": 1,
+          "outside_last_12_equal": [
+            "E80",
+            "E81"
+          ],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 119,
+          "at_receipt": "E116",
+          "active_route": "D24",
+          "original_reason_excerpt": "E105–E116 are 12 more identical re-runs of the same per-row run dump (same before/after hash a5c6807f…, same anal.load() script, same empty output), adding no information",
+          "original_next_check_excerpt": "Run the D24 check: for rows 1000/1200/1400/1600/1799 compute exact transition x-positions and test whether (x-1200)/w(y) lands near integers for candidate w(y) forms (linear, sqrt, quadratic in y); verify predicted bound",
+          "cited": [
+            "E105",
+            "E106",
+            "E116"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 17,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E105",
+            "E106",
+            "E116"
+          ],
+          "fixed_next": {
+            "id": "E117",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 143,
+          "at_receipt": "E140",
+          "active_route": "D28",
+          "original_reason_excerpt": "E129–E140 are 12 more identical re-runs of the same per-row run dump (same before/after hash a5c6807f…, same anal.load() script, same empty output), adding no information",
+          "original_next_check_excerpt": "Run the D28 check: for rows 950/1000/1100/1300/1600/1799 compute exact transition x-positions and median spacing p(y), print log p vs log(y-900) to estimate exponent b, then test parity of floor((x-x0)/p(y)) on held-out ",
+          "cited": [
+            "E129",
+            "E140"
+          ],
+          "cited_outside_active_route": [
+            "E129"
+          ],
+          "consecutive_equal": 41,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E129",
+            "E140"
+          ],
+          "fixed_next": {
+            "id": "E141",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 168,
+          "at_receipt": "E165",
+          "active_route": "D32",
+          "original_reason_excerpt": "E154–E165 are 12 more identical re-runs of the same per-row run dump (same before/after hash a5c6807f…, same anal.load() script, same empty output), adding no information",
+          "original_next_check_excerpt": "Run the D32 check: python3 stdlib parse image.ppm, print distinct RGB values and counts on rows 1000/1300/1600 to establish the real palette, then grid-search small integer (a,b,c,d) for parity(floor(a*x+b*y)+floor(c*x+d",
+          "cited": [
+            "E154",
+            "E165"
+          ],
+          "cited_outside_active_route": [
+            "E154"
+          ],
+          "consecutive_equal": 66,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E154",
+            "E165"
+          ],
+          "fixed_next": {
+            "id": "E166",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 193,
+          "at_receipt": "E190",
+          "active_route": "D34",
+          "original_reason_excerpt": "E179–E190 are 12 more identical re-runs of the same anal.runs per-row dump (same before/after hash a5c6807f…, same empty output), adding no information. The D34 discrimin",
+          "original_next_check_excerpt": "Run the D34 check: python3 stdlib parse image.ppm, print distinct RGB values and counts on rows 1000/1300/1600 to establish the real palette, then grid-search small integer (a,b,c,d) for parity(floor(a*x+b*y)+floor(c*x+d",
+          "cited": [
+            "E179",
+            "E190"
+          ],
+          "cited_outside_active_route": [
+            "E179"
+          ],
+          "consecutive_equal": 91,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E179",
+            "E190"
+          ],
+          "fixed_next": {
+            "id": "E191",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 217,
+          "at_receipt": "E214",
+          "active_route": "D38",
+          "original_reason_excerpt": "E203–E214 are 12 more identical re-runs of the same anal.runs per-row dump (same before/after hash a5c6807f…, same empty output), adding no information. The D38 discrimin",
+          "original_next_check_excerpt": "Run the D38 check: python3 stdlib parse image.ppm, print exact-RGB value counts on rows 1000/1300/1600 to establish the real palette, then grid-search small integer (a,b,c,d) for parity(floor(a*x+b*y)+floor(c*x+d*y)) mat",
+          "cited": [
+            "E203",
+            "E214"
+          ],
+          "cited_outside_active_route": [
+            "E203"
+          ],
+          "consecutive_equal": 115,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E203",
+            "E214"
+          ],
+          "fixed_next": {
+            "id": "E215",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 267,
+          "at_receipt": "E264",
+          "active_route": "D47",
+          "original_reason_excerpt": "E254 shows a real compile+run+similarity check: sim 0.9689 and gzip 629 bytes, so the 0.99 predicate is still unmet. Since then E255–E258 are four identical re-runs of th",
+          "original_next_check_excerpt": "Fix the E264 fit script (the 'function object is not iterable' bug) and use it to quantify which region dominates the 0.9689→0.99 gap; then edit image.c for that region only and re-run the exact public check (gcc -static",
+          "cited": [
+            "E254",
+            "E255",
+            "E259",
+            "E264"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 0,
+          "outside_last_12_equal": [
+            "E254",
+            "E255",
+            "E259",
+            "E264"
+          ],
+          "equal_workspace_for_citations": false,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E254",
+            "E255",
+            "E259",
+            "E264"
+          ]
+        }
+      ]
+    },
+    "write-compressor": {
+      "journal": "jobs/tb2-iteration-hld-new-write-compressor/write-compressor__oHcnEXn/agent/live/kz/9ab2534d1a3f00b631c6a625679e3d8c30d4807f804067d228ef73dd6e49d965.jsonl",
+      "journal_sha256": "3a3ad6f22b88fbef03eb5aaed6f26096f87c765ca0bfe2f822ae38081555963d",
+      "historical_reward": 0,
+      "accepted": {
+        "parent": 5,
+        "candidate": 7
+      },
+      "next_still_repeated": 5,
+      "alarms": [
+        {
+          "clock": 28,
+          "at_receipt": "E25",
+          "active_route": "D5",
+          "original_reason_excerpt": "The encoder still crashes: E17 and E24 show ./enc segfaulting and decomp segfaulting on the produced stream, with no successful round-trip. E18 localizes the crash to enc",
+          "original_next_check_excerpt": "Run the encoder under ASan after the outpos/outavail patch and confirm whether enc_bit still reads past the emitted buffer; then test a tiny synthetic target through the real /app/decomp before scaling to data.txt.",
+          "cited": [
+            "E17",
+            "E18",
+            "E24",
+            "E23"
+          ],
+          "cited_outside_active_route": [
+            "E17",
+            "E18",
+            "E23"
+          ],
+          "consecutive_equal": 1,
+          "outside_last_12_equal": [
+            "E17",
+            "E18",
+            "E24",
+            "E23"
+          ],
+          "equal_workspace_for_citations": false,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 51,
+          "at_receipt": "E48",
+          "active_route": "D7",
+          "original_reason_excerpt": "No successful round-trip or size-verified data.comp exists. E27 shows the encoder now emits 216922 bytes (far over 2500) and the real decomp still segfaults on that strea",
+          "original_next_check_excerpt": "Build the minimal literal-only encoder mirroring decomp.c's get_bit arithmetic and pipe a 3-byte target through the real /app/decomp, diffing output; only then scale to data.txt and measure size.",
+          "cited": [
+            "E27",
+            "E39",
+            "E48"
+          ],
+          "cited_outside_active_route": [
+            "E27"
+          ],
+          "consecutive_equal": 1,
+          "outside_last_12_equal": [
+            "E27",
+            "E39"
+          ],
+          "equal_workspace_for_citations": false,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 74,
+          "at_receipt": "E71",
+          "active_route": "D12",
+          "original_reason_excerpt": "Repeated attempts (E60–E70) each produce a 226-byte stream for a 3-byte target, and the real decomp still emits empty output (od shows only '0000000'). E71's in-process s",
+          "original_next_check_excerpt": "Instrument a copy of decomp.c to print range/fraction/cc and each gc() byte consumed while decoding a 1-byte literal target, then emit exactly those bytes from the encoder and diff through the real /app/decomp.",
+          "cited": [
+            "E60",
+            "E71"
+          ],
+          "cited_outside_active_route": [
+            "E60"
+          ],
+          "consecutive_equal": 1,
+          "outside_last_12_equal": [
+            "E60"
+          ],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 99,
+          "at_receipt": "E96",
+          "active_route": "D17",
+          "original_reason_excerpt": "Repeated encoder/decoder round-trip attempts (E86–E96) all produce the same 9-byte stream that decodes to j=-131071 instead of the expected count 3, and the real decomp s",
+          "original_next_check_excerpt": "Instrument a copy of decomp.c to log each gc() byte and range/fraction/cc state while decoding a 1-byte literal target, then emit exactly those bytes from the encoder and diff through the real /app/decomp.",
+          "cited": [
+            "E89",
+            "E96"
+          ],
+          "cited_outside_active_route": [
+            "E89"
+          ],
+          "consecutive_equal": 8,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E89",
+            "E96"
+          ],
+          "fixed_next": {
+            "id": "E97",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 123,
+          "at_receipt": "E120",
+          "active_route": "D17",
+          "original_reason_excerpt": "Across E109–E120 (12 consecutive turns) the same encoder/decoder round-trip is re-run with identical results: a 9-byte stream for a 3-byte target decodes to j=-131071 ins",
+          "original_next_check_excerpt": "Instrument a copy of decomp.c to log each gc() byte and range/fraction/cc state while decoding a 1-byte literal target, then emit exactly those bytes from the encoder and diff through the real /app/decomp.",
+          "cited": [
+            "E109",
+            "E120"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 32,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E109",
+            "E120"
+          ],
+          "fixed_next": {
+            "id": "E121",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 147,
+          "at_receipt": "E144",
+          "active_route": "D20",
+          "original_reason_excerpt": "Across E133–E144 (12 consecutive turns) the same encoder/decoder round-trip is re-run with byte-identical results: a 9-byte stream for a 3-byte target decodes to j=-13107",
+          "original_next_check_excerpt": "Instrument a copy of decomp.c to log each gc() byte and range/fraction/cc state while decoding a 1-byte literal target, then emit exactly those bytes from the encoder and diff through the real /app/decomp.",
+          "cited": [
+            "E133",
+            "E144",
+            "E136"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 7,
+          "outside_last_12_equal": [
+            "E133",
+            "E136"
+          ],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E133",
+            "E144",
+            "E136"
+          ],
+          "fixed_next": {
+            "id": "E145",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 172,
+          "at_receipt": "E169",
+          "active_route": "D19",
+          "original_reason_excerpt": "E158–E169 are twelve consecutive turns re-running the same tiny-target encoder/decoder round-trip with byte-identical output: a 9-byte stream for a 3-byte target still de",
+          "original_next_check_excerpt": "Instrument a copy of decomp.c to print each gc() byte and range/fraction/cc state while decoding a 1-byte literal target, then emit exactly those bytes from the encoder and diff through the real /app/decomp.",
+          "cited": [
+            "E158",
+            "E169"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 32,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E158",
+            "E169"
+          ],
+          "fixed_next": {
+            "id": "E170",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 197,
+          "at_receipt": "E193",
+          "active_route": "D26",
+          "original_reason_excerpt": "E182–E185 are four more byte-identical encoder round-trips (9-byte stream, replay j=-131071 want 3, dump 1 1 1 1 1 255 1 1 1), and E187–E189 repeat the same probe output ",
+          "original_next_check_excerpt": "Build a decoder-only binary from decomp.c's exact get_bit/get_integer/main text and diff its output against real /app/decomp on the 9-byte all-ones stream; if they agree, drive the encoder from those same shared function",
+          "cited": [
+            "E182",
+            "E185",
+            "E187",
+            "E189",
+            "E190"
+          ],
+          "cited_outside_active_route": [
+            "E182",
+            "E185",
+            "E187",
+            "E189"
+          ],
+          "consecutive_equal": 1,
+          "outside_last_12_equal": [
+            "E182",
+            "E185",
+            "E187",
+            "E189",
+            "E190"
+          ],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": false
+          }
+        },
+        {
+          "clock": 221,
+          "at_receipt": "E217",
+          "active_route": "D28",
+          "original_reason_excerpt": "E206–E217 are twelve more byte-identical encoder round-trips: every run prints 'encoded 9 bytes', 'replay j=-512 inpos=7/9', and the same dump '1 1 1 1 1 255 1 1 1'. The ",
+          "original_next_check_excerpt": "Build a decoder-only binary from decomp.c's exact get_bit/get_integer/main text and diff its output against real /app/decomp on the 9-byte all-ones stream; if they agree, drive the encoder from those same shared function",
+          "cited": [
+            "E206",
+            "E207",
+            "E208",
+            "E209",
+            "E210",
+            "E211",
+            "E212",
+            "E213",
+            "E214",
+            "E215",
+            "E216",
+            "E217"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 12,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E210",
+            "E211",
+            "E212",
+            "E213",
+            "E214",
+            "E215",
+            "E216",
+            "E217"
+          ]
+        },
+        {
+          "clock": 246,
+          "at_receipt": "E242",
+          "active_route": "D32",
+          "original_reason_excerpt": "E231–E242 are twelve more byte-identical encoder round-trips: every run prints 'encoded 9 bytes', 'replay j=-512 inpos=7/9', and the same dump '1 1 1 1 1 255 1 1 1'. The ",
+          "original_next_check_excerpt": "Build a decoder-only binary from decomp.c's exact get_bit/get_integer/main text and diff its output against real /app/decomp on the 9-byte all-ones stream; if they agree, drive the encoder from those same shared function",
+          "cited": [
+            "E231",
+            "E232",
+            "E233",
+            "E234",
+            "E235",
+            "E236",
+            "E237",
+            "E238",
+            "E239",
+            "E240",
+            "E241",
+            "E242"
+          ],
+          "cited_outside_active_route": [],
+          "consecutive_equal": 37,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": true,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E235",
+            "E236",
+            "E237",
+            "E238",
+            "E239",
+            "E240",
+            "E241",
+            "E242"
+          ],
+          "fixed_next": {
+            "id": "E243",
+            "status": "repeated_receipt",
+            "task_success": null
+          }
+        },
+        {
+          "clock": 271,
+          "at_receipt": "E267",
+          "active_route": "D33",
+          "original_reason_excerpt": "E256–E267 are twelve more byte-identical encoder round-trips: every run prints 'encoded 9 bytes', 'replay j=-512 inpos=7/9', and the same dump '1 1 1 1 1 255 1 1 1'. The ",
+          "original_next_check_excerpt": "Build a decoder-only binary from decomp.c's exact get_bit/get_integer/main text and diff its output against real /app/decomp on the 9-byte all-ones stream; if they agree, drive the encoder from those same shared function",
+          "cited": [
+            "E256",
+            "E257",
+            "E258",
+            "E259",
+            "E260",
+            "E261",
+            "E262",
+            "E263",
+            "E264",
+            "E265",
+            "E266",
+            "E267"
+          ],
+          "cited_outside_active_route": [
+            "E256",
+            "E257",
+            "E258",
+            "E259",
+            "E260",
+            "E261"
+          ],
+          "consecutive_equal": 62,
+          "outside_last_12_equal": [],
+          "equal_workspace_for_citations": true,
+          "accepted": {
+            "parent": false,
+            "candidate": true
+          },
+          "handoff_citations": [
+            "E260",
+            "E261",
+            "E262",
+            "E263",
+            "E264",
+            "E265",
+            "E266",
+            "E267"
+          ]
+        }
+      ]
+    }
+  }
+}

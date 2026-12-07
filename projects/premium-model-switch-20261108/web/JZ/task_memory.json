@@ -1,0 +1,674 @@
+{
+  "arm": "task_memory",
+  "features": {
+    "exploration": true,
+    "local_memory": true,
+    "task_memory": true,
+    "workflow_evolution": false
+  },
+  "model": "kimi-k3",
+  "reasoning_effort": "low",
+  "allow_live": false,
+  "limits": {
+    "max_steps": 30,
+    "max_requests": 180,
+    "max_seconds": 1800
+  },
+  "graph": {
+    "entry": "solve",
+    "max_visits": 32,
+    "nodes": [
+      {
+        "id": "solve",
+        "role": "solver",
+        "when": "always",
+        "next": null
+      }
+    ]
+  },
+  "validation_tasks": [
+    {
+      "task_id": "webarena-lite-68",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-41",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-17",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-120",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-113",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-140",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-106",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-66",
+      "split": "development"
+    },
+    {
+      "task_id": "webarena-lite-135",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-42",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-80",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-152",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-110",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-47",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-31",
+      "split": "validation"
+    },
+    {
+      "task_id": "webarena-lite-22",
+      "split": "validation"
+    }
+  ],
+  "design": "solver_seed_v1",
+  "task_manifest": [
+    {
+      "task_id": "webarena-lite-48",
+      "split": "train",
+      "instance_sha256": "f1d826ecc15b6a475a22e8fe96766569a43794d7b104aedbbe6ff91a8941996e",
+      "task_sha256": "227b568d820dda588d3bd8ec583c30f3b9d6381e0be435898d198d910ffad972"
+    },
+    {
+      "task_id": "webarena-lite-40",
+      "split": "train",
+      "instance_sha256": "a152e831c2a52aac6034f7dbc95f93579d886867e2de8cb532aec42e1cc0e4b2",
+      "task_sha256": "7ecca45390ec174ad30f68db9014c78776bf1b081de9392ea3f8443be0a5d59d"
+    },
+    {
+      "task_id": "webarena-lite-82",
+      "split": "train",
+      "instance_sha256": "25f1093f823970e86acd3a8d5898211c1a0ee3d01c0b7e61f539a2a78e8ba7da",
+      "task_sha256": "83c116bf84029bf54f459a0f2a05dcde4407d1fcc90c507b3c560ce555f92dcd"
+    },
+    {
+      "task_id": "webarena-lite-4",
+      "split": "train",
+      "instance_sha256": "38f117ede42801a8ff40906e28d535f89278040aaa77f149130ed7bd19e9fbb1",
+      "task_sha256": "c29f83dee8a9b63f0fe4bee791bb12e2656a55a900ed22064ea6643dc967bb47"
+    },
+    {
+      "task_id": "webarena-lite-13",
+      "split": "train",
+      "instance_sha256": "a4538d814575cc9e017ea127f2c7ffc7f4a740ff2b60e201043e3ec9b3fcd708",
+      "task_sha256": "b21e1e72f0dc546ef6d8c77dde59c3b4aa07481d7699837d18d43f347ee3181a"
+    },
+    {
+      "task_id": "webarena-lite-125",
+      "split": "train",
+      "instance_sha256": "f5b4fad2ea3ccdb3a43f6a29feace48d72c54c1523ecb756cb8fa7f7f1bfa148",
+      "task_sha256": "d6662111c87c3e2201bc7b04ec09fa9a9c6362561232c968410cd0c6435718f9"
+    },
+    {
+      "task_id": "webarena-lite-33",
+      "split": "train",
+      "instance_sha256": "39daee552e5b1983f7ab2be3c6db4c213723e04ac5f19e09278cd0be2e4f921d",
+      "task_sha256": "1be664e05ce4cfef3f799b81b57588b940e6bdf0bbacdada8f3187f3c8c13edd"
+    },
+    {
+      "task_id": "webarena-lite-56",
+      "split": "train",
+      "instance_sha256": "d531d0204c34538b1a37f0af5ee29f32b918f81cded440904ac2ba3feb08bef7",
+      "task_sha256": "b69710db20b6dcd31af634cfedc49a258156a0c732c281c6eb5d06637cce0709"
+    },
+    {
+      "task_id": "webarena-lite-74",
+      "split": "train",
+      "instance_sha256": "ccf75f6198e4343dd15caa2477e0f8157459db95f6f2a7e61c0167697435ebfe",
+      "task_sha256": "138c3a02d4855c481dc8eb1ecba7771545a363636c3a4586b9e8a05577ea4d2b"
+    },
+    {
+      "task_id": "webarena-lite-154",
+      "split": "train",
+      "instance_sha256": "bef3053923d774ed8ad64cc06572f79f4eec7a8569d834b295cb5440f4c51037",
+      "task_sha256": "195cea9770a418404fab83e5171374c4607b43c1d9d9aa09fedf751b9ab3b268"
+    },
+    {
+      "task_id": "webarena-lite-136",
+      "split": "train",
+      "instance_sha256": "3a98da2c1589752efff3c42692461ed28d3cefb3f7cab5b1d8253b559998c763",
+      "task_sha256": "a15ea7973b36ecb145018e09227eb74f02d964131496376cd4a9a6fba56683f1"
+    },
+    {
+      "task_id": "webarena-lite-129",
+      "split": "train",
+      "instance_sha256": "2c7cea65b861ff5fcc53e5d553c2becf6a2c6ff30fac8ea101b115be528e452d",
+      "task_sha256": "5d05263eb71223c31ab5ae1f9b09eb7213f93d21960ea3a8e2b0d22215a62533"
+    },
+    {
+      "task_id": "webarena-lite-107",
+      "split": "train",
+      "instance_sha256": "98641d0b9f9898338188a2fb90e06347c5a7fc19c60122d2023100fb8c313c38",
+      "task_sha256": "34f7a4704232a7c8db53cda1daa1da6c54c1eaa5e17570e925cad2dcb6980dad"
+    },
+    {
+      "task_id": "webarena-lite-26",
+      "split": "train",
+      "instance_sha256": "3321b190395d818791c0b3bcc5cf40d929c34c06419d0c2c0417736734865816",
+      "task_sha256": "fe936e54c3d91bf3cbd703d427206dd9e0590f8ec017f3458b6ff9f9524ad94a"
+    },
+    {
+      "task_id": "webarena-lite-8",
+      "split": "train",
+      "instance_sha256": "a560025d0b012eb16f0adaa49997d20a0e2eb00337321ada967c7b8724f2eb57",
+      "task_sha256": "d710980ec1682d43cc8fc0794bbcda0d1c480c5c9caabaa98b2d3a878ee8bbb9"
+    },
+    {
+      "task_id": "webarena-lite-93",
+      "split": "train",
+      "instance_sha256": "2690c96abfb3f03e2c3443a04ee41175fc07519030e59fbc0bfcfdb4ead0226d",
+      "task_sha256": "df7b5dd70fcdf64e70a6f9685d31d6a1dd4145ee1a00df5fade6b1e1e20ce0ed"
+    },
+    {
+      "task_id": "webarena-lite-149",
+      "split": "train",
+      "instance_sha256": "103d4f0aa6fa3217b9142deec1ff58082d97c01b449cd06fd512067eefb231f7",
+      "task_sha256": "1d07300ae2a4594a09cf1c391238d0900c095c81978829bcd22d6b3923981795"
+    },
+    {
+      "task_id": "webarena-lite-46",
+      "split": "train",
+      "instance_sha256": "02ae4b4355fabff588546f7e59f79442425ed770eb2651599a299f0a8e15c994",
+      "task_sha256": "c34519c9a893311d125d98136755cb5b0164a258265d658021b53eace0cd4ada"
+    },
+    {
+      "task_id": "webarena-lite-115",
+      "split": "train",
+      "instance_sha256": "eeb702ac55c84d61d01d7b5fd1eb5ba1f8d6fa381c6300593633768cf27fdd5e",
+      "task_sha256": "3a2389f94dc31f7c0ab2229457de89a6e6e3552ebc28483791ca5fb648f3a62b"
+    },
+    {
+      "task_id": "webarena-lite-151",
+      "split": "train",
+      "instance_sha256": "f0a0a4d97c25be5ca60880f282cc26bc9ea00849e40be088d8fe97a4317d3dc3",
+      "task_sha256": "63be6c08743c66f1bf18a09fbd855418942e68febbd076142e5defd8ed09c2ff"
+    },
+    {
+      "task_id": "webarena-lite-65",
+      "split": "train",
+      "instance_sha256": "1436d5d3882dd67cea082bfe6d4047ab4494d045d0fd34e5b6b943fa15f73bbc",
+      "task_sha256": "5571bef6cbe47832becbb4a937516edcbd56f294584567e042a5ce83ab154f6f"
+    },
+    {
+      "task_id": "webarena-lite-117",
+      "split": "train",
+      "instance_sha256": "a207086bd948293f935b51376122b1870e1844c1307500d64c6e1f23eb6b2944",
+      "task_sha256": "9a05212a4d71737b415e852a37f5fb71b99bdc39cbbd5299d3eb7ba19f0df504"
+    },
+    {
+      "task_id": "webarena-lite-114",
+      "split": "train",
+      "instance_sha256": "00d810fe5261689fccff0296b5533176cec3096a26de6b2d9ce50bbeeba8de4b",
+      "task_sha256": "c1bcb06c9262ac31434e7194679ce0aa8d3445a4d82d2efed979cfaa4f5e5563"
+    },
+    {
+      "task_id": "webarena-lite-131",
+      "split": "train",
+      "instance_sha256": "81a4947273eb1cfc010744899f8b5c4912f2cb0af079c612b2b4d5af54e65131",
+      "task_sha256": "29c4c96c2b8ee6dcf8290477202086318d195b9ad09f2eb2f4dade838145291f"
+    },
+    {
+      "task_id": "webarena-lite-141",
+      "split": "train",
+      "instance_sha256": "92efeef421b53e3121fc77769a8c37dfeba9e2971f572ecc253556226199c944",
+      "task_sha256": "c3ef86b02f14708a9c8e4b8ec918d7f0cbff2fdabf7a989eee975f72070afc8e"
+    },
+    {
+      "task_id": "webarena-lite-29",
+      "split": "train",
+      "instance_sha256": "868f7e73cd5a09d1cec56170fbd12b6240c2c59b265bd7f19cd7077956baa6b3",
+      "task_sha256": "d5715b04fc4baf075554659f324acd2da4fac66f3acc162a5a8d31588b2fb0eb"
+    },
+    {
+      "task_id": "webarena-lite-162",
+      "split": "train",
+      "instance_sha256": "e47bfbfc678e5949afda8e249cea0d597a7660003a167fbf87d4e615dbcf139d",
+      "task_sha256": "b9c8e41bd172d90ad462e72f2ebae06bb59b77aaea65f4e25d332a36636bdcb5"
+    },
+    {
+      "task_id": "webarena-lite-153",
+      "split": "train",
+      "instance_sha256": "a05a2711900547713bca41b605a18b3394ee690ef9b98ff9d1c069d319be8222",
+      "task_sha256": "4778f35d7786630c3e36e720cba7091e7c2c7c1ccdc0f77dcaf0c142c6becde3"
+    },
+    {
+      "task_id": "webarena-lite-89",
+      "split": "train",
+      "instance_sha256": "1d6b1074147d460b3232763a9bfb1dcfa9362ba0b1903cab583eeb44799aa07b",
+      "task_sha256": "d98365b1223dbc3777916c72704bb27a308079f4c984bd65ce724197023d8455"
+    },
+    {
+      "task_id": "webarena-lite-109",
+      "split": "train",
+      "instance_sha256": "0001ce9a42d0cd069ed9064eefb44ec1c07d12f12a18e3ebbd5239ff485bf487",
+      "task_sha256": "d3c6ec290f3edec2499836fad9bbaeb81b720bc5d797c60a47b0812bfd92c22e"
+    },
+    {
+      "task_id": "webarena-lite-138",
+      "split": "train",
+      "instance_sha256": "31cec20fb7d871bb6005f1ac004a5378d484ff369de28d6fe2904eca0898528e",
+      "task_sha256": "20bac46bf1b3e3b8c4b75f12da39c86b81415ef7b3770a0823e5e720ce825027"
+    },
+    {
+      "task_id": "webarena-lite-88",
+      "split": "train",
+      "instance_sha256": "a2fff7740203ddd510c905b48d7c0e9f389c078068c536f2599c00a65c75e9a0",
+      "task_sha256": "76e47c589aae9ce214203572c125c725cbbe77d01de951ec749ee7c778661bc2"
+    },
+    {
+      "task_id": "webarena-lite-150",
+      "split": "train",
+      "instance_sha256": "5e0c083560f26a7beb14831ee42e0b96e6b79060cdebae94e28af33ebfe48291",
+      "task_sha256": "6f84bc09611f18a4fa67ab39b3b544d3cc0f6537e862376df2c53e9396e07d87"
+    },
+    {
+      "task_id": "webarena-lite-77",
+      "split": "train",
+      "instance_sha256": "b518aad11c4ad70774d526f22dfdfe6d8f38a8787b3e73d48bb18b2a86ed952d",
+      "task_sha256": "356b144675d487e80265c1a2866dee0fbdba6def1d65666e1d92bbac466f4952"
+    },
+    {
+      "task_id": "webarena-lite-72",
+      "split": "train",
+      "instance_sha256": "1c37a0533aaa66dbe6ae0767c1a73dcc635b0b0ff1b0fb412f651fba59932e5e",
+      "task_sha256": "8d06f6a9105f1a77c8fd07463e9e9e2e7667ae16e882d0c4532118bcc9ae8288"
+    },
+    {
+      "task_id": "webarena-lite-123",
+      "split": "train",
+      "instance_sha256": "3d83a8745bfb1df6dd01a96eb0e85c2439e2e4694c6cf07d56f05d4938aefcf1",
+      "task_sha256": "8154b3ba3c8e225d09366269dac51555a79674436c608390623c777f3868af81"
+    },
+    {
+      "task_id": "webarena-lite-94",
+      "split": "train",
+      "instance_sha256": "4f0b1731c718bbcf0fe094c200c587840a545372c3d80ece16dbe346135ee394",
+      "task_sha256": "ccc7dc2a2eabfb2f8c71c2eb3072016b45444e72100f6665e58047ca743bab0f"
+    },
+    {
+      "task_id": "webarena-lite-160",
+      "split": "train",
+      "instance_sha256": "9899e0588bb05a763ac39b66a401696cc0ffa8f624623b98d5aefb206003d0a1",
+      "task_sha256": "29c52f8d232b3616f25c1a03a91da1410f4f6b46f189b02e500b9119cdcbc4ef"
+    },
+    {
+      "task_id": "webarena-lite-95",
+      "split": "train",
+      "instance_sha256": "66ac90859be7b2437aa717fcdfc019af13c6e0fc5b8b2c27c47d45b9f97fd783",
+      "task_sha256": "81b5d094a4a9e7c0eae48c384f74080467770873089b68acc52ca051449ced32"
+    },
+    {
+      "task_id": "webarena-lite-104",
+      "split": "train",
+      "instance_sha256": "3be9f273d63a7183a1b5d1b89080f4f8f9baebfdf164adce60d2ba04fd168345",
+      "task_sha256": "833913f61469a5fe177d69bdfdc0155148c743635c2f465beb91283da49c9f9f"
+    },
+    {
+      "task_id": "webarena-lite-101",
+      "split": "train",
+      "instance_sha256": "7386f0825b919b1860d172f9d9a6b4756d8605dc9ffdd0f1b337f182bef198f4",
+      "task_sha256": "61c40610f1c6ea6c8ddc9fac5d95d654d3dad1b879b3683d5125b93226a0daef"
+    },
+    {
+      "task_id": "webarena-lite-148",
+      "split": "train",
+      "instance_sha256": "c2198874d67a89242adbf342077e58f59f503566785553d92daf2fb302076503",
+      "task_sha256": "51890b8c0150bc402cd466dec06a21048e4312e63a9ad0a3ce4ed23f291c85af"
+    },
+    {
+      "task_id": "webarena-lite-59",
+      "split": "train",
+      "instance_sha256": "b8639f909fe13d3a75a1ee03bb94f7631e2614487a246186fbaf53ffd773d628",
+      "task_sha256": "0a06fba220be2d6d3f081ef96a8ac5685fd7932d5c702f166e3a61e14e14bec2"
+    },
+    {
+      "task_id": "webarena-lite-133",
+      "split": "train",
+      "instance_sha256": "88c8ab0908b57ecee98285d2b7c03bc1f7395581418f078c889b663772ae7a52",
+      "task_sha256": "d620b4db0d1361fb2a93fc248e08e94849c8de4ee2579566ed0c89531b0b24d4"
+    },
+    {
+      "task_id": "webarena-lite-30",
+      "split": "train",
+      "instance_sha256": "52f3b9428edae93a323078f2d143364a01bcb3929d07ca73d9a9411c608f6552",
+      "task_sha256": "2c435a3e6bbe90c5439cd4c041d66a72b027339d1538098f9658e0c73c68bca2"
+    },
+    {
+      "task_id": "webarena-lite-139",
+      "split": "train",
+      "instance_sha256": "b03e99566f70c13da787095c6747e0861ebf821a29bb445ad7764c9a55c562ee",
+      "task_sha256": "ef2e0088eed891af57062f7a0cb496b2eb226da514b955d7409da5d457ee9b7e"
+    },
+    {
+      "task_id": "webarena-lite-36",
+      "split": "train",
+      "instance_sha256": "32779a15ab659efe05dd198340aa7750e20303af4c9019a250cd9fe7e77b4b60",
+      "task_sha256": "d04beadce3b317db91635e4e3c58cd64b36860b20b913c7d9eb108cb44e7bb92"
+    },
+    {
+      "task_id": "webarena-lite-54",
+      "split": "train",
+      "instance_sha256": "cfeb81e61b5fcdec1656eb92ce081fd305923c3ba82ae3aca19991bb2828e227",
+      "task_sha256": "56ba0a061924d09ae52f75d203d4f345255dbcc6cc9cae3671994e8e4d7f09a4"
+    },
+    {
+      "task_id": "webarena-lite-68",
+      "split": "development",
+      "instance_sha256": "8d0a7c6a285babb00be988828c71eedd523bb55d8db1ac1f1a52671331134519",
+      "task_sha256": "60e18db3661b280c186ce32f57cb1724cec6810d4d19559bd830f5832b5670ec"
+    },
+    {
+      "task_id": "webarena-lite-41",
+      "split": "development",
+      "instance_sha256": "e6b75dea3f45b093b2328f5d94bd86ab20d1929219e794c3e614b0ceff8ce9dd",
+      "task_sha256": "b9772412205f8a7adf6c5409d608991ae37e3d91f2e2ea321470457acc77ad16"
+    },
+    {
+      "task_id": "webarena-lite-17",
+      "split": "development",
+      "instance_sha256": "72479d071fc0d458dd33a41dc274dcdcbadc0256993dbebb5fe70d68c246e581",
+      "task_sha256": "9cbfcc61014e5074ead094bc1795f51bed2e94329849aff73f41f93ae4680206"
+    },
+    {
+      "task_id": "webarena-lite-120",
+      "split": "development",
+      "instance_sha256": "d918782519c21c603ecdfcd259c279e5c9fb86bbb413966b06a60b7e7c9773ab",
+      "task_sha256": "27e2236461f5f05830401b8df19e2c1d8d4f81b0bf779c5150edc68f419a6f07"
+    },
+    {
+      "task_id": "webarena-lite-113",
+      "split": "development",
+      "instance_sha256": "fbda299556089164b02108de93c9dd078b880c585dfe7f3558adc97b2569682e",
+      "task_sha256": "ce8ea2149e5338b640081d33d5bc884013bba4e1e89349c46445c175170d2cc6"
+    },
+    {
+      "task_id": "webarena-lite-140",
+      "split": "development",
+      "instance_sha256": "0d6be160fd5032377c79f0df67e6db59c1c2ff6ebaee76ae177b51f83237e748",
+      "task_sha256": "0e9e767b2b02e9dc01de4b3b0e912448bab87e4821dfc4f8e8cd55a0a3c6cfe5"
+    },
+    {
+      "task_id": "webarena-lite-106",
+      "split": "development",
+      "instance_sha256": "dfd5578d40463855e7e5f33cefb3cb37a0f2faa31474719c4256ebfed8d5e695",
+      "task_sha256": "ff099d90fdeb3e93e75ef2612847ac651a632dcf0a2fe31fcd51d6a6be5d9f0b"
+    },
+    {
+      "task_id": "webarena-lite-66",
+      "split": "development",
+      "instance_sha256": "2fc5e791aa67dfbc1cf2601e34e618797b169bdf2f6f4a7dac8d6df30fd3bf20",
+      "task_sha256": "1e8db857fb1ec80d51eb07944e11376054846ed0e8547180b191af166cf4c10d"
+    },
+    {
+      "task_id": "webarena-lite-135",
+      "split": "validation",
+      "instance_sha256": "c6b76b8b68290d0b952d4f152aaf543df10a05d357ab66ff87a3d77be517b07b",
+      "task_sha256": "6ef7212efda011eeb59dca5ba14640acd510a7e260b9b659cf93b4567f764a13"
+    },
+    {
+      "task_id": "webarena-lite-42",
+      "split": "validation",
+      "instance_sha256": "9aa3aacec97120a42ec2a834344f43be238ffc0be72b619ce911fc630db49dab",
+      "task_sha256": "117a1292db9f91d4244ddb7aac955a2fe87b094fb683a8337954db7e552ada2c"
+    },
+    {
+      "task_id": "webarena-lite-80",
+      "split": "validation",
+      "instance_sha256": "044a66e446a3cc00214584deb2ddf764504b40c55b190184ef530974dfd1a6db",
+      "task_sha256": "f8f8aa3cf03f1be9386c196c7cdfa92d5c09fc72156af5d47f0a60392d2c9c0e"
+    },
+    {
+      "task_id": "webarena-lite-152",
+      "split": "validation",
+      "instance_sha256": "bb72bd1b434e4d3a676fe44e09850a8001319ba63281e315937a1707c382a140",
+      "task_sha256": "6a7a73a6ab369737e0586dbb2d4741efa0127d8525eb2c486dec068f932c94ac"
+    },
+    {
+      "task_id": "webarena-lite-110",
+      "split": "validation",
+      "instance_sha256": "99330456c5a9b95c4e187f66f158082b739eb50eb68314a577c370f4bd04ad13",
+      "task_sha256": "eceead323f690a2abe3db11ebc365abffbef05715d20caeb774ffe5cc56cfa38"
+    },
+    {
+      "task_id": "webarena-lite-47",
+      "split": "validation",
+      "instance_sha256": "48931a1f43e3d9683b31dc266c9e119a994bdc6e19cddbee2ddc1f4c11f36894",
+      "task_sha256": "8ba2a0fe807fc8d68f064b57d490b060e7ec68a4ef56985330f2176fb294c873"
+    },
+    {
+      "task_id": "webarena-lite-31",
+      "split": "validation",
+      "instance_sha256": "98e9b753c0fcad3ab8f1c94ef7663b7a316ebd10d48db2d0191449c6b342b9c1",
+      "task_sha256": "9257d5b94eff5c0e3174417180bdf6dd910478511e43ff37656bef91f93f4e68"
+    },
+    {
+      "task_id": "webarena-lite-22",
+      "split": "validation",
+      "instance_sha256": "2dd7a6be586c8cb04e34ca39974f58b37844208ffa70a67ec7f465e24647e781",
+      "task_sha256": "edb811e19cea7b31518baef1c83b8c20e108f033dfa91e44811904643db06afc"
+    },
+    {
+      "task_id": "webarena-lite-5",
+      "split": "heldout",
+      "instance_sha256": "8263d4f543a0f8958c90a344ed94923ef5f55595bcb01f0ec6597f56ef6c3b52",
+      "task_sha256": "89a1d07297d1a6a94059f1a8b14c6c389445d3bb85c20eb8b1a2161106d4c984"
+    },
+    {
+      "task_id": "webarena-lite-21",
+      "split": "heldout",
+      "instance_sha256": "7ffbb6e684a39df7f350ad9ac43a22061c12d6ff4053822f4dcb4a4ec7fa952d",
+      "task_sha256": "90efe6b4be21cf354027f9ee1728a8544a8406fef1c5cbb80bf1da7d5d58c2e5"
+    },
+    {
+      "task_id": "webarena-lite-27",
+      "split": "heldout",
+      "instance_sha256": "63f63eb9a72fe4334d15ec6775b6984cf32cf4bcc2860d097de296dbf5c18992",
+      "task_sha256": "bca9662f96dad0da66ef63b0388a8986eb8e6e88d93f23b15b4840b06f648e96"
+    },
+    {
+      "task_id": "webarena-lite-108",
+      "split": "heldout",
+      "instance_sha256": "69bd83106cf02d4f26787906af8e6da537ee9c21e7d5d586f60ccca6c51489ca",
+      "task_sha256": "9e06653037e935ced33e79f88a1ed2a1f0ba23e4fb01ea70fe677470f608c9a8"
+    },
+    {
+      "task_id": "webarena-lite-2",
+      "split": "heldout",
+      "instance_sha256": "b7a8b09fab3dbb9a4b30cece9da77c4cbb6e939396058047d57fee6e779d3d99",
+      "task_sha256": "70cc683f770e8e5c96122c47849ad288717e0efe0c6d63176e56f2c528c1405d"
+    },
+    {
+      "task_id": "webarena-lite-121",
+      "split": "heldout",
+      "instance_sha256": "cb16e9677e900cc3afb69a074ab3daf22c743d67d0b45c9705a6a2885c8a1662",
+      "task_sha256": "4557f04f1755847706e001e768712f6a7ca7e5f2086f6e58456baa2ed1f44dc8"
+    },
+    {
+      "task_id": "webarena-lite-118",
+      "split": "heldout",
+      "instance_sha256": "e87dddffcb152008ab4e9cd8ede2473081d705d49cd0cf79de21ac9a511507df",
+      "task_sha256": "8939a1a6f4762171418650fdb4a2bb130ae1fe4a67f899b925f3bdc296442852"
+    },
+    {
+      "task_id": "webarena-lite-10",
+      "split": "heldout",
+      "instance_sha256": "860d149b9820fbcd571af00ff99c7b58ec30b75ec071d52af907a5c6be95822c",
+      "task_sha256": "92b021a9c8a91c354490551dec29fcd17698b51b6b6bbbb6b59a6e59974d08ab"
+    },
+    {
+      "task_id": "webarena-lite-79",
+      "split": "heldout",
+      "instance_sha256": "98491b2f9f164188f0999159670a74a1685bb94d382d650afd82e255164a5e5b",
+      "task_sha256": "29d775faff6d5908a23b04180228c748f4b20552b1d3f7d7297cf8ab4e36eed1"
+    },
+    {
+      "task_id": "webarena-lite-37",
+      "split": "heldout",
+      "instance_sha256": "568d120f2707506ef0eaed1904a2601acd55813922cd4b182d470e7ffffc6961",
+      "task_sha256": "e81da58e68df6d8509d740038d3908ff86ebda78ee2716b023879b6d0b742716"
+    },
+    {
+      "task_id": "webarena-lite-145",
+      "split": "heldout",
+      "instance_sha256": "a4bc601202780c2e5987809dac6769b26068087f49a52f5dd2e6adda74d7eee3",
+      "task_sha256": "5a1745d68aec9a2d24ba79a205979e726007e0419e8895aaf9ee46bfe4de2fb3"
+    },
+    {
+      "task_id": "webarena-lite-70",
+      "split": "heldout",
+      "instance_sha256": "e8efa0107264c776ed480b97aad7f75ce318708d3bfa85f04c7f6deb60c441b5",
+      "task_sha256": "a2516695c8dbab05173600d04a06173c63a1efa66adf32d2235109b3cfdd7050"
+    },
+    {
+      "task_id": "webarena-lite-76",
+      "split": "heldout",
+      "instance_sha256": "96755fd004b47b6c25e91b7e9e79216a9582563e6439a473528dc2b636465203",
+      "task_sha256": "b8698a75c53004a2e067a325c7c913779c27254fc05129f4fb58620f832e3c11"
+    },
+    {
+      "task_id": "webarena-lite-28",
+      "split": "heldout",
+      "instance_sha256": "037e0ae4e3add85e995aca7479bac0d229397a6d549b128847304e2edeeb6854",
+      "task_sha256": "886b9e8a96903d6328e96bc35e39aa0b828619b42138aa6122377839f591e31c"
+    },
+    {
+      "task_id": "webarena-lite-137",
+      "split": "heldout",
+      "instance_sha256": "de5a546e04a0c4c7c3406497acd7320ff805de08d44338621d3607d3cb60451b",
+      "task_sha256": "d5e5bd8464ceef1c699f94e53ed20a39f32b5c72c357df8dd810bfc448e4756e"
+    },
+    {
+      "task_id": "webarena-lite-50",
+      "split": "heldout",
+      "instance_sha256": "54ada91db7697e292ed5b8c3ae7007642c4c4a7d723d63503b9973f99e10d079",
+      "task_sha256": "f481c8cc49f450d36134828d51e8765065565516f39295a37d59e0049d16b20c"
+    },
+    {
+      "task_id": "webarena-lite-51",
+      "split": "heldout",
+      "instance_sha256": "8222b0d6a2b4ac86f4f74045f0240cc4bfcebc2fd6c2e560a8697e6eceb6d8e3",
+      "task_sha256": "75416e0dc554d3143ff7df90d060868460e75f1e17b6ef8425a1469ef223b8e6"
+    },
+    {
+      "task_id": "webarena-lite-58",
+      "split": "heldout",
+      "instance_sha256": "2758c6ef790ceff997dc31fd184e55d1a93959c632765a0edeab794eefa3b03d",
+      "task_sha256": "af6b7179ed3b174850895ffec076eb6e3cdb59ed586a1aa326c3d0a663ad90e5"
+    },
+    {
+      "task_id": "webarena-lite-103",
+      "split": "heldout",
+      "instance_sha256": "e309c2d524419657f211281bf0a762f44c46fa2c5ed0cf45b75a7fef50d4019c",
+      "task_sha256": "13a8ecbb595a82d5ae0fa60190c22712fd8b7243f701b03509e0a68fbcdcbc46"
+    },
+    {
+      "task_id": "webarena-lite-132",
+      "split": "heldout",
+      "instance_sha256": "fc7b7bd9899fa917b3e1e4a0a9a9d2360ed40df0f5936112a9e8f67f7a8612b6",
+      "task_sha256": "bdb6595e0747e461a6da32dd97b32abf9196ca1e3d3b973b7211838870252cfc"
+    },
+    {
+      "task_id": "webarena-lite-55",
+      "split": "heldout",
+      "instance_sha256": "4c575405a3f2160224468f3327a2b822b7a1dfa8cc9c3bc99f7e9f6a7f2c00e5",
+      "task_sha256": "2802e1c1225cb9e74810c6b2c0d43e4427324b17b760ea51a7ee4dfadc2b5e5f"
+    },
+    {
+      "task_id": "webarena-lite-78",
+      "split": "heldout",
+      "instance_sha256": "9fb31a6fbccf0c385d85083258c28725786157e68cabce1ae49d3783abec871c",
+      "task_sha256": "59c6a5d3fb20637d8f9ccd710079dc2a778196b3c19436002e2da15c0398f75c"
+    },
+    {
+      "task_id": "webarena-lite-0",
+      "split": "heldout",
+      "instance_sha256": "a4b13a987551af9d3648780550d77174782705168e0171c29cd39e6dbdc65202",
+      "task_sha256": "c03f8275c12e6132ddec758ced46eb5fe854752219edf7eee997a0b6e2726268"
+    },
+    {
+      "task_id": "webarena-lite-126",
+      "split": "heldout",
+      "instance_sha256": "e1a6da1dd9a42f6d8b587bcb8f0593bf3cd549b031366050f8e82ab8d7a05ae9",
+      "task_sha256": "0e8372c01824b0412bb41993378a2adb7ba56f5647ab8034ca771ea925a1bc0e"
+    },
+    {
+      "task_id": "webarena-lite-84",
+      "split": "heldout",
+      "instance_sha256": "7387e17c2e1484118e570c6e43aa34a69c030d0061f87699ea8da3ff37d51ca0",
+      "task_sha256": "5f9635cbca362c6439a077d3edaeafff26b33890f8180f10618c2e98706c7371"
+    },
+    {
+      "task_id": "webarena-lite-67",
+      "split": "heldout",
+      "instance_sha256": "bd86a8cf809b88ae8d98f568e60501eb39af0109b2d4fda6e36d0b021fa6a307",
+      "task_sha256": "04c5b307ebff83a254acf5af71ef1db5bd78ec7dd2a42ca8302973aa5af6e5e4"
+    },
+    {
+      "task_id": "webarena-lite-98",
+      "split": "heldout",
+      "instance_sha256": "740983579da5fe335135af53b4751c54d514d1212e15ac38e860e9e94c3c278d",
+      "task_sha256": "447c12bbb152c1c8585a871de51353427b8fd296c3fe1dd99efd6439d275b63c"
+    },
+    {
+      "task_id": "webarena-lite-86",
+      "split": "heldout",
+      "instance_sha256": "83eec6735373428873c32094eeb437af6ed71b77719ca54307f5f6ff5c07e878",
+      "task_sha256": "2c6661584bec27f364ab0276fbfd2a34731f93c81538e57cbb70cea85a6da61f"
+    },
+    {
+      "task_id": "webarena-lite-97",
+      "split": "heldout",
+      "instance_sha256": "6b1a4fa974737ab7b83b401f0f96825b470ebc07f0fa6b79b2d962c41e4009df",
+      "task_sha256": "fa038aeb069e817727a78736ddf5ed7cdb4d22cf0be27012095f689769363d46"
+    },
+    {
+      "task_id": "webarena-lite-14",
+      "split": "heldout",
+      "instance_sha256": "193173b54d8fa8559ee345f58a38401d63ff8eab43c59891b5c3d28559514b8f",
+      "task_sha256": "d27760a77c9c3ea9ce3bb9ccd4ec2fbf81face14f47d88a98ffe728ef32b0929"
+    },
+    {
+      "task_id": "webarena-lite-119",
+      "split": "heldout",
+      "instance_sha256": "7fbae8d86a802335d7873e6f8b12d045040a5a75688a1c6af8d94fed1db3f03a",
+      "task_sha256": "a343296d14d141340e72adc6d226d6236bc4ec0a19461db232c33bb46093fbf6"
+    },
+    {
+      "task_id": "webarena-lite-32",
+      "split": "heldout",
+      "instance_sha256": "5368ad3115a6abfaeabc8a5567b1195474f7cb5f281e8af726dbc1eb97597a17",
+      "task_sha256": "77cc83601ca51289385655f84ac542d793e72fdf806f4aaa771b120e147a8265"
+    }
+  ]
+}

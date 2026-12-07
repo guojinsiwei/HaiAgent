@@ -1,0 +1,475 @@
+{
+  "version": 3,
+  "taskId": "eb303e01-261e-4972-8c07-c9b4e7a4922a",
+  "instruction": "Tomorrow, I'm scheduled to deliver a talk, and my PowerPoint slides and speaking notes are saved on the desktop. Help me insert my planned remarks for each slide into the \"note\" section of the PowerPoint as a reminder. I've completed this task for some slides; assist me in completing the remaining part.",
+  "step": 0,
+  "current": "F0",
+  "frames": [
+    {
+      "id": "F0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "405c3ba807e8cfd352451d1d1bc5866d7524bb488c42353c250581faf2a1b8f8",
+      "mime": "image/png",
+      "pixel_sha256": "167795552cc92f1e7aab61cfcbbc729c0fb2f0aad02c4ce285dff9197667532b"
+    },
+    {
+      "id": "T0_0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "f6115e50a4680b597ffa751d588787875661c4acf2750ae1786ab4b6d95ec600",
+      "mime": "image/png"
+    }
+  ],
+  "transitions": [],
+  "evidence": {},
+  "pendingAction": null,
+  "recent": [],
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "Tomorrow, I'm scheduled to deliver a talk, and my PowerPoint slides and speaking notes are saved on the desktop. Help me insert my planned remarks for each slide into the \"note\" section of the PowerPoint as a reminder. I've completed this task for some slides; assist me in completing the remaining part.",
+      "predicate": "Tomorrow, I'm scheduled to deliver a talk, and my PowerPoint slides and speaking notes are saved on the desktop. Help me insert my planned remarks for each slide into the \"note\" section of the PowerPoint as a reminder. I've completed this task for some slides; assist me in completing the remaining part."
+    },
+    {
+      "id": "G1",
+      "quote": "my PowerPoint slides and speaking notes are saved on the desktop",
+      "predicate": "Identify the speaking-notes source document on the desktop and the open PowerPoint file (lecture1-2021-with-ink.pptx) as the target presentation",
+      "evidence_requirement": "Raw GUI observation showing the desktop file(s) containing speaking notes and the open Impress presentation matching the task's slides",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "I've completed this task for some slides; assist me in completing the remaining part",
+      "predicate": "Determine which slides already have notes and which slides are missing notes, so only the remaining slides are filled in",
+      "evidence_requirement": "Visual inspection of the notes area of each slide (e.g., via Notes view) showing which slides already contain remarks and which are empty",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G3",
+      "quote": "insert my planned remarks for each slide into the \"note\" section of the PowerPoint",
+      "predicate": "Every slide that was missing notes contains the corresponding planned remark text from the speaking-notes document in its notes section",
+      "evidence_requirement": "Notes view / notes pane of each previously-empty slide showing the inserted remark text matching the source document content for that slide",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G4",
+      "quote": "my PowerPoint slides and speaking notes are saved on the desktop",
+      "predicate": "The modified presentation is saved back to its .pptx file on the desktop, preserving existing slide content and previously entered notes",
+      "evidence_requirement": "Visual evidence of a save action completing (e.g., modified indicator cleared in title bar/status, or Keep Current Format dialog handled) with no unsaved-changes prompt remaining; existing slides and prior notes unchanged",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    }
+  ],
+  "contractReady": true,
+  "review": null,
+  "diagnosis": null,
+  "lastMonitor": -1,
+  "lastPlan": 0,
+  "lastConverterAttemptFrame": "F0",
+  "roleErrors": [],
+  "events": [
+    {
+      "type": "observation",
+      "step": 0,
+      "frame_id": "F0",
+      "sha256": "405c3ba807e8cfd352451d1d1bc5866d7524bb488c42353c250581faf2a1b8f8",
+      "keyframes": 1
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 0,
+      "frame_id": "F0",
+      "evidence_ids": [],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 0,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "active": null
+    },
+    {
+      "type": "acceptance_checklist_frozen",
+      "step": 0,
+      "version": 1,
+      "author": "planner",
+      "hash": "8c832808110eb73d51590142874434d95d013dc050f354054c76c87d023de92a",
+      "obligations": [
+        {
+          "id": "G0",
+          "quote": "Tomorrow, I'm scheduled to deliver a talk, and my PowerPoint slides and speaking notes are saved on the desktop. Help me insert my planned remarks for each slide into the \"note\" section of the PowerPoint as a reminder. I've completed this task for some slides; assist me in completing the remaining part.",
+          "predicate": "Tomorrow, I'm scheduled to deliver a talk, and my PowerPoint slides and speaking notes are saved on the desktop. Help me insert my planned remarks for each slide into the \"note\" section of the PowerPoint as a reminder. I've completed this task for some slides; assist me in completing the remaining part."
+        },
+        {
+          "id": "G1",
+          "quote": "my PowerPoint slides and speaking notes are saved on the desktop",
+          "predicate": "Identify the speaking-notes source document on the desktop and the open PowerPoint file (lecture1-2021-with-ink.pptx) as the target presentation",
+          "evidence_requirement": "Raw GUI observation showing the desktop file(s) containing speaking notes and the open Impress presentation matching the task's slides",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G2",
+          "quote": "I've completed this task for some slides; assist me in completing the remaining part",
+          "predicate": "Determine which slides already have notes and which slides are missing notes, so only the remaining slides are filled in",
+          "evidence_requirement": "Visual inspection of the notes area of each slide (e.g., via Notes view) showing which slides already contain remarks and which are empty",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G3",
+          "quote": "insert my planned remarks for each slide into the \"note\" section of the PowerPoint",
+          "predicate": "Every slide that was missing notes contains the corresponding planned remark text from the speaking-notes document in its notes section",
+          "evidence_requirement": "Notes view / notes pane of each previously-empty slide showing the inserted remark text matching the source document content for that slide",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G4",
+          "quote": "my PowerPoint slides and speaking notes are saved on the desktop",
+          "predicate": "The modified presentation is saved back to its .pptx file on the desktop, preserving existing slide content and previously entered notes",
+          "evidence_requirement": "Visual evidence of a save action completing (e.g., modified indicator cleared in title bar/status, or Keep Current Format dialog handled) with no unsaved-changes prompt remaining; existing slides and prior notes unchanged",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": "contract"
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": null
+    },
+    {
+      "type": "semantic_planner_started",
+      "step": 0,
+      "event": "semantic_planner_started",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "call": 1
+    },
+    {
+      "type": "semantic_route_selected",
+      "step": 0,
+      "event": "semantic_route_selected",
+      "revision": 1,
+      "from": null,
+      "to": "D1",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "reason": "Initial planning: presentation is open but notes pane and source document are unobserved; survey-then-fill is the minimal reliable path.",
+      "evidence_ids": [
+        "F0"
+      ],
+      "contrast": {
+        "dimension": "mechanism",
+        "reason": "Initial plan establishes Notes-view inspection plus desktop source-document lookup rather than assuming notes content or pane state."
+      },
+      "source": "planner",
+      "semantic_validity": "model_judgment",
+      "proposed_ids": [
+        "D1",
+        "D2"
+      ],
+      "evaluations": [
+        {
+          "route_id": "D1",
+          "suitability": 0.85,
+          "disposition": "retain",
+          "reason": "Directly satisfies G1/G2; cheap visual inspection first; low uncertainty beyond locating the source file",
+          "evidence_ids": [
+            "F0"
+          ]
+        },
+        {
+          "route_id": "D2",
+          "suitability": 0.8,
+          "disposition": "retain",
+          "reason": "Standard Impress notes workflow; depends on N1's source document but is the only plausible insertion mechanism",
+          "evidence_ids": [
+            "F0"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "semantic_window_updated",
+      "step": 0,
+      "event": "semantic_window_updated",
+      "revision": 1,
+      "retained": [
+        "D1",
+        "D2"
+      ],
+      "evicted": [],
+      "capacity": 6
+    }
+  ],
+  "supplied": {
+    "converter": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": []
+    },
+    "planner": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false
+    }
+  },
+  "feedback": [],
+  "memoryEffects": [],
+  "activeRoleErrors": {},
+  "halted": null,
+  "reliableEvidence": true,
+  "goalEvidence": {},
+  "requestedEvidence": [],
+  "lastPotentialWriteStep": 0,
+  "transientFrames": [
+    {
+      "id": "T0_0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "f6115e50a4680b597ffa751d588787875661c4acf2750ae1786ab4b6d95ec600",
+      "mime": "image/png",
+      "evidence_id": null,
+      "offset_seconds": 3.3901,
+      "ocr_text": "vay\nQ\nO\nlecture1-2021-with-ink.pptx - LibreOffice Impress\na\nFile Edit View Insert Format Slide SlideShow Tools window Help\nA-G Be\na\n*\nSlides\n|X) # Properties\n° Ci} Help us make LibreOffice even better!\nvSlide\nDonate\nx\nFormat:\nsystems (At\nCi} Your donations support our worldwide community.\nOrientation:\nLandscape\ns\nBackground:\nNone\nInsert Image...\nMaster Slide:\nBlank Slide\nMaster Background\nIntelligent Systems (AI-\nMaster Objects\nES,\nMaster View\nLayouts:\n2)\n= a\n—\n|\na\nComputer Science CPSC422, Lecture\n=\nCT\n1\nJan 11, 2021\nCPSC 422, Lecture 1\nSlide 1\nSlide 1 of 7\nBlank Slide\nEnglish (USA)\n+ 107%",
+      "historical": true
+    }
+  ],
+  "routeFeedback": [],
+  "goalIssues": {},
+  "recoveryItems": [],
+  "memoryOutcomes": [],
+  "criticControl": {
+    "blocked": {},
+    "schema": 1
+  },
+  "contractVersion": {
+    "version": 1,
+    "author": "planner",
+    "hash": "8c832808110eb73d51590142874434d95d013dc050f354054c76c87d023de92a"
+  },
+  "memory": {
+    "next": 1,
+    "items": [],
+    "evicted": []
+  },
+  "planner": {
+    "version": 2,
+    "phase": "solving",
+    "reconnaissance": [],
+    "routes": [
+      {
+        "id": "D1",
+        "hypothesis": "The speaking-notes document exists on the desktop and can be opened to read per-slide remarks; Impress Notes view allows typing remarks into each slide's notes area.",
+        "mechanism": "First survey the desktop (minimize or use Files app / visible desktop) to locate the notes document and open it; then in Impress switch to View > Notes, inspect each of the 7 slides to record which already have notes, and type the matching remark into each empty notes area.",
+        "target": "G1/G2: identify source document and per-slide notes status",
+        "progress_signal": "Notes document open and a per-slide has-notes checklist established",
+        "abandon_when": "No notes-like document found on desktop after a thorough visual search",
+        "steps": [
+          "Dismiss the two notification banners via their X buttons",
+          "Locate the speaking-notes file on the desktop (open Files or minimize Impress) and open it",
+          "In Impress use View > Notes to inspect all 7 slides and note which are empty",
+          "Cross-check slide titles with the notes document sections"
+        ],
+        "evidence_ids": [
+          "F0"
+        ],
+        "signature": "d6cc4a91262c6aac973184fa612eac61d22bad2ceb7f19080b4a71344964f95f",
+        "created_revision": 1,
+        "status": "active",
+        "executions": 0,
+        "reviewed_at": 0,
+        "complete_observations": 0,
+        "public_checks": 0,
+        "evidence_ids_observed": [],
+        "evaluation": {
+          "route_id": "D1",
+          "suitability": 0.85,
+          "disposition": "retain",
+          "reason": "Directly satisfies G1/G2; cheap visual inspection first; low uncertainty beyond locating the source file",
+          "evidence_ids": [
+            "F0"
+          ],
+          "revision": 1
+        },
+        "started_clock": 0
+      },
+      {
+        "id": "D2",
+        "hypothesis": "Once the source remarks are known, each missing note can be entered via the Notes view text box and the file saved back as .pptx (Keep Current Format if prompted).",
+        "mechanism": "For each slide lacking notes: select slide, click into notes placeholder, type/paste the corresponding remark; then Ctrl+S and confirm Keep Current Format.",
+        "target": "G3/G4: all missing notes filled and file saved",
+        "progress_signal": "Notes text visible under each previously-empty slide; save completes without prompts",
+        "abandon_when": "Notes placeholder cannot be edited or save repeatedly fails",
+        "steps": [
+          "In Notes view click the notes placeholder of an empty slide",
+          "Type or paste the planned remark for that slide",
+          "Repeat for all remaining empty slides",
+          "Ctrl+S and handle any 'Keep Current Format' dialog",
+          "Verify notes persist and no unsaved-changes indicator remains"
+        ],
+        "evidence_ids": [
+          "F0"
+        ],
+        "signature": "05094edf0352c7126dbeca14117674aba5eafbcd0775c3ebf6b2f9feca375797",
+        "created_revision": 1,
+        "status": "ready",
+        "executions": 0,
+        "reviewed_at": 0,
+        "complete_observations": 0,
+        "public_checks": 0,
+        "evidence_ids_observed": [],
+        "evaluation": {
+          "route_id": "D2",
+          "suitability": 0.8,
+          "disposition": "retain",
+          "reason": "Standard Impress notes workflow; depends on N1's source document but is the only plausible insertion mechanism",
+          "evidence_ids": [
+            "F0"
+          ],
+          "revision": 1
+        }
+      }
+    ],
+    "archive": [],
+    "nextRouteId": 3,
+    "totalGenerated": 2,
+    "totalVisited": 0,
+    "evicted": 0,
+    "active": "D1",
+    "pending": null,
+    "calls": 1,
+    "lastAttemptClock": 0,
+    "revision": 1,
+    "switches": 0,
+    "history": [
+      {
+        "revision": 1,
+        "from": null,
+        "to": "D1",
+        "trigger": {
+          "kind": "initial",
+          "evidence_ids": []
+        },
+        "reason": "Initial planning: presentation is open but notes pane and source document are unobserved; survey-then-fill is the minimal reliable path.",
+        "evidence_ids": [
+          "F0"
+        ],
+        "contrast": {
+          "dimension": "mechanism",
+          "reason": "Initial plan establishes Notes-view inspection plus desktop source-document lookup rather than assuming notes content or pane state."
+        },
+        "source": "planner",
+        "semantic_validity": "model_judgment",
+        "proposed_ids": [
+          "D1",
+          "D2"
+        ],
+        "evaluations": [
+          {
+            "route_id": "D1",
+            "suitability": 0.85,
+            "disposition": "retain",
+            "reason": "Directly satisfies G1/G2; cheap visual inspection first; low uncertainty beyond locating the source file",
+            "evidence_ids": [
+              "F0"
+            ]
+          },
+          {
+            "route_id": "D2",
+            "suitability": 0.8,
+            "disposition": "retain",
+            "reason": "Standard Impress notes workflow; depends on N1's source document but is the only plausible insertion mechanism",
+            "evidence_ids": [
+              "F0"
+            ]
+          }
+        ]
+      }
+    ],
+    "bindings": {},
+    "lastPolicyEpisode": 0,
+    "lastMonitor": null,
+    "lastRejection": null,
+    "lastError": null,
+    "taskModel": {
+      "problem": "Fill in speaker notes for slides of lecture1-2021-with-ink.pptx (7 slides) from a speaking-notes document saved on the desktop, only for slides still missing notes, then save in .pptx format.",
+      "environment": "LibreOffice Impress on Ubuntu GNOME desktop; presentation open at Slide 1 of 7 in Normal view; notes pane not currently visible; two dismissible notification banners present; desktop icons visible in launcher area but desktop file listing not shown.",
+      "unknowns": [
+        "Location and format of the speaking-notes source document on the desktop",
+        "Which slides already have notes (slide panel icons on slides 2 and 4 are suggestive but uncertain)",
+        "Content mapping between notes document and slides"
+      ]
+    },
+    "protocolFailures": 0
+  },
+  "semanticTrace": {
+    "version": 1,
+    "taskId": "eb303e01-261e-4972-8c07-c9b4e7a4922a",
+    "current": {
+      "frame_id": "F0",
+      "app": "LibreOffice Impress",
+      "surface": "lecture1-2021-with-ink.pptx, Slide 1 of 7 (Normal view, notes area not visible)",
+      "visible_facts": [
+        "Title slide 'Intelligent Systems (AI-2)', 'Computer Science CPSC422, Lecture 1', 'Jan 11, 2021'",
+        "Slide panel shows 7 slides; slides 2 and 4 have small icons that may indicate existing notes (uncertain)",
+        "Status bar reads 'Slide 1 of 7'",
+        "Two notification banners ('Help us make LibreOffice even better!' and 'Your donations support our worldwide community') with close buttons are present",
+        "Properties panel open on right; Layouts section visible"
+      ],
+      "unknowns": [
+        "Whether a separate speaking-notes file exists on the desktop (not visible in this screenshot)",
+        "Which slides already have notes vs. which remain to be filled",
+        "Content of any existing notes (notes pane not shown)"
+      ],
+      "source": "converter",
+      "attribution": "visual_interpretation"
+    },
+    "records": [],
+    "segments": [],
+    "lastEvidenceNumber": 0,
+    "nextSegmentId": 1
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1
+  }
+}

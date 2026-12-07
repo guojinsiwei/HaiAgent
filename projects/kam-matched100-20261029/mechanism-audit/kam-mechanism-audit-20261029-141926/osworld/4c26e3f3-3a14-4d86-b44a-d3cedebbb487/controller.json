@@ -1,0 +1,244 @@
+{
+  "version": 3,
+  "taskId": "4c26e3f3-3a14-4d86-b44a-d3cedebbb487",
+  "instruction": "I've noticed that the image on the second slide is too dim. Can you please enhance its brightness for me? Save the adjusted image on the Desktop and name it \"background.png\". Thank you!",
+  "step": 0,
+  "current": "F0",
+  "frames": [
+    {
+      "id": "F0",
+      "step": 0,
+      "phase": "observation",
+      "sha256": "a4a991936e12b0616d9654fe3880b9a6cfb7c7153de251e1f507dbdd055c4432",
+      "mime": "image/png",
+      "pixel_sha256": "b410ee6520b9b253a899b01f0b1620fce7a5b05eb37087317b8935adb0728c24"
+    }
+  ],
+  "transitions": [],
+  "evidence": {},
+  "pendingAction": null,
+  "recent": [],
+  "obligations": [
+    {
+      "id": "G0",
+      "quote": "I've noticed that the image on the second slide is too dim. Can you please enhance its brightness for me? Save the adjusted image on the Desktop and name it \"background.png\". Thank you!",
+      "predicate": "I've noticed that the image on the second slide is too dim. Can you please enhance its brightness for me? Save the adjusted image on the Desktop and name it \"background.png\". Thank you!"
+    },
+    {
+      "id": "G1",
+      "quote": "the image on the second slide is too dim. Can you please enhance its brightness",
+      "predicate": "The image on slide 2 of PPT-Template_widescreen.pptx must have its brightness enhanced (increased) relative to its original state.",
+      "evidence_requirement": "Raw GUI observation of slide 2 showing the image with visibly increased brightness (e.g., brightness adjustment applied via image properties/dialog), compared against the original dim appearance seen in the slide panel.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G2",
+      "quote": "Save the adjusted image on the Desktop and name it \"background.png\"",
+      "predicate": "The brightness-adjusted image must be saved as a file named exactly \"background.png\" located on the Desktop.",
+      "evidence_requirement": "Raw GUI observation of a file save/export dialog (or file manager/Desktop view) showing the file name \"background.png\" and Desktop as the destination, with the save completed.",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    },
+    {
+      "id": "G3",
+      "quote": "Save the adjusted image",
+      "predicate": "The saved file must contain the brightness-enhanced version of the image, not the original dim version.",
+      "evidence_requirement": "Raw GUI observation establishing the exported/saved image corresponds to the adjusted image (e.g., export performed after the brightness adjustment was applied to the slide 2 image).",
+      "temporal_scope": "final_state",
+      "evidence_type": "visual"
+    }
+  ],
+  "contractReady": true,
+  "review": null,
+  "diagnosis": null,
+  "lastMonitor": -1,
+  "lastPlan": -1,
+  "lastConverterAttemptFrame": "F0",
+  "roleErrors": [],
+  "events": [
+    {
+      "type": "observation",
+      "step": 0,
+      "frame_id": "F0",
+      "sha256": "a4a991936e12b0616d9654fe3880b9a6cfb7c7153de251e1f507dbdd055c4432",
+      "keyframes": 0
+    },
+    {
+      "type": "semantic_trace_updated",
+      "step": 0,
+      "frame_id": "F0",
+      "evidence_ids": [],
+      "pending_count": 0
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "converter",
+      "stage": null
+    },
+    {
+      "type": "semantic_replan_queued",
+      "step": 0,
+      "event": "semantic_replan_queued",
+      "trigger": {
+        "kind": "initial",
+        "evidence_ids": []
+      },
+      "active": null
+    },
+    {
+      "type": "acceptance_checklist_frozen",
+      "step": 0,
+      "version": 1,
+      "author": "planner",
+      "hash": "0aa02187ce77de9f40f2306b4332125045e22543d6956a27e33897e100a57672",
+      "obligations": [
+        {
+          "id": "G0",
+          "quote": "I've noticed that the image on the second slide is too dim. Can you please enhance its brightness for me? Save the adjusted image on the Desktop and name it \"background.png\". Thank you!",
+          "predicate": "I've noticed that the image on the second slide is too dim. Can you please enhance its brightness for me? Save the adjusted image on the Desktop and name it \"background.png\". Thank you!"
+        },
+        {
+          "id": "G1",
+          "quote": "the image on the second slide is too dim. Can you please enhance its brightness",
+          "predicate": "The image on slide 2 of PPT-Template_widescreen.pptx must have its brightness enhanced (increased) relative to its original state.",
+          "evidence_requirement": "Raw GUI observation of slide 2 showing the image with visibly increased brightness (e.g., brightness adjustment applied via image properties/dialog), compared against the original dim appearance seen in the slide panel.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G2",
+          "quote": "Save the adjusted image on the Desktop and name it \"background.png\"",
+          "predicate": "The brightness-adjusted image must be saved as a file named exactly \"background.png\" located on the Desktop.",
+          "evidence_requirement": "Raw GUI observation of a file save/export dialog (or file manager/Desktop view) showing the file name \"background.png\" and Desktop as the destination, with the save completed.",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        },
+        {
+          "id": "G3",
+          "quote": "Save the adjusted image",
+          "predicate": "The saved file must contain the brightness-enhanced version of the image, not the original dim version.",
+          "evidence_requirement": "Raw GUI observation establishing the exported/saved image corresponds to the adjusted image (e.g., export performed after the brightness adjustment was applied to the slide 2 image).",
+          "temporal_scope": "final_state",
+          "evidence_type": "visual"
+        }
+      ]
+    },
+    {
+      "type": "role_applied",
+      "step": 0,
+      "role": "planner",
+      "stage": "contract"
+    }
+  ],
+  "supplied": {
+    "converter": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": []
+    },
+    "planner": {
+      "frame_id": "F0",
+      "frame_ids": [
+        "F0"
+      ],
+      "evidence_ids": [],
+      "memory_ids": [],
+      "answer_revision": 0,
+      "diagnosis_required": false
+    }
+  },
+  "feedback": [],
+  "memoryEffects": [],
+  "activeRoleErrors": {},
+  "halted": null,
+  "reliableEvidence": true,
+  "goalEvidence": {},
+  "requestedEvidence": [],
+  "lastPotentialWriteStep": 0,
+  "transientFrames": [],
+  "routeFeedback": [],
+  "goalIssues": {},
+  "recoveryItems": [],
+  "memoryOutcomes": [],
+  "criticControl": {
+    "blocked": {},
+    "schema": 1
+  },
+  "contractVersion": {
+    "version": 1,
+    "author": "planner",
+    "hash": "0aa02187ce77de9f40f2306b4332125045e22543d6956a27e33897e100a57672"
+  },
+  "memory": {
+    "next": 1,
+    "items": [],
+    "evicted": []
+  },
+  "planner": {
+    "version": 2,
+    "phase": "planning",
+    "reconnaissance": [],
+    "routes": [],
+    "archive": [],
+    "nextRouteId": 1,
+    "totalGenerated": 0,
+    "totalVisited": 0,
+    "evicted": 0,
+    "active": null,
+    "pending": {
+      "kind": "initial",
+      "evidence_ids": []
+    },
+    "calls": 0,
+    "lastAttemptClock": null,
+    "revision": 0,
+    "switches": 0,
+    "history": [],
+    "bindings": {},
+    "lastPolicyEpisode": 0,
+    "lastMonitor": null,
+    "lastRejection": null,
+    "lastError": null,
+    "taskModel": null
+  },
+  "semanticTrace": {
+    "version": 1,
+    "taskId": "4c26e3f3-3a14-4d86-b44a-d3cedebbb487",
+    "current": {
+      "frame_id": "F0",
+      "app": "LibreOffice Impress",
+      "surface": "PPT-Template_widescreen.pptx, Slide 1 of 16 in Normal editing view",
+      "visible_facts": [
+        "Title bar reads 'PPT-Template_widescreen.pptx - LibreOffice Impress'",
+        "Slide panel shows 16 slides; slide 1 currently selected and displayed",
+        "Slide 1 shows a grayscale building photo with 'PRESENTATION TITLE' text box",
+        "Properties panel shows Slide properties: Widescreen, Landscape, Background: Bitmap",
+        "Two info banners visible: 'Help us make LibreOffice even better!' and 'Your donations support our worldwide community.'",
+        "Status bar shows 'Slide 1 of 16', 'Blank Slide', 92% zoom"
+      ],
+      "unknowns": [
+        "Which image is on slide 2 and its current brightness (slide 2 not opened)",
+        "Whether the slide 2 image is an embedded picture object or a slide background",
+        "No actions have been executed yet; no evidence of prior edits"
+      ],
+      "source": "converter",
+      "attribution": "visual_interpretation"
+    },
+    "records": [],
+    "segments": [],
+    "lastEvidenceNumber": 0,
+    "nextSegmentId": 1
+  },
+  "verification": {
+    "round": 0,
+    "phase": "solving",
+    "checks": [],
+    "frame": null,
+    "step": -1
+  }
+}

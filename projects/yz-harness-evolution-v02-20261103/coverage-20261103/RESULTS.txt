@@ -1,0 +1,39 @@
+2026-11-03 真实轨迹中的 v0.2 调度策略覆盖率检查
+
+结论
+在已取得的114份OSWorld轨迹快照中，67个route_window排队窗口里有13个与生产已接受的Monitor progress/effective反馈重合；按事件顺序继续检查，13个全部存在当前策略的阻挡条件，未留下可直接进入精确触发验证的候选。
+这是历史事件必要条件筛查，不能称为114次完整控制器A/B，也不构成所有真实任务触发率为零的证明。终态快照没有被当作历史调用前状态使用。
+
+数据范围
+组别                    快照/任务数  执行转换  route_window窗口  进展重合窗口  原生有效路线续行
+已取得的正式集          46/46        757       23                4             34
+服务器预实验            10/10        146       13                3              5
+服务器保留的旧尝试       3/2          43        1                1              1
+此前独立冻结的历史集    55/50        891       30                5             25
+合计快照114，执行转换1837，route_window窗口67，进展重合窗口13，原生续行65。
+组间任务可能重叠，保留的旧尝试可能共享轨迹前缀，不能把合计当作114个独立任务或独立统计样本。原始快照SHA256无完全重复。正式集46条为此次服务器路径中实际取得的文件，并不声称覆盖全部正式任务。
+
+筛查方法
+扫描semantic_replan_queued的route_window事件，从排队到下一次重排、Planner应用/启动或halt建立宽松窗口。允许队列跨后续观测持续存在；检查窗口内当前步已接受的Monitor反馈，要求progress和latest_action.effective。这样比“仅同一步重合”更完整：旧历史集原记录4处，本次跨步检查得到5个窗口。
+以role_applied、role_unavailable、loop_candidate、critic_control_released等事件核对必要门槛。所有窗口、事件索引、哈希和判定线索保存在audit.json、classified.json及input-manifest.json。
+
+13个候选窗口的阻挡情况（互斥首要分类）
+8个：同一观测帧内的Critic恢复。协议失败或需要补充检查会把verification.phase设为review_unavailable/needs_revision，并以route_window重排。这些并非普通周期检查，策略要求solving，无法延后。
+3个：仍有角色错误，后续有效Monitor反馈没有清除Planner或Critic的错误；策略要求activeRoleErrors为空。
+1个：历史循环告警仍满足loopCandidate.step >= lastPlan，命中loop_unresolved。
+1个：Monitor指出记忆冲突，原生下一次调度改为memory_contradiction，优先进行必要重规划。
+13个窗口对应14个Monitor检查点，所有检查点均有上述阻挡线索。
+
+正式集细看
+46条轨迹里13个任务出现route_window，3个任务的4个窗口与有效进展反馈重合。3个窗口来自验收恢复，另1个窗口在Planner失败后保持排队；这4处均不满足候选策略要求。原系统已有34次productive_route_continued，因此一部分有效路线上的规划省略已由原生机制完成。
+
+最接近目标的例子
+预实验任务da52d699-e8d2-4dc5-9191-a2199e0b6a9b，第11步：浏览器搜索Out of the Silent Planet后出现结果页，E11动作有效、前后图片字节及像素哈希均不同，Monitor已接受，周期窗口也存在。但最近Planner在第3步，第7步存在低视觉变化循环告警；当前策略会判loop_unresolved。第11步的新进展没有自动使旧告警失效。
+这个例子表明保护条件也有覆盖面代价。是否让后续可靠进展解除历史循环告警，需要单独设计和回归验证；本轮没有放宽条件。
+
+判断和建议
+当前“有效进展时延后一轮周期Planner”的增量空间很小：原生机制已覆盖部分情况，route_window又混合了验收恢复和普通周期触发。继续围绕该策略增加复杂度，优先级较低。
+若保留调度方向，应明确标记重规划的真实原因，并单独验证告警失效规则；不能仅凭route_window名称判断可延后。其他优化方向的优先级应依据真实调用开销与重复上下文统计决定，本轮没有证明其他方向一定有效。
+
+执行边界
+0次模型调用，0次GUI操作，无新增推理费用。仅只读获取现有文件并在本地分析，未修改正式运行代码、策略、成绩或原日志。来源归档remote-inputs.tar.gz；收集脚本collect.py；分析脚本audit.py和classify.py。

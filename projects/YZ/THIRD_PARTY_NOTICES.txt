@@ -1,0 +1,30 @@
+KM — Agent-Eval-Refine Critic adaptation
+
+Upstream: Berkeley-NLP/Agent-Eval-Refine
+https://github.com/Berkeley-NLP/Agent-Eval-Refine
+Pinned commit: 0eef6eba80d91d99d99133c319f464d7adf47abe
+Copyright (c) 2024, GUIAgentEval
+License: BSD 3-Clause; full text retained at vendor/agent_eval_refine/LICENSE.
+
+Unmodified source files:
+agent_eval/agent_eval/eval/evaluator.py -> vendor/agent_eval_refine/evaluator.py
+agent_eval/agent_eval/eval/prompts.py -> vendor/agent_eval_refine/prompts.py
+LICENSE -> vendor/agent_eval_refine/LICENSE
+
+Citation:
+Jiayi Pan, Yichi Zhang, Nicholas Tomlin, Yifei Zhou, Sergey Levine, Alane Suhr.
+Autonomous Evaluation and Refinement of Digital Agents. COLM 2024.
+https://arxiv.org/abs/2404.06474
+
+KM adaptations are implemented separately in python/agent_eval_critic.py:
+load the pinned relevant definitions without training/provider dependencies;
+route the native final-v3-gpt4v client interface through the existing metered GLM
+client; provide multiple raw, identified screenshots and an objective answer;
+replace the binary text wire format with checked per-goal structured decisions;
+retain unknown/retrieve outcomes, task-local evidence, and KM submission gates.
+The upstream label gpt-4v identifies the native interface branch; it does not
+select or call an OpenAI model. The actual model comes from role_model.
+
+The resulting system is Agent-Eval-Refine/KM adapted, not an unchanged paper
+reproduction. Upstream scores must not be attributed to this GLM configuration.
+No endorsement by the upstream authors is implied.

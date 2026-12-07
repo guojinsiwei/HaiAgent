@@ -1,0 +1,131 @@
+{
+  "at": 1794269824.6726456,
+  "state": "ready_for_authorized_launch",
+  "entry": "/data/share/lizh639/aflow-gui-live-20261110/releases/v1/aflow_live.py",
+  "protocol": {
+    "at": 1794269417.3715773,
+    "method": "AFlow GUI adaptation",
+    "upstream_commit": "3f457218fc716093fe53f6df8a5d5e6379d66346",
+    "model": "glm-5.3-flash",
+    "reasoning_effort": "low",
+    "splits": {
+      "osworld_verified": {
+        "manifest_sha256": "95dc21842b27af628dd50043b6390c9322cf5d86a4d58fdab2f0624c31a13e4a",
+        "counts": {
+          "test": 276,
+          "evolution": 93
+        },
+        "evolution_repeats": 3,
+        "test_repeats": 1
+      },
+      "webarena_verified": {
+        "manifest_sha256": "b9a264d3666f03ff6ee68441671f93becf2b9c1295cb11737939cfe0b2e7b3b6",
+        "counts": {
+          "evolution": 198,
+          "test": 614
+        },
+        "evolution_repeats": 3,
+        "test_repeats": 1
+      }
+    },
+    "new_candidates": 20,
+    "initial_designs": 1,
+    "debug_total_attempts": 3,
+    "separate_selection": false,
+    "final_version": "last_valid_evaluated_candidate",
+    "test_feedback_used": false,
+    "optimization_concurrency_per_benchmark": 4,
+    "os_task_capacity_shared": 16,
+    "web_task_capacity_shared": 20,
+    "independent_cold": {
+      "os": 4,
+      "web": 4
+    },
+    "model_seats": 32,
+    "model_start_interval_seconds": 2,
+    "limits": {
+      "os_gui_actions": 50,
+      "web_gui_actions": 30,
+      "all_role_calls_per_episode": 150,
+      "effective_seconds_per_episode": 7200
+    },
+    "budget": "Existing cumulative per-benchmark 1000 CNY SQLite ledgers; all old charges and reservations retained; no increases",
+    "sandbox_image": "sha256:f06d01d4ba3f8ad5af45a3ec87df19c1d317d8e8961edc0fabda61811af6f7cf",
+    "sandbox_python": "3.11 in isolated minimal image; parent Python3.12",
+    "synthetic": false,
+    "parent_top_k": 4,
+    "parent_policy": "unmodified pinned DataUtils: score*100, alpha .2, lambda .3",
+    "proposal_attempts": 3,
+    "convergence_early_stop": false,
+    "selection": "last_valid_evaluated_candidate",
+    "original_tests_python": "/home/lizh639/aflow_gui_reproduction_20261109_232919_ec8788/.venv/bin/python",
+    "production_python": "/data/share/lizh639/suz-osworld20-20261023/.venv/bin/python",
+    "kernel_isolation": "minimal read-only no-network nonroot runc container; original Landlock source retained"
+  },
+  "preflight": {
+    "at": 1794269824.6725113,
+    "passed": true,
+    "checks": {
+      "original_23_tests_peer_locked_environment": true,
+      "original_async_workflow_rpc": true,
+      "real_kernel_sandbox": true,
+      "sandbox_removed": true,
+      "unsafe_source_rejected": true,
+      "native_full_resolution_coordinates": true,
+      "osworld_verified_native_gui_official_score": true,
+      "webarena_verified_native_gui_official_score": true,
+      "original_peer_source_unchanged": true
+    },
+    "real_model_calls": 0,
+    "diagnostic_GUI_actions": 2
+  },
+  "peer_source": "/home/lizh639/aflow_gui_reproduction_20261109_232919_ec8788",
+  "known_dependency_diagnostics": {
+    "osworld_verified": {
+      "4e9f0faf-2ecc-4ae8-a804-28c9a75d1ddc": {
+        "error": "Exception: Setup step 1 failed: _googledrive_setup - Invalid client secrets file ('Error opening file', 'evaluation_examples/settings/googledrive/client_secrets.json', 'No such file or directory', 2)",
+        "source": "/data/share/lizh639/adas-gui-live-20261109/runs/osworld_verified/evaluations/seed_000/fb5a4576b562836d8bdb/opt/repeat-0/4e9f0faf-2ecc-4ae8-a804-28c9a75d1ddc/result.json",
+        "sha256": "09bfc2b45c4b35a36dcbe48106fd140d320bdb4fedb66049a68137b5cf1faf42",
+        "automatic_replay": false,
+        "score": null,
+        "counts_as_zero": false
+      },
+      "69acbb55-d945-4927-a87b-8480e1a5bb7e": {
+        "error": "RuntimeError: Scholar browser network preflight failed",
+        "source": "/data/share/lizh639/adas-gui-live-20261109/runs/osworld_verified/evaluations/seed_000/fb5a4576b562836d8bdb/opt/repeat-0/69acbb55-d945-4927-a87b-8480e1a5bb7e/result.json",
+        "sha256": "4943b9956ab2bfdcbf5c1a2041163deb5b67dd3831623de474fcd94654b352d0",
+        "automatic_replay": false,
+        "score": null,
+        "counts_as_zero": false
+      }
+    },
+    "webarena_verified": {
+      "469": {
+        "error": "RuntimeError: Official shopping fixture authentication was rejected",
+        "source": "/data/share/lizh639/adas-gui-live-20261109/runs/webarena_verified/evaluations/seed_000/fb5a4576b562836d8bdb/opt/repeat-0/469/result.json",
+        "sha256": "5b0533adf2151d6cfc17b21b025012ba2e299caf5764b6965ade927b690b20b3",
+        "automatic_replay": false,
+        "score": null,
+        "counts_as_zero": false
+      },
+      "681": {
+        "error": "TimeoutError: Locator.fill: Timeout 60000ms exceeded.\nCall log:\n  - waiting for locator(\"#user_login\")\n",
+        "source": "/data/share/lizh639/adas-gui-live-20261109/runs/webarena_verified/evaluations/seed_000/fb5a4576b562836d8bdb/opt/repeat-0/681/result.json",
+        "sha256": "816b87e39ed2a204df126f5dd5b352030ddab7fafa6f7d453712c5d95fc50f69",
+        "automatic_replay": false,
+        "score": null,
+        "counts_as_zero": false
+      },
+      "700": {
+        "error": "AssertionError: None",
+        "source": "/data/share/lizh639/adas-gui-live-20261109/runs/webarena_verified/evaluations/seed_000/fb5a4576b562836d8bdb/opt/repeat-0/700/result.json",
+        "sha256": "eb46286a5f933a14b0bf7e557747f79ba985c73c71d1168dd3d6b5248e108b4e",
+        "automatic_replay": false,
+        "score": null,
+        "counts_as_zero": false
+      }
+    }
+  },
+  "dependency_policy": "Map/Wikipedia are admission waits. Additional recorded ADAS errors are diagnostics only; AFlow engineering failure stops the affected benchmark, retains all results and does not replay.",
+  "at_updated": 1794269977.7022438
+}

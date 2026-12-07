@@ -1,0 +1,19 @@
+ZH 发布过程升级：真实片段回放，全部既有有效成绩保留。
+
+默认不再为每个候选重复从头跑父/候选完整开发题。使用候选引用的本组真实训练轨迹，按生产canonical事件重建某次决策之前的状态，核验截图SHA256，冻结同一截图、原始交互、计划和任务内记忆。父版本和候选分别真实调用模型，经过生产Agent、协议解析和工作流执行；得到下一动作即停止，不执行GUI，也不把历史下一张截图当作新动作结果。
+
+显著降低覆盖门槛：一个可用真实决策片段即可；不要求同时具备成功/失败题，不要求至少几题或几片段，不要求成本下降。候选通过生产协议和可执行性检查即可作为local_executable_trial试用。局部score仅表示协议可执行，official_score=null，quality_gain_proven=false；尚未覆盖的图分支及实际解题收益不能冒充已验证。后续真实任务和冻结保留集继续衡量质量。无可用原始片段/缺截图保持待评估，协议错误回到修复队列，未知在途调用不重放。
+
+每4条有效训练轨迹学习、现有格式兼容/修复队列、图可执行性、预算和单动作边界保持。发布过的版本与经验全部保留；未发布候选的旧完整题验证过程存档，不删原始结果与费用。题单、Agent决策逻辑、原六组不变。升级前后成绩均有效，报告记录发布流程改变的时间/源码版本。
+
+两端121项Linux离线回归通过，含单片段放行、无需成功/失败配额、真实上下文重建、截图损坏拒绝、缺片段不发布、无GUI/无后续观测、生产流接口兼容和未知调用不重放。测试本身零模型零GUI；后续候选验证入口使用真实GLM与原累计账本，不能把离线通过称作真实模型收益。
+
+新冻结锁0b02bf49f48374f2bc93d3de80ced29e32de1b84a24c29d4356d84d7988277e0。候选目录为各ZH根maintenance/fragment-release-v4，内含runtime/prepared/settings/entry与handover.json。交接先暂停协调器接新题，已在途题/完整验证自然收尾，再按原进度加载新runtime；全部有效成绩、经验、活动图和账本保留，根目录不重建。
+
+截至本次核验，Web当前题已结束，已切新协调1272032，从原10条训练记录继续task11/12；OS原协调186525当前完整验证case00003已有24帧，仍自然运行。OS交接driver362717在等待当前题结束，结束后自动接入，若有界等待失败会恢复旧协调器并留回执。不得竞争恢复SIGSTOP协调器或强杀当前付费题。20分钟巡检已纳入本次发布入口升级。
+
+交接程序两处生成字符串转义以及FragmentEvaluator.tasks接口问题均发生在新增模型/GUI前，已修并重测；历史错误日志保留，现状以最新handover/coordinator及resume-compatible日志为准。详情DEPLOYMENT.json。
+
+2026-11-08T05:46Z: OS handover completed naturally; new coordinator386408, original4 valid training grades retained, tasks5-8 starting native reset. Web coordinator1272032 reached12 valid training grades,8 candidates,5 versions. Both now use frozen0b02bf49 fragment publication. No new Graph publication confirmed this patrol.
+
+2026-11-08T06:03Z: real fragment trials published one workflow and one task-memory candidate on each benchmark. OS graph adds stalled Planner between Solver draft and final; Web graph adds transition-conditioned Monitor check. All four pairs have actual model calls, matching frozen input hashes, zero GUI actions, official_score=null. Publications are local executable trials, without proven task-quality gain. OS ZH8 valid/2 success; Web ZH12 valid/1 success, later tasks executing. No repair or restart needed this patrol. See HEARTBEAT-20261108-0603.json.

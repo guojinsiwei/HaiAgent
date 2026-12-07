@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "local_cases": [
+    {
+      "case_id": "webarena_verified-455-030ba8-23",
+      "task_id": "455",
+      "kind": "normal",
+      "role": "monitor",
+      "fixture_dir": "fixtures/webarena_verified-455-030ba8-23",
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "equals": "E11"
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "equals": "pending"
+          },
+          {
+            "path": "answer.completion_candidate",
+            "equals": false
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "webarena_verified-376-016fe3-14",
+      "task_id": "376",
+      "kind": "failure",
+      "role": "monitor",
+      "fixture_dir": "fixtures/webarena_verified-376-016fe3-14",
+      "expect": {
+        "checks": [
+          {
+            "path": "answer.latest_action.evidence_id",
+            "equals": "E5"
+          },
+          {
+            "path": "answer.latest_action.outcome",
+            "equals": "ineffective"
+          },
+          {
+            "path": "answer.completion_candidate",
+            "equals": false
+          }
+        ]
+      }
+    }
+  ]
+}

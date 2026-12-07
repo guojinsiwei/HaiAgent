@@ -1,0 +1,97 @@
+{
+  "task": "707",
+  "variant": "old",
+  "group": "retained_success",
+  "decision": "accept",
+  "verdict": {
+    "decision": "accept",
+    "task_audit": {
+      "decision": "supported",
+      "target": "Magento admin Orders Report (shopping-admin/admin/reports/report_sales/sales) with last-year filter",
+      "requested_effect": "Show the sales order report for last year (2022-01-01 to 2022-12-31)",
+      "observed_effect": "F11 shows the admin Orders Report page with a rendered report grid listing only 2022 order dates (Nov 3, 2022 … Dec 24, 2022) and a Total row (116 orders, $15,475.46); T10_0/F10 show the filter fields From 1/1/22 and To 12/31/22, and the URL after E9 contains /filter/, confirming the report was refreshed for that range",
+      "equivalent": true,
+      "unverified": [],
+      "frame_ids": [
+        "F11",
+        "F10",
+        "T10_0"
+      ],
+      "reason": "The report view is displayed and the date range covers the full last year (2022); the rendered grid confirms the report was generated for that range",
+      "next_step": "None"
+    },
+    "assessments": [
+      {
+        "id": "G0",
+        "status": "met",
+        "frame_ids": [
+          "F11",
+          "F10"
+        ],
+        "basis": "goal_coverage",
+        "check_ids": [
+          "K1_1",
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "All sub-obligations (G1 report displayed, G2 last-year range) are met with raw screenshot evidence",
+        "next_step": "None"
+      },
+      {
+        "id": "G1",
+        "status": "met",
+        "frame_ids": [
+          "F11"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_1"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E11"
+        ],
+        "reason": "F11 shows the Magento admin Orders Report page with a populated report grid (2022 date rows, orders/quantities/sales columns, Total row 116 / $15,475.46), not storefront or dashboard",
+        "next_step": "None"
+      },
+      {
+        "id": "G2",
+        "status": "met",
+        "frame_ids": [
+          "F10",
+          "T10_0",
+          "F11"
+        ],
+        "basis": "visible_result",
+        "check_ids": [
+          "K1_2"
+        ],
+        "evidence_ids": [
+          "E9",
+          "E10",
+          "E11"
+        ],
+        "reason": "Filter fields read From 1/1/22 and To 12/31/22 in F10/T10_0; after clicking Show Report (E9), F11's grid lists only 2022 dates with a computed Total, confirming the full last-year range was applied",
+        "next_step": "None"
+      }
+    ]
+  },
+  "seconds": 17.119322712998837,
+  "frames": [
+    "F11",
+    "F0",
+    "T9_0",
+    "T9_1",
+    "T9_2",
+    "F10",
+    "T10_0",
+    "T10_1",
+    "F8",
+    "F9"
+  ],
+  "payload_sha256": "d74d64e30b2da3faaa4053c7d7b9cc940c0293bc3f510ffe28ceaae6fafbe958"
+}
