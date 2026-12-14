@@ -1,0 +1,13 @@
+{
+  "name": "delta-evidence-evolving",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/plugin.mjs",
+  "engines": {"node": ">=24.4"},
+  "scripts": {
+    "evolve": "node evolution/cli.mjs",
+    "test": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --test verification/*.test.mjs"
+  },
+  "devDependencies": {"@deepseek-ai/dsh": "0.2.0-rc.2"}
+}

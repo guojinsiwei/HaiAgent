@@ -1,0 +1,22 @@
+{
+  "endpoint": "https://api.relaycore.cn/v1/responses",
+  "model": "gpt-6.1-sol",
+  "campaign_limit_microcny": 300000000,
+  "task_limit_microcny": 50000000,
+  "input_ceiling_tokens": 128000,
+  "max_output_tokens": 16384,
+  "requests_per_task": 400,
+  "tools_per_task": 600,
+  "solver_seconds": 7200,
+  "rate_basis": "Local estimates only. CNY/M: input/cache write 3, cached read 3, output 15. Provider invoice separate.",
+  "rate_source": "https://priceai.cc/api-transit/models/gpt-6-1-sol",
+  "jobs": [
+    "tb2-gpt69-surf-hld-new-mteb-leaderboard-b50-al8",
+    "tb2-gpt69-surf-hld-new-path-tracing-reverse-b50-al8",
+    "tb2-gpt69-surf-hld-new-torch-pipeline-parallelism-b50-al8",
+    "tb2-gpt69-surf-hld-new-sam-cell-seg-b50-al8",
+    "tb2-gpt69-surf-hld-new-torch-tensor-parallelism-b50-al8",
+    "tb2-gpt69-surf-recuris-torch-tensor-parallelism-b50-al8"
+  ],
+  "provider_billed_output_reservation_tokens": 16384
+}

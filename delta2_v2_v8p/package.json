@@ -1,0 +1,17 @@
+{
+  "name": "delta2-v2-v8p",
+  "version": "1.0.0",
+  "description": "Fixed context-aware semantic exploration on the Delta2 v8p runtime",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24.4" },
+  "exports": { ".": "./src/plugin.mjs", "./profile": "./src/fixed-profile.mjs" },
+  "scripts": {
+    "test": "node --test verification/*.test.mjs",
+    "test:host": "node --test verification/dsh-entry.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-scope": "0.2.0-rc.2"
+  }
+}

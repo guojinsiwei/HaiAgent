@@ -42,7 +42,14 @@ export async function completedStream(response) {
         if (event.type === 'error') throw Error('gpt_responses_error_event');
         if (!['response.completed', 'response.incomplete', 'response.failed'].includes(event.type)) continue;
         const final = event.response;
-        if (final.model !== model || typeof final.id !== 'string') throw Error('unexpected_gpt_model_identity');
+        if (final?.model !== model || typeof final.id !== 'string' || !final.id) {
+          const reported = final?.model;
+          throw Object.assign(Error('unexpected_gpt_model_identity'), {identity: {
+            event: event.type,
+            reported_model: typeof reported === 'string' && /^[\w.:-]{1,128}$/.test(reported) ? reported : null,
+            has_response_id: typeof final?.id === 'string' && Boolean(final.id),
+          }});
+        }
         const usage = usageForLedger(final.usage);
         let reject = final.status !== 'completed' ? 'incomplete_gpt_response' : null;
         const calls = final.output?.filter(item => item.type === 'function_call') ?? [];
@@ -87,42 +94,59 @@ export function guardedResponses(nativeFetch, {directory, key, budget = new Spen
       blocked = true;
       fs.writeFileSync(`${directory}/${name}.json`, JSON.stringify({reason, kind: 'protocol'}));
     };
-    let lease;
-    try {
-      lease = await budget.reserve(endpoint, {...init, body: JSON.stringify({model, max_tokens: request.max_output_tokens})});
-    } catch (error) {
-      stop('budget-stop', error.message);
-      throw error;
-    }
-    record('route', {event: 'request', model, lease});
-    const signal = init.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(360000)]) : AbortSignal.timeout(360000);
-    let result, upstream;
-    try {
-      upstream = await nativeFetch(input, {...init, headers, signal, body: JSON.stringify(request), redirect: 'error'});
-      record('route', {event: 'response', status: upstream.status, lease});
-      if (!upstream.ok) {
-        await upstream.body?.cancel();
-        throw Error(`gpt_http_${upstream.status}`);
+    for (let attempt = 0; ; attempt += 1) {
+      let lease;
+      try {
+        lease = await budget.reserve(endpoint, {...init, body: JSON.stringify({model, max_tokens: request.max_output_tokens})});
+      } catch (error) {
+        stop('budget-stop', error.message);
+        throw error;
       }
-      result = await completedStream(upstream);
-    } catch (error) {
-      record('gpt-settlement', {lease, status: 'unknown', reason: error.message});
-      stop('provider-stop', 'gpt_request_or_usage_failed');
-      await budget.settle(lease, null);
-      throw error;
+      record('route', {event: 'request', model, lease});
+      const timeout = AbortSignal.timeout(360000);
+      const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
+      let result, upstream;
+      try {
+        upstream = await nativeFetch(input, {...init, headers, signal, body: JSON.stringify(request), redirect: 'error'});
+        record('route', {event: 'response', status: upstream.status, lease});
+        if (!upstream.ok) {
+          await upstream.body?.cancel();
+          throw Error(`gpt_http_${upstream.status}`);
+        }
+        result = await completedStream(upstream);
+      } catch (error) {
+        record('gpt-settlement', {lease, status: 'unknown', reason: error.message, identity: error.identity});
+        // Nothing in the buffered stream has reached the caller. A single new
+        // lease can recover this protocol failure while preserving the old one.
+        try { await budget.settle(lease, null); }
+        catch (settlementError) {
+          if (settlementError.message !== 'usage_unavailable') {
+            stop('budget-stop', settlementError.message);
+            throw settlementError;
+          }
+        }
+        const retryEvent = error.identity ? 'identity_retry' :
+          error.message === 'invalid_gpt_usage' ? 'usage_retry' : null;
+        if (retryEvent && attempt === 0 && !blocked && !init.signal?.aborted) {
+          record('route', {event: retryEvent, lease});
+          continue;
+        }
+        stop('provider-stop', 'gpt_request_or_usage_failed');
+        throw error;
+      }
+      record('gpt-settlement', {lease, response_id: result.final.id, model: result.final.model, usage: result.usage,
+        provider_usage: result.final.usage, status: result.final.status, rejected: result.reject});
+      try { await budget.settle(lease, result.usage); }
+      catch (error) { stop('budget-stop', error.message); throw error; }
+      if (result.reject) {
+        stop('provider-stop', result.reject);
+        throw Error(result.reject);
+      }
+      const responseHeaders = new Headers(upstream.headers);
+      responseHeaders.delete('content-length');
+      responseHeaders.delete('content-encoding');
+      return new Response(result.body, {headers: responseHeaders, status: upstream.status});
     }
-    record('gpt-settlement', {lease, response_id: result.final.id, model: result.final.model, usage: result.usage,
-      provider_usage: result.final.usage, status: result.final.status, rejected: result.reject});
-    try { await budget.settle(lease, result.usage); }
-    catch (error) { stop('budget-stop', error.message); throw error; }
-    if (result.reject) {
-      stop('provider-stop', result.reject);
-      throw Error(result.reject);
-    }
-    const responseHeaders = new Headers(upstream.headers);
-    responseHeaders.delete('content-length');
-    responseHeaders.delete('content-encoding');
-    return new Response(result.body, {headers: responseHeaders, status: upstream.status});
   };
 }
 

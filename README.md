@@ -47,3 +47,5 @@ API 密钥、个人配置、依赖目录、容器镜像和大体积原始日志�
 2026-10-31 补齐转 CV 前的 CLI / 语义规划历史源码：[补齐索引](maintenance/PRE_CV_SOURCE_GUIDE.md)。
 
 2026-12-07 新增研究源码分为三份维护：[全量归档索引](maintenance/source-audit-20261207/README.md)。
+
+2026-12-14 本周 Delta / Delta2 与证据增量源码：[本周索引](maintenance/source-audit-20261214/lzh/README.md)。
