@@ -5,7 +5,7 @@ import hashlib,json,sys
 root=Path(__file__).resolve().parents[1]
 manifest=json.loads((root/'maintenance/source-manifest.json').read_text(encoding='utf-8'))
 entries={row['path']:row for row in manifest['files']}
-for supplement in sorted((root/'maintenance/source-audit-20261207').glob('*/manifest.json')):
+for supplement in sorted((root/'maintenance').glob('source-audit-*/*/manifest.json')):
     for row in json.loads(supplement.read_text(encoding='utf-8'))['files']:
         entries[row['path']]=row
 manifest['files']=list(entries.values())

@@ -1,0 +1,14 @@
+{
+  "name": "delta-evidence-filter",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Receipt filtering with host-specific, replay-trained display policies",
+  "exports": {".":"./src/filter.mjs", "./learning":"./src/learning.mjs"},
+  "files": ["src/*.mjs", "!src/*.test.mjs", "src/vendor/*.mjs", "README.md"],
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test src/*.test.mjs experiment/*.test.mjs",
+    "replay": "node experiment/replay.mjs"
+  },
+  "devDependencies": {"js-tiktoken": "1.0.21"}
+}

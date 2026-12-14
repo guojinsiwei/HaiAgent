@@ -1,0 +1,27 @@
+- id: llm-deepseek
+  disabled: true
+- id: llm-deepseek-account
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      relaycore-gpt:
+        api: openai-responses
+        apiKeyEnv: RELAYCORE_API_KEY
+        baseURL: https://api.relaycore.cn/v1
+        streamIdleTimeoutMs: 360000
+        models:
+          - id: gpt-6.1-sol
+            contextWindow: 128000
+            maxTokens: 16384
+            inputModalities: [text]
+            reasoningEfforts: {low: low}
+- id: session-title-llm
+  disabled: true
+- id: agent-default-model
+  config:
+    provider: relaycore-gpt
+    model: gpt-6.1-sol
+- insert:
+    - id: paired-budget
+      name: /opt/kz/shared-budget.mjs

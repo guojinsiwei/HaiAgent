@@ -1,0 +1,84 @@
+{
+  "benchmark": "SWE-bench Verified",
+  "commit": "86723674f04e4209ac479d0fb75d9d9f44b4377e",
+  "arms": [
+    "Delta",
+    "Recuris"
+  ],
+  "selection": [
+    "pytest-dev__pytest-5262"
+  ],
+  "model": "gpt-6.1-sol",
+  "temperature": null,
+  "thinking": true,
+  "budget": {
+    "server_solver_seconds": 7200,
+    "per_run_cny": 50,
+    "campaign_cny": 100.0,
+    "shared_requests": 400,
+    "shared_tools": 600
+  },
+  "cross_task_memory": false,
+  "historical_exposure": "New to the December 7\u20138 25-case cohort; preselected from the prior reserve list.",
+  "total_trials": 2,
+  "max_trials_with_retry": 2,
+  "paid_attempts_per_arm_task": 1,
+  "no_automatic_paid_retries": true,
+  "task_preflight": "One unpaid original-verifier preflight for each run",
+  "retry_policy": "No automatic paid retries",
+  "concurrency": {
+    "total": 8,
+    "per_method": 4
+  },
+  "experiment": {
+    "task_count": 1,
+    "trial_count": 2,
+    "concurrency": 8,
+    "solver_seconds": 7200,
+    "paid_attempts_per_arm_task": 1,
+    "per_run_cny": 50,
+    "campaign_cny": 100.0
+  },
+  "comparison": "Same ten SWE-bench Verified additions for both methods and both models; this directory holds a single paired task.",
+  "source_by_arm": {
+    "hld-new": "Delta",
+    "recuris": "Recuris"
+  },
+  "candidate_source_tree": "5e342ae55aae10e97072474955bff3b8477b6f23769db232f3a8515978853bb6",
+  "source_trees": {
+    "hld-new": "5e342ae55aae10e97072474955bff3b8477b6f23769db232f3a8515978853bb6",
+    "recuris": "64b623381cde988b4b1a21cca2ebdb3537564595a00fb72dbfa18cf0131253f9"
+  },
+  "endpoint": "https://api.relaycore.cn/v1/responses",
+  "shared_provider_guard_sha256": "5e894b0110346cacaec8b4acb74f9c7cf916f263e9f49283e319882917e3621f",
+  "parent_source_tree": "6c3b426a130b829c14ad2a983536b436043f6f79a1916266bf0c7035c5699ff0",
+  "tls_key_exchange_groups": [
+    "X25519",
+    "P-256"
+  ],
+  "relay_tcp_maxseg": 1100,
+  "model_request_concurrency": 2,
+  "model_stream_idle_timeout_ms": 1800000,
+  "source_campaign": "/mnt/data3/surf3/tb2-delta-recuris-paired36-relaycore-20261206-surf3-royalcore-recuris",
+  "migration_overlap_request_cap": 2,
+  "container_gateway": "172.17.0.1",
+  "adaptive_rejection_sampler_retry_guard": "7540bc56cdceacab7f78855916e3422f5943c5ea728840ecccec83b3e704bb34",
+  "provider_billed_output_reservation_tokens": 16384,
+  "supplement_arm": "recuris",
+  "partition": "surf",
+  "reasoning_effort": "low",
+  "fresh_rerun_of": {
+    "build-cython-ext": {
+      "attempt": "adadf1be0c864ee4a9e0c6d2d76ffc1e",
+      "job": "tb2-rcgpt-surf-08-hld-new-build-cython-ext",
+      "raw_official_reward": 1.0
+    },
+    "sparql-university": {
+      "attempt": "5ee9a5220d2a4e9bafb5546bca099337",
+      "job": "tb2-rcgpt-surf-13-hld-new-sparql-university",
+      "raw_official_reward": 0.0
+    }
+  },
+  "local_swe_worker_limit": 2,
+  "cohort_size": 35
+}

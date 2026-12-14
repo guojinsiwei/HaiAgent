@@ -1,0 +1,21 @@
+{
+  "name": "delta2",
+  "version": "0.1.0",
+  "description": "Executable workflow evolution for the Delta semantic planner",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.4"},
+  "exports": {
+    ".": "./src/plugin.mjs",
+    "./workflow": "./src/workflow.mjs",
+    "./generation": "./evolution/generation.mjs"
+  },
+  "files": ["src/", "scripts/", "evolution/", "workflows/program-*.json", "workflows/seed-*.json", "README.md"],
+  "scripts": {
+    "test": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --test --test-concurrency=2 verification/*.test.mjs",
+    "test:delta": "node verification/regression.mjs",
+    "replay": "node verification/replay.mjs",
+    "evolve": "node evolution/cli.mjs"
+  },
+  "peerDependencies": {"@deepseek-ai/dsh": "0.2.0-rc.2"}
+}
