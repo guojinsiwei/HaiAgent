@@ -1,0 +1,14 @@
+{
+  "name":"delta2-evo",
+  "version":"0.1.0",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24.4"},
+  "exports":{".":"./src/plugin.mjs","./evolution":"./evolution/study.mjs"},
+  "peerDependencies":{"@deepseek-ai/dsh":"0.2.0-rc.2","@deepseek-ai/dsh-llm-pi-ai":"0.2.0-rc.2","@earendil-works/pi-ai":"0.87.1"},
+  "scripts":{
+    "test":"node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --test verification/*.test.mjs infra/*.test.mjs host/*.test.mjs",
+    "replay":"node verification/replay.mjs",
+    "study":"node evolution/cli.mjs"
+  }
+}

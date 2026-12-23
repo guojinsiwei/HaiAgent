@@ -122,12 +122,11 @@ export async function apply(ctx, options = {}) {
   const validationId = process.env.DELTA2_VALIDATION_ID ?? null;
   if (validationId !== null && (!/^[a-f0-9]{64}$/u.test(validationId) || !taskId?.trim()))
     throw new Error('Validation requires DELTA2_TASK_ID and a SHA-256 DELTA2_VALIDATION_ID');
-  const {workspace, auditDir, taskInstructionPath, ...comparableConfig} = config;
+  const {workspace, auditDir, taskInstructionPath, reviewTimingPolicy, ...comparableConfig} = config;
   const workflowPin = {workflowId: snapshot.id, taskId, validationId,
     baseConfigId: digest(comparableConfig), ...workflowSourceIdentity()};
   const reviewTimingPin = {...workflowPin, profile:'delta2-v2-v8p', ...roles, plannerProtocol:3,
     policy:fixedPolicy, policyId:fixedPolicyId};
-  config.reviewTimingPolicy = fixedPolicy;
   // Semantic revisions must not silently resume an older algorithm checkpoint.
   const configId = digest({config,workflowPin,behaviorRevision:'delta2-workflow-v1',storageRevision:'engineering-1'});
 

@@ -49,3 +49,5 @@ API 密钥、个人配置、依赖目录、容器镜像和大体积原始日志�
 2026-12-07 新增研究源码分为三份维护：[全量归档索引](maintenance/source-audit-20261207/README.md)。
 
 2026-12-14 本周 Delta / Delta2 与证据增量源码：[本周索引](maintenance/source-audit-20261214/lzh/README.md)。
+
+2026-12-23 [Delta v3–v5、R5–R12 与 DSH 评测脚本](maintenance/source-audit-20261223/lzh/README.md)。

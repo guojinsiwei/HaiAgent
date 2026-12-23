@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长程 CLI 探索中的路线选择｜贡献一预实验</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eef0;font:16px/1.65 "Microsoft YaHei",sans-serif;color:#172937;margin:0}
+section{margin:24px auto;padding:42px 54px;width:min(100%,966px);background:white;border-top:6px solid #136f72}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{font-size:13px;color:#44636d;letter-spacing:.6px}header{font-weight:700}footer{border-top:1px solid #cedeDF;margin-top:22px;padding-top:9px}
+h1,h2{line-height:1.36;letter-spacing:-.03em}h1{font-size:31px;margin:18px 0 12px}h2{font-size:20px;margin:21px 0 6px}
+p{margin:5px 0 10px}strong{color:#065f62}aside{background:#edf6f5;padding:13px 18px;margin:15px 0;border-left:3px solid #167a79}
+small,.note{color:#47606b;font-size:13px;line-height:1.6}nav{margin:13px 0 8px}select{font:14px "Microsoft YaHei";padding:5px 8px;background:white;color:#182e36;border:1px solid #aebfc7;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:8px 0 10px}
+th,td{text-align:right;padding:6px;border-bottom:1px solid #dce6eb}th{background:#f2f6f7;color:#263f4b}th:first-child,td:first-child{text-align:left}
+#chart td{width:26%}#chart td:first-child{width:22%;text-align:left}
+#chart tr:last-child td{font-weight:700;background:#f3f7f8}
+.bar{display:flex;align-items:center;gap:4px;justify-content:space-between}
+.track{position:relative;display:block;width:62%;height:16px;background:linear-gradient(90deg,transparent 49.5%,#7f9da6 49.5%,#7f9da6 50.5%,transparent 50.5%)}
+.track i{position:absolute;top:3px;height:10px;border-radius:2px}
+.pos{color:#006561}.neg{color:#a23b16}
+.wide td,.wide th{text-align:left;vertical-align:top}.wide td:first-child{width:21%;font-weight:700}
+@media(max-width:650px){section{margin:0 0 14px;padding:22px 14px}h1{font-size:24px}h2{font-size:18px}table{font-size:13px}th,td{padding:5px 3px}.track{display:none}.bar{justify-content:end}body{font-size:15px}}
+@page{size:A4;margin:0}
+@media print{body{background:#fff;font-size:14px;line-height:1.53}section{margin:0;padding:12mm 14mm 8mm;width:210mm;break-after:page}section:last-of-type{break-after:auto}h1{font-size:26px}h2{font-size:18px;margin:16px 0 5px}table{font-size:13px}nav{display:none}.note,small,footer,header{font-size:12px}*{print-color-adjust:exact}}
+</style>
+<section>
+<header><span>LONGCLI　/　贡献一　·　探索决策预实验</span><span>2026.12.19　　01 / 02</span></header>
+<h1>任务推进后，原来的经验还值得遵循吗？</h1>
+<p>长程任务里，一条经验可能帮智能体找到起点，却在新约束出现后把它拉回已经解决的问题。我们检验两个问题：增加采样随机性能否覆盖当前缺失的诊断？给出同一条提示，在哪些状态下有益，在哪些状态下妨碍换路？</p>
+<aside><b>一个真实的转折点</b>　LongCLI 的 <b>61810_traps</b> 中，编译器找不到闹钟系统调用的声明。v4 采用了记忆 M1，补齐声明和用户侧入口。再次构建成功后，旧诊断仍在记忆中。规划器这次拒绝沿用它，随后修改了内核派发表。两次决策的差别可以从后续操作核实。</aside>
+<h2>同一条经验，对当前合适路线的选择概率有多大影响？</h2>
+<p>把 6 道真实题改写成决策题，每题构造三种状态。选项分三类，每类两种表述，每项轮流出现在六个位置。早期和条件不变时，目标是沿用原路线。出现冲突后，目标是查清新疑点。第三类检查与当前疑点无关。</p>
+<nav><label>选择温度　<select id="temp"><option>0.3</option><option>1.0</option></select></label><label>提示对照　<select id="ref"><option value="effect">原提示与无提示</option><option value="vs_neutral">原提示与等长中性提示</option><option value="wording">改写提示与无提示</option></select></label></nav>
+<p id="caption" class="note"></p>
+<table id="chart"><thead><tr><th>任务</th><th>早期</th><th>后续仍支持</th><th>后续出现冲突</th></tr></thead><tbody></tbody></table>
+<p id="summary"></p>
+<p class="note">表中为六个选项内的条件概率差，按题等权，非官方通过率。选项实验读取 T=1 的首字母对数概率，按温度重标化。等长对照逐条核实输入 Token 数。后续仍支持的状态为人工构造，场景、提示及选项均经过改写。</p>
+<h2>真实轨迹中有多少次改变了对经验的判断？</h2>
+<p>两批 50 题中，v4 的规划器在 31 题看到了题内记忆。49 条不同记忆中，22 条被明确评估至少两次。其中两条由采用转为复核，一条由采用转为拒绝。其余 19 条判断不变，是否合理取决于当时的条件。</p>
+<p>同期 Recuris 在 954 次决策前展示的都是同一条通用验收提示，跨任务记忆关闭。因此，这批成绩不能用来估计历史成功经验对探索的影响。</p>
+<footer><span>模型　Qwen2.5-Coder 3B · Q4_K_M　　6 题 × 3 状态 × 6 排列 × 4 提示条件</span><span>432 次选择</span></footer>
+</section>
+<section>
+<header><span>LONGCLI　/　贡献一　·　探索决策预实验</span><span>2026.12.19　　02 / 02</span></header>
+<h1>多生成几种说法，能否找到缺失的检验？</h1>
+<p>在六个冲突状态下撤掉选项和经验提示，每题每档温度用相同的四个种子独立生成行动建议。两次独立模型标注均隐藏温度和种子。按题去重后汇总，只有可直接检验当前疑点的行动才算命中。</p>
+<table><thead><tr><th>自由生成</th><th>不同文本</th><th>不同路线合计</th><th>有效诊断建议</th><th>至少命中一次的题</th></tr></thead>
+<tbody><tr><td>T = 0.3</td><td>24</td><td>15</td><td>3 / 24</td><td>1 / 6</td></tr><tr><td>T = 1.0</td><td>24</td><td>17</td><td>4 / 24</td><td>3 / 6</td></tr></tbody></table>
+<p>升温扩大了部分题目的覆盖，也产生了新的无关方向。例如日志统计任务出现了检查磁盘整理程序的建议，却没有定位“正文含 ERROR、等级却为 WARNING”的记录。唯一在低温下命中的闹钟调用题，命中次数从 3 次降至 1 次。</p>
+<p>在另一项固定选项测试中，撤掉经验提示后，升温使冲突状态下三类路线的平均选择熵从 0.73 升至 1.40 比特。其中，无关检查的概率从 11.62% 增至 23.43%，查清新疑点的路线从 46.58% 降至 42.48%。这里测量的是给定选项的选择分布。</p>
+<p class="note">两次盲标对是否命中一致 48/48，对路线分类一致 42/48。两份原标注的路线数均为 15、16，复核分歧后为 15、17。若排除棋局和 xarray 的两条边界建议，高温命中数从 4 降至 2。当前样本无法确定哪档温度更好。</p>
+<aside><b>论文动机</b>　生成更多候选能增加遇到不同路线的机会，复用经验能把搜索集中到少数方向。两者共同留下的决策是，环境给出新反馈后，哪些假设仍然成立，哪一项需要重新检验？这为上下文感知的语义探索提供了可检验的出发点。</aside>
+<h2>正式对照怎样区分这两种作用？</h2>
+<table class="wide"><thead><tr><th>环节</th><th>预先固定的实验条件</th></tr></thead><tbody>
+<tr><td>状态与样本</td><td>另选 30 题，五个基准各 6 题。每题冻结早期、后续仍支持、后续出现冲突三个可复原状态。若无法配齐，记录淘汰原因和实际分母。独立标注者只看当时可见信息。</td></tr>
+<tr><td>温度与经验</td><td>在同一状态交叉两档温度与三种提示，分别为无提示、来自另一道成功题的经验、等长中性提示。每格四个种子，经验文字跨状态固定。满配额为 2,160 条提案。</td></tr>
+<tr><td>从提案到行动</td><td>每格预抽一个种子，从同一快照执行五次有效工具动作，统一执行温度。考察有没有真正区分未决解释、是否破坏已验证部分。工程中断单列。另看十二步结果和官方分。</td></tr>
+<tr><td>判断标准</td><td>分别估计提示在三种状态下带来的推进率变化。冲突时只有变成负收益，才支持干扰解释。按题配对报告区间，并保留升温有益、提示继续有益等反例。</td></tr>
+</tbody></table>
+<p><strong>连接贡献二。</strong> 固定候选集合与执行预算，对照原版 v4、关闭反馈重评的 v4 和仅按固定周期重评的 v4。验证新反馈是否让它在应当换路时换路，在原方向仍有效时继续。</p>
+<footer><span>本轮仅验证单步提案及选择。正式分叉与整题对照待运行。</span><span>48 条自由提案</span></footer>
+</section>
+<script>
+const vals=__DATA__,names=__LABELS__,el=id=>document.getElementById(id);
+function draw(){
+let t=el('temp').value,r=el('ref').value,a=vals[t+'-'+r];
+let cell=n=>'<td><div class="bar"><span class="track"><i style="background:'+(n>=0?'#15847e':'#c46032')+';left:'+(50+Math.min(0,n)*3)+'%;width:'+Math.abs(n)*3+'%"></i></span><b class="'+(n>=0?'pos':'neg')+'">'+(n>0?'+':'')+n.toFixed(2)+'</b></div></td>';
+document.querySelector('#chart tbody').innerHTML=a.map((v,i)=>'<tr><td>'+names[i]+'</td>'+v.map(cell).join('')+'</tr>').join('');
+el('caption').textContent='T = '+t+'　'+el('ref').selectedOptions[0].text+'　·　单位为百分点，正值表示更常选择预设合适路线。';
+let n=a.slice(0,6).filter(v=>v[0]>0&&v[1]>0&&v[2]<0).length;
+el('summary').innerHTML='在这一组对照中，<strong>'+n+' / 6 题</strong>同时满足早期受益、后续仍支持时受益、冲突后受损。冲突时与后续仍支持时相比，平均提示效应相差 <strong>'+(a[6][2]-a[6][1]).toFixed(2)+' 个百分点</strong>。';
+}draw();el('temp').onchange=el('ref').onchange=draw;
+</script></html>

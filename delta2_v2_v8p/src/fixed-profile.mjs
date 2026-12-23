@@ -2,15 +2,12 @@
 // bypass v8p's receipt handling and the ordinary decision journal.
 import {readFileSync, realpathSync} from 'node:fs';
 import path from 'node:path';
-import {seedPolicy} from './evolved-policy.mjs';
+import {DEFAULTS, FIXED_ROLES as roles} from './policy.mjs';
 import {reviewPolicyId} from './review-timing.mjs';
 
-export const policy = seedPolicy();
+export const policy = DEFAULTS.reviewTimingPolicy;
 export const policyId = reviewPolicyId(policy);
-export const roles = Object.freeze({
-  enabled:true, full:true, semanticPlannerEnabled:true, explorationEnabled:true,
-  criticEnabled:true, monitorEnabled:false
-});
+export {roles};
 
 const expectedEnv = {
   HLD_PLANNER_PROTOCOL:'3', DELTA_MONITOR_ARM:'monitor-off',
@@ -42,10 +39,10 @@ export function fixedInput(input, workspace, env = process.env) {
       throw Error('This build only accepts the v8p incumbent policy');
   }
   return {
-    semanticReconnaissanceSteps:3, semanticRouteWindow:12, semanticPlannerCooldown:4,
-    semanticMaxRoutes:12, fullContextChars:24000, memoryReserveChars:8000,
+    fullContextChars:24000, memoryReserveChars:8000,
     repeatedFailureThreshold:3, diagnosticAdvisorThreshold:14, maxAdvisorCalls:6,
-    advisorCooldownTools:5, maxRequests:400, maxTools:600, wallSeconds:7200,
-    ...options, ...roles
+    advisorCooldownTools:5, ...options, ...roles,
+    maxRequests:options.maxRequests ?? 400, maxTools:options.maxTools ?? 600,
+    wallSeconds:options.wallSeconds ?? 7200
   };
 }

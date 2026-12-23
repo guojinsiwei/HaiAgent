@@ -1,0 +1,17 @@
+{
+  "name": "delta-r51",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "exports": "./src/plugin.mjs",
+  "engines": {
+    "node": ">=24.4"
+  },
+  "scripts": {
+    "test": "node --test verification/*.test.mjs && node verification/replay.mjs && node verification/regression.mjs",
+    "seed": "node evolution/seed.mjs"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh": "0.2.0-rc.2"
+  }
+}

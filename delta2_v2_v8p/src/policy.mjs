@@ -1,16 +1,22 @@
 import { createHash } from 'node:crypto';
+import {seedPolicy} from './evolved-policy.mjs';
 import { ExplorationTrigger, checkIdentity, issueIdentity } from './exploration-trigger.mjs';
 import {validateComparison,validateExperiment,selectAnchors,resultMemory,recallResults,resultViews} from './exploration-learning.mjs';
 
+export const FIXED_ROLES = Object.freeze({
+  enabled:true, full:true, semanticPlannerEnabled:true, explorationEnabled:true,
+  criticEnabled:true, monitorEnabled:false
+});
+
 export const DEFAULTS = Object.freeze({
-  enabled: true, memoryCapacity: 24, recallLimit: 4, anchorLimit: 3,
+  ...FIXED_ROLES, reviewTimingPolicy:seedPolicy(),
+  memoryCapacity: 24, recallLimit: 4, anchorLimit: 3,
   triggerFailures: 2, similarityThreshold: 0.8, maxConsecutiveRejections: 7,
   contextChars: 12000, excerptChars: 1200,
   backtracking: false, localCorrection: true, reconnaissanceEnabled: true,
-  criticEnabled: true, monitorEnabled: true, explorationEnabled: true,
   explorationMaxExecutions: 8, explorationMaxTotalActions: 16, explorationRejectLimit: 2, explorationCooldownSteps: 4,
   shellReceipts: false,
-  semanticPlannerEnabled: false, semanticReconnaissanceSteps: 8,
+  semanticReconnaissanceSteps: 3,
   semanticRouteWindow: 12, semanticPlannerCooldown: 4, semanticMaxRoutes: 12,
 });
 
