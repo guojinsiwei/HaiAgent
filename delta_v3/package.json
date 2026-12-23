@@ -1,0 +1,25 @@
+{
+  "name": "delta-v3",
+  "version": "3.0.0",
+  "description": "Context-aware semantic exploration with integrated Planner diagnosis",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.4"
+  },
+  "exports": {
+    ".": "./src/plugin.mjs",
+    "./review-timing": "./src/review-timing.mjs"
+  },
+  "files": [
+    "src/",
+    "scripts/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --test --test-concurrency=2 verification/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": "0.2.0-rc.2"
+  }
+}

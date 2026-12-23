@@ -13,9 +13,12 @@ import {validateCostPolicy} from '../src/budget.mjs';
 import tb2 from '../profiles/tb2-gpt.json' with {type:'json'};
 
 const baseline = fileURLToPath(new URL('../profiles/incumbent.json',import.meta.url));
-const config = configuration({...fixedInput({},tmpdir(),{}),reviewTimingPolicy:policy});
+const config = configuration(fixedInput({},tmpdir(),{}));
 test('fixed role profile, historical policy identity and separate TB2 budget',()=>{
   assert.deepEqual(policy,{version:8,stallThreshold:3,rules:[]});
+  assert.equal(configuration().reviewTimingPolicy,policy);
+  assert.equal(configuration().monitorEnabled,false);
+  assert.equal(configuration().semanticPlannerEnabled,true);
   assert.equal(policyId,'3a655c393ae5724a4efaa79751d2b81e75671a2fe8842883308b97b57dfac9e4');
   assert.throws(()=>policy.rules.push({}));
   assert.equal(config.monitorEnabled,false);

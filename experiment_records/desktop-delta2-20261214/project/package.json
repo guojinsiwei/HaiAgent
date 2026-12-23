@@ -1,0 +1,19 @@
+{
+  "name": "delta2-adaptive",
+  "version": "0.3.0",
+  "description": "Progress-aware timing of semantic route review in the Delta harness",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24.4"},
+  "exports": {
+    ".": "./src/plugin.mjs",
+    "./review-timing": "./src/review-timing.mjs"
+  },
+  "files": ["src/", "scripts/", "evolution/", "policies/", "README.md"],
+  "scripts": {
+    "test": "node --no-warnings --loader ../HLD_cli/scripts/offline-dependency-loader.mjs --test --test-concurrency=2 verification/*.test.mjs",
+    "test:delta": "node verification/regression.mjs",
+    "study": "node evolution/timing-study.mjs"
+  },
+  "peerDependencies": {"@deepseek-ai/dsh": "0.2.0-rc.2"}
+}
