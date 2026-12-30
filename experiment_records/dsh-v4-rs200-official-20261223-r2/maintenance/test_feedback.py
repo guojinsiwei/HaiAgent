@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import fork_gate as g
 import limit200
-from maintenance.decision_feedback import install
+from .decision_feedback import install
 
 
 def stream(delta, finish="stop", *, done=True, usage=True, tokens=4, **identity):
@@ -49,6 +49,7 @@ class Feedback(unittest.TestCase):
         g.save(self.audit / "solver-start.json", dict(monotonic=time.monotonic()))
         self.host = SimpleNamespace(__file__=str(g.B / "host.py"), end_reason=lambda *a: None)
         replace(patch.dict(sys.modules, host=self.host))
+        replace(patch.object(g.client,"decode",g.client.decode))
         replace(patch.multiple(g, _call=g._call, _respond=g._respond, _respond_one=g._respond_one,
                                _plan=dict(id="trial", turns=200), _bound=0., held=lambda: False))
         for key in ("_limit200_handlers", "_feedback_handlers"):
@@ -145,6 +146,61 @@ class Feedback(unittest.TestCase):
                 self.ask(resp)
             self.assertEqual(len(self.sent), i+1)
         self.assertFalse(self.events("decision_feedback"))
+
+    def test_explicit_zero_has_prompt_usage_only(self):
+        frame=stream({},tokens=0)
+        zero=io.BytesIO(frame.read().replace(b'"completion_tokens":0',b'"completion_tokens":0,"prompt_cache_hit_tokens":15,"prompt_cache_miss_tokens":5'))
+        zero.status=200
+        zero.getheader=frame.getheader
+        self.ask(zero,batch(tool()))
+        self.assertEqual(self.state["tokens"],44)
+        self.assertEqual(self.state["decisions"],2)
+        self.assertEqual(len(self.events("decision_feedback")),1)
+        self.assertEqual(self.events("error")[0]["error"],"empty completion")
+        self.assertAlmostEqual(self.state["spent"],(5+15*.02+20+4*4)/1e6)
+        stored=[json.loads(x) for x in (self.audit.parent/"physical.jsonl").read_bytes().splitlines()]
+        self.assertEqual(stored[1]['tokens'],20)
+        self.assertFalse(stored[1]['unknown'])
+        self.assertTrue(stored[1]['explicit_zero'])
+
+    def test_ambiguous_usage_not_replayed(self):
+        for i,x in enumerate([stream({},tokens=0),stream({},usage=False),stream({},done=False,tokens=0)]):
+            self.q["number"]=i+1
+            with self.assertRaises(RuntimeError):self.ask(x)
+            self.assertEqual(len(self.sent),i+1)
+        self.assertFalse(self.events("decision_feedback"))
+
+    def test_compaction_is_not_a_solver_turn(self):
+        self.q["role"] = "compaction"
+        self.state.update(count=197, decisions=145)
+        result=self.ask(stream(dict(content="partial"),"length",tokens=16384),
+                        stream(dict(content="partial again"),"length",tokens=16384),
+                        stream(dict(content="summary")))
+        self.assertEqual(result["content"],"summary")
+        self.assertEqual(self.state["decisions"],145)
+        self.assertEqual(self.state["count"],200)
+        self.assertEqual([x['temperature'] for x in self.sent], [.3,.3,.3])
+        self.assertEqual(self.state["tokens"],2*16384+60+4)
+        self.assertEqual(len(self.events("compaction_feedback")),2)
+        self.assertFalse(self.events("decision_feedback"))
+        self.assertEqual(len(self.state["seen"]),3)
+        for row in self.sent[1:]:
+            self.assertEqual(row['messages'][:-1],self.q['messages'])
+            self.assertEqual(row['tools'],self.q['tools'])
+            self.assertNotIn("partial",str(row['messages']))
+        self.q.update(role="solver",number=2)
+        self.ask(stream({}),batch(tool("check")))
+        self.assertEqual(self.state["decisions"],147)
+        self.assertEqual(self.state["count"],202)
+        self.assertEqual(len(self.state["seen"]),5)
+
+    def test_last_allowed_compaction_charged_once(self):
+        self.state.update(count=399,decisions=199)
+        self.q["role"]="compaction"
+        with self.assertRaisesRegex(g.Limit,"physical_requests"):
+            self.ask(stream(dict(content="truncated"),"length",tokens=16384))
+        self.assertEqual((self.state["decisions"],self.state["count"]),(199,400))
+        self.assertEqual(len(self.sent),1)
 
     def test_non_solver_unchanged(self):
         self.q["role"] = "planner"

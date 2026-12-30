@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
-from maintenance import managed as m
+from . import managed as m
 
 class Handover(unittest.TestCase):
     def test_takes_only_clean_state(self):

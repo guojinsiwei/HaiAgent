@@ -1,0 +1,78 @@
+"""Hide the future package cache from every solve and independent public review."""
+import json,shlex
+from pathlib import Path
+from pinned import require,save
+import host
+
+MASK=['--tmpfs','/opt/miniconda3/pkgs:ro,noexec,nosuid,nodev,size=1m']
+ENV_PY='/opt/miniconda3/envs/testbed/bin/python'
+CHECK="""
+import os,json,sys,importlib
+from pathlib import Path
+name=PACKAGENAME
+cache=Path('/opt/miniconda3/pkgs')
+assert os.path.ismount(cache) and not any(cache.iterdir())
+assert os.statvfs(cache).f_flag & os.ST_RDONLY
+for base in [Path('/opt/miniconda3'),*Path('/opt/miniconda3/envs').glob('*'),Path('/usr/local'),Path('/usr')]:
+    for n in (['pytest','_pytest'] if name=='pytest' else [name]):
+        for pat in ['lib/python*/site-packages/','lib/python*/dist-packages/']:
+            assert all(Path('/testbed') in p.resolve().parents for p in base.glob(pat+n+'/__init__.py'))
+mod=importlib.import_module(name)
+f=Path(mod.__file__).resolve()
+assert Path('/testbed') in f.parents
+print(json.dumps(dict(cache_empty=True,readonly=True,source=str(f),version=mod.__version__)))
+"""
+VERSIONS={'pydata__xarray-4687':'0.20.3.dev52+gd3b6aa6d8','pydata__xarray-6599':'2022.3.1.dev102+g6bb2b8554',
+          'pydata__xarray-7229':'2022.11.1.dev26+g3aa75c8d0','pytest-dev__pytest-7324':'5.4.1.dev457+g19ad58893',
+          'pylint-dev__pylint-7080':'2.15.0-dev0'}
+def verify(data,task):
+    row=json.loads(data.strip().splitlines()[-1])
+    source=Path(row['source'])
+    require(row['cache_empty'] and row['readonly'] and Path('/testbed') in source.parents and
+            row['version']==VERSIONS[task],'incorrect checkout '+task+' '+str(row))
+    return row
+
+def install():
+    base_command=host.checks.command
+    require('--tmpfs' in host.FLAGS and MASK[1] not in host.FLAGS and '--network' in host.FLAGS,'wrong host flags')
+    # Do not modify the shared flag list imported by the native grader.
+    host.FLAGS=[*host.FLAGS,*MASK]
+    def masked_command(spec,name,cwd,check):
+        args=base_command(spec,name,cwd,check)
+        require(args[args.index('--network')+1]=='none' and '--read-only' in args and
+                '--entrypoint' in args and spec['workspace']=='/testbed','reviewer isolation')
+        idx=args.index('--entrypoint')
+        return args[:idx]+MASK+args[idx:]
+    host.checks.command=masked_command
+    # All checks happen before the original solver clock starts.
+    paths=host.mounts
+    class Mounts(list):pass
+    def mounted(device,ipc):
+        args=Mounts(paths(device,ipc))
+        args.audit=device.parent
+        return args
+    host.mounts=mounted
+    original=host.NativeFork
+    class MaskedFork(original):
+        def __enter__(self):
+            super().__enter__()
+            try:
+                audit=self.mounts.audit
+                task=self.seed['task']
+                require(task in VERSIONS,'unknown task')
+                check=CHECK.replace('PACKAGENAME',repr(task.split('__')[1].split('-')[0]))
+                cmd=ENV_PY+' -B -c '+shlex.quote(check)
+                result=self._exec(['/usr/bin/env','TMPDIR=/dev/shm','HOME=/dev/shm','XDG_CACHE_HOME=/dev/shm',ENV_PY,'-B','-c',check])
+                row=dict(solver=verify(result.stdout,task))
+                if 'offline' in audit.parts:
+                    spec=dict(workspace='/testbed',image=self.seed['image'],dockerArgs=['--network','none','--mount',self.volume])
+                    result=host.checks.execute(spec,'/testbed',cmd)
+                    require(result['code']==0,'reviewer check failed: '+result['err'][-240:])
+                    row['reviewer']=verify(result['out'],task)
+                self.verify(self.seed)
+                save(audit/'isolation.json',row)
+                return self
+            except BaseException:
+                self.close()
+                raise
+    host.NativeFork=MaskedFork

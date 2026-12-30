@@ -10,7 +10,10 @@ from pinned import B,ROOT,ARMS,prepare,locks,require_mini_off,read,save,sha,seri
 from preflight import gate,job
 from verify15 import verify
 from wire import redact
-from maintenance import decision_feedback as feedback
+if __package__:
+    from . import decision_feedback as feedback
+else:
+    import decision_feedback as feedback
 
 PLAN='2d5271c245ab379230e483e28c6fe1746a187f5b4160164d1a88fef446b038f5'
 OLDPID=1925784
@@ -20,7 +23,7 @@ original_snapshot=d.snapshot
 retry={}
 preserved={}
 def release():
-    require(HERE==B/'maintenance' and read(B/'design.json')['id']==PLAN,'wrong release')
+    require((HERE==B/'maintenance' or (HERE==B/'standby2' and sys.argv[1:]!=['--wait'])) and read(B/'design.json')['id']==PLAN,'wrong release')
     files={f.name:sha(f.read_bytes()) for f in HERE.glob('*.py') if not f.is_symlink()}
     require(files==read(HERE/'manifest.json') and len(files)==5,'maintenance source drift')
     return sha(serial(files))
@@ -99,18 +102,30 @@ def audit(j,folder,containers):
             and idn['solverTemperature']==gate.TEMPS[j[2]] and idn['samples']==1,'unconfirmed failure')
     log=folder/'physical.jsonl'
     rows=[json.loads(line) for line in log.read_bytes().splitlines()] if log.exists() else []
+    correction=None
+    if m['error']=='usage' and rows:
+        raw=rows[-1]
+        fixed=feedback.reconcile(gate.client,raw)
+        rows[-1]=fixed
+        correction=dict(uid=raw['uid'],request_id=raw['request_id'],raw_charge=raw['charge'],
+                        known_tokens=fixed['tokens'],calculated_cny=fixed['charge'],output_tokens=0)
+        # Validate against corrected copies, leaving the reservation and raw logs untouched.
+        m=dict(m,tokens=m['tokens']+fixed['tokens'],spent=m['spent']-raw['charge']+fixed['charge'],
+               error='empty completion')
     done=validate_closed(rows,m,j,work,str(folder.relative_to(B)))
     last=done[-1] if done else {}
     kind=last.get('error')
-    require(kind in feedback._ERRORS and last.get('role') in gate.SOLVER and last['step']+1==m['solver']
+    solver=last.get('role') in gate.SOLVER
+    require(kind in feedback._ERRORS and (solver or last.get('role')=='compaction')
+            and last['step']+int(solver)==m['solver']
             and (kind==m['error'] or (kind=='invalid_tool_json' and m['error']=='repeated invalid tool JSON')),
             'other interruption')
     # Audit must not touch the live gate even if provenance is wrong.
-    check=SimpleNamespace(client=gate.client,require=gate.require,CFG=gate.CFG,TEMPS=gate.TEMPS,_halt=reject)
-    feedback._verify(check,last,work,{'max_tokens':last['max_tokens']})
+    check=SimpleNamespace(client=gate.client,require=gate.require,CFG=gate.CFG,TEMPS=gate.TEMPS,_halt=reject,SOLVER=gate.SOLVER,AUX=gate.AUX)
+    feedback._verify(check,last,work,{'max_tokens':last['max_tokens'],'role':last['role']})
     hashes={k:sha((folder/k).read_bytes()) for k in ('started.json','ready.json','interruption.json','job.json',
              'audit/device/identity.json','meter.json','workspace.diff','physical.jsonl')}
-    return dict(job=j,reason=m['error'],prior_tokens=m['tokens'],prior_cost=m['spent'],hashes=hashes,
+    return dict(job=j,role=last['role'],reconciliation=correction,reason=m['error'],prior_tokens=m['tokens'],prior_cost=m['spent'],hashes=hashes,
                 old_turns=m['solver'],old_id=work['id'],new_id=job(d.plan,j,'formal',2)['id'])
 
 def candidates():
@@ -197,7 +212,7 @@ def watch():
     save(HERE/'active.json',dict(plan=PLAN,source=seal,pid=os.getpid(),at=now(),old=s,
          retained=preserved,restart=list(retry.values()),quarantine=quarantine,
          policy='All arms. At most one fresh attempt per confirmed pre-fix ungraded format interruption. '
-                'No change to valid tool results or scores. Each rejected decision consumes one turn.'))
+                'No change to valid tool results or scores. Each rejected solver decision consumes one turn. Compaction retries use the original auxiliary temperature and physical budget.'))
     (B/'dispatch.pid').write_text(str(os.getpid())+'\n')
     d.emit(event='feedback_release',pid=os.getpid(),source=seal,counts=counts,restart=len(retry),held=len(quarantine))
     phase=d.dispatch()
