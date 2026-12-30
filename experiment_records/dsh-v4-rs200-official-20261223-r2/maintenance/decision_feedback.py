@@ -18,6 +18,33 @@ class _Rejected:
         self.row = row
 
 
+def _zero(client, row):
+    """Only a complete, empty stream with an explicit, self-consistent zero."""
+    u = row.get("usage") or {}
+    n, o, total = (u.get(k) for k in ("prompt_tokens","completion_tokens","total_tokens"))
+    hit, miss = u.get("prompt_cache_hit_tokens"), u.get("prompt_cache_miss_tokens")
+    details = u.get("completion_tokens_details") or {}
+    if not (row.get("mode") == "sse" and row.get("stream") is True and row.get("posted") is True
+            and row.get("http") == 200 and row.get("done") is True and row.get("finish_reason") == "stop"
+            and row.get("request_id") and row.get("completion_id") and "first_content_s" not in row
+            and row.get("reasoning_bytes") == 0 and not details.get("reasoning_tokens")
+            and not details.get("safety_tokens") and row.get("price_window") in (1, 2)
+            and all(type(x) is int and x >= 0 for x in (n, o, total, hit, miss))
+            and (u.get("prompt_tokens_details") or {}).get("cached_tokens", hit) == hit
+            and n == total == hit + miss and n > 0 and o == 0):
+        raise ValueError("usage")
+    cost = client.bill(client.RATES, dict(prompt=n, completion=0, cache=hit), row["price_window"])
+    row.update(tokens=n, charge=cost, unknown=False, explicit_zero=True)
+    return dict(prompt_tokens=n, completion_tokens=0, total_tokens=n)
+
+def reconcile(client, raw):
+    if (raw.get("event") != "error" or raw.get("error") != "usage"
+            or raw.get("unknown") is not True or "tokens" in raw or raw["charge"] != raw["reserve"]):
+        raise ValueError("not a zero-output candidate")
+    copy = dict(raw, error="empty completion")
+    _zero(client, copy)
+    return copy
+
 def _verify(g, row, job, q):
     # Empty completions and non-object arguments can fail in receive(), before
     # decode() normally verifies identity, sampling, reasoning and output length.
@@ -33,11 +60,13 @@ def _verify(g, row, job, q):
               "unconfirmed decision: " + kind)
     g.require(row.get("unknown") is False, "unknown usage")
     checked = row.copy()
-    usage = g.client.account(checked)
+    usage = _zero(g.client, checked) if row.get("explicit_zero") else g.client.account(checked)
     g.require(row.get("charge") == checked["charge"] and row.get("tokens") == checked["tokens"]
               and usage["completion_tokens"] <= q["max_tokens"] == row.get("max_tokens"),
               "decision accounting mismatch")
-    temp = g.TEMPS[job["arm"]]
+    compact = q.get("role") == "compaction"
+    g.require(row.get("role") == q.get("role") and (compact or row["role"] in g.SOLVER), "role drift")
+    temp = g.AUX if compact else g.TEMPS[job["arm"]]
     echo = row.get("echo")
     rt = (row["usage"].get("completion_tokens_details") or {}).get("reasoning_tokens")
     if not (row.get("provider") == "DeepSeek" and row.get("group") == g.CFG["group"]
@@ -77,6 +106,18 @@ def install():
         g.require(g._feedback_handlers == (g._call, g._respond_one), "feedback handlers changed")
         return
     call, one = g._call, g._respond_one
+    decode = g.client.decode
+
+    @wraps(decode)
+    def decode_zero(resp, row, start, deadline, payload, cfg):
+        try:
+            return decode(resp, row, start, deadline, payload, cfg)
+        except ValueError as exc:
+            if str(exc) != "usage" or (row.get("usage") or {}).get("completion_tokens") != 0:
+                raise
+            _zero(g.client, row)
+            raise ValueError("empty completion") from exc
+    g.client.decode = decode_zero
 
     @wraps(call)
     def metered(directory, state, meta, msg):
@@ -89,7 +130,8 @@ def install():
 
     @wraps(one)
     def decide(job, audit, offline, state, q):
-        if offline or q["role"] not in g.SOLVER or job["phase"] not in ("formal", "canary"):
+        compact = q["role"] == "compaction"
+        if offline or (not compact and q["role"] not in g.SOLVER) or job["phase"] not in ("formal", "canary"):
             return one(job, audit, offline, state, q)
         current = q
         consecutive = 0
@@ -105,9 +147,15 @@ def install():
                 _verify(g, row, job, current)
                 turn = state["decisions"]
                 consecutive += 1
-                hint = _feedback(row, q["tools"], turn, consecutive)
+                if compact:
+                    hint = dict(role="user", content=(
+                        f"Compaction response {consecutive} was rejected. {_ERRORS[row['error']][1]} "
+                        "Return the requested summary in its original format, more concisely. "
+                        "Summarize long outputs without copying them. Do not call tools."))
+                else:
+                    hint = _feedback(row, q["tools"], turn, consecutive)
                 g.log(audit / "host-ledger.jsonl", dict(
-                    event="decision_feedback", time=g.now(), from_uid=row["uid"],
+                    event="compaction_feedback" if compact else "decision_feedback", role=q["role"], time=g.now(), from_uid=row["uid"],
                     reason=row["error"], turn=turn, consecutive=consecutive,
                     logical=current["number"], tools_executed=0, feedback=hint["content"]))
                 if turn >= g.CAP:
@@ -115,7 +163,8 @@ def install():
                 g.require(not g.held(), "on hold")
                 # Constant-size diagnostic; never feed malformed model output
                 # back as instructions, or invent an assistant/tool exchange.
-                current = dict(q, number=10**12 + turn, _cut_recovery=True,
+                number = 2 * 10**12 + state["count"] if compact else 10**12 + turn
+                current = dict(q, number=number, _cut_recovery=True,
                                messages=q["messages"] + [hint])
         finally:
             state.pop("_feedback_active", None)

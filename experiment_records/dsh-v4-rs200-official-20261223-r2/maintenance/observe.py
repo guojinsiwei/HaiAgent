@@ -70,7 +70,7 @@ def locks():
         return "unknown"
 
 
-def meter(d, arm, stats, models, live):
+def meter(d, arm, stats, models, live, fixes):
     # Request terminal rows repeat all the metadata from their corresponding starts.
     final = {}
     for row in rows(d / "physical.jsonl", stats):
@@ -81,7 +81,7 @@ def meter(d, arm, stats, models, live):
         if row.get("plan") != PLAN or row.get("arm") != arm:
             stats["wrong_slot"] += 1
         if (event != "error" or row.get("posted")) and (
-            route.get("peer") != "14.29.51.120" or route.get("fallback") is not False
+            route.get("peer") != "offline-peer-8.invalid" or route.get("fallback") is not False
             or row.get("endpoint") != "https://api.deepseek.com/v1/chat/completions"
             or row.get("provider") != "DeepSeek" or row.get("requested") != "deepseek-flash"
         ):
@@ -90,6 +90,10 @@ def meter(d, arm, stats, models, live):
             stats["inflight" if live else "unresolved"] += 1
             continue
         stats[event] += 1
+        fix = fixes.get(row.get("uid"))
+        if fix and row.get("unknown") and row.get("request_id")==fix['request_id'] and row.get("error")=="usage":
+            row = dict(row, unknown=False, tokens=fix['known_tokens'])
+            stats["reconciled_zero"] += 1
         if isinstance(row.get("tokens"), int):
             stats["tokens"] += row["tokens"]
         elif row.get("posted") or event == "ok":
@@ -101,6 +105,8 @@ def meter(d, arm, stats, models, live):
                         row.get("version") or row.get("snapshot") or "undisclosed",
                         row.get("fingerprint"), route.get("peer"))
             models[identity][arm] += 1
+    stats["compact_retry"] += sum(r.get("event") == "compaction_feedback" for r in
+                             rows(d / "audit/host-ledger.jsonl", stats, b"compaction_feedback"))
     stats["feedback"] += sum(r.get("event") == "decision_feedback" for r in
                              rows(d / "audit/host-ledger.jsonl", stats, b"decision_feedback"))
 
@@ -110,6 +116,7 @@ def main():
     state = read(B / "state.json")
     if plan.get("id") != PLAN or state.get("plan") != PLAN:
         raise RuntimeError("missing or unrelated design/state")
+    fixes={f['uid']:f for item in read(M / "active.json").get("restart",[]) if (f:=item.get("reconciliation"))}
     jobs = [tuple(j) for j in plan["jobs"]]
     pairs = {(p["id"], n) for p in plan["points"] for n in range(10)}
     if len(jobs) != 150 or set(jobs) != {(*x, a) for x in pairs for a in ARMS}:
@@ -151,7 +158,7 @@ def main():
                         stats["retry_pass"] += g["score"]
                     if d != ds[-1]:
                         alerts.append(label + ":attempt_after_grade")
-            meter(d, arm, stats, models, d == ds[-1] and job in active and not g)
+            meter(d, arm, stats, models, d == ds[-1] and job in active and not g, fixes)
         d = ds[-1]
         if job in scored:
             continue
@@ -179,7 +186,7 @@ def main():
             sum(vals), len(vals), sum(scored[(*x, arm)] for x in common), len(common),
             s["retry_pass"], s["retry_scored"], s["retried"]),
               " ".join("%s=%d" % (k, s[k]) for k in ("working", "grading", "failed", "tokens", "missing",
-                       "ok", "error", "inflight", "feedback", "unknown", "unresolved", "unassigned", "launch",
+                       "ok", "error", "inflight", "feedback", "compact_retry", "reconciled_zero", "unknown", "unresolved", "unassigned", "launch",
                        "waiting", "partial", "wrong_slot", "route_model_alert") if s[k] or k in ("missing", "tokens", "feedback")))
     for key, counts in sorted(models.items(), key=lambda item: -sum(item[1].values()))[:10]:
         print("provider/request/return/version/fp/peer", *key, dict(counts))

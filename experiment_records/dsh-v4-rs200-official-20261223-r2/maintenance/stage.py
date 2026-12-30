@@ -12,9 +12,9 @@ cmd="""from pathlib import Path as P
 import os,hashlib,json,fcntl
 b=P('dsh-v4-rs200-official-20261223-r2')
 os.umask(0o077)
-assert P.cwd()==P('/mnt/data3/surf3/motivation-classics-20261220')
+assert P.cwd()==P('/EXAMPLE_WORKSPACE/motivation-classics-20261220')
 assert b.resolve()==P.cwd()/b and json.loads((b/'design.json').read_bytes())['id']=='2d5271c245ab379230e483e28c6fe1746a187f5b4160164d1a88fef446b038f5' and not (b/'USER-STOP').exists()
-b=b/'maintenance'
+b=b/'standby2'
 b.mkdir(exist_ok=True)
 assert b.resolve()==P.cwd()/b
 lock=(b/'maintenance.lock').open('a')
@@ -33,6 +33,6 @@ manifest=json.dumps({n:hashlib.sha256((b/n).read_bytes()).hexdigest() for n in d
 print(manifest)
 """
 out=subprocess.check_output(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=12','-o','StrictHostKeyChecking=yes',
-    'surf3-new','cd /mnt/data3/surf3/motivation-classics-20261220 && python3 -B -'],input=('data='+repr(data)+'\n'+cmd).encode())
+    'research-host.invalid','cd /EXAMPLE_WORKSPACE/motivation-classics-20261220 && python3 -B -'],input=('data='+repr(data)+'\n'+cmd).encode())
 assert json.loads(out)=={n:hashlib.sha256(t.encode()).hexdigest() for n,t in data.items()}
 print('verified release',target,len(data))
